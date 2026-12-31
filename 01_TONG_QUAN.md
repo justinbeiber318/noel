@@ -46,7 +46,7 @@ Mục ghi **(mặc định)** là Claude đề xuất, chờ duyệt.
 - Không jumpscare khi đang đọc giấy tờ hoặc giải đố khó. Không làm người chơi thua ngay lập tức.
 - Theo luật nhấp nháy ở Rules mục 6, và có tùy chọn giảm âm lượng tiếng hù.
 
-**Tiếng chân (đã chốt 31/12/2026):** đi thường và chạy thì lão nghe thấy và tìm tới (khoảng 9 m và 17 m). Giữ Alt đi rón rén, hoặc cúi, thì chậm nhưng lão không nghe; lão vẫn nhìn thấy được. Chỉnh ở `nguoi_choi.gd`.
+**Tiếng chân (đã chốt 31/12/2026):** đi thường và chạy thì lão nghe thấy và **chạy thẳng tới chỗ có tiếng** (nghe được trong khoảng 6,5 m và 11 m; lão khựng nửa giây rồi mới lao). Giữ Alt đi rón rén, hoặc cúi, thì chậm nhưng lão không nghe; lão vẫn nhìn thấy được. Chỉnh ở `nguoi_choi.gd`.
 
 **Bị bắt (đã chốt 31/12/2026):** Lão Khang vồ tới dí mặt nạ sát mắt, máu bắn lên màn hình, camera rung, tối đen, rồi mới quay lại điểm lưu gần nhất. Cảnh vồ dài khoảng 1,2 giây; độ rung và âm lượng tiếng hù chỉnh được trong tùy chọn. Tự lưu khi giải xong câu đố hoặc vào khu mới.
 

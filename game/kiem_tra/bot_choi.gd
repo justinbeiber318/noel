@@ -277,7 +277,7 @@ func _tron() -> void:
 
 
 func _trong_nha() -> void:
-	await _cho(1.3)
+	await _cho(0.4)
 	await _chup("cua_mo")
 	await _di_thang(Vector3(0, 0.4, 1.2))
 	await _cho(0.8)
@@ -469,7 +469,7 @@ func _canh_duoi() -> void:
 
 ## Lão đứng quay lưng ngoài sân, người đi sau lưng ở 6 m theo bốn kiểu.
 func _tieng_chan() -> void:
-	for kieu: Array in [["đi thường", true, 6.0], ["chạy", true, 6.0], ["rón rén", false, 6.0], ["cúi", false, 6.0], ["rón rén sát lưng", false, 2.6], ["giữ cả Alt lẫn Shift", false, 6.0]]:
+	for kieu: Array in [["đi thường", true, 6.0], ["đi thường ở xa", false, 8.0], ["chạy", true, 6.0], ["chạy ở xa", true, 8.0], ["rón rén", false, 6.0], ["cúi", false, 6.0], ["rón rén sát lưng", false, 2.6], ["giữ cả Alt lẫn Shift", false, 6.0]]:
 		_c.choi_moi()
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		await _cho(0.3)
@@ -480,7 +480,7 @@ func _tieng_chan() -> void:
 		_nguoi.global_position = Vector3(4.0 - kieu[2], 0.05, 8.0)
 		_nguoi.rotation.y = PI
 		await _cho(0.5)
-		_y.chay = kieu[0] in ["chạy", "giữ cả Alt lẫn Shift"]
+		_y.chay = kieu[0] in ["chạy", "chạy ở xa", "giữ cả Alt lẫn Shift"]
 		_y.ron_ren = String(kieu[0]).contains("rón rén") or String(kieu[0]).contains("Alt")
 		_y.cui = kieu[0] == "cúi"
 		_y.huong = Vector2(0, 1)
@@ -498,9 +498,12 @@ func _tieng_chan() -> void:
 		if kieu[0] == "đi thường":
 			var dau := _nguoi.global_position
 			var gan := 99.0
+			var nhanh: float = 0.0
 			for _i in 60 * 8:
 				await physics_frame
+				nhanh = maxf(nhanh, _lao.velocity.length())
 				gan = minf(gan, _lao.global_position.distance_to(dau))
+			_kt(nhanh > 3.2, "nghe thấy thì lão chạy (%.1f m/s)" % nhanh)
 			_kt(gan < 2.5, "nghe thấy thì lão đi tới chỗ có tiếng (còn %.1f m)" % gan)
 
 

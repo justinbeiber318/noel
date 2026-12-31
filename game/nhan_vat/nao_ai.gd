@@ -20,6 +20,8 @@ const LOP_TUONG: int = 1
 @export_group("Nhịp độ")
 @export var tam_duoi: float = 7.0
 @export var giay_kiem_tra: float = 3.5
+## Nghe tiếng thì khựng lại, ngoảnh về phía đó ngần này giây rồi mới lao tới.
+@export var giay_khung: float = 0.5
 @export var giay_mat_dau: float = 1.2
 @export var giay_tim: float = 14.0
 @export var giay_nghi: float = 7.0
@@ -36,6 +38,7 @@ var _tu_mat_dau: float = 99.0
 var _moc: int = 0
 var _nguoi: NguoiChoi
 var _cho_kiem := Vector3.ZERO
+var _khung: float = 0.0
 var _tu_nghi: ChoTron
 var _dung_gio: float = 0.0
 var _vi_tri_cu := Vector3.ZERO
@@ -61,11 +64,13 @@ func nghe(cho: Vector3, tam: float) -> void:
 	if not _than.hoat_dong or _than.global_position.distance_to(cho) > tam:
 		return
 	match trang_thai:
-		TrangThai.TUAN_TRA, TrangThai.KIEM_TRA:
+		TrangThai.TUAN_TRA, TrangThai.TIM:
 			_cho_kiem = cho
+			_khung = giay_khung
 			_doi(TrangThai.KIEM_TRA)
-		TrangThai.TIM:
+		TrangThai.KIEM_TRA:  # đang lao tới mà nghe thêm thì đổi hướng theo tiếng mới
 			_cho_kiem = cho
+			_gio = 0.0
 		TrangThai.RINH, TrangThai.DUOI:  # mất dấu mà còn nghe tiếng chân thì bám theo tiếng
 			if _tu_mat_dau > 0.3 and _tu_nghi == null:
 				_lan_cuoi = cho
@@ -150,11 +155,17 @@ func _tuan_tra() -> void:
 		_moc += 1
 
 
+## Nghe thấy là chạy thẳng tới chỗ có tiếng, tới nơi không thấy ai mới đứng ngó quanh.
 func _kiem_tra() -> void:
+	if _khung > 0.0:
+		_khung -= get_physics_process_delta_time()
+		_than.nhip = LaoKhang.Nhip.DUNG
+		_than.huong_nhin = _than.global_position.direction_to(_cho_kiem) * Vector3(1, 0, 1)
+		return
 	if _gio > 20.0:
 		_doi(TrangThai.TUAN_TRA)
 	elif not _than.toi_noi(1.2) or _than.dich != _cho_kiem:
-		_dat(_cho_kiem, LaoKhang.Nhip.DI)
+		_dat(_cho_kiem, LaoKhang.Nhip.DUOI)
 		_gio = minf(_gio, 16.0)
 	else:
 		_ngo_quanh()

@@ -33,6 +33,8 @@ const LO_SUOI := Vector3(2.3, 0.78, -0.25)
 @export var giay_goi_y: float = 45.0
 @export var tam_nghe_tim: float = 10.0
 @export var goc_cua_mo: float = 88.0
+## Mét nghe được.
+@export var tieng_mo_xich: float = 9.0
 @export_group("Bị bắt (mét từ mắt tới mặt nạ)")
 @export var giat_1: float = 0.34
 @export var giat_2: float = 0.21
@@ -40,6 +42,7 @@ const LO_SUOI := Vector3(2.3, 0.78, -0.25)
 var _kho_goi_y: float = 0.0
 var _cho_dien := false
 var _dang_trong_nha := false
+var _luc_lac_luc: int = -5000
 var _da_nhac_chia := false
 var _bep_goc: Vector3
 var _anh_goc: Vector3
@@ -288,9 +291,11 @@ func _lay_chia(vat: VatTuongTac) -> void:
 		gd.noi("Nó nghe được tiếng chân. Giữ [Alt] để đi rón rén.", 6.0)
 
 
-## Lục lạc rung dồn đúng lúc lão bắt đầu đuổi, để người chơi biết mà chạy.
+## Lục lạc rung dồn đúng lúc lão bắt đầu lao tới vì nghe hoặc thấy, để người chơi biết mà chạy.
 func _lao_doi_trang_thai(moi: NaoAI.TrangThai) -> void:
-	if moi == NaoAI.TrangThai.DUOI:
+	var gio := Time.get_ticks_msec()
+	if moi in [NaoAI.TrangThai.DUOI, NaoAI.TrangThai.KIEM_TRA] and gio - _luc_lac_luc > 5000:
+		_luc_lac_luc = gio
 		AmThanh.phat_tai(self, "luc_lac_dai", lao.global_position + Vector3.UP, 4.0, 7.0, 0.04)
 
 
@@ -303,7 +308,9 @@ func _mo_xich(vat: VatTuongTac) -> void:
 	vat.hien(false)
 	AmThanh.phat_tai(self, "xich", vat.global_position, 0.0)
 	AmThanh.phat_tai(self, "cua", vat.global_position, 0.0)
-	nguoi.bao_tieng(14.0)
+	nguoi.bao_tieng(tieng_mo_xich)
+	if nao.trang_thai in [NaoAI.TrangThai.KIEM_TRA, NaoAI.TrangThai.DUOI]:
+		gd.noi("Nó nghe thấy rồi. Vào nhà mau!", 3.0)
 	_xoay_cua(goc_cua_mo, 1.1)
 	_chan_cua.set_deferred(&"disabled", true)
 	_vat[&"danh_sach"].cho_dung(true)
