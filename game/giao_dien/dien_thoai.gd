@@ -3,6 +3,8 @@ extends Control
 ## Điện thoại của Hạ An: chạy một đoạn tin nhắn, cho chọn câu trả lời, nghe tin thoại. Chữ lấy theo mã trong 09_CHU_VIET_ANH.csv.
 ## Đoạn tin là mảng các bước:
 ##   ["toi", mã]                              người kia gửi, có "Đang nhập…" trước
+##   ["san", mã]                             tin đã có sẵn khi mở máy
+##   ["nho", giờ]                            cuộc gọi nhỡ
 ##   ["chon", mã, mã...]                     người chơi chọn, một mã thì vẫn phải bấm
 ##   ["neu", {mã đã chọn: mã trả lời}]       sếp đáp tuỳ câu vừa chọn, không có thì bỏ qua
 ##   ["anh", đường dẫn ảnh, mã chú thích]
@@ -13,10 +15,6 @@ extends Control
 signal phat_thoai(ma: String)
 
 const NEN := Color(0.055, 0.06, 0.07)
-const O_NHAN := Color(0.17, 0.18, 0.2)
-const O_GUI := Color(0.16, 0.3, 0.42)
-const CHU := Color(0.91, 0.91, 0.89)
-const MO := Color(0.6, 0.62, 0.64)
 const RONG: float = 470.0
 const CAO: float = 850.0
 
@@ -24,6 +22,14 @@ const CAO: float = 850.0
 @export var giay_moi_chu: float = 0.035
 @export var cho_ngan: float = 0.7
 @export var cho_dai: float = 2.6
+
+## Màu và cỡ chữ, ứng dụng trên laptop đổi lại.
+var o_nhan := Color(0.17, 0.18, 0.2)
+var o_gui := Color(0.16, 0.3, 0.42)
+var mau_chu := Color(0.91, 0.91, 0.89)
+var mau_mo := Color(0.6, 0.62, 0.64)
+var co_chu: int = 21
+var rong_bong: float = 320.0
 
 var da_chon: Dictionary[String, String] = {}
 var _than := PanelContainer.new()
@@ -68,14 +74,12 @@ func chay(ten: String, gio: String, doan: Array) -> void:
 	_ten.text = tr(ten)
 	_gio.text = gio
 	_lan_chon = ""
-	visible = true
-	_than.modulate.a = 0.0
-	create_tween().tween_property(_than, "modulate:a", 1.0, 0.35)
-	AmThanh.phat(self, "rung_may", -8.0)
-	await _cho(1.3)
+	await _mo()
 	for buoc: Array in doan:
 		match buoc[0]:
 			"toi": await _toi(buoc[1])
+			"san": _bong(tr(buoc[1]), false)
+			"nho": _bong("%s  %s" % [tr("mt_goi_nho"), buoc[1]], false, mau_mo)
 			"neu":
 				if buoc[1].has(_lan_chon):
 					await _toi(buoc[1][_lan_chon])
@@ -84,6 +88,18 @@ func chay(ten: String, gio: String, doan: Array) -> void:
 			"dung": await _cho(buoc[1])
 			"ngap": await _ngap(buoc[1])
 			"thoai": await _tin_thoai(buoc[1])
+	await _dong()
+
+
+func _mo() -> void:
+	visible = true
+	_than.modulate.a = 0.0
+	create_tween().tween_property(_than, "modulate:a", 1.0, 0.35)
+	AmThanh.phat(self, "rung_may", -8.0)
+	await _cho(1.3)
+
+
+func _dong() -> void:
 	await _doi_bam("dt_cat")
 	var t := create_tween()
 	t.tween_property(_than, "modulate:a", 0.0, 0.3)
@@ -105,22 +121,27 @@ func _toi(ma: String) -> void:
 
 
 func _ngap(giay: float) -> void:
-	var dang := _bong(tr("sep_dang_nhap"), false, MO)
+	var dang := _bong(tr("sep_dang_nhap"), false, mau_mo)
 	await _cho(giay)
-	_cot.remove_child(dang)
-	dang.queue_free()
+	var hang: Node = dang
+	while hang.get_parent() != _cot:
+		hang = hang.get_parent()
+	_cot.remove_child(hang)
+	hang.queue_free()
 
 
 func _chon(ds: Array) -> void:
 	_nhac.text = ""
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_hien_chuot(true)
 	for i in ds.size():
 		var nut := Button.new()
 		nut.text = "%d.  %s" % [i + 1, tr(ds[i])]
 		nut.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		nut.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		nut.add_theme_font_size_override(&"font_size", 21)
-		for kieu: Array in [[&"normal", O_GUI], [&"hover", O_GUI.lightened(0.15)], [&"pressed", O_GUI.darkened(0.2)], [&"focus", Color(O_GUI, 0.0)]]:
+		nut.add_theme_font_size_override(&"font_size", co_chu)
+		for kieu: StringName in [&"font_color", &"font_hover_color", &"font_pressed_color", &"font_focus_color"]:
+			nut.add_theme_color_override(kieu, mau_chu)
+		for kieu: Array in [[&"normal", o_gui], [&"hover", o_gui.lightened(0.15)], [&"pressed", o_gui.darkened(0.2)], [&"focus", Color(o_gui, 0.0)]]:
 			nut.add_theme_stylebox_override(kieu[0], _o(kieu[1], 14))
 		nut.pressed.connect(func() -> void:
 			if _lan_chon.is_empty():
@@ -134,11 +155,19 @@ func _chon(ds: Array) -> void:
 		_nut.remove_child(con)
 		con.queue_free()
 	da_chon[ds[0]] = _lan_chon
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	_hien_chuot(false)
 	_nhanh = false
 	if not tr(_lan_chon).begins_with("("):  # "(Không trả lời)" thì không gửi gì
-		_bong(tr(_lan_chon), true)
+		await _gui(tr(_lan_chon))
 	await _cho(0.6)
+
+
+func _gui(chu: String) -> void:
+	_bong(chu, true)
+
+
+func _hien_chuot(co: bool) -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if co else Input.MOUSE_MODE_CAPTURED
 
 
 func _anh(duong_dan: String, chu: String) -> void:
@@ -151,7 +180,7 @@ func _anh(duong_dan: String, chu: String) -> void:
 	hinh.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	hinh.custom_minimum_size = Vector2(340, 227)
 	cot.add_child(hinh)
-	cot.add_child(_chu(tr(chu), 16, MO))
+	cot.add_child(_chu(tr(chu), 16, mau_mo))
 	hang.add_child(cot)
 	AmThanh.phat(self, "tin_den", -12.0)
 	_cuoi()
@@ -162,13 +191,13 @@ func _tin_thoai(ds: Array) -> void:
 	var o := _bong("", false)
 	var hang := HBoxContainer.new()
 	hang.add_theme_constant_override(&"separation", 3)
-	hang.add_child(_chu("▶  ", 20, CHU))
+	hang.add_child(_chu("▶  ", 20, mau_chu))
 	var vach: Array[ColorRect] = []
 	for i in 34:
 		var v := ColorRect.new()
 		v.custom_minimum_size = Vector2(5, 6.0 + 24.0 * absf(sin(i * 1.7) * cos(i * 0.63)))
 		v.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		v.color = MO
+		v.color = mau_mo
 		hang.add_child(v)
 		vach.append(v)
 	o.add_child(hang)
@@ -180,7 +209,7 @@ func _tin_thoai(ds: Array) -> void:
 		var tw := create_tween()
 		tw.tween_method(func(t: float) -> void:
 			for k in vach.size():
-				vach[k].color = CHU if k < t * vach.size() else MO, float(i) / ds.size(), (i + 1.0) / ds.size(), giay)
+				vach[k].color = mau_chu if k < t * vach.size() else mau_mo, float(i) / ds.size(), (i + 1.0) / ds.size(), giay)
 		await tw.finished
 
 
@@ -225,20 +254,20 @@ func _chu(chu: String, co: int, mau: Color) -> Label:
 
 func _hang(gui: bool) -> PanelContainer:
 	var o := PanelContainer.new()
-	o.add_theme_stylebox_override(&"panel", _o(O_GUI if gui else O_NHAN, 16))
+	o.add_theme_stylebox_override(&"panel", _o(o_gui if gui else o_nhan, 16))
 	o.size_flags_horizontal = Control.SIZE_SHRINK_END if gui else Control.SIZE_SHRINK_BEGIN
 	_cot.add_child(o)
 	return o
 
 
-func _bong(chu: String, gui: bool, mau := CHU) -> PanelContainer:
+func _bong(chu: String, gui: bool, mau := Color.TRANSPARENT) -> PanelContainer:
 	var o := _hang(gui)
 	if not chu.is_empty():
-		var l := _chu(chu, 21, mau)
-		var rong := l.get_theme_font(&"font").get_string_size(chu, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x
-		if rong > 320.0:
+		var l := _chu(chu, co_chu, mau_chu if mau == Color.TRANSPARENT else mau)
+		var rong := l.get_theme_font(&"font").get_string_size(chu, HORIZONTAL_ALIGNMENT_LEFT, -1, co_chu).x
+		if rong > rong_bong:
 			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			l.custom_minimum_size.x = 320
+			l.custom_minimum_size.x = rong_bong
 		o.add_child(l)
 	_cuoi()
 	return o
@@ -270,10 +299,10 @@ func _dung() -> void:
 	_than.add_child(doc)
 	var dau := HBoxContainer.new()
 	_ten.add_theme_font_size_override(&"font_size", 25)
-	_ten.add_theme_color_override(&"font_color", CHU)
+	_ten.add_theme_color_override(&"font_color", mau_chu)
 	_ten.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_gio.add_theme_font_size_override(&"font_size", 19)
-	_gio.add_theme_color_override(&"font_color", MO)
+	_gio.add_theme_color_override(&"font_color", mau_mo)
 	dau.add_child(_ten)
 	dau.add_child(_gio)
 	doc.add_child(dau)
@@ -289,5 +318,5 @@ func _dung() -> void:
 	doc.add_child(_nut)
 	_nhac.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_nhac.add_theme_font_size_override(&"font_size", 17)
-	_nhac.add_theme_color_override(&"font_color", MO)
+	_nhac.add_theme_color_override(&"font_color", mau_mo)
 	doc.add_child(_nhac)

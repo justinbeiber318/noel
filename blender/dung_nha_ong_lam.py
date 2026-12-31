@@ -12,7 +12,7 @@ import bpy
 from mathutils import Vector as V
 
 sys.path.insert(0, str(Path(__file__).parent))
-from luoi_chi_tiet import Luoi, huong_ra_ngoai, nhieu, xuat  # noqa: E402
+from luoi_chi_tiet import Luoi, chia, huong_ra_ngoai, mat_luoi, nhieu, xuat  # noqa: E402
 
 random.seed(24)
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -35,35 +35,6 @@ TUONG = [
     ((-7.5, 10), (-1.85, 10), CAO, [(2.0, 3.4, .9, 2.2)]),
 ]
 DAY = .16
-
-
-def chia(a, b, o, moc=()):
-    m = sorted({a, b, *[x for x in moc if a < x < b]})
-    ds = [a]
-    for p, q in zip(m, m[1:]):
-        k = max(1, round((q - p) / o))
-        ds += [p + (q - p) * i / k for i in range(1, k + 1)]
-    return ds
-
-
-def mat_luoi(l, ham, us, vs, vl, ra, bo=None):
-    idx = [[None] * len(vs) for _ in us]
-    diem = [[ham(u, v) for v in vs] for u in us]
-
-    def dinh(i, j):
-        if idx[i][j] is None:
-            idx[i][j] = l.d(diem[i][j][0], diem[i][j][1])
-        return idx[i][j]
-    a, b, c = diem[0][0][0], diem[1][0][0], diem[1][1][0]
-    dao = (b - a).cross(c - a).dot(V(ra)) < 0
-    for i in range(len(us) - 1):
-        for j in range(len(vs) - 1):
-            if bo and bo((us[i] + us[i + 1]) / 2, (vs[j] + vs[j + 1]) / 2):
-                continue
-            o = [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)]
-            if dao:
-                o.reverse()
-            l.m(tuple(dinh(x, y) for x, y in o), tuple(diem[x][y][2] for x, y in o), vl)
 
 
 @huong_ra_ngoai

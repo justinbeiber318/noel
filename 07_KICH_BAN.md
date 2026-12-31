@@ -112,9 +112,9 @@ Mỗi đứa giữ một mảnh ký ức của đêm đó. Muốn có thì phả
 ## 5. Mở đầu (khoảng 7 phút)
 
 ### Cảnh 1 – Nhà của hai mẹ con, sáng 24/12
-*Màn hình đen. Tiếng rung điện thoại. Hạ An mở mắt, trần nhà ố, 11:07 trưa.*
+*Màn hình đen. Chuông điện thoại reo mãi. Hạ An mở mắt, mái tôn ố gỉ, 11:07 trưa.*
 
-Người chơi tự ngồi dậy và nhìn quanh. Căn phòng kể chuyện thay lời: phiếu thu viện phí, lịch truyền thuốc của mẹ dán trên tủ lạnh, khăn len mẹ đan dở, ly mì, giấy khen "Phóng viên trẻ triển vọng" đã bạc màu. Laptop trên bàn mở trang quản lý bài viết:
+Phòng trọ cấp 4 trong hẻm: tường vôi vàng, chân tường xanh, mái tôn, gạch hoa, song sắt. Người chơi tự ngồi dậy và nhìn quanh. Căn phòng kể chuyện thay lời: phiếu thu viện phí, lịch truyền thuốc của mẹ dán trên tủ lạnh, giấy báo tiền phòng, khăn len mẹ đan dở, ly mì, giấy khen "Phóng viên trẻ triển vọng" đã bạc màu, bàn thờ bố. Chuông vừa tắt thì laptop trên bàn báo tin nhắn. Người chơi ngồi vào máy, thấy trang quản lý bài viết rồi bấm vào thông báo:
 
 | Bài | Lượt đọc |
 |---|---|
@@ -124,36 +124,40 @@ Người chơi tự ngồi dậy và nhìn quanh. Căn phòng kể chuyện thay
 
 *(Bài "Người giữ nghề làm chuông đồng" cài sớm chiếc chuông của ông Khang.)*
 
-Điện thoại có một tin thoại chưa nghe:
+Đọc xong tin của sếp thì có tin thoại của mẹ, người chơi bấm vào tên mẹ để nghe:
 
 > **Mẹ:** An à, mẹ khỏe, con đừng lo. Bác sĩ bảo tháng sau mới tính tiếp. Trời lạnh, đi đâu nhớ quàng khăn. Mà… con có bận thì thôi không phải vào, mẹ đợi được.
 
 *("Mẹ đợi được" cài sớm chữ phấn "Ông bảo đợi ông" và tên kết B.)*
 
 ### Cảnh 2 – Tin nhắn của sếp
-Ứng dụng nhắn tin trên laptop, giao diện hư cấu.
+Ứng dụng nhắn tin trên laptop, bố cục quen mắt kiểu Zalo nhưng tên và biểu tượng hư cấu. Sếp nhắn kiểu người Việt chat thật: xưng anh – em, câu ngắn, ngọt mà ép.
 
-> **Sếp Quân:** Dậy chưa? 11 giờ rồi đấy.
-> **Sếp Quân:** Tôi trả lương cho cô để ngủ à?
-> **Sếp Quân:** Bài cao nhất tháng này của cô được bao nhiêu, nói tôi nghe.
-> **Sếp Quân:** 41.
-> **Sếp Quân:** Tôi đăng ảnh con mèo còn hơn thế.
+> *3 cuộc gọi nhỡ: 11:02, 11:04, 11:06*
+> **Sếp Quân:** An ơi dậy chưa em
+> **Sếp Quân:** 11 giờ rồi, anh gọi 3 cuộc không nghe
+> **Sếp Quân:** Cái bài chợ phiên em lên hôm qua ấy, biết được bao nhiêu view không?
+> **Sếp Quân:** 41
+> **Sếp Quân:** Anh đăng con mèo nhà anh còn được hơn 2 nghìn :)
 >
-> *Người chơi chọn: "Em xin lỗi anh." / "Bài đó em viết kỹ lắm mà." / (Không trả lời)*
+> *Người chơi chọn: "Em xin lỗi anh, em vừa dậy ạ" / "Bài đó em đi ba ngày mới viết được mà anh" / (Không trả lời)*
 >
-> **Sếp Quân:** Kỹ thì có bán được quảng cáo không?
-> **Sếp Quân:** Tôi cần lượt đọc. Tôi không cần sự thật.
+> **Sếp Quân:** *(tuỳ câu chọn)* Xin lỗi thì có tăng được lượt tương tác không em? / Đi ba ngày được 41 view thì lần sau ở nhà ngủ cho khỏe / Xem rồi thì cũng trả lời anh một câu chứ
+> **Sếp Quân:** Anh nói thật, giờ chẳng ai đọc mấy bài tử tế đấy đâu. Anh cần view, thật hay không tính sau
+> **Sếp Quân:** Có vụ này ngon hơn, em xem đi
 > **Sếp Quân:** *[Ảnh cũ: trại trẻ cháy đen giữa rừng thông]*
-> **Sếp Quân:** Trại trẻ Ban Mai. Ông già Noel trộm đồ, thiêu chết 4 đứa trẻ. Tối nay tròn 20 năm. Sau đó ai tới ở cũng mất tích.
-> **Sếp Quân:** Lên đó đêm nay. Viết sao cho người ta sợ mà bấm vào. **Không cần đào sâu.**
-> **Sếp Quân:** 8 giờ sáng mai không có bài thì dọn đồ.
-> **Sếp Quân:** À, lương tháng này trừ 30%, không đủ chỉ tiêu.
-> **Sếp Quân:** Tôi biết mẹ cô nằm viện. Liệu mà làm.
+> **Sếp Quân:** Trại trẻ Ban Mai. Đêm Noel 2006 có lão mặc đồ ông già Noel vào trộm, xong phóng hỏa, chết 4 đứa nhỏ
+> **Sếp Quân:** Tối nay là tròn 20 năm. Nghe bảo sau này ai dọn lên đấy ở cũng mất tích
+> **Sếp Quân:** Em lên đấy luôn tối nay đi. Viết sao cho người ta sợ là được, không cần đào sâu đâu
+> **Sếp Quân:** 8 giờ sáng mai chưa có bài thì khỏi lên tòa soạn nữa nhé
+> **Sếp Quân:** À lương tháng này anh trừ 30%, em không đủ chỉ tiêu
+> **Sếp Quân:** Anh biết mẹ em đang nằm viện nên mới để dành vụ này cho em đấy
 >
-> *Người chơi gõ: "Có ai từng lên đó tìm hiểu chưa anh?"*
+> *Người chơi gửi: "Trước giờ có ai lên đó tìm hiểu chưa anh?"*
 >
 > *Đang nhập… (dừng) … Đang nhập…*
-> **Sếp Quân:** Chưa. Hỏi lắm thế.
+> **Sếp Quân:** Chưa
+> **Sếp Quân:** Hỏi lắm thế, đi đi
 
 Câu "Chưa" là lời nói dối đầu tiên. Sếp chọn Hạ An **vì** Hạ An đang tuyệt vọng: sẽ viết một bài ma giật gân và chôn sự thật thêm lần nữa.
 
@@ -214,9 +218,9 @@ Trời tối dần, sương xuống, đường đèo. Radio nhắc vụ cháy n�
 3. **Na** *(mini game 2)*. Tranh hiện trên tường phòng trẻ em. Lần đầu nhìn: người áo đỏ bắt cóc trẻ con. Thấy quà đổ dưới sàn *(bằng chứng 3)*.
 4. **Bài báo bị xé** trong áo khoác của Hải *(mini game 3, bằng chứng 6)*. Thiếu mảnh có tên người viết.
 5. **Có sóng ở cổng.** Sếp nhắn:
-   > **Sếp Quân:** Có gì bán được chưa?
-   > *Hỏi: "Anh biết ai tên Hải không?" / Giấu: "Chưa có gì anh ạ."*
-   > **Sếp Quân:** Chụp vài tấm rồi về mà viết. Đừng có đi lung tung.
+   > **Sếp Quân:** Có gì hay chưa em?
+   > *Hỏi: "Anh có biết ai tên Hải không ạ?" / Giấu: "Chưa có gì anh ạ"*
+   > **Sếp Quân:** Thế chụp mấy tấm rồi về mà viết. Đừng có đi linh tinh
 
    Chọn cách nào sếp cũng báo cho giám đốc. Hỏi thẳng thì họ tới đông hơn ở chương 5.
 6. **Trong túi Hải còn tờ hẹn:** "20 giờ, 24/12, cổng trại. Quân." Sếp nói chưa ai từng lên đây.
@@ -318,10 +322,10 @@ Trời tối dần, sương xuống, đường đèo. Radio nhắc vụ cháy n�
    - **Hải** – mất tích đêm 24/12
    - **Hạ An** – mất tích đêm 24/12
 4. **Một năm sau.** 11:07 trưa, một phóng viên trẻ tên **Duy** thức dậy vì điện thoại rung. Cảnh quay giống hệt cảnh đầu game.
-   > **Sếp Quân:** Dậy chưa? 11 giờ rồi đấy.
-   > **Sếp Quân:** Có vụ này cho cậu. Trại trẻ Ban Mai. Lên đó đêm nay.
-   > **Duy:** Có ai từng lên đó tìm hiểu chưa anh?
-   > **Sếp Quân:** Chưa. Hỏi lắm thế.
+   > **Sếp Quân:** Dậy chưa em
+   > **Sếp Quân:** Anh có vụ này cho em. Trại trẻ Ban Mai, lên luôn tối nay nhé
+   > **Duy:** Trước giờ có ai lên đó tìm hiểu chưa anh?
+   > **Sếp Quân:** Chưa
 5. **Đêm 24, lại căn nhà đó.** Duy soi đèn pin, thấy chiếc khăn len và cuốn sổ của Hạ An. Trang cuối là chữ cô: *"Tôi là Hạ An. Tôi không kịp. Ai đọc được dòng này thì tìm cái hầm ở sân sau."*
 6. Hai tiếng chuông. Duy quay phắt lại. Màn hình tắt, hiện chữ: **"Người thứ tư."**
 
@@ -364,7 +368,7 @@ Không đếm ngược, không gợi ý, không nhạc. Game không nói chọn 
    > **Mẹ:** Mẹ đọc sổ của con rồi. Tiền này mẹ không dùng được.
    > **Mẹ:** Mẹ về trước. Lần này… mẹ không đợi được nữa, An ạ.
 4. **Ông Khang.** Đống tro trong tuyết. Ông ngồi trên bậc thang đá, một mình. Hai tiếng chuông.
-5. **Chính cô.** Một năm sau, văn phòng của sếp Quân, giờ là của cô. Cô nhắn cho một phóng viên trẻ: *"Dậy chưa?"* Người đó hỏi: *"Có ai từng lên đó tìm hiểu chưa chị?"* *Đang nhập…* Đâu đó trong phòng, hai tiếng chuông. Màn hình tắt.
+5. **Chính cô.** Một năm sau, văn phòng của sếp Quân, giờ là của cô. Cô nhắn cho một phóng viên trẻ: *"Dậy chưa em"* Người đó hỏi: *"Trước giờ có ai lên đó tìm hiểu chưa chị?"* *Đang nhập…* Đâu đó trong phòng, hai tiếng chuông. Màn hình tắt.
 
 **Bỏ ngỏ:** mẹ đang ở đâu? Cô sẽ trả lời thế nào?
 

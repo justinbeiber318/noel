@@ -27,6 +27,37 @@ def he_truc(huong, tren=Vector((0, 0, 1))):
     return ngang, ngang.cross(h).normalized()
 
 
+def chia(a, b, o, moc=()):
+    """Chia đoạn a–b thành các bước cỡ o, luôn có điểm chia tại các mốc."""
+    m = sorted({a, b, *[x for x in moc if a < x < b]})
+    ds = [a]
+    for p, q in zip(m, m[1:]):
+        k = max(1, round((q - p) / o))
+        ds += [p + (q - p) * i / k for i in range(1, k + 1)]
+    return ds
+
+
+def mat_luoi(l, ham, us, vs, vl, ra, bo=None):
+    """Mặt lưới: ham(u, v) trả (điểm, màu, uv); ra: pháp tuyến; bo(u, v): ô bỏ trống."""
+    idx = [[None] * len(vs) for _ in us]
+    diem = [[ham(u, v) for v in vs] for u in us]
+
+    def dinh(i, j):
+        if idx[i][j] is None:
+            idx[i][j] = l.d(diem[i][j][0], diem[i][j][1])
+        return idx[i][j]
+    a, b, c = diem[0][0][0], diem[1][0][0], diem[1][1][0]
+    dao = (b - a).cross(c - a).dot(Vector(ra)) < 0
+    for i in range(len(us) - 1):
+        for j in range(len(vs) - 1):
+            if bo and bo((us[i] + us[i + 1]) / 2, (vs[j] + vs[j + 1]) / 2):
+                continue
+            o = [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)]
+            if dao:
+                o.reverse()
+            l.m(tuple(dinh(x, y) for x, y in o), tuple(diem[x][y][2] for x, y in o), vl)
+
+
 def huong_ra_ngoai(ham):
     """Mỗi khối là một khối kín: thể tích âm nghĩa là đang lật mặt, thì đảo lại."""
     @functools.wraps(ham)

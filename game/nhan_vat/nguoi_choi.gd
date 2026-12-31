@@ -36,6 +36,8 @@ var khoa := false
 ## Trong nhà: tiếng chân cứng ở mọi độ cao.
 var san_cung := false
 var co_den := false
+## Chưa cầm máy ảnh thì không giơ lên được.
+var co_may := true
 var den_sang := false
 var tu: ChoTron
 var suc: float
@@ -148,7 +150,7 @@ func _physics_process(delta: float) -> void:
 	dieu_khien.cap_nhat(y_dinh)
 	if khoa:
 		y_dinh.xoa()
-	if tu:
+	if tu or not co_may:
 		y_dinh.giu_may = false
 	may.cap_nhat(y_dinh, delta)
 	_hien_den_cam()

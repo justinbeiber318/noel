@@ -277,3 +277,22 @@ ghi('nac_net', nhan(loc(trang(0.05), 'dai', 3000, 3), (t) => Math.exp(-t * 160))
   ghi('rung_may', loc(x, 'thap', 1900), 0.55);
 }
 ghi('tin_den', nhan(tao(0.22).map((_, i) => Math.sin(TAU * (i / SR < 0.07 ? 740 : 990) * i / SR)), (t) => Math.min(1, t * 200) * Math.exp(-t * 18)), 0.35);
+// Phòng trọ: chuông điện thoại, gõ phím, tiếng hẻm ban ngày
+{
+  const x = tao(2.4), not = (f, luc, k = 1) => cong(x, nhan(tao(0.5).map((_, i) => Math.sin(TAU * f * i / SR) + 0.35 * Math.sin(TAU * 4 * f * i / SR) * Math.exp(-i / SR * 30)), (t) => Math.min(1, t * 400) * Math.exp(-t * 9)), luc, k);
+  [659, 784, 988, 784, 659, 988, 1175].forEach((f, i) => not(f, i * 0.16, i % 2 ? 0.7 : 1));
+  for (const luc of [0, 0.62]) cong(x, nhan(tao(0.42).map((_, i) => Math.sin(TAU * 158 * i / SR)), (t) => Math.min(1, t * 60) * Math.min(1, (0.42 - t) * 30)), luc, 0.5);
+  ghi('chuong_dt', x, 0.5);
+}
+ghi('go_phim', nhan(loc(trang(0.05), 'dai', 1700, 1.5), (t) => Math.exp(-t * 130)), 0.4);
+{
+  const g = 21, x = loc(trang(g), 'thap', 260).map((v) => v * 0.5);
+  cong(x, loc(trang(g), 'dai', 900, 0.8), 0, 0.03);
+  for (const [luc, f, k] of [[2, 62, 0.35], [8.5, 78, 0.22], [14.5, 55, 0.4]]) {  // xe máy chạy ngang đầu hẻm
+    let pha = 0;
+    const xe = tao(4.5).map((_, i) => { const t = i / SR; pha += (f * (1.12 - 0.05 * t)) / SR; return Math.pow(Math.abs(Math.sin(Math.PI * pha)), 6) - 0.3 + 0.2 * nhieu(); });
+    cong(x, nhan(loc(xe, 'thap', 700), (t) => Math.exp(-((t - 2.2) ** 2) / 1.1)), luc, k);
+  }
+  for (const luc of [5.2, 5.5, 5.95, 12.1, 12.35, 18.0]) cong(x, nhan(tao(0.12).map((_, i) => Math.sin(TAU * (3600 + 900 * Math.sin(i / SR * 60)) * i / SR)), (t) => Math.sin(Math.PI * t / 0.12) * 0.018), luc);
+  ghi('hem_ngay', lap(x, 1), 0.45);
+}

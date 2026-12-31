@@ -123,6 +123,11 @@ func nham(vat: VatTuongTac) -> void:
 	_nhac.text = "" if vat == null else ("[Giữ E]  " if vat.giu_giay > 0.0 else "[E]  ") + vat.loi_nhac
 
 
+## Lời nhắc của cảnh dàn sẵn, chữ đã gồm phím.
+func nhac(chu: String) -> void:
+	_nhac.text = chu
+
+
 func giu(ti_le: float) -> void:
 	_vong_giu.visible = ti_le > 0.0
 	_vong_giu.value = ti_le
@@ -292,6 +297,7 @@ func _dung_man_choi() -> void:
 		thanh.add_theme_stylebox_override(&"background", nen)
 	_dat(_vong_giu, 0.44, 0.625, 0.56, 0.63)
 	_vong_giu.visible = false
+	_thanh_suc.modulate.a = 0.0
 	_dat(_thanh_suc, 0.44, 0.96, 0.56, 0.964)
 
 

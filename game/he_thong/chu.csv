@@ -14,6 +14,13 @@ c0_12_radio,"Tròn hai mươi năm vụ cháy trại trẻ Ban Mai, bốn cháu 
 c0_13_bacu,Cô lên trại Ban Mai đấy à?,"You heading up to Ban Mai, miss?"
 c0_14_bacu,Bùa dán để nhốt nó đấy. Nghe chuông thì chạy.,"Those charms keep it locked in. If you hear the bell, run."
 c0_15_ha,Trong ảnh là đống tro. Vậy căn nhà này ở đâu ra?,The photo shows a pile of ash. So where did this house come from?
+c0_16_ha,Tiền phòng tháng này còn chưa đóng…,I still haven't paid this month's rent…
+c0_17_ha,Mười bốn triệu sáu. Mình còn hơn hai triệu.,Fourteen point six million. I've got a little over two.
+c0_18_ha,Mẹ dặn dán lên đây cho khỏi quên.,Mom told me to stick it here so I wouldn't forget.
+c0_19_ha,Phóng viên trẻ triển vọng. Triển vọng bốn năm rồi.,Promising Young Reporter. Four years of promising.
+c0_20_ha,Khăn mẹ đan dở. Mẹ bảo ra viện sẽ đan nốt.,Mom's scarf. She says she'll finish it when she's out.
+c0_21_ha,Mì tối qua. Chưa kịp ăn đã nguội.,Last night's noodles. Went cold before I got to them.
+c0_22_ha,Phải mang máy ảnh theo đã.,I need my camera first.
 c1_01_ha,"Ma. Được, miễn là có lượt đọc.","A ghost. Fine, as long as it gets views."
 c1_02_ha,Chụp vài tấm rồi về.,"A few photos, then I'm gone."
 c1_03_ha,Mùi khói. Hai mươi năm rồi mà…,Smoke. After twenty years…
@@ -119,33 +126,37 @@ bai_3,Vì sao cây thông trước ủy ban bị nghiêng?,Why Is the Town Hall 
 bai_luot_doc,lượt đọc,views
 giay_khen,Phóng viên trẻ triển vọng,Promising Young Reporter
 sep_ten,Sếp Quân,Boss Quân
-sep_01,Dậy chưa? 11 giờ rồi đấy.,You up? It's eleven.
-sep_02,Tôi trả lương cho cô để ngủ à?,Am I paying you to sleep?
-sep_03,"Bài cao nhất tháng này của cô được bao nhiêu, nói tôi nghe.",Your best story this month. Tell me the number.
-sep_04,41.,41.
-sep_05,Tôi đăng ảnh con mèo còn hơn thế.,I could post a cat and beat that.
-chon_01a,Em xin lỗi anh.,I'm sorry.
-chon_01b,Bài đó em viết kỹ lắm mà.,I worked really hard on that one.
+sep_01,An ơi dậy chưa em,"An, you up yet?"
+sep_02,"11 giờ rồi, anh gọi 3 cuộc không nghe",It's 11. I called three times.
+sep_03,"Cái bài chợ phiên em lên hôm qua ấy, biết được bao nhiêu view không?",That market story you posted yesterday. Know how many views it got?
+sep_04,41,41
+sep_05,Anh đăng con mèo nhà anh còn được hơn 2 nghìn :),"My cat gets over 2,000 :)"
+chon_01a,"Em xin lỗi anh, em vừa dậy ạ","Sorry, I just woke up"
+chon_01b,Bài đó em đi ba ngày mới viết được mà anh,I spent three days out there for that story
 chon_01c,(Không trả lời),(Say nothing)
-sep_06,Kỹ thì có bán được quảng cáo không?,Does hard work sell ads?
-sep_06a,Xin lỗi thì có bán được quảng cáo không?,Does sorry sell ads?
-sep_07,Tôi cần lượt đọc. Tôi không cần sự thật.,I need views. I don't need the truth.
-sep_08,"Trại trẻ Ban Mai. Ông già Noel trộm đồ, thiêu chết 4 đứa trẻ. Tối nay tròn 20 năm. Sau đó ai tới ở cũng mất tích.",Ban Mai orphanage. Santa robbed the place and burned four kids alive. Twenty years ago tonight. Everyone who moved in since has gone missing.
-sep_09,Lên đó đêm nay. Viết sao cho người ta sợ mà bấm vào. Không cần đào sâu.,Go up there tonight. Make people scared enough to click. No need to dig.
-sep_10,8 giờ sáng mai không có bài thì dọn đồ.,"No story by 8 tomorrow morning, clear your desk."
-sep_11,"À, lương tháng này trừ 30%, không đủ chỉ tiêu.","Oh, and 30% off your pay this month. You missed the target."
-sep_12,Tôi biết mẹ cô nằm viện. Liệu mà làm.,I know your mother's in the hospital. Think it over.
-chon_02,Có ai từng lên đó tìm hiểu chưa anh?,Has anyone gone up there to look into it before?
+sep_06,Đi ba ngày được 41 view thì lần sau ở nhà ngủ cho khỏe,Three days for 41 views? Stay in bed next time
+sep_06a,Xin lỗi thì có tăng được lượt tương tác không em?,Does sorry get us more engagement?
+sep_07,"Anh nói thật, giờ chẳng ai đọc mấy bài tử tế đấy đâu. Anh cần view, thật hay không tính sau","Honestly, nobody reads those nice little stories anymore. I need views. True or not, we'll worry later"
+sep_08,"Trại trẻ Ban Mai. Đêm Noel 2006 có lão mặc đồ ông già Noel vào trộm, xong phóng hỏa, chết 4 đứa nhỏ","Ban Mai orphanage. Christmas Eve 2006, some guy in a Santa suit robbed the place, then torched it. Four kids died"
+sep_09,"Em lên đấy luôn tối nay đi. Viết sao cho người ta sợ là được, không cần đào sâu đâu","Head up there tonight. Just make it scary, no need to dig"
+sep_10,8 giờ sáng mai chưa có bài thì khỏi lên tòa soạn nữa nhé,"No story by 8 tomorrow, don't bother coming in again"
+sep_11,"À lương tháng này anh trừ 30%, em không đủ chỉ tiêu","Oh, and I'm docking 30% this month. You missed your target"
+sep_12,Anh biết mẹ em đang nằm viện nên mới để dành vụ này cho em đấy,I know your mom's in the hospital. That's why I saved this one for you
+chon_02,Trước giờ có ai lên đó tìm hiểu chưa anh?,Has anyone ever gone up there to look into it?
 sep_dang_nhap,Đang nhập…,Typing…
-sep_13,Chưa. Hỏi lắm thế.,No. You ask too much.
-sep_14,Có gì bán được chưa?,Got anything that sells yet?
-chon_03a,Anh biết ai tên Hải không?,Do you know anyone named Hải?
-chon_03b,Chưa có gì anh ạ.,Nothing yet.
-sep_15,Chụp vài tấm rồi về mà viết. Đừng có đi lung tung.,"Take a few shots, go home and write. Don't go wandering."
-sep_16,Cô xong rồi.,You're finished.
-sep_17,Có vụ này cho cậu. Trại trẻ Ban Mai. Lên đó đêm nay.,Got one for you. Ban Mai orphanage. Go up there tonight.
-moi_01,Dậy chưa?,You up?
-moi_02,Có ai từng lên đó tìm hiểu chưa chị?,Has anyone gone up there to look into it before?
+sep_13,Chưa,No
+sep_14,Có gì hay chưa em?,Got anything good yet?
+chon_03a,Anh có biết ai tên Hải không ạ?,Do you know anyone named Hải?
+chon_03b,Chưa có gì anh ạ,Nothing yet
+sep_15,Thế chụp mấy tấm rồi về mà viết. Đừng có đi linh tinh,"Then take a few shots, go home and write. Don't go wandering"
+sep_16,Em xong rồi đấy,You're finished
+sep_17,"Anh có vụ này cho em. Trại trẻ Ban Mai, lên luôn tối nay nhé",Got one for you. Ban Mai orphanage. Head up there tonight
+sep_06b,Xem rồi thì cũng trả lời anh một câu chứ,I can see you've read this. Say something
+sep_07a,"Có vụ này ngon hơn, em xem đi",Got something better. Take a look
+sep_08a,Tối nay là tròn 20 năm. Nghe bảo sau này ai dọn lên đấy ở cũng mất tích,Twenty years ago tonight. They say everyone who's moved in since has gone missing
+sep_13a,"Hỏi lắm thế, đi đi",Enough questions. Get going
+moi_01,Dậy chưa em,You up yet?
+moi_02,Trước giờ có ai lên đó tìm hiểu chưa chị?,Has anyone ever gone up there to look into it?
 la_01,Tôi là em gái anh Lâm. Tôi tin chị.,I'm Lâm's sister. I believe you.
 di_01,"Con gái con đứa, kiếm tấm chồng cho đỡ khổ.",You're a girl. Find a husband and stop making life so hard.
 dt_tin_thoai,Tin thoại,Voice message
@@ -154,7 +165,6 @@ dt_anh,"Trại trẻ Ban Mai, 20 năm trước","Ban Mai orphanage, 20 years ago
 dt_bo_qua,[E] Đọc nhanh,[E] Skip ahead
 dt_nghe,[E] Nghe tin thoại,[E] Play voice message
 dt_cat,[E] Cất điện thoại,[E] Put phone away
-dt_sang,Sáng 24/12,"Morning, December 24"
 dt_dem,22:00. Xe chết máy trước cổng.,10:00 PM. The car dies at the gate.
 ui_vao_nha,Bắt đầu,Start
 hd_ong_kinh,Giơ máy ảnh lên xem thử.,Try looking through the camera.
@@ -194,3 +204,28 @@ kt_doi_duoc,Đợi được rồi,The Wait Is Over
 kt_vong_lap,Vòng lặp,The Loop
 kt_nguoi_4,Người thứ tư.,The fourth.
 kt_trang_cuoi,Tôi là Hạ An. Tôi không kịp. Ai đọc được dòng này thì tìm cái hầm ở sân sau.,"I am Hạ An. I ran out of time. If you can read this, find the cellar in the backyard."
+pt_day,[E] Ngồi dậy,[E] Sit up
+pt_viec_may,Laptop báo có tin nhắn.,There's a message on the laptop.
+pt_viec_di,Lấy máy ảnh trên nóc tủ lạnh rồi ra cửa.,"Take the camera from the top of the fridge, then head out."
+pt_mo_may,Xem tin nhắn,Read messages
+pt_may_anh,Lấy máy ảnh,Take camera
+pt_ra_cua,Ra ngoài,Go out
+pt_xem,Xem,Look
+pt_thap,Chắp tay,Pay respects
+mt_trang,Quản lý bài viết,My articles
+mt_tac_gia,Phóng viên: Hạ An,Reporter: Hạ An
+mt_bai,Bài,Title
+mt_luot,Lượt đọc,Views
+mt_bai_1,Chợ phiên cuối năm: những điều chưa kể,The year's last market: untold stories
+mt_bai_2,Người giữ nghề làm chuông đồng,The last of the bronze bell makers
+mt_bai_3,Vì sao cây thông trước ủy ban bị nghiêng?,Why is the town hall Christmas tree leaning?
+mt_tim,Tìm kiếm,Search
+mt_nhap,Nhập tin nhắn,Type a message
+mt_goi_nho,Cuộc gọi nhỡ,Missed call
+mt_hom_nay,Hôm nay,Today
+mt_chu_tro,Cô Hòa chủ trọ,Ms. Hòa (landlady)
+mt_chu_tro_1,An ơi cuối tháng rồi cháu nhé,"An dear, it's the end of the month"
+mt_nhom,Tổ phóng viên,Reporters' group
+mt_nhom_1,Tối nay ai đi nhà thờ chụp không?,Anyone shooting the church tonight?
+mt_roi,[E] Gấp máy lại,[E] Close laptop
+mt_bam_me,Mẹ vừa gửi tin thoại,Mom sent a voice message

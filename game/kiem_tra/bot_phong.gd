@@ -1,0 +1,209 @@
+extends SceneTree
+## Kiểm mở đầu ở phòng trọ bằng phím và chuột thật: dậy, đọc tin trên laptop, lấy máy ảnh, ra cửa, sang nhà ông Lâm.
+## godot --headless --fixed-fps 60 --path game -s res://kiem_tra/bot_phong.gd -- [thư mục ảnh] [canh: chỉ chụp phòng]
+
+class Tay:
+	extends Node
+	var huong := Vector2.ZERO
+	var dung := false
+	func cap_nhat(y: YDinh) -> void:
+		y.xoa()
+		y.huong = huong
+		y.dung = dung
+		dung = false
+
+
+const GOC: Array[Array] = [
+	["1_giuong", Vector3(2.8, 1.12, -3.7), Vector3(2.2, 0.95, 0)], ["2_tu_cua", Vector3(0.75, 1.6, -0.35), Vector3(2.0, 0.9, -4.5)],
+	["3_ban", Vector3(1.7, 1.55, -1.7), Vector3(2.35, 0.8, -0.3)], ["4_tuong_trai", Vector3(2.0, 1.5, -2.2), Vector3(0, 1.2, -2.3)],
+	["5_bep", Vector3(1.6, 1.6, -3.0), Vector3(1.2, 1.0, -5.6)], ["6_tran", Vector3(2.86, 0.68, -4.02), Vector3(2.7, 3.2, -3.4)],
+	["7_giuong_khen", Vector3(1.0, 1.55, -2.4), Vector3(3.2, 0.9, -3.4)], ["8_tu_lanh", Vector3(1.5, 1.45, -3.2), Vector3(0.4, 1.05, -3.2)],
+]
+
+var _loi := 0
+var _tay := Tay.new()
+var _tham_so := OS.get_cmdline_user_args()
+
+
+func _init() -> void:
+	_chay.call_deferred()
+
+
+func _kt(dung: bool, ten: String) -> void:
+	print(("DAT  " if dung else "HONG ") + ten)
+	_loi += 0 if dung else 1
+
+
+func _anh(ten: String) -> void:
+	if _tham_so.is_empty():
+		return
+	await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_png(_tham_so[0].path_join(ten + ".png"))
+
+
+func _cho(giay: float) -> void:
+	for _i in int(giay * 60):
+		await process_frame
+
+
+func _phim(phim: Key) -> void:
+	for nhan: bool in [true, false]:
+		var p := InputEventKey.new()
+		p.physical_keycode = phim
+		p.keycode = phim
+		p.pressed = nhan
+		Input.parse_input_event(p)
+		await process_frame
+		await process_frame
+
+
+## Bấm chuột đúng vào một nút trên màn hình laptop, qua toạ độ màn hình thật.
+func _bam_chuot(c: PhongTro, nut: Control) -> void:
+	var giua := nut.get_global_rect().get_center()
+	var tl := giua / Vector2(1280, 800) - Vector2(0.5, 0.5)
+	var diem := c._man.to_global(Vector3(tl.x * PhongTro.MAN_RONG.x, -tl.y * PhongTro.MAN_RONG.y, 0))
+	var cho := c._mat.unproject_position(diem)
+	_kt(root.get_visible_rect().has_point(cho), "nut nam trong khung nhin")
+	for kieu in 3:
+		var s: InputEventMouse = InputEventMouseMotion.new() if kieu == 0 else InputEventMouseButton.new()
+		s.position = cho
+		s.global_position = cho
+		if kieu > 0:
+			(s as InputEventMouseButton).button_index = MOUSE_BUTTON_LEFT
+			(s as InputEventMouseButton).pressed = kieu == 1
+		root.push_input(s, true)
+		await process_frame
+
+
+func _doi(dk: Callable, giay: float) -> bool:
+	for _i in int(giay * 60):
+		if dk.call():
+			return true
+		await process_frame
+	return false
+
+
+func _di(nguoi: NguoiChoi, duong: Array) -> void:
+	for toi: Vector3 in duong:
+		for _k in 60 * 5:
+			var lech := toi - nguoi.global_position
+			lech.y = 0
+			if lech.length() < 0.12:
+				break
+			nguoi.rotation.y = atan2(-lech.x, -lech.z)
+			_tay.huong = Vector2(0, 1)
+			await physics_frame
+		_tay.huong = Vector2.ZERO
+
+
+## Nhìn vào vật rồi bấm dùng; trả về có nhắm trúng không.
+func _dung(nguoi: NguoiChoi, vat: VatTuongTac) -> bool:
+	for _i in 30:  # đứng hẳn lại đã
+		await physics_frame
+	var tu := nguoi.global_position + Vector3(0, nguoi.mat_dung, 0)
+	var h := vat.global_position - tu
+	nguoi.rotation.y = atan2(-h.x, -h.z)
+	nguoi.dau.rotation.x = atan2(h.y, Vector2(h.x, h.z).length())
+	for _i in 12:
+		await physics_frame
+	var trung := nguoi._dang_nham == vat
+	_tay.dung = true
+	await physics_frame
+	await physics_frame
+	return trung
+
+
+func _chay() -> void:
+	CaiDat.tep = "user://bot_phong.cfg"
+	Input.use_accumulated_input = false
+	var c: PhongTro = (load("res://canh/phong_tro.tscn") as PackedScene).instantiate()
+	root.add_child(c)
+	current_scene = c
+	if "canh" in _tham_so:
+		await _chup(c)
+		quit()
+		return
+	var nguoi := c.nguoi
+	c.add_child(_tay)
+	nguoi.dieu_khien = _tay
+	_kt(paused, "mo man thi hien bang")
+	c.gd._nut.pressed.emit()
+	await _cho(3.4)
+	await _anh("a_he_mat")
+	_kt(await _doi(func() -> bool: return c.gd._nhac.text == tr("pt_day"), 12), "mo mat xong thi nhac ngoi day")
+	await _anh("b_mo_mat")
+	await _phim(KEY_E)
+	await _cho(1.6)
+	await _anh("c_ngoi_day")
+	_kt(await _doi(func() -> bool: return not nguoi.khoa, 12), "dung day thi di duoc")
+	await _anh("d_dung_day")
+	await _di(nguoi, [Vector3(1.95, 0, -1.75)])
+	_kt(await _dung(nguoi, c._vat_laptop), "nham trung laptop")
+	_kt(await _doi(func() -> bool: return c.dang_ngoi, 4), "ngoi vao may")
+	await _cho(0.3)
+	await _anh("e_man_hinh")
+	await _bam_chuot(c, c.may_tinh.thong_bao)
+	var chat := c.may_tinh.chat
+	_kt(await _doi(func() -> bool: return chat.visible, 1), "bam chuot vao thong bao thi mo chat")
+	var lan := 0
+	while lan < 2:
+		if not await _doi(func() -> bool: return chat.dang_chon(), 60):
+			_kt(false, "cho lua chon")
+			break
+		await _cho(0.3)
+		var day: Control = chat._nut.get_child(-1)
+		_kt(chat.get_global_rect().encloses(day.get_global_rect()), "nut chon nam gon trong man hinh laptop")
+		lan += 1
+		await _anh("f_chon_%d" % lan)
+		if lan == 1:
+			await _bam_chuot(c, chat._nut.get_child(1))
+			await _cho(0.4)
+			_kt(not chat.dang_chon(), "bam chuot chon cau tra loi")
+			await _cho(0.6)
+			await _anh("f_go_chu")
+		else:
+			await _phim(KEY_1)
+			await _cho(0.4)
+			_kt(not chat.dang_chon(), "bam phim so chon cau tra loi")
+	_kt(chat.da_chon.get("chon_01a") == "chon_01b", "dung cau da bam")
+	_kt(await _doi(func() -> bool: return chat._nhac.text == tr("mt_bam_me"), 30), "co tin cua me")
+	await _cho(0.3)
+	await _anh("g_tin_me")
+	await _bam_chuot(c, chat._lien_he["dt_me"])
+	_kt(await _doi(func() -> bool: return chat._nhac.text == tr("dt_nghe"), 4), "bam ten me thi mo khung chat cua me")
+	await _phim(KEY_E)
+	await _cho(1.5)
+	await _anh("h_me_noi")
+	_kt(await _doi(func() -> bool: return c.gd._nhac.text == tr("mt_roi"), 40), "nghe het tin cua me")
+	await _phim(KEY_E)
+	_kt(await _doi(func() -> bool: return not nguoi.khoa, 4), "dung day khoi ban")
+	await _di(nguoi, [Vector3(1.2, 0, -1.4), Vector3(0.8, 0, -0.7)])
+	await _dung(nguoi, c._cua)
+	_kt(not c.co_may and not nguoi.khoa, "chua co may anh thi chua ra duoc")
+	for x: Array in [["c0_08_ha", Vector3(1.0, 0, -1.7)], ["c0_18_ha", Vector3(1.3, 0, -3.2)], ["c0_19_ha", Vector3(1.9, 0, -3.1)], ["c0_20_ha", Vector3(1.6, 0, -3.6)],
+			["c0_21_ha", Vector3(1.45, 0, -0.95)], ["c0_17_ha", Vector3(1.75, 0, -1.0)]]:
+		await _di(nguoi, [Vector3(1.4, 0, -1.8), x[1]])
+		_kt(await _dung(nguoi, c.get_node("XemDuoc/" + String(x[0]))), "xem duoc " + String(x[0]))
+	await _di(nguoi, [Vector3(1.4, 0, -1.8), Vector3(1.2, 0, -3.1)])
+	_kt(await _dung(nguoi, c._vat_may) and c.co_may, "lay duoc may anh")
+	await _di(nguoi, [Vector3(1.2, 0, -1.6), Vector3(0.8, 0, -0.7)])
+	_kt(await _dung(nguoi, c._cua), "nham trung cua")
+	_kt(await _doi(func() -> bool: return current_scene is NhaOngLam, 6), "ra cua thi sang nha ong Lam")
+	var nha := current_scene as NhaOngLam
+	_kt(nha != null and not paused and await _doi(func() -> bool: return not nha.nguoi.khoa, 25), "vao thang nha, di duoc")
+	print("XONG loi=%d" % _loi)
+	quit(1 if _loi else 0)
+
+
+func _chup(c: PhongTro) -> void:
+	paused = false
+	c.gd.visible = false
+	c._mat.make_current()
+	c._mat.fov = 70.0
+	var khung := root.get_viewport_rid()
+	RenderingServer.viewport_set_measure_render_time(khung, true)
+	for g: Array in GOC:
+		c._mat.look_at_from_position(g[1], g[2])
+		await _cho(0.6)
+		await _anh(g[0])
+		print("ANH %s | GPU %.1f ms" % [g[0], RenderingServer.viewport_get_measured_render_time_gpu(khung)])

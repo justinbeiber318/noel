@@ -1,0 +1,299 @@
+class_name PhongTro
+extends Node3D
+## Mở đầu, 11:07 sáng 24/12: Hạ An nghe chuông, mở mắt trên giường, ngồi vào laptop đọc tin nhắn, lấy máy ảnh rồi đi.
+## Theo 07_KICH_BAN, cảnh 1 và 2.
+
+const NHA := "res://canh/nha_ong_lam.tscn"
+const ANH_TRAI := "res://models/tu_dung/anh/trai_cu.jpg"
+const CHO_DUNG := Vector3(1.8, 0.02, -2.75)
+const MAN_RONG := Vector2(0.348, 0.2175)
+## Vật xem được: [mã thoại, tâm, cỡ]
+const XEM: Array[Array] = [
+	["c0_16_ha", Vector3(3.22, 1.42, 0.0), Vector3(0.18, 0.24, 0.12)],
+	["c0_17_ha", Vector3(2.06, 0.76, -0.52), Vector3(0.26, 0.08, 0.26)],
+	["c0_18_ha", Vector3(0.58, 1.0, -3.25), Vector3(0.1, 0.3, 0.26)],
+	["c0_19_ha", Vector3(3.36, 1.86, -3.1), Vector3(0.1, 0.5, 0.66)],
+	["c0_20_ha", Vector3(2.06, 0.55, -4.05), Vector3(0.36, 0.22, 0.34)],
+	["c0_21_ha", Vector3(1.88, 0.82, -0.48), Vector3(0.12, 0.24, 0.12)],
+	["c0_08_ha", Vector3(0.18, 1.82, -1.62), Vector3(0.36, 0.42, 0.8)],
+]
+const SEP: Array = [
+	["nho", "11:02"], ["nho", "11:04"], ["nho", "11:06"], ["san", "sep_01"], ["san", "sep_02"],
+	["dung", 1.2], ["toi", "sep_03"], ["dung", 0.6], ["toi", "sep_04"], ["toi", "sep_05"],
+	["chon", "chon_01a", "chon_01b", "chon_01c"],
+	["neu", {"chon_01a": "sep_06a", "chon_01b": "sep_06", "chon_01c": "sep_06b"}],
+	["toi", "sep_07"], ["toi", "sep_07a"], ["anh", ANH_TRAI, "dt_anh"], ["toi", "sep_08"], ["toi", "sep_08a"], ["toi", "sep_09"],
+	["toi", "sep_10"], ["toi", "sep_11"], ["toi", "sep_12"],
+	["chon", "chon_02"],
+	["ngap", 1.6], ["dung", 1.3], ["toi", "sep_13"], ["toi", "sep_13a"], ["dung", 1.0],
+]
+const ME: Array = [["thoai", ["c0_01_me", "c0_02_me", "c0_03_me", "c0_04_me"]]]
+
+var dang_ngoi := false
+var co_may := false
+var may_tinh := MayTinh.new()
+var _bam := false
+var _bat_dau := false
+var _mat := Camera3D.new()
+var _mi := ColorRect.new()
+var _nguc: float = 0.0
+
+@onready var nguoi: NguoiChoi = $NguoiChoi
+@onready var gd: GiaoDien = $GiaoDien
+@onready var _khung: SubViewport = $Khung
+@onready var _man: MeshInstance3D = $Laptop/Man
+@onready var _vat_laptop: VatTuongTac = $Laptop/Dung
+@onready var _vat_may: VatTuongTac = $MayAnhHan/Dung
+@onready var _cua: VatTuongTac = $Cua
+
+
+func _ready() -> void:
+	TienTrinh.tep = ""
+	SoTay.xoa()
+	AmThanh.dung_kenh()
+	AmThanh.trong_nha(true)
+	$TiengHem.stream = AmThanh.lay_lap("hem_ngay")
+	$TiengHem.play()
+	_dung_man()
+	_dung_mi_mat()
+	add_child(_mat)
+	for x: Array in XEM:
+		_them_vat(x)
+	nguoi.nham_vao.connect(gd.nham)
+	nguoi.dang_giu.connect(gd.giu)
+	nguoi.san_cung = true
+	nguoi.co_may = false
+	nguoi.khoa = true
+	nguoi.dat_cho(Transform3D(Basis(Vector3.UP, PI), CHO_DUNG))
+	for doi: Array in [[_vat_laptop, "pt_mo_may"], [_vat_may, "pt_may_anh"], [_cua, "pt_ra_cua"]]:
+		doi[0].loi_nhac = tr(doi[1])
+		doi[0].cho_dung(false)
+	_vat_laptop.da_dung.connect(func(_v: VatTuongTac, _n: NguoiChoi) -> void: _ngoi_may())
+	_vat_may.da_dung.connect(func(_v: VatTuongTac, _n: NguoiChoi) -> void: _lay_may())
+	_cua.da_dung.connect(func(_v: VatTuongTac, _n: NguoiChoi) -> void: _ra_cua())
+	gd.tiep_tuc.connect(_tiep_tuc)
+	gd.bat_dau_moi.connect(func() -> void:
+		gd.dong_bang()
+		get_tree().reload_current_scene())
+	gd.hien_tam(false)
+	gd.mo_bang(tr("ui_ten_game").to_upper(), tr("ui_canh_bao"), tr("ui_vao_nha"), false)
+
+
+func _tiep_tuc() -> void:
+	gd.dong_bang()
+	if not _bat_dau:
+		_bat_dau = true
+		_thuc_day()
+	elif dang_ngoi:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+
+func _process(delta: float) -> void:
+	_nguc += delta
+	if _mat.current and not dang_ngoi:  # hơi thở, đầu còn nặng
+		_mat.h_offset = sin(_nguc * 0.7) * 0.003
+		_mat.v_offset = sin(_nguc * 1.6) * 0.005
+
+
+# ---------- Thức dậy ----------
+func _thuc_day() -> void:
+	var mi: ShaderMaterial = _mi.material
+	_dat_mat(Vector3(2.86, 0.68, -4.02), 1.42, 0.1)
+	_mat.fov = 70.0
+	_mat.make_current()
+	_mi.visible = true
+	await gd.man_den(1.0, 0.01)
+	var chuong := AudioStreamPlayer3D.new()
+	chuong.stream = AmThanh.lay_lap("chuong_dt")
+	chuong.volume_db = -4.0
+	add_child(chuong)
+	chuong.global_position = Vector3(2.14, 0.47, -3.92)
+	chuong.play()
+	await get_tree().create_timer(2.6, false).timeout
+	gd.man_den(0.0, 0.3)
+	# Hé, sụp, rồi mở hẳn
+	var t := create_tween().set_trans(Tween.TRANS_SINE)
+	for nac: Array in [[0.22, 0.9], [0.05, 0.5], [0.5, 0.8], [0.12, 0.28], [0.12, 0.3], [1.0, 1.3]]:
+		t.tween_property(mi, "shader_parameter/mo", nac[0], nac[1])
+	create_tween().tween_property(mi, "shader_parameter/nhoe", 0.0, 6.0).set_trans(Tween.TRANS_SINE)
+	await t.finished
+	gd.nhac(tr("pt_day"))
+	await _doi_bam()
+	gd.nhac("")
+	AmThanh.phat(self, "giay", -16.0)  # tiếng chăn
+	# Chống tay ngồi dậy, liếc điện thoại, rồi nhìn sang laptop
+	await _dua_mat(Vector3(2.8, 1.12, -3.72), 0.05, 0.0, PI + 0.05, 1.5)
+	await _dua_mat(Vector3(2.7, 1.14, -3.7), -0.75, 0.04, PI * 2 - 0.9, 0.9)
+	create_tween().tween_property(chuong, "volume_db", -50.0, 0.15)
+	await get_tree().create_timer(0.5, false).timeout
+	chuong.queue_free()
+	AmThanh.phat_tai(self, "tin_den", $Laptop.global_position, 2.0)
+	await _dua_mat(Vector3(2.7, 1.16, -3.66), -0.12, 0.0, PI + 0.14, 0.8)
+	AmThanh.phat_tai(self, "tin_den", $Laptop.global_position, 2.0)
+	_mi.visible = false
+	await _dua_mat(Vector3(2.12, 1.25, -3.2), -0.2, 0.03, PI + 0.0, 1.0)
+	await _dua_mat(CHO_DUNG + Vector3(0, nguoi.mat_dung, 0), 0.0, 0.0, PI, 1.0)
+	_ve_nguoi()
+	_vat_laptop.cho_dung(true)
+	gd.viec(tr("pt_viec_may"))
+
+
+func _dat_mat(cho: Vector3, ngang: float, nghieng: float, quay: float = PI) -> void:
+	_mat.global_position = cho
+	_mat.rotation = Vector3(ngang, quay, nghieng)
+
+
+func _dua_mat(cho: Vector3, ngang: float, nghieng: float, quay: float, giay: float) -> void:
+	_mat.rotation.y = quay + angle_difference(quay, _mat.rotation.y)
+	var t := create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	t.tween_property(_mat, "global_position", cho, giay)
+	t.tween_property(_mat, "rotation", Vector3(ngang, quay, nghieng), giay)
+	await t.finished
+
+
+func _ve_nguoi() -> void:
+	_mat.h_offset = 0.0
+	_mat.v_offset = 0.0
+	nguoi.mat.make_current()
+	nguoi.khoa = false
+	gd.hien_tam(true)
+
+
+# ---------- Laptop ----------
+func _ngoi_may() -> void:
+	_vat_laptop.cho_dung(false)
+	nguoi.khoa = true
+	gd.nham(null)
+	gd.viec("")
+	gd.hien_tam(false)
+	_mat.global_transform = nguoi.mat.global_transform
+	_mat.fov = nguoi.mat.fov
+	_mat.make_current()
+	# Màn hình chiếm khoảng 9 phần 10 chiều cao khung nhìn
+	var truoc := _man.global_position + _man.global_basis.z * (MAN_RONG.y * 0.5 / tan(deg_to_rad(20.0)) / 0.9)
+	var toi := Transform3D(_man.global_basis.orthonormalized(), truoc)
+	var tu := _mat.global_transform
+	var t := create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	t.tween_method(func(k: float) -> void: _mat.global_transform = tu.interpolate_with(toi, k), 0.0, 1.0, 1.6)
+	t.tween_property(_mat, "fov", 40.0, 1.6)
+	await t.finished
+	dang_ngoi = true
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	gd.thoai("c0_06_ha")
+	await may_tinh.da_mo_chat
+	await may_tinh.chat.chay("sep_ten", "%s, 11:07" % tr("mt_hom_nay"), SEP)
+	may_tinh.chat.tin_moi("dt_me", tr("dt_tin_thoai"))
+	while await may_tinh.chat.bam_lien_he != "dt_me":
+		pass
+	await may_tinh.chat.chay("dt_me", "%s, 11:12" % tr("mt_hom_nay"), ME)
+	await gd.thoai("c0_05_ha")
+	gd.nhac(tr("mt_roi"))
+	await _doi_bam()
+	gd.nhac("")
+	dang_ngoi = false
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	nguoi.dat_cho(Transform3D(Basis(Vector3.UP, PI), Vector3(2.0, 0.02, -1.6)))
+	var ve := nguoi.global_position + Vector3(0, nguoi.mat_dung, 0)
+	create_tween().tween_property(_mat, "fov", 70.0, 1.2)
+	await _dua_mat(ve, 0.0, 0.0, PI, 1.2)
+	_ve_nguoi()
+	_vat_may.cho_dung(true)
+	_cua.cho_dung(true)
+	gd.viec(tr("pt_viec_di"))
+
+
+## Chuột trỏ vào màn hình laptop trong cảnh 3D thì đổi ra toạ độ trên màn hình đó.
+func diem_tren_man(vi_tri: Vector2) -> Vector2:
+	var goc := _mat.project_ray_origin(vi_tri)
+	var huong := _mat.project_ray_normal(vi_tri)
+	var trung: Variant = Plane(_man.global_basis.z, _man.global_position).intersects_ray(goc, huong)
+	if trung == null:
+		return Vector2(-1, -1)
+	var p := _man.to_local(trung)
+	return Vector2(p.x / MAN_RONG.x + 0.5, 0.5 - p.y / MAN_RONG.y) * Vector2(_khung.size)
+
+
+func _input(su_kien: InputEvent) -> void:
+	if not dang_ngoi or su_kien.is_action(&"ui_cancel"):
+		return
+	if su_kien is InputEventMouse:
+		var chuyen := su_kien.duplicate() as InputEventMouse
+		chuyen.position = diem_tren_man(su_kien.position)
+		chuyen.global_position = chuyen.position
+		_khung.push_input(chuyen, true)
+	elif su_kien is InputEventKey:
+		_khung.push_input(su_kien.duplicate(), true)
+
+
+func _unhandled_input(su_kien: InputEvent) -> void:
+	if su_kien.is_action_pressed(&"dung"):
+		_bam = true
+
+
+func _doi_bam() -> void:
+	_bam = false
+	while not _bam:
+		await get_tree().process_frame
+
+
+# ---------- Trong phòng ----------
+func _them_vat(x: Array) -> void:
+	var vat := VatTuongTac.new()
+	vat.name = x[0]
+	vat.ma = x[0]
+	vat.loi_nhac = tr("pt_thap" if x[0] == "c0_08_ha" else "pt_xem")
+	var hinh := CollisionShape3D.new()
+	var hop := BoxShape3D.new()
+	hop.size = x[2]
+	hinh.shape = hop
+	vat.add_child(hinh)
+	vat.position = x[1]
+	$XemDuoc.add_child(vat)
+	vat.da_dung.connect(func(v: VatTuongTac, _n: NguoiChoi) -> void: gd.thoai(v.ma))
+
+
+func _lay_may() -> void:
+	co_may = true
+	$MayAnhHan.visible = false
+	_vat_may.cho_dung(false)
+	nguoi.co_may = true
+	AmThanh.phat(self, "nac_net", -10.0)
+	gd.viec(tr("hd_may_anh"))
+
+
+func _ra_cua() -> void:
+	if not co_may:
+		gd.thoai("c0_22_ha")
+		return
+	_cua.cho_dung(false)
+	nguoi.khoa = true
+	AmThanh.phat_tai(self, "cua", _cua.global_position, -4.0)
+	await gd.man_den(1.0, 1.4)
+	NhaOngLam.tu_phong_tro = true
+	get_tree().change_scene_to_file(NHA)
+
+
+# ---------- Dựng ----------
+func _dung_man() -> void:
+	_khung.add_child(may_tinh)
+	may_tinh.chat.phat_thoai.connect(gd.thoai)
+	var vl := StandardMaterial3D.new()
+	vl.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	vl.albedo_texture = _khung.get_texture()
+	vl.albedo_color = Color(0.8, 0.8, 0.8)
+	_man.material_override = vl
+
+
+func _dung_mi_mat() -> void:
+	var lop := CanvasLayer.new()
+	lop.layer = 0
+	add_child(lop)
+	var vl := ShaderMaterial.new()
+	vl.shader = preload("res://giao_dien/mi_mat.gdshader")
+	vl.set_shader_parameter(&"mo", 0.0)
+	vl.set_shader_parameter(&"nhoe", 3.5)
+	_mi.material = vl
+	_mi.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_mi.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_mi.visible = false
+	lop.add_child(_mi)

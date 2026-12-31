@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://models/tai_ve/poly_haven/textures/hessian_230/hessian_230_nor_gl_2k.jpg" id="n"]
+
+[resource]
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+normal_enabled = true
+normal_texture = ExtResource("n")
+roughness = 1.0
+metallic = 0.0
+normal_scale = 2.0
+uv1_scale = Vector3(2, 2, 2)
+cull_mode = 2

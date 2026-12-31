@@ -23,7 +23,7 @@
 | **Giám đốc** | Nam, khoảng 60, giọng Bắc | Lịch sự, đều đều. Càng nhẹ càng đáng sợ | 3 |
 | **Bọn trẻ** | Trẻ em hoặc người lớn giả giọng | Hồn nhiên, vui | 2 |
 
-Tổng: **69 câu**. Hai vai nên thu người thật trước nhất: Mẹ và Hạ An.
+Tổng: **76 câu**. Hai vai nên thu người thật trước nhất: Mẹ và Hạ An.
 
 ## 3. Toàn bộ lời thoại
 Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`.
@@ -46,6 +46,13 @@ Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`
 | `c0_13_bacu` | Bà cụ | Cô lên trại Ban Mai đấy à? | Dò xét | Già, chậm, đứng ngoài cửa xe |
 | `c0_14_bacu` | Bà cụ | Bùa dán để nhốt nó đấy. Nghe chuông thì chạy. | Sợ thật | Hạ giọng, không dọa |
 | `c0_15_ha` | Hạ An | Trong ảnh là đống tro. Vậy căn nhà này ở đâu ra? | Khựng lại | So ảnh trên điện thoại với căn nhà trước mặt |
+| `c0_16_ha` | Hạ An | Tiền phòng tháng này còn chưa đóng… | Ngại | Xem giấy báo tiền phòng |
+| `c0_17_ha` | Hạ An | Mười bốn triệu sáu. Mình còn hơn hai triệu. | Tính nhẩm | Khựng ở "còn" |
+| `c0_18_ha` | Hạ An | Mẹ dặn dán lên đây cho khỏi quên. | Ấm | Xem lịch truyền trên tủ lạnh |
+| `c0_19_ha` | Hạ An | Phóng viên trẻ triển vọng. Triển vọng bốn năm rồi. | Mỉa mai | Cười mũi giữa hai câu |
+| `c0_20_ha` | Hạ An | Khăn mẹ đan dở. Mẹ bảo ra viện sẽ đan nốt. | Nhớ mẹ | Nhỏ dần |
+| `c0_21_ha` | Hạ An | Mì tối qua. Chưa kịp ăn đã nguội. | Dửng dưng | Nói với chính mình |
+| `c0_22_ha` | Hạ An | Phải mang máy ảnh theo đã. | Nhắc mình | Ngắn, nhanh |
 
 ### Chương 1
 | Mã | Ai | Lời | Cảm xúc | Cách đọc |

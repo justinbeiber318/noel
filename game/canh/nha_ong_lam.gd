@@ -1,12 +1,17 @@
 class_name NhaOngLam
 extends Node3D
 ## Tầng trệt nhà ông Lâm. Giơ máy ảnh thì nhà bây giờ đổi thành trại trẻ cháy đen (07_KICH_BAN, chương 1).
-## Bản demo tới bước D2: mở đầu, vào nhà, ngắm quanh. Chồng ảnh, chuông và Lão Khang làm ở D3–D5.
+## Đoạn trước đó, sáng 24/12, ở phong_tro.tscn.
 
 const CHO_BAT_DAU := Vector3(-0.3, 0.05, 0.2)
 
+const PHONG_TRO := "res://canh/phong_tro.tscn"
+
 ## Tắt khi chỉ cần xem nhà.
 @export var co_mo_dau := true
+
+## Vừa đi từ phòng trọ tới: vào thẳng, không hiện bảng mở đầu.
+static var tu_phong_tro := false
 
 var _da_noi: Dictionary[String, bool] = {}
 
@@ -37,12 +42,16 @@ func _ready() -> void:
 	gd.tiep_tuc.connect(_tiep_tuc)
 	gd.bat_dau_moi.connect(func() -> void:
 		gd.dong_bang()
-		get_tree().reload_current_scene())
+		get_tree().change_scene_to_file(PHONG_TRO))
 	for vat: VatTuongTac in $NhaBayGio/XemDuoc.get_children():
 		vat.da_dung.connect(func(v: VatTuongTac, _n: NguoiChoi) -> void: gd.thoai(v.ma))
 	nguoi.dat_cho(Transform3D(Basis.IDENTITY, CHO_BAT_DAU))
 	nguoi.khoa = true
-	gd.mo_bang(tr("ui_ten_game").to_upper(), tr("ui_canh_bao"), tr("ui_vao_nha"), false)
+	if tu_phong_tro:
+		tu_phong_tro = false
+		_tiep_tuc()
+	else:
+		gd.mo_bang(tr("ui_ten_game").to_upper(), tr("ui_canh_bao"), tr("ui_vao_nha"), false)
 
 
 ## Nút đầu bảng: lần đầu là bắt đầu chơi, các lần sau là chơi tiếp.
@@ -57,7 +66,7 @@ func _tiep_tuc() -> void:
 func _mo_dau() -> void:
 	gd.hien_tam(false)
 	if co_mo_dau:
-		await MoDauDemo.chay(gd)
+		await gd.dong_chu("dt_dem", 2.4)
 	await gd.man_den(0.0, 1.6)
 	if co_mo_dau:
 		await gd.thoai("c0_15_ha")
