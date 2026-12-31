@@ -13,7 +13,7 @@
 ## 2. Vai
 | Vai | Giọng | Tính cách | Số câu |
 |---|---|---|---|
-| **Hạ An** | Nữ, 27, giọng Bắc | Trầm vừa, mệt, thông minh. Không ngọt, không diễn. Đầu game mỉa, giữa game run, cuối game dịu | 42 |
+| **Hạ An** | Nữ, 27, giọng Bắc | Trầm vừa, mệt, thông minh. Không ngọt, không diễn. Đầu game mỉa, giữa game run, cuối game dịu | 52 |
 | **Mẹ** | Nữ, khoảng 55, giọng Bắc | Ấm, yếu hơi, luôn cố vui. Không rên rỉ | 10 |
 | **Sếp Quân** | Nam, khoảng 50, giọng Bắc | Hách dịch mà không quát. Coi mọi chuyện là món hàng. Chỉ có tiếng ở cuộc gọi cuối | 5 |
 | **Hải** | Nam, khoảng 30, giọng Bắc | Thám tử tư. Chỉ có một câu, trong phim, thở dốc | 1 |
@@ -23,7 +23,7 @@
 | **Giám đốc** | Nam, khoảng 60, giọng Bắc | Lịch sự, đều đều. Càng nhẹ càng đáng sợ | 3 |
 | **Bọn trẻ** | Trẻ em hoặc người lớn giả giọng | Hồn nhiên, vui | 2 |
 
-Tổng: **76 câu**. Hai vai nên thu người thật trước nhất: Mẹ và Hạ An.
+Tổng: **86 câu**. Hai vai nên thu người thật trước nhất: Mẹ và Hạ An.
 
 ## 3. Toàn bộ lời thoại
 Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`.
@@ -68,6 +68,16 @@ Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`
 | `c1_09_ha` | Hạ An | Tháng 12… của năm năm trước. | Chững lại | Nhìn tờ lịch trên tường |
 | `c1_10_ha` | Hạ An | Qua ống kính… sao lại cháy hết thế này? | Không tin nổi | Thì thầm, lần đầu thấy trại cháy |
 | `c1_11_ha` | Hạ An | Vôi còn mới mà vết cháy vẫn thấm ra. | Rợn | Sờ tay lên tường |
+| `c1_12_ha` | Hạ An | Khoan… ảnh cũ với cầu thang này lệch nhau. | Ngờ ngợ | Lần đầu thấy ảnh cũ đè lên cầu thang |
+| `c1_13_ha` | Hạ An | Dấu tay. Bằng than. | Rợn | Chậm, tách hai câu |
+| `c1_14_ha` | Hạ An | Xe chết máy rồi. Giờ ra đường cũng chỉ có sương mù. | Bực, mệt | Nhìn xe qua cổng |
+| `c1_15_ha` | Hạ An | Lâm. Chắc là tên chủ nhà. | Bình thường | Đọc tên trên hòm thư |
+| `c1_16_ha` | Hạ An | Mới có mỗi một tấm. Về tay không là mất việc. Cuối hành lang còn một phòng nữa. | Sợ mà vẫn cố | Vừa tỉnh dậy, tự thuyết phục mình |
+| `c1_17_ha` | Hạ An | Kẹt cứng. | Thử sức | Đẩy cửa không được |
+| `c1_18_ha` | Hạ An | Nó… không vào đây. | Nín thở | Thì thào, lão đứng ngoài cửa |
+| `c1_19_ha` | Hạ An | Khoan. Tranh… đang tự vẽ. | Sững sờ | Tranh đang tự hiện trên tường |
+| `c1_20_ha` | Hạ An | Ông già Noel… nhét bọn trẻ vào bao. | Kinh hãi | Nhìn bức cuối, nói rất khẽ |
+| `c1_21_ha` | Hạ An | Ơ… đèn pin? | Hoảng nhẹ | Đèn pin vừa tắt |
 
 ### Chương 2
 | Mã | Ai | Lời | Cảm xúc | Cách đọc |
