@@ -23,6 +23,14 @@ func _ready() -> void:
 	NavigationServer3D.map_set_cell_size(get_world_3d().navigation_map, $DuongDi.navigation_mesh.cell_size)
 	$DuongDi.bake_navigation_mesh(false)
 	nguoi.mat.make_current()
+	gd.tiep_tuc.connect(gd.dong_bang)
+	gd.bat_dau_moi.connect(_lam_lai)
+	gd.mo_bang("ĐÊM 24", "Bản dựng nhà, chưa có Lão Khang. Giữ chuột phải để nhìn qua máy ảnh, F bật tắt đèn pin.", "Vào nhà", false)
+
+
+func _lam_lai() -> void:
+	nguoi.dat_cho(Transform3D(Basis.IDENTITY, Vector3(0, 0.05, 0.5)))
+	gd.dong_bang()
 
 
 ## Đèn pin thay đèn bão; vẫn dùng phím và trạng thái đèn có sẵn của người chơi.

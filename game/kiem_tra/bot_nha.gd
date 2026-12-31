@@ -47,6 +47,10 @@ func _chay() -> void:
 	var nguoi: NguoiChoi = c.nguoi
 	c.add_child(_tay)
 	nguoi.dieu_khien = _tay
+	_kt(paused, "mo man thi hien bang")
+	c.gd.bat_dau_moi.emit()
+	_kt(not paused and (DisplayServer.get_name() == "headless" or Input.mouse_mode == Input.MOUSE_MODE_CAPTURED), "bam nut thi vao choi, khoa chuot")
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	for _i in 10:
 		await physics_frame
 	var tham_so := OS.get_cmdline_user_args()
