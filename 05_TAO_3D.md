@@ -13,7 +13,7 @@ Quy tắc: thứ người chơi **nhớ** thì tự dựng, thứ lấp đầy c
 ---
 
 ## A. Mô hình trên mạng, không đòi bản quyền
-Chỉ lấy **CC0**: dùng, sửa, bán đều được, không cần ghi nguồn. Các gói dưới được tra ngày 31/12/2026; mở trang xem lại giấy phép trước khi tải.
+Chỉ lấy **CC0**: dùng, sửa, bán đều được, không cần ghi nguồn. Các gói dưới là **low-poly, chọn trước khi đổi hướng đồ họa**: chỉ dùng tạm cho khối thô, không dùng cho bản đẹp (hoạt ảnh vẫn dùng được). Được tra ngày 31/12/2026; mở trang xem lại giấy phép trước khi tải.
 
 | Gói | Dùng cho | Link |
 |---|---|---|
@@ -32,7 +32,7 @@ Nguồn để tìm thêm: **Poly Haven**, **ambientCG** (texture, bầu trời);
 - [ ] Trang của mẫu ghi rõ CC0 hoặc Public Domain
 - [ ] Không có nhãn NoAI
 - [ ] Không phải nhân vật, logo, đồ của game hay phim khác
-- [ ] Hợp kiểu low-poly, không quá giới hạn tam giác
+- [ ] Không phải low-poly, có đủ texture PBR, không quá giới hạn tam giác
 - [ ] Đã chụp màn hình phần giấy phép, lưu vào `blender/giay_phep/`
 
 ### Làm cho các mẫu khác nguồn trông cùng một game

@@ -12,7 +12,8 @@ Bốn nhân viên kẹt ở khu nghỉ dưỡng trên núi đêm Giáng sinh, b�
 | Dựng mô hình | Blender 5.3 (Claude viết script) và mô hình CC0 trên mạng |
 | Engine | Godot 4.7.2 **(mặc định)**. Cả dự án dùng đúng phiên bản này |
 | Số người chơi | Giai đoạn 1: 1 người. Giai đoạn 2: 3–4 người. Giai đoạn 3: người chơi làm Noel. **Đã chốt 31/12/2026** |
-| Góc nhìn | Thứ nhất **(mặc định)** |
+| Góc nhìn | Thứ nhất. **Đã chốt 31/12/2026** |
+| Đồ họa | 3D chi tiết, **không low-poly**. **Đã chốt 31/12/2026** |
 | Tông | Kinh dị nghiêm túc, ít máu me **(mặc định)** |
 | Nền tảng | Windows **(mặc định)** |
 
@@ -83,7 +84,7 @@ Yên tĩnh → Đi săn → Nửa đêm (lão nhanh hơn, đèn tắt dần) →
 3. Kết thật: đủ 5 mảnh Danh Sách, đốt ở kho cháy.
 
 ## Hình ảnh
-Low-poly cách điệu, tối, nhiều sương, tương phản mạnh. Tuyết và trời xanh lạnh; chỉ cửa sổ vàng ấm và áo đỏ của lão nổi lên.
+3D chi tiết, không low-poly: bề mặt cong mượt, vật liệu PBR (gỗ, vải, tuyết, kim loại có vân và độ nhám thật). Vật trong tầm tay phải đẹp khi nhìn sát vì chơi góc nhìn thứ nhất. Tối, nhiều sương, tương phản mạnh. Tuyết và trời xanh lạnh; chỉ cửa sổ vàng ấm và áo đỏ của lão nổi lên.
 
 | Dùng cho | Màu |
 |---|---|
@@ -148,11 +149,11 @@ dem-24/
 ```
 
 ## Đang ở đâu
-- **Giai đoạn 1, mốc 1.0**, đã dựng cảnh `game/canh/san_tuyet.tscn`, chờ duyệt ảnh trong `anh_chup/moc_1_0/`
-- **Việc tiếp theo:** điền máy yếu nhất muốn hỗ trợ trong `03_RULES.md` mục 5; duyệt ảnh mốc 1.0 rồi sang mốc 1.1
+- **Giai đoạn 1, mốc 1.0**, chưa đạt. Cảnh `game/canh/san_tuyet.tscn` là bản nháp low-poly, chỉ giữ bố cục, ánh sáng, sương
+- **Việc tiếp theo:** điền máy yếu nhất muốn hỗ trợ trong `03_RULES.md` mục 5; chốt mức chân thực, dựng lại mô hình mốc 1.0 theo hướng không low-poly
 - **Cập nhật:** 31/12/2026
 
 | Ngày | Đã xong | Còn dở, lưu ý |
 |---|---|---|
 | 31/12/2026 | Sửa tài liệu, tạo skill và `CLAUDE.md`, khởi tạo Git | Luật chơi và trạng thái AI đã duyệt cùng ngày |
-| 31/12/2026 | Dựng cảnh mốc 1.0: sân tuyết, nhà gỗ, Lão Khang, rừng thông, sương, tuyết rơi | Lão là tượng tự dựng, chưa có xương; mốc cần cử động thì chuyển sang thân Quaternius. Chưa có va chạm, chưa đi lại được. Mới đo tốc độ trên RTX 3060 Laptop |
+| 31/12/2026 | Dựng nháp low-poly mốc 1.0: sân tuyết, nhà gỗ, Lão Khang, rừng thông, sương, tuyết rơi | Lão là tượng tự dựng, chưa có xương; mốc cần cử động thì chuyển sang thân Quaternius. Chưa có va chạm, chưa đi lại được. Mới đo tốc độ trên RTX 3060 Laptop |

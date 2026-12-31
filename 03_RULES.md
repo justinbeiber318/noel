@@ -35,7 +35,7 @@
 ## 4. Mô hình
 1. Đơn vị mét. Người cao khoảng 1,7 m, Lão Khang khoảng 2,1 m, cửa 2,1 m × 1 m.
 2. Tên không dấu, nối `_`. Scale 1, 1, 1. Origin ở chân hoặc ở bản lề.
-3. Giới hạn tam giác ban đầu, đo lại sau mốc 1.0:
+3. Giới hạn tam giác dưới đây đặt cho bản low-poly cũ, **không còn áp dụng**. Đặt lại sau khi chốt mức chân thực và máy yếu nhất:
 
 | Loại | Tối đa |
 |---|---|
