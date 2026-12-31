@@ -53,7 +53,7 @@ Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`
 | `c1_04_ha` | Hạ An | Chuông? | Giật mình | Nín thở sau đó |
 | `c1_05_ha` | Hạ An | Lúc nãy… làm gì có ai. | Hoảng, thì thầm | Khi xem lại ảnh |
 | `c1_06_ha` | Hạ An | Viện phí… tiền thuốc… tiền điện… | Sợ tột độ | Thì thào theo nhịp thở, trong tủ |
-| `c1_07_ha` | Hạ An | Ai đắp chăn cho mình? | Ngơ ngác | Khàn, vừa tỉnh dậy |
+| `c1_07_ha` | Hạ An | Lão kéo mình ra tận đây… | Hoảng, đau | Khàn, vừa tỉnh dậy |
 
 ### Chương 2
 | Mã | Ai | Lời | Cảm xúc | Cách đọc |

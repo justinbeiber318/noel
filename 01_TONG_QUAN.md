@@ -53,7 +53,7 @@ Mục ghi **(mặc định)** là Claude đề xuất, chờ duyệt.
 
 **Thấy là đuổi (đã chốt 31/12/2026):** lão thấy người ở bất cứ khoảng cách nào trong tầm nhìn thì chạy hết tốc độ ngay (4,0 m/s; người chạy 4,7 m/s nhưng có hạn hơi), không đi bộ lại gần, không rình. Chui vào tủ khi lão còn trong 4 m và vừa nhìn thấy thì bị lôi ra. Chỉnh ở `nao_ai.gd` và `lao_khang.gd`.
 
-**Bị bắt (đã chốt 31/12/2026):** Lão Khang vồ tới dí mặt nạ sát mắt, máu bắn lên màn hình, camera rung, tối đen, rồi tỉnh dậy dưới cổng có chăn đắp, giữ nguyên đồ và bằng chứng **(mặc định)**. **Có máu là đúng truyện:** lão tưởng An là người của trại nên ra tay thật. Cảnh vồ dài khoảng 1,2 giây; độ rung và âm lượng tiếng hù chỉnh được trong tùy chọn. Tự lưu khi giải xong câu đố hoặc vào khu mới.
+**Bị bắt (đã chốt 31/12/2026):** Lão Khang vồ tới dí mặt nạ sát mắt, máu bắn lên màn hình, camera rung, tối đen, rồi tỉnh dậy dưới cổng, giữ nguyên đồ và bằng chứng **(mặc định)**. **Có máu là đúng truyện:** lão tưởng An là người của trại nên ra tay thật. Cảnh vồ dài khoảng 1,2 giây; độ rung và âm lượng tiếng hù chỉnh được trong tùy chọn. Tự lưu khi giải xong câu đố hoặc vào khu mới.
 
 ## Lão Khang
 Áo đỏ cháy sém, mặt nạ Noel bằng gỗ nứt, kéo bao tải. Không nói, chỉ có tiếng chuông. Trong cốt truyện chỉ dùng chuông, đuổi và bắt; lão vô tội nên **không đặt bẫy**. Các kỹ năng ghi "Co-op" để sau.

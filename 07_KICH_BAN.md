@@ -60,7 +60,7 @@ Không ai trong game khen cô mạnh mẽ hay than hộ cô. Người chơi tự
 | Bùa dán khắp nơi, dân bảo để nhốt quỷ | Mặt sau ghi lời xin ông ráng đợi |
 | Ông nổi giận khi tới gần hầm | Bốn đứa trẻ ở dưới đó |
 | Bóng nhỏ đứng sau ông trong ảnh | Bốn đứa trẻ, không phải quỷ |
-| Bị vồ, máu me, rồi tỉnh dậy ngay dưới cổng, có chăn đắp | Ông tưởng cô là người của trại nên đánh rồi đuổi ra; **bọn trẻ** biết cô không phải, đắp chăn cho |
+| Bị vồ, máu me, rồi tỉnh dậy dưới cổng, vệt kéo lê dài trên tuyết. Tưởng lão vờn mồi | Ông tưởng cô là người của trại nên đánh rồi lôi ra cổng để đuổi đi |
 | Hương trên bàn thờ bố tắt rồi bùng cháy | Hạ An tưởng bố can đừng đi. Thật ra bố báo rằng có người đang đợi |
 | Đồ của Hải nằm khắp nhà | Hải để lại dấu đường cho người đến sau |
 
@@ -150,7 +150,7 @@ Từ chương 5, đồng hồ dừng: người chơi không còn thua vì hết 
 3. **Phòng khách.** Quà đổ tung tóe *(bằng chứng 3)*. Cô ghi: "Lục đồ."
 4. **Chuông.** Xa, rồi gần, rồi **im bặt**. Đèn pin chập chờn. Chụp flash: trong ảnh là ông già Noel đứng cuối hành lang. Nhìn lại bằng mắt thường, không có ai.
 5. **Lần đuổi đầu tiên.** Trốn trong tủ quần áo trẻ con. Nhìn qua khe tủ, chỉ thấy đôi ủng và bao tải kéo qua.
-6. **Lần đầu bị bắt hoặc thoát.** Nếu bị bắt: lão dí sát mặt, máu bắn, màn hình tối, tỉnh dậy ngay dưới cổng, có chăn đắp. Cô ghi: "Ngất? Ai đắp chăn?"
+6. **Lần đầu bị bắt hoặc thoát.** Nếu bị bắt: lão dí sát mặt, máu bắn, màn hình tối, tỉnh dậy ngay dưới cổng, máu trên tay, vệt kéo lê trên tuyết. Cô ghi: "Lão kéo mình ra đây. Để làm gì?" **Không để lộ dấu hiệu nào cho thấy ông tốt** trước cuối chương 3.
 
 ### Chương 2 – Người đến trước
 1. **Bếp.** Viên pin dán băng keo vàng, chữ "H", số 1. Cạnh đó là thẻ phóng viên: **Hải, cùng tòa soạn với cô.**
@@ -178,7 +178,7 @@ Từ chương 5, đồng hồ dừng: người chơi không còn thua vì hết 
 3. **Dọn đất.** Càng dọn, chuông càng dồn dập. Ông Khang lao tới, nhanh hơn mọi lần.
 4. **Không còn chỗ trốn.** Nút duy nhất hiện ra: **giơ chìa khóa lên.** Bàn tay ông dừng ngay trước mặt cô. Tiếng chuông ngừng hẳn. Lần đầu tiên trong đêm, hoàn toàn im lặng. Ông nhận ra cô không phải người của trại.
 5. **Mở cửa hầm.** Bốn chiếc giày nhỏ xếp ngay ngắn. Bốn hộp quà chưa mở. Chữ phấn trên tường *(bằng chứng 9)*: *"Ông bảo đợi ông."* Không cho thấy thi thể.
-6. **Hiểu ra.** Hạ An lật lại cả cuốn sổ. Các dòng ghi chú cũ tự gạch đi, viết lại. Bóng nhỏ trong ảnh, tấm chăn, tiếng chuông: tất cả đổi nghĩa. Cả những lần bị đánh: ông tưởng cô là người của trại.
+6. **Hiểu ra.** Hạ An lật lại cả cuốn sổ. Các dòng ghi chú cũ tự gạch đi, viết lại. Bóng nhỏ trong ảnh, vệt kéo trên tuyết, tiếng chuông: tất cả đổi nghĩa. Cả những lần bị đánh: ông tưởng cô là người của trại.
 
 ### Chương 5 – Chạy theo tiếng chuông
 1. **Đèn xe ngoài cổng.** Giám đốc trại và hai người nữa, mang theo xăng.
