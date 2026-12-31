@@ -64,7 +64,9 @@ godot --path game --debug-collisions --debug-navigation
 - [ ] Đồ cần thiết luôn xuất hiện ở chỗ tới được
 - [ ] Đi được tới từng kết thúc
 - [ ] Bị bắt đúng lúc vừa thoát: chỉ ra một kết quả
-- [ ] Chơi lại 3 ván liền, không còn sót trạng thái cũ
+- [ ] Chơi lại từ đầu 3 lần liền, không còn sót trạng thái cũ
+- [ ] Lưu rồi tải lại ở giữa câu đố: đồ, cửa, câu đố, jumpscare đã xảy ra đều đúng
+- [ ] Bị bắt thì về đúng điểm lưu, không mất đồ cần để giải đố
 
 **Hình và tiếng**
 - [ ] Chỗ tối nhất vẫn thấy lối đi trên màn hình thường

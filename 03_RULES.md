@@ -2,7 +2,7 @@
 
 ## 1. Phạm vi
 1. Làm xong mốc này mới sang mốc sau. Ý tưởng mới ghi vào cuối file này, mục "Để sau".
-2. Giai đoạn 1 **không viết code mạng**, chỉ giữ code theo mục 3b để sau này gắn vào được.
+2. Giai đoạn 1 là **chế độ cốt truyện**. Không làm tính năng co-op, **không viết code mạng**, chỉ giữ code theo mục 3b để sau này gắn vào được.
 3. Mỗi phiên một việc. Không tiện tay sửa phần khác.
 
 ## 2. Bản quyền
@@ -62,4 +62,5 @@
 3. Đóng Godot trước khi để Claude sửa file `.tscn`.
 
 ## Để sau
+- Chế độ co-op 3–4 người (giai đoạn 2) và người chơi làm Noel (giai đoạn 3)
 - 

@@ -1,6 +1,6 @@
 # Đêm 24
 
-Game kinh dị sinh tồn 3D: Godot 4.7.2, GDScript, mô hình dựng bằng Blender 5.3. Trả lời bằng tiếng Việt.
+Game kinh dị 3D góc nhìn thứ nhất, theo cốt truyện (khám phá, giải đố, jumpscare); co-op để sau. Đồ họa tả thực, bối cảnh vùng cao phía Bắc Việt Nam. Godot 4.7.2, GDScript, mô hình dựng bằng Blender 5.3. Trả lời bằng tiếng Việt.
 
 ## Đầu mỗi phiên
 1. Đọc `01_TONG_QUAN.md`, nhất là "Đang ở đâu", và `03_RULES.md`.
@@ -8,7 +8,7 @@ Game kinh dị sinh tồn 3D: Godot 4.7.2, GDScript, mô hình dựng bằng Ble
 
 ## Không được quên
 - Mỗi phiên một việc, không làm trước mốc sau.
-- Giai đoạn 1 không viết code mạng.
+- Giai đoạn 1 là chế độ cốt truyện: không làm co-op, không viết code mạng.
 - Mô hình, texture, âm thanh tải về chỉ dùng CC0.
 - Mục ghi **(mặc định)** là chưa chốt: muốn đổi thì sửa `01_TONG_QUAN.md` trước, rồi mới sửa code.
 - Xong việc thì cập nhật "Đang ở đâu".

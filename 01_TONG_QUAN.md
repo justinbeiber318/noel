@@ -3,15 +3,15 @@
 > Tên tạm. Mục ghi **(mặc định)** là Claude chọn tạm vì chưa chốt; đổi ở đây trước rồi mới đổi code.
 
 ## Một câu
-Bốn nhân viên kẹt ở khu nghỉ dưỡng trên núi đêm Giáng sinh, bị một ông già Noel truy sát. Trốn, gom đồ, thoát ra trước khi bị gạch tên.
+Đêm 24, một người bị gọi lên khu nghỉ dưỡng bỏ hoang trên núi. Vừa trốn một ông già Noel, vừa khám phá và giải đố để tìm ra vì sao tên mình nằm trong Danh Sách.
 
 ## Đã chốt và còn chờ
 | Mục | Hiện tại |
 |---|---|
-| Thể loại | Kinh dị sinh tồn 3D, kiểu một kẻ săn nhiều người |
+| Thể loại | Kinh dị 3D theo cốt truyện: **khám phá, giải đố, jumpscare**, xen các đoạn trốn Lão Khang. **Đã chốt 31/12/2026** |
 | Dựng mô hình | Blender 5.3 (Claude viết script) và mô hình CC0 trên mạng |
 | Engine | Godot 4.7.2 **(mặc định)**. Cả dự án dùng đúng phiên bản này |
-| Số người chơi | Giai đoạn 1: 1 người. Giai đoạn 2: 3–4 người. Giai đoạn 3: người chơi làm Noel. **Đã chốt 31/12/2026** |
+| Chế độ | **Làm trước: chế độ cốt truyện, 1 người.** Co-op là chế độ khác, **để sau** (giai đoạn 2, 3). **Đã chốt 31/12/2026** |
 | Góc nhìn | Thứ nhất. **Đã chốt 31/12/2026** |
 | Đồ họa | Tả thực, vật liệu PBR, **không low-poly**. **Đã chốt 31/12/2026** |
 | Tông | Kinh dị nghiêm túc, ít máu me **(mặc định)** |
@@ -23,6 +23,31 @@ Bốn nhân viên kẹt ở khu nghỉ dưỡng trên núi đêm Giáng sinh, b�
 - **Hiện tại:** đêm 24 nào lò sưởi chính được đốt, ông trở lại gạch tên người trong Danh Sách và con cháu họ.
 - **Cú lật:** cả bốn nhân vật là con cháu người đã ký. Quản lý là người thứ năm, gọi họ tới để chết thay mình.
 
+## Chế độ cốt truyện (đang làm)
+Mục ghi **(mặc định)** là Claude đề xuất, chờ duyệt.
+
+**Vòng chơi:** khám phá một khu → gặp chỗ bị chặn → tìm manh mối và đồ → giải đố → mở khu mới, biết thêm một phần sự thật → Lão Khang xuất hiện, trốn hoặc chạy.
+
+**Nhân vật chính (mặc định):** Vy, lễ tân. Ba người còn lại xuất hiện trong truyện, chưa chơi được.
+
+| Chương (mặc định) | Khu | Câu đố chính | Biết thêm |
+|---|---|---|---|
+| 1. Đêm 24 | Sân, nhà nghỉ trình tường | Tìm dầu thắp đèn, mở cửa nhà chính | Lò sưởi vừa có người đốt; hộp quà ghi tên mình |
+| 2. Mất điện | Nhà chính, bếp, trạm phát điện | Sửa cầu dao, bật máy phát | Bốn người đều bị gọi tới, không phải tình cờ |
+| 3. Kho cháy | Rừng thông, kho cháy | Ghép dấu vết đêm cháy, mở cửa kho | Ông Khang bị khóa bên trong |
+| 4. Danh Sách | Các nhà nghỉ còn lại, hồ băng | Tìm và ghép 5 mảnh Danh Sách | Quản lý là chữ ký thứ năm |
+| 5. Gạch tên | Nhà chính, kho cháy | Chọn cách kết thúc | Hai kết: bỏ chạy, hoặc đốt Danh Sách |
+
+**Câu đố (mặc định):** gắn với đồ vật và chuyện đêm cháy, không phải khóa mã vô cớ. Manh mối luôn nằm trong khu đang tới được. Đứng lâu không giải được thì có gợi ý nhẹ.
+
+**Jumpscare (mặc định):**
+- Đặt sẵn theo kịch bản, khoảng 1–2 lần mỗi chương, không lặp lại một kiểu.
+- Có gây căng trước (tiếng động, bóng, đồ vật đổi chỗ), sau đó có khoảng thở.
+- Không jumpscare khi đang đọc giấy tờ hoặc giải đố khó. Không làm người chơi thua ngay lập tức.
+- Theo luật nhấp nháy ở Rules mục 6, và có tùy chọn giảm âm lượng tiếng hù.
+
+**Bị bắt (mặc định):** quay lại điểm lưu gần nhất. Tự lưu khi giải xong câu đố hoặc vào khu mới.
+
 ## Lão Khang
 Áo đỏ cháy sém, mặt nạ Noel bằng gỗ nứt, kéo bao tải. Không nói, chỉ có tiếng chuông.
 
@@ -30,12 +55,11 @@ Bốn nhân viên kẹt ở khu nghỉ dưỡng trên núi đêm Giáng sinh, b�
 |---|---|---|
 | Chuông | Càng gần càng rõ | Nhỏ dần: lão đi xa. Đang rõ mà tắt đột ngột: lão đang rình, lúc đó còn nghe tiếng gỗ hoặc tiếng kéo bao tải |
 | Ống khói | Đi tắt giữa các lò sưởi | Đốt lửa để chặn, tốn củi |
-| Danh Sách | Đuổi dai một mục tiêu. Chơi một mình: mỗi mảnh Danh Sách người chơi nhặt làm lão tìm lâu hơn | Trốn, cắt tầm nhìn |
+| Danh Sách | Co-op: đuổi dai một mục tiêu. Cốt truyện: mỗi mảnh Danh Sách người chơi nhặt làm lão tìm lâu hơn | Trốn, cắt tầm nhìn |
 | Hộp quà | Đặt quà giả làm bẫy | Quà giả có tiếng tích tắc |
 | Bao tải | Bắt người vác về kho cháy | Có thời gian ngắn để thoát |
 
 **Trạng thái của AI**
-
 
 | Đang ở | Khi | Chuyển sang |
 |---|---|---|
@@ -52,7 +76,7 @@ Bốn nhân viên kẹt ở khu nghỉ dưỡng trên núi đêm Giáng sinh, b�
 | TÌM | Nghe tiếng | KIỂM TRA |
 | TÌM | Hết giờ | NGHỈ |
 | BẮT | Người chơi thoát khỏi bao tải | CHOÁNG |
-| BẮT | Vác tới kho cháy | NGHỈ (chơi một mình: ván kết thúc) |
+| BẮT | Vác tới kho cháy | NGHỈ (cốt truyện: quay lại điểm lưu) |
 | Trạng thái bất kỳ, trừ BẮT | Bị Long đẩy lùi | CHOÁNG |
 | CHOÁNG | Hết giờ | TÌM |
 | NGHỈ | Hết giờ | TUẦN TRA |
@@ -60,6 +84,8 @@ Bốn nhân viên kẹt ở khu nghỉ dưỡng trên núi đêm Giáng sinh, b�
 Khi NGHỈ, lão đi ra xa và không bắt đầu đuổi.
 
 ## Nhân vật
+Điểm mạnh, yếu dưới đây dùng cho co-op.
+
 | | Mạnh | Yếu |
 |---|---|---|
 | Vy, lễ tân | Lối tắt, chìa khóa phụ | Mau hết hơi |
@@ -67,7 +93,9 @@ Khi NGHỈ, lão đi ra xa và không bắt đầu đuổi.
 | Hạnh, đầu bếp | Hồi máu | Chậm |
 | Long, bảo vệ | Đẩy lùi lão một lần | Khó trốn |
 
-## Một ván (10–15 phút)
+## Một ván co-op (10–15 phút) – để sau
+Phần này **không** áp dụng cho chế độ cốt truyện.
+
 Yên tĩnh → Đi săn → Nửa đêm (lão nhanh hơn, đèn tắt dần) → Thoát hoặc bị bắt.
 
 **Luật chơi**
@@ -101,17 +129,19 @@ Tuyết và trời xanh lạnh; chỉ cửa sổ vàng ấm và áo đỏ của 
 ## Lộ trình
 Giai đoạn trước chưa đạt thì không làm giai đoạn sau.
 
-### Giai đoạn 1 – Một người chơi (đang làm)
+### Giai đoạn 1 – Chế độ cốt truyện, một người chơi (đang làm)
 Máy điều khiển Lão Khang.
 
 | Mốc | Nội dung | Đạt khi |
 |---|---|---|
 | **1.0 – Một cảnh đẹp** | Sân tuyết, một nhà trình tường sáng đèn, lão đứng trong sương | Nhìn ảnh chụp là ưng |
-| **1.1 – Khối thô chơi được** | Đi lại, trốn, lão tuần tra và đuổi, 1 lối thoát, toàn khối xám | Người chơi thử thấy căng |
-| **1.2 – Nhà chính hoàn chỉnh** | Mô hình thật, âm thanh, đèn | Chơi trọn 1 ván không lỗi Chặn |
-| **1.3 – Đủ nội dung** | Cả bản đồ, 4 nhân vật, 3 lối thoát, đủ kỹ năng của lão | Cả 3 kết thúc đều tới được |
+| **1.1 – Khối thô chơi được** | Đi lại góc nhìn thứ nhất, cầm đèn, nhặt và đọc đồ, 1 câu đố, 1 đoạn trốn lão, 1 jumpscare | Người chơi thử hiểu phải làm gì và thấy sợ |
+| **1.2 – Chương 1 hoàn chỉnh** | Mô hình thật, âm thanh, đèn, lưu game | Chơi trọn chương 1 không lỗi Chặn |
+| **1.3 – Đủ truyện** | Cả 5 chương, đủ câu đố, 2 kết | Người mới chơi từ đầu tới cả hai kết |
 
-### Giai đoạn 2 – 3–4 người chơi cùng nhau
+### Giai đoạn 2 – Chế độ co-op, 3–4 người (để sau)
+Chỉ bắt đầu khi giai đoạn 1 đạt. Dùng lại bản đồ và Lão Khang; 4 nhân vật chơi được, 3 lối thoát, luật ván ở mục trên.
+
 Máy vẫn điều khiển Lão Khang.
 
 | Mốc | Nội dung | Đạt khi |
@@ -120,7 +150,7 @@ Máy vẫn điều khiển Lão Khang.
 | **2.2 – Phối hợp** | Cứu người trong bao tải, hồi máu, góp đồ, Danh Sách chọn mục tiêu | Chơi cùng có lợi hơn chơi lẻ |
 | **2.3 – Cân bằng** | Chỉnh lão và lượng đồ theo 3 hoặc 4 người | Cả hai trường hợp đều có thắng có thua |
 
-### Giai đoạn 3 – Người chơi làm ông già Noel
+### Giai đoạn 3 – Người chơi làm ông già Noel (để sau)
 Một người làm Lão Khang, 3–4 người sống sót (tổng 4–5 người).
 
 | Mốc | Nội dung | Đạt khi |
@@ -163,3 +193,4 @@ dem-24/
 | 31/12/2026 | Sửa tài liệu, tạo skill và `CLAUDE.md`, khởi tạo Git | Luật chơi và trạng thái AI đã duyệt cùng ngày |
 | 31/12/2026 | Dựng nháp low-poly mốc 1.0: sân tuyết, nhà gỗ, Lão Khang, rừng thông, sương, tuyết rơi | Lão là tượng tự dựng, chưa có xương; mốc cần cử động thì chuyển sang thân Quaternius. Chưa có va chạm, chưa đi lại được. Mới đo tốc độ trên RTX 3060 Laptop |
 | 31/12/2026 | Chốt tả thực, máy yếu nhất GTX 1660. Dựng góc hiên, đổi từ nhà gỗ tròn sang nhà trình tường vùng cao; bản nhà gỗ tròn còn trong lịch sử Git | Chưa có va chạm, chưa đi lại được. Rừng nền là ảnh thẻ, không lại gần được. Chưa đo trên GTX 1660 |
+| 31/12/2026 | Chốt làm chế độ cốt truyện trước (khám phá, giải đố, jumpscare), co-op để sau | Nhân vật chính, 5 chương, luật jumpscare mới là mặc định, chưa duyệt |

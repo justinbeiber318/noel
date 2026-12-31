@@ -31,10 +31,16 @@ description: Quy trình làm game kinh dị 3D "Đêm 24" bằng Godot và Blend
 - Phải công bằng: có tiếng chuông báo trước, có khoảng nghỉ sau mỗi lần đuổi, không hiện ra ngay sau lưng.
 - Các số để chỉnh: tốc độ đi, tốc độ đuổi, tầm nhìn, góc nhìn, tầm nghe, thời gian tìm, thời gian nghỉ.
 
+## Câu đố và kể chuyện
+- Mỗi câu đố trả lời được: người chơi biết thêm gì về đêm cháy?
+- Trước khi viết code, ghi ra: đồ cần có, manh mối nằm ở đâu, thứ tự giải, chỗ có thể bị kẹt.
+- Không để mất vĩnh viễn đồ cần thiết. Tải lại điểm lưu thì trạng thái câu đố phải đúng.
+- Kể bằng cảnh vật, giấy tờ, âm thanh trước; lời thoại sau.
+
 ## Làm cho sợ
 - Nghe trước, thấy sau. Tiếng chuông, tiếng kéo bao tải, tiếng gỗ kẽo kẹt.
 - Im lặng cũng là tín hiệu: tắt nhạc nền vài giây trước khi lão xuất hiện.
-- Cho thấy bóng, dấu chân, cửa vừa hé. Hạn chế hù bất ngờ, tối đa một lần mỗi ván.
+- Cho thấy bóng, dấu chân, cửa vừa hé. Jumpscare theo luật trong Tổng quan, mục "Chế độ cốt truyện": đặt sẵn, thưa, có gây căng trước và khoảng thở sau.
 - Người chơi luôn có việc phải làm khi đang sợ.
 
 ## Làm cho đẹp

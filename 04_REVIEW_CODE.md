@@ -24,6 +24,11 @@ Dùng chung với sổ lỗi trong `06_CHECK_BUG.md`.
 - [ ] Thử cả trường hợp xấu: bấm liên tục, hết đồ, hai việc cùng lúc
 - [ ] Chết rồi chơi lại 3 lần, trạng thái về đúng ban đầu
 
+**Cốt truyện**
+- [ ] Câu đố giải được từ đầu tới cuối, không có thứ tự nào làm kẹt
+- [ ] Lưu rồi tải lại: đồ, cửa, câu đố, jumpscare đã xảy ra đều đúng
+- [ ] Jumpscare chỉ chạy một lần và không làm thua ngay
+
 **Code**
 - [ ] Không dùng node đã bị `queue_free()`
 - [ ] Signal không bị nối hai lần
