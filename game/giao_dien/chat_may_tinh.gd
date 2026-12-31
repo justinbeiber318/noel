@@ -22,6 +22,7 @@ var _so_moi: Dictionary[String, Label] = {}
 var _o_nhap := Label.new()
 var _mat_tren := PanelContainer.new()
 var _dang_voi := ""
+var _lich_su: Dictionary[String, Array] = {}  # tên -> [giờ, các dòng tin]
 
 
 func _init() -> void:
@@ -34,14 +35,60 @@ func _init() -> void:
 
 
 func chay(ten: String, gio: String, doan: Array) -> void:
+	_chuyen_sang(ten, gio)
+	await super(ten, gio, doan)
+
+
+## Cất các dòng tin đang hiện, đổi tên và ảnh ở đầu khung.
+func _chuyen_sang(ten: String, gio: String) -> void:
+	if _dang_voi != "":
+		_lich_su[_dang_voi] = [_gio.text, _cot.get_children()]
+		for con in _cot.get_children():
+			_cot.remove_child(con)
 	_dang_voi = ten
+	_ten.text = tr(ten)
+	_gio.text = gio
 	_so_moi[ten].get_parent().visible = false
 	for ma in _lien_he:
 		_lien_he[ma].add_theme_stylebox_override(&"normal", _o(Color(0.87, 0.93, 1.0) if ma == ten else Color.WHITE, 0))
 	for con in _mat_tren.get_children():
 		con.queue_free()
 	_mat_tren.add_child(_mat(ten, 46))
-	await super(ten, gio, doan)
+
+
+## Đọc xong thì bấm tên ai cũng mở lại được tin cũ của người đó, bấm vào tin thoại thì nghe lại.
+func cho_xem_lai() -> void:
+	nghe_lai = true
+	if not bam_lien_he.is_connected(xem_lai):
+		bam_lien_he.connect(xem_lai)
+	_nhac.text = tr("mt_roi")
+	_cuoi()
+
+
+func thoi_xem() -> void:
+	_nhac.text = ""
+	ngung_nghe()
+
+
+func xem_lai(ten: String) -> void:
+	if ten == _dang_voi:
+		return
+	ngung_nghe()
+	var cu: Array = _lich_su.get(ten, [])
+	_chuyen_sang(ten, cu[0] if not cu.is_empty() else tr("mt_hom_nay"))
+	if cu.is_empty():
+		_bong(_tin_cuoi[ten].text, false)
+	else:
+		for con: Node in cu[1]:
+			_cot.add_child(con)
+	_cuoi()
+
+
+func _exit_tree() -> void:
+	for ten in _lich_su:
+		for con: Variant in _lich_su[ten][1]:
+			if is_instance_valid(con) and (con as Node).get_parent() == null:
+				(con as Node).queue_free()
 
 
 ## Có tin mới từ người khác: đẩy số chưa đọc và cho dòng đó sáng lên.
@@ -257,7 +304,7 @@ func _dung() -> void:
 	_o_nhap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_o_nhap.clip_text = true
 	nhap.add_child(_o_nhap)
-	_nhac.add_theme_font_size_override(&"font_size", 15)
+	_nhac.add_theme_font_size_override(&"font_size", 19)
 	_nhac.add_theme_color_override(&"font_color", XANH)
 	nhap.add_child(_nhac)
 	cot.add_child(nhap)

@@ -31,6 +31,8 @@ var mau_mo := Color(0.6, 0.62, 0.64)
 var co_chu: int = 21
 var rong_bong: float = 320.0
 
+## Bấm vào tin thoại đã nghe thì nghe lại.
+var nghe_lai := false
 var da_chon: Dictionary[String, String] = {}
 var _than := PanelContainer.new()
 var _ten := Label.new()
@@ -42,6 +44,7 @@ var _nhac := Label.new()
 var _nhanh := false
 var _bam := false
 var _lan_chon := ""
+var _nghe: Tween
 
 
 func _ready() -> void:
@@ -189,28 +192,44 @@ func _anh(duong_dan: String, chu: String) -> void:
 
 func _tin_thoai(ds: Array) -> void:
 	var o := _bong("", false)
+	var vach: Array[ColorRect] = []
 	var hang := HBoxContainer.new()
 	hang.add_theme_constant_override(&"separation", 3)
+	hang.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	o.gui_input.connect(func(su_kien: InputEvent) -> void:
+		var bam := su_kien as InputEventMouseButton
+		if nghe_lai and bam and bam.pressed and bam.button_index == MOUSE_BUTTON_LEFT:
+			ngung_nghe()
+			_phat_tin(ds, vach))
 	hang.add_child(_chu("▶  ", 20, mau_chu))
-	var vach: Array[ColorRect] = []
 	for i in 34:
 		var v := ColorRect.new()
 		v.custom_minimum_size = Vector2(5, 6.0 + 24.0 * absf(sin(i * 1.7) * cos(i * 0.63)))
 		v.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		v.color = mau_mo
+		v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		hang.add_child(v)
 		vach.append(v)
 	o.add_child(hang)
 	_cuoi()
 	await _doi_bam("dt_nghe")
+	await _phat_tin(ds, vach)
+
+
+func ngung_nghe() -> void:
+	if _nghe and _nghe.is_valid():
+		_nghe.kill()
+
+
+func _phat_tin(ds: Array, vach: Array[ColorRect]) -> void:
 	for i in ds.size():
 		phat_thoai.emit(ds[i])
 		var giay := GiaoDien.giay_thoai(ds[i])
-		var tw := create_tween()
-		tw.tween_method(func(t: float) -> void:
+		_nghe = create_tween()
+		_nghe.tween_method(func(t: float) -> void:
 			for k in vach.size():
 				vach[k].color = mau_chu if k < t * vach.size() else mau_mo, float(i) / ds.size(), (i + 1.0) / ds.size(), giay)
-		await tw.finished
+		await _nghe.finished
 
 
 # ---------- Nhịp ----------

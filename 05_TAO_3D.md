@@ -189,6 +189,7 @@ Ghi cả mẫu CC0, để sau này chứng minh được.
 | `tai_ve/poly_haven/textures/wood_table_worn` | Bề mặt trong phòng trọ | Poly Haven | https://polyhaven.com/a/wood_table_worn | CC0 | 31/12/2026 | Không sửa file gốc |
 | `tai_ve/poly_haven/textures/worn_corrugated_iron` | Bề mặt trong phòng trọ | Poly Haven | https://polyhaven.com/a/worn_corrugated_iron | CC0 | 31/12/2026 | Không sửa file gốc |
 | `tai_ve/poly_haven/textures/worn_mossy_plasterwall` | Bề mặt trong phòng trọ | Poly Haven | https://polyhaven.com/a/worn_mossy_plasterwall | CC0 | 31/12/2026 | Không sửa file gốc |
+| `blender/nguon/dau_nguoi/dau_nam.blend` | Mẫu để chụp ảnh thờ bố Hạ An | Blender Studio, Dan Ulrich (Human Base Meshes 1.4.1) | https://download.blender.org/demo/asset-bundles/human-base-meshes/ | CC0, ghi trong từng mẫu | 01/01/2027 | Chỉ giữ đầu và vai; nắn mặt, thêm tóc, áo trong `blender/chup_anh_bo.py` |
 | (không lưu trong dự án) | Nguồn render `the_thong.png` | Poly Haven | https://polyhaven.com/a/fir_sapling | CC0 | 31/12/2026 | Render thành ảnh thẻ có tuyết |
 | `cong_cu/nguon/sleigh_bells.wav` | Lục lạc của Lão Khang | The Midnite Wolf | https://commons.wikimedia.org/wiki/File:Sleigh_bells.wav | CC0 | 31/12/2026 | Cắt, hạ giọng, thêm vang; file gốc giữ nguyên |
 | `game/giao_dien/font/PatrickHand-Regular.ttf` | Chữ viết tay trong sổ | Patrick Wagesreiter | https://github.com/google/fonts/tree/main/ofl/patrickhand | SIL OFL 1.1 (kèm `OFL_PatrickHand.txt`) | 31/12/2026 | Không sửa |

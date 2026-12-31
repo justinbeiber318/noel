@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://models/tu_dung/anh/tho_bo.jpg" id="d"]
+
+[resource]
+albedo_texture = ExtResource("d")
+roughness = 0.42

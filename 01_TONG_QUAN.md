@@ -208,6 +208,7 @@ dem-24/
 - Dựng nhà: `blender/dung_nha_ong_lam.py` (trong nhà), `blender/dung_ngoai_nha.py` (mái, sân, cổng, xe). Phòng trọ: `blender/dung_phong_tro.py`. Tranh của Na: `cong_cu/tao_anh_na.py`
 - Demo lưu ở `user://demo.json`: sau bằng chứng 1, và mỗi lần tỉnh dậy ở cổng. Giọng thu xong bỏ vào `game/am_thanh/voice/<mã>.wav` là tự phát
 - **Việc tiếp theo:** nghe duyệt và thay âm thanh tạm (D6), rồi D7: người ngoài chơi thử, đo GTX 1660, đóng gói Windows
+- Bàn thờ bố: `blender/dung_ban_tho.py` dựng, `cong_cu/tao_anh_tho.py` vẽ men sứ, gỗ chạm và làm cũ ảnh, `blender/chup_anh_bo.py` chụp chân dung bố (người không có thật). Giấy tờ: `cong_cu/tao_anh_phong.py giay`, bản phóng to ở `game/models/tu_dung/anh/giay/`; thêm tờ mới thì vẽ ở đó rồi thêm một dòng vào `XEM` trong `phong_tro.gd`
 - Đồ trong phòng trọ là mô hình Poly Haven: tải bằng `cong_cu/tai_poly_haven.py`, đặt bằng `blender/do_tai_ve.py`
 - **Cập nhật:** 01/01/2027
 
@@ -231,3 +232,4 @@ dem-24/
 | 31/12/2026 | Mở đầu làm lại: Hạ An tỉnh dậy trong phòng trọ cấp 4, đọc tin trên laptop có màn hình bấm được, lấy máy ảnh rồi đi. Lời sếp viết lại cho giống chat thật | Góc nhìn thứ nhất từ đầu. Ứng dụng chat không dùng tên hay biểu tượng Zalo vì là nhãn hiệu có thật |
 | 31/12/2026 | D4, D5, mặt ngoài nhà: sân và cổng, hai tiếng chuông, lão trong ảnh flash, trốn tủ, bị bắt sắp đặt, săn thật, phòng trẻ em, tranh tự hiện, màn kết, lưu và chơi tiếp. Sửa lỗi lão bỏ mốc khi vừa đổi đích | Mới thử bằng bot, chưa có người chơi. Lời `c1_12`–`c1_21`, đường tuần tra và thời gian là mặc định. Tiếng "suỵt", sáp màu, cửa sập là âm tổng hợp |
 | 01/01/2027 | Chụp ảnh dễ hơn (mũi tên, vòng tròn, máy tự lấy nét và tự phóng). Phòng trọ dựng lại bằng mô hình và texture quét, vải mô phỏng. Chụp hòm thư thì cửa tự mở, vào thì sập | Mới thử bằng bot. Lời `c1_22`–`c1_24` là mặc định. Phòng trọ khoảng 66 vạn tam giác, chưa đo trên GTX 1660 |
+| 01/01/2027 | Bàn thờ bố dựng lại chi tiết: kệ chạm sen mây, bát hương vẽ rồng, ảnh thờ, lọ cúc, đèn quả nhót, mâm quả. Bấm vào giấy tờ thì phóng to đọc được, thêm báo cũ và tờ lịch. Laptop mở lại được nhiều lần, xem lại tin cũ và nghe lại tin của mẹ | Chờ người làm game duyệt. Chữ trên giấy tờ mới có tiếng Việt. Chưa đo trên GTX 1660 |

@@ -114,7 +114,7 @@ Mỗi đứa giữ một mảnh ký ức của đêm đó. Muốn có thì phả
 ### Cảnh 1 – Nhà của hai mẹ con, sáng 24/12
 *Màn hình đen. Chuông điện thoại reo mãi. Hạ An mở mắt, mái tôn ố gỉ, 11:07 trưa.*
 
-Phòng trọ cấp 4 trong hẻm: tường vôi vàng, chân tường xanh, mái tôn, gạch hoa, song sắt. Người chơi tự ngồi dậy và nhìn quanh. Căn phòng kể chuyện thay lời: phiếu thu viện phí, lịch truyền thuốc của mẹ dán trên tủ lạnh, giấy báo tiền phòng, khăn len mẹ đan dở, ly mì, giấy khen "Phóng viên trẻ triển vọng" đã bạc màu, bàn thờ bố. Chuông vừa tắt thì laptop trên bàn báo tin nhắn. Người chơi ngồi vào máy, thấy trang quản lý bài viết rồi bấm vào thông báo:
+Phòng trọ cấp 4 trong hẻm: tường vôi vàng, chân tường xanh, mái tôn, gạch hoa, song sắt. Người chơi tự ngồi dậy và nhìn quanh. Căn phòng kể chuyện thay lời: phiếu thu viện phí, lịch truyền thuốc của mẹ dán trên tủ lạnh, giấy báo tiền phòng, khăn len mẹ đan dở, ly mì, giấy khen "Phóng viên trẻ triển vọng" đã bạc màu, bàn thờ bố. Bấm vào tờ giấy nào thì cầm tờ đó lên đọc. Chuông vừa tắt thì laptop trên bàn báo tin nhắn. Người chơi ngồi vào máy, thấy trang quản lý bài viết rồi bấm vào thông báo:
 
 | Bài | Lượt đọc |
 |---|---|

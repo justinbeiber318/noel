@@ -6,16 +6,21 @@ extends Node3D
 const NHA := "res://canh/nha_ong_lam.tscn"
 const ANH_TRAI := "res://models/tu_dung/anh/trai_cu.jpg"
 const CHO_DUNG := Vector3(1.8, 0.02, -2.75)
+const TRUOC_BAN_THO := Vector3(1.0, 1.7, -1.62)
 const MAN_RONG := Vector2(0.348, 0.2175)
-## Vật xem được: [mã thoại, tâm, cỡ]
+const BAN_THO := "c0_08_ha"
+const GIAY := "res://models/tu_dung/anh/giay/%s.jpg"
+## Vật xem được: [mã thoại, tâm, cỡ, ảnh tờ giấy phóng to nếu có]. Mã không bắt đầu bằng c0 thì không có thoại.
 const XEM: Array[Array] = [
-	["c0_16_ha", Vector3(3.22, 1.42, 0.0), Vector3(0.18, 0.24, 0.12)],
-	["c0_17_ha", Vector3(2.06, 0.76, -0.52), Vector3(0.26, 0.08, 0.26)],
-	["c0_18_ha", Vector3(0.58, 1.0, -3.25), Vector3(0.1, 0.3, 0.26)],
-	["c0_19_ha", Vector3(3.36, 1.86, -3.1), Vector3(0.1, 0.5, 0.66)],
+	["c0_16_ha", Vector3(3.22, 1.42, 0.0), Vector3(0.18, 0.24, 0.12), "tien_phong"],
+	["c0_17_ha", Vector3(2.06, 0.76, -0.52), Vector3(0.26, 0.08, 0.26), "phieu_thu"],
+	["c0_18_ha", Vector3(0.58, 1.0, -3.25), Vector3(0.1, 0.3, 0.26), "lich_truyen"],
+	["c0_19_ha", Vector3(3.36, 1.86, -3.1), Vector3(0.1, 0.5, 0.66), "giay_khen"],
 	["c0_20_ha", Vector3(2.06, 0.55, -4.05), Vector3(0.36, 0.22, 0.34)],
 	["c0_21_ha", Vector3(1.88, 0.82, -0.48), Vector3(0.12, 0.24, 0.12)],
-	["c0_08_ha", Vector3(0.18, 1.82, -1.62), Vector3(0.36, 0.42, 0.8)],
+	["bao_cu", Vector3(3.36, 1.42, -4.55), Vector3(0.1, 0.46, 0.46), "bao_cu"],
+	["lich", Vector3(1.43, 1.62, 0.0), Vector3(0.22, 0.3, 0.1), "lich"],
+	[BAN_THO, Vector3(0.18, 1.58, -1.62), Vector3(0.38, 0.5, 0.78)],
 ]
 const SEP: Array = [
 	["nho", "11:02"], ["nho", "11:04"], ["nho", "11:06"], ["san", "sep_01"], ["san", "sep_02"],
@@ -36,6 +41,7 @@ var dang_ngoi := false
 var co_may := false
 var may_tinh := MayTinh.new()
 var _bam := false
+var _da_doc := false  # đã đọc hết tin trên laptop
 var _bat_dau := false
 var _co_ban_luu := false
 var _mat := Camera3D.new()
@@ -177,13 +183,36 @@ func _ve_nguoi() -> void:
 # ---------- Laptop ----------
 func _ngoi_may() -> void:
 	_vat_laptop.cho_dung(false)
+	gd.viec("")
+	await _toi_man()
+	if _da_doc:
+		may_tinh.chat.cho_xem_lai()
+	else:
+		await _doc_tin()
+	await _doi_bam()
+	may_tinh.chat.thoi_xem()
+	await _roi_man()
+	_vat_laptop.cho_dung(true)
+	if not _da_doc:
+		_da_doc = true
+		_vat_may.cho_dung(true)
+		_cua.cho_dung(true)
+	if not co_may:
+		gd.viec(tr("pt_viec_di"))
+
+
+## Rời mắt người chơi sang máy quay của cảnh, giữ nguyên chỗ đang nhìn.
+func _muon_mat() -> void:
 	nguoi.khoa = true
 	gd.nham(null)
-	gd.viec("")
 	gd.hien_tam(false)
 	_mat.global_transform = nguoi.mat.global_transform
 	_mat.fov = nguoi.mat.fov
 	_mat.make_current()
+
+
+func _toi_man() -> void:
+	_muon_mat()
 	# Màn hình chiếm khoảng 9 phần 10 chiều cao khung nhìn
 	var truoc := _man.global_position + _man.global_basis.z * (MAN_RONG.y * 0.5 / tan(deg_to_rad(20.0)) / 0.9)
 	var toi := Transform3D(_man.global_basis.orthonormalized(), truoc)
@@ -194,6 +223,9 @@ func _ngoi_may() -> void:
 	await t.finished
 	dang_ngoi = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+
+func _doc_tin() -> void:
 	gd.thoai("c0_06_ha")
 	await may_tinh.da_mo_chat
 	await may_tinh.chat.chay("sep_ten", "%s, 11:07" % tr("mt_hom_nay"), SEP)
@@ -202,9 +234,10 @@ func _ngoi_may() -> void:
 		pass
 	await may_tinh.chat.chay("dt_me", "%s, 11:12" % tr("mt_hom_nay"), ME)
 	await gd.thoai("c0_05_ha")
-	gd.nhac(tr("mt_roi"))
-	await _doi_bam()
-	gd.nhac("")
+	may_tinh.chat.cho_xem_lai()
+
+
+func _roi_man() -> void:
 	dang_ngoi = false
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	nguoi.dat_cho(Transform3D(Basis(Vector3.UP, PI), Vector3(2.0, 0.02, -1.6)))
@@ -212,9 +245,6 @@ func _ngoi_may() -> void:
 	create_tween().tween_property(_mat, "fov", 70.0, 1.2)
 	await _dua_mat(ve, 0.0, 0.0, PI, 1.2)
 	_ve_nguoi()
-	_vat_may.cho_dung(true)
-	_cua.cho_dung(true)
-	gd.viec(tr("pt_viec_di"))
 
 
 ## Chuột trỏ vào màn hình laptop trong cảnh 3D thì đổi ra toạ độ trên màn hình đó.
@@ -256,7 +286,7 @@ func _them_vat(x: Array) -> void:
 	var vat := VatTuongTac.new()
 	vat.name = x[0]
 	vat.ma = x[0]
-	vat.loi_nhac = tr("pt_thap" if x[0] == "c0_08_ha" else "pt_xem")
+	vat.loi_nhac = tr("pt_thap" if x[0] == BAN_THO else "pt_doc" if x.size() > 3 else "pt_xem")
 	var hinh := CollisionShape3D.new()
 	var hop := BoxShape3D.new()
 	hop.size = x[2]
@@ -264,7 +294,42 @@ func _them_vat(x: Array) -> void:
 	vat.add_child(hinh)
 	vat.position = x[1]
 	$XemDuoc.add_child(vat)
-	vat.da_dung.connect(func(v: VatTuongTac, _n: NguoiChoi) -> void: gd.thoai(v.ma))
+	vat.da_dung.connect(func(_v: VatTuongTac, _n: NguoiChoi) -> void: _xem(x))
+
+
+func _xem(x: Array) -> void:
+	if x[0] == BAN_THO:
+		_thap_huong()
+		return
+	if String(x[0]).begins_with("c0"):
+		gd.thoai(x[0])
+	if x.size() > 3:  # giấy tờ: cầm lên xem to
+		nguoi.khoa = true
+		gd.nham(null)
+		gd.xem_to(load(GIAY % x[3]))
+		await gd.dong_giay
+		await get_tree().physics_frame  # phím vừa bấm để cất không được tính là bấm xem lại
+		await get_tree().physics_frame
+		nguoi.khoa = false
+
+
+## Đứng sát lại trước bàn thờ, cúi đầu, nói với bố một câu.
+func _thap_huong() -> void:
+	_muon_mat()
+	var cho := _mat.global_position
+	var goc := _mat.rotation
+	var fov := _mat.fov
+	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_mat, "fov", 46.0, 1.6)
+	await _dua_mat(TRUOC_BAN_THO, -0.12, 0.0, PI * 0.5, 1.6)
+	await get_tree().create_timer(0.7, false).timeout
+	gd.thoai(BAN_THO)
+	await _dua_mat(TRUOC_BAN_THO + Vector3(0, -0.05, 0), -0.3, 0.0, PI * 0.5, 1.0)
+	await get_tree().create_timer(0.5, false).timeout
+	await _dua_mat(TRUOC_BAN_THO, -0.12, 0.0, PI * 0.5, 1.1)
+	await get_tree().create_timer(1.0, false).timeout
+	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_mat, "fov", fov, 1.0)
+	await _dua_mat(cho, goc.x, goc.z, goc.y, 1.0)
+	_ve_nguoi()
 
 
 func _lay_may() -> void:

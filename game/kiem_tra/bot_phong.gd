@@ -18,8 +18,10 @@ const GOC: Array[Array] = [
 	["3_ban", Vector3(1.7, 1.55, -1.7), Vector3(2.35, 0.8, -0.3)], ["4_tuong_trai", Vector3(2.0, 1.5, -2.2), Vector3(0, 1.2, -2.3)],
 	["5_bep", Vector3(1.6, 1.6, -3.0), Vector3(1.2, 1.0, -5.6)], ["6_tran", Vector3(2.86, 0.68, -4.02), Vector3(2.7, 3.2, -3.4)],
 	["7_giuong_khen", Vector3(1.0, 1.55, -2.4), Vector3(3.2, 0.9, -3.4)], ["8_tu_lanh", Vector3(1.5, 1.45, -3.2), Vector3(0.4, 1.05, -3.2)],
-	["91_mat_ban", Vector3(2.1, 1.25, -1.0), Vector3(2.45, 0.76, -0.3)], ["92_ban_tho", Vector3(1.0, 1.75, -1.75), Vector3(0.1, 1.75, -1.62)],
+	["91_mat_ban", Vector3(2.1, 1.25, -1.0), Vector3(2.45, 0.76, -0.3)], ["92_ban_tho", Vector3(1.0, 1.7, -1.62), Vector3(0.1, 1.58, -1.62)],
 	["93_can_giuong", Vector3(1.75, 1.2, -3.1), Vector3(2.9, 0.5, -3.6)], ["94_can_bep", Vector3(1.0, 1.3, -4.5), Vector3(1.0, 0.85, -5.4)],
+	["95_tho_trai", Vector3(0.66, 1.62, -1.34), Vector3(0.14, 1.56, -1.40)], ["96_tho_phai", Vector3(0.62, 1.62, -1.86), Vector3(0.18, 1.50, -1.80)],
+	["97_tho_anh", Vector3(0.56, 1.62, -1.62), Vector3(0.1, 1.58, -1.62)], ["98_tho_xa", Vector3(2.0, 1.6, -2.1), Vector3(0.1, 1.6, -1.62)],
 ]
 
 var _loi := 0
@@ -178,16 +180,23 @@ func _chay() -> void:
 	await _phim(KEY_E)
 	await _cho(1.5)
 	await _anh("h_me_noi")
-	_kt(await _doi(func() -> bool: return c.gd._nhac.text == tr("mt_roi"), 40), "nghe het tin cua me")
+	_kt(await _doi(func() -> bool: return chat._nhac.text == tr("mt_roi"), 40), "nghe het tin cua me")
 	await _phim(KEY_E)
 	_kt(await _doi(func() -> bool: return not nguoi.khoa, 4), "dung day khoi ban")
 	await _di(nguoi, [Vector3(1.2, 0, -1.4), Vector3(0.8, 0, -0.7)])
 	await _dung(nguoi, c._cua)
 	_kt(not c.co_may and not nguoi.khoa, "chua co may anh thi chua ra duoc")
 	for x: Array in [["c0_08_ha", Vector3(1.0, 0, -1.7)], ["c0_18_ha", Vector3(1.3, 0, -3.2)], ["c0_19_ha", Vector3(1.9, 0, -3.1)], ["c0_20_ha", Vector3(1.6, 0, -3.6)],
-			["c0_21_ha", Vector3(1.45, 0, -0.95)], ["c0_17_ha", Vector3(1.75, 0, -1.0)]]:
+			["c0_21_ha", Vector3(1.45, 0, -0.95)], ["c0_17_ha", Vector3(1.75, 0, -1.0)], ["lich", Vector3(1.4, 0, -1.0)]]:
 		await _di(nguoi, [Vector3(1.4, 0, -1.8), x[1]])
-		_kt(await _dung(nguoi, c.get_node("XemDuoc/" + String(x[0]))), "xem duoc " + String(x[0]))
+		await _xem(c, String(x[0]))
+	# Các tờ không đi thẳng tới được thì đặt người sát bên
+	for x: Array in [["c0_16_ha", Vector3(3.15, 0.0, -0.95)], ["bao_cu", Vector3(2.35, 0.0, -4.7)]]:
+		nguoi.dat_cho(Transform3D(Basis.IDENTITY, x[1]))
+		await _xem(c, String(x[0]))
+	nguoi.dat_cho(Transform3D(Basis.IDENTITY, Vector3(1.4, 0.02, -1.8)))
+	for lan2 in 2:
+		await _xem_lai_may(c, lan2)
 	await _di(nguoi, [Vector3(1.4, 0, -1.8), Vector3(1.2, 0, -3.1)])
 	_kt(await _dung(nguoi, c._vat_may) and c.co_may, "lay duoc may anh")
 	await _di(nguoi, [Vector3(1.2, 0, -1.6), Vector3(0.8, 0, -0.7)])
@@ -199,6 +208,61 @@ func _chay() -> void:
 	quit(1 if _loi else 0)
 
 
+## Bấm xem một vật: giấy thì phải phóng to rồi cất được, bàn thờ thì máy quay ghé vào rồi trả lại.
+func _xem(c: PhongTro, ma: String) -> void:
+	var nguoi := c.nguoi
+	_kt(await _dung(nguoi, c.get_node("XemDuoc/" + ma)), "xem duoc " + ma)
+	var co_giay := false
+	for x: Array in PhongTro.XEM:
+		co_giay = co_giay or (x[0] == ma and x.size() > 3)
+	if co_giay:
+		await _cho(0.6)
+		var to: TextureRect = c.gd._to_anh
+		_kt(c.gd._to.visible and nguoi.khoa and not paused, "phong to giay " + ma)
+		_kt(c.gd._to.get_global_rect().encloses(to.get_global_rect()) and to.size.y > root.get_visible_rect().size.y * 0.45, "to giay nam gon va du lon " + ma)
+		await _anh("k_giay_" + ma)
+		var truoc := to.size.y
+		var lan := InputEventMouseButton.new()
+		lan.button_index = MOUSE_BUTTON_WHEEL_UP
+		lan.pressed = true
+		Input.parse_input_event(lan)
+		await _cho(0.1)
+		_kt(to.size.y > truoc * 1.1, "lan chuot phong to them " + ma)
+		await _phim(KEY_E)
+		await _cho(0.5)
+		_kt(not c.gd._to.visible and not nguoi.khoa, "cat giay, di tiep duoc, khong tu mo lai " + ma)
+	elif ma == PhongTro.BAN_THO:
+		_kt(c._mat.current and nguoi.khoa, "ghe sat ban tho")
+		await _cho(2.2)
+		await _anh("l_ban_tho")
+		_kt(await _doi(func() -> bool: return not nguoi.khoa and nguoi.mat.current, 8), "xong thi tra lai nguoi choi")
+
+
+func _xem_lai_may(c: PhongTro, lan: int) -> void:
+	var nguoi := c.nguoi
+	var chat := c.may_tinh.chat
+	await _di(nguoi, [Vector3(1.4, 0, -1.8), Vector3(1.95, 0, -1.75)])
+	_kt(await _dung(nguoi, c._vat_laptop), "laptop van bam duoc, lan %d" % (lan + 2))
+	_kt(await _doi(func() -> bool: return c.dang_ngoi, 4), "ngoi lai vao may")
+	await _cho(0.3)
+	await _bam_chuot(c, chat._lien_he["sep_ten"])
+	await _cho(0.2)
+	_kt(chat._ten.text == tr("sep_ten") and chat._cot.get_child_count() > 15, "con du tin cu cua sep (%d)" % chat._cot.get_child_count())
+	await _anh("m_xem_lai_sep")
+	await _bam_chuot(c, chat._lien_he["mt_chu_tro"])
+	await _cho(0.2)
+	_kt(chat._cot.get_child_count() == 1, "tin cua co chu tro")
+	await _bam_chuot(c, chat._lien_he["dt_me"])
+	await _cho(0.2)
+	c.gd._phu_de.text = ""
+	await _bam_chuot(c, chat._cot.get_child(0).get_child(1))
+	await _cho(0.3)
+	_kt(c.gd._phu_de.text == tr("c0_01_me"), "bam tin thoai thi nghe lai")
+	await _anh("m_xem_lai_me")
+	await _phim(KEY_E)
+	_kt(await _doi(func() -> bool: return not nguoi.khoa, 4) and not chat._nghe.is_valid(), "dung day lai duoc")
+
+
 func _chup(c: PhongTro) -> void:
 	paused = false
 	c.gd.visible = false
@@ -207,6 +271,8 @@ func _chup(c: PhongTro) -> void:
 	var khung := root.get_viewport_rid()
 	RenderingServer.viewport_set_measure_render_time(khung, true)
 	for g: Array in GOC:
+		if "tho" in _tham_so and not "tho" in g[0] and g[0] != "4_tuong_trai":
+			continue
 		c._mat.look_at_from_position(g[1], g[2])
 		await _cho(0.6)
 		await _anh(g[0])

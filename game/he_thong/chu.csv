@@ -180,6 +180,7 @@ dt_nghe,[E] Nghe tin thoại,[E] Play voice message
 dt_cat,[E] Cất điện thoại,[E] Put phone away
 dt_dem,22:00. Xe chết máy trước cổng.,10:00 PM. The car dies at the gate.
 ui_vao_nha,Bắt đầu,Start
+ui_cat_giay,[E] Đặt xuống   ·   Lăn chuột: phóng to   ·   Di chuột: dời giấy,[E] Put down   ·   Scroll: zoom   ·   Move mouse: pan
 hd_ong_kinh,Giơ máy ảnh lên xem thử.,Try looking through the camera.
 hd_xem,Xem,Look
 giay_chu_phan,Ông bảo đợi ông. Nghe ba tiếng chuông mới được ra.,He told us to wait for him. Don't come out until you hear three bells.
@@ -225,6 +226,7 @@ pt_may_anh,Lấy máy ảnh,Take camera
 pt_ra_cua,Ra ngoài,Go out
 pt_xem,Xem,Look
 pt_thap,Chắp tay,Pay respects
+pt_doc,Cầm lên xem,Pick up and read
 mt_trang,Quản lý bài viết,My articles
 mt_tac_gia,Phóng viên: Hạ An,Reporter: Hạ An
 mt_bai,Bài,Title

@@ -1,11 +1,13 @@
-"""Vẽ giấy tờ, gạch, vải cho phòng trọ của Hạ An. Chạy: python cong_cu/tao_anh_phong.py
+"""Vẽ giấy tờ, gạch, vải cho phòng trọ của Hạ An. Cần Pillow, numpy. Chạy: python cong_cu/tao_anh_phong.py [giay: chỉ giấy tờ]
 Chữ in dùng Inter (OFL, có sẵn trong Blender), chữ tay dùng Patrick Hand (OFL).
 """
 import math
 import random
+import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+import numpy as np
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 GOC = Path(__file__).resolve().parents[1]
 RA = GOC / "game/models/tu_dung/anh"
@@ -14,8 +16,33 @@ TAY = str(GOC / "game/giao_dien/font/PatrickHand-Regular.ttf")
 random.seed(24)
 
 
+K = 2  # giấy tờ vẽ gấp đôi: bản lớn để phóng lên màn hình, bản nhỏ dán vào tấm ảnh chung
+
+
 def f(c, tay=False):
-    return ImageFont.truetype(TAY if tay else INTER, c)
+    return ImageFont.truetype(TAY if tay else INTER, int(c * K))
+
+
+class Ve:
+    """ImageDraw nhân mọi toạ độ với K."""
+    def __init__(self, anh):
+        self.d = ImageDraw.Draw(anh)
+
+    def __getattr__(self, ten):
+        def lon(v):
+            return tuple(lon(x) for x in v) if isinstance(v, (tuple, list)) else v * K
+
+        def goi(cho, *a, **k):
+            if "width" in k:
+                k["width"] = int(k["width"] * K)
+            if ten == "rounded_rectangle":
+                a = (a[0] * K, *a[1:])
+            return getattr(self.d, ten)(lon(cho), *a, **k)
+        return goi
+
+
+def to(w, h, mau):
+    return Image.new("RGB", (w * K, h * K), mau)
 
 
 def nhieu(co, o, manh):
@@ -23,22 +50,64 @@ def nhieu(co, o, manh):
     return Image.effect_noise((max(2, w // o), max(2, h // o)), manh).resize(co, Image.BICUBIC)
 
 
-def cu(anh, mau=(150, 126, 88), muc=.35):
-    """Ố giấy theo mảng."""
-    n = nhieu(anh.size, 60, 90).filter(ImageFilter.GaussianBlur(12)).point(lambda v: int(max(0, v - 90) * muc * 2))
-    return Image.composite(Image.new("RGB", anh.size, mau), anh, n)
+def cu(anh, muc=.3, gap=(), mau=(170, 134, 84)):
+    """Giấy cũ: thớ giấy, ố từ mép vào, vài đốm mốc, nếp gấp. gap = [("ngang"|"doc", vị trí 0–1)]."""
+    w, h = anh.size
+    a = np.asarray(anh, dtype=float)
+    yy, xx = np.mgrid[0:h, 0:w]
+    may = sum(np.asarray(nhieu((w, h), 220 >> k, 90), dtype=float) / 2 ** k for k in range(4)) / 1.875
+    may = (may - may.min()) / (may.max() - may.min())
+    mep = np.minimum.reduce([xx, w - 1 - xx, yy, h - 1 - yy]) / (.16 * min(w, h))
+    o = np.clip(muc * (1.5 * np.clip(1 - mep, 0, 1) ** 2 * (.35 + may) + .55 * np.clip(may - .5, 0, 1) * 2), 0, .85)
+    for _ in range(int(26 * muc)):  # đốm mốc
+        x, y, r = random.randint(0, w), random.randint(0, h), random.uniform(3, 11)
+        o = np.maximum(o, .5 * np.exp(-((xx - x) ** 2 + (yy - y) ** 2) / (r * r)))
+    o = o[..., None]
+    a = a * (1 - o) + a * np.array(mau) / 200 * o
+    tho = np.asarray(nhieu((w, h), 1, 60), dtype=float) - 128
+    tho2 = np.asarray(nhieu((w, h), 5, 60), dtype=float) - 128
+    a *= (1 + tho * .0004 + tho2 * .00025)[..., None]
+    for chieu, cho in gap:
+        q = (yy - cho * h if chieu == "ngang" else xx - cho * w) + tho2 * .02
+        a *= (1 - .20 * np.exp(-(q / 2.4) ** 2) + .07 * np.exp(-((q - 5) / 4) ** 2) - .06 * np.exp(-np.abs(q) / 40) * (q < 0))[..., None]
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 
 
 atlas = Image.new("RGB", (2048, 2048), (200, 196, 186))
+(RA / "giay").mkdir(exist_ok=True)
 
 
-def dan(anh, x, y):
-    atlas.paste(anh, (x, y))
+def dan(anh, x, y, ten=""):
+    atlas.paste(anh.resize((anh.width // K, anh.height // K), Image.LANCZOS), (x, y))
+    if ten:
+        anh.save(RA / f"giay/{ten}.jpg", quality=92)
+
+
+def dau_moc(anh, x, y, r, dong, mau=(190, 30, 36), nghieng=-14):
+    """Con dấu tròn đỏ, mực không đều, đóng hơi lệch."""
+    s = int(r * K * 2.3)
+    m = Image.new("L", (s, s), 0)
+    d = ImageDraw.Draw(m)
+    c = s / 2
+    for q, w in ((r, 5), (r * .92, 2), (r * .60, 3)):
+        d.ellipse((c - q * K, c - q * K, c + q * K, c + q * K), outline=255, width=w * K)
+    chu = dong[0]
+    for i, ch in enumerate(chu):  # chữ chạy quanh vành
+        g = -200 + 220 * i / max(1, len(chu) - 1)
+        o = Image.new("L", (s, s), 0)
+        ImageDraw.Draw(o).text((c, c - r * .76 * K), ch, font=f(r * .24), fill=255, anchor="mm")
+        m = ImageChops.lighter(m, o.rotate(-(g + 90), center=(c, c), resample=Image.BICUBIC))
+    d = ImageDraw.Draw(m)
+    for i, ch in enumerate(dong[1:]):
+        d.text((c, c + (i - (len(dong) - 2) / 2) * r * .3 * K), ch, font=f(r * .22), fill=255, anchor="mm")
+    m = m.rotate(nghieng, resample=Image.BICUBIC)
+    m = ImageChops.multiply(m, nhieu((s, s), 6, 120).point(lambda v: min(255, max(0, int((v - 20) * 3.2)))))
+    anh.paste(Image.new("RGB", (s, s), mau), (int(x * K - c), int(y * K - c)), m)
 
 
 # Giấy khen, bạc màu
-a = Image.new("RGB", (1024, 720), (236, 224, 190))
-d = ImageDraw.Draw(a)
+a = to(1024, 720, (236, 224, 190))
+d = Ve(a)
 for i, m in ((18, (176, 60, 44)), (34, (204, 160, 74)), (44, (176, 60, 44))):
     d.rectangle((i, i, 1023 - i, 719 - i), outline=m, width=7 if i != 34 else 4)
 for cx, cy in ((80, 80), (944, 80), (80, 640), (944, 640)):
@@ -50,31 +119,64 @@ d.text((512, 245), "Tòa soạn trao tặng", font=f(30), fill=(70, 58, 48), anc
 d.text((512, 330), "Hạ An", font=f(96, True), fill=(38, 44, 84), anchor="mm")
 d.text((512, 425), "PHÓNG VIÊN TRẺ TRIỂN VỌNG", font=f(42), fill=(170, 40, 32), anchor="mm")
 d.text((512, 485), "Năm 2022", font=f(32), fill=(70, 58, 48), anchor="mm")
-d.ellipse((690, 520, 830, 660), outline=(190, 50, 50), width=6)
-d.text((760, 625), "Quân", font=f(66, True), fill=(38, 44, 84), anchor="mm")
-dan(cu(Image.blend(a, Image.new("RGB", a.size, (225, 214, 188)), .3)), 0, 0)
+d.text((760, 540), "Tổng biên tập", font=f(24), fill=(70, 58, 48), anchor="mm")
+d.text((214, 560), "Số: 24/QĐ-TS", font=f(22), fill=(70, 58, 48), anchor="mm")
+for g in range(0, 360, 6):  # nền chìm toả tia
+    x, y = 512 + 470 * math.cos(math.radians(g)), 360 + 300 * math.sin(math.radians(g))
+    if g % 12 == 0:
+        d.line((512 + 300 * math.cos(math.radians(g)), 360 + 40 * math.sin(math.radians(g)), 512 + 420 * math.cos(math.radians(g)), 360 + 60 * math.sin(math.radians(g))), fill=(226, 204, 158), width=1)
+dau_moc(a, 716, 598, 62, ("TÒA SOẠN BÁO • ", "PHÒNG", "BIÊN TẬP"))
+Ve(a).text((770, 616), "Quân", font=f(66, True), fill=(38, 44, 84), anchor="mm")
+dan(cu(Image.blend(a, Image.new("RGB", a.size, (225, 214, 188)), .3), muc=.45), 0, 0, "giay_khen")
 
 # Phiếu thu viện phí
-a = Image.new("RGB", (560, 800), (238, 236, 228))
-d = ImageDraw.Draw(a)
+a = to(560, 800, (240, 238, 231))
+d = Ve(a)
 den = (48, 50, 58)
-d.text((280, 60), "PHIẾU THU VIỆN PHÍ", font=f(38), fill=den, anchor="mm")
-d.text((280, 104), "Khoa Ung bướu", font=f(24), fill=den, anchor="mm")
-for i, (t, s) in enumerate((("Giường bệnh", "2.100.000"), ("Thuốc truyền", "9.850.000"), ("Xét nghiệm", "1.750.000"), ("Vật tư", "900.000"))):
-    y = 190 + i * 64
-    d.text((40, y), t, font=f(27), fill=den, anchor="lm")
-    d.text((520, y), s, font=f(27), fill=den, anchor="rm")
-    d.line((40, y + 30, 520, y + 30), fill=(170, 170, 170), width=2)
-d.text((40, 480), "Còn phải nộp", font=f(30), fill=den, anchor="lm")
-d.text((520, 480), "14.600.000", font=f(40), fill=(176, 36, 36), anchor="rm")
-d.rounded_rectangle((90, 560, 470, 650), 10, outline=(190, 44, 44), width=6)
-d.text((280, 605), "CHƯA THANH TOÁN", font=f(32), fill=(190, 44, 44), anchor="mm")
-d.text((280, 715), "hạn 31/12 !!", font=f(58, True), fill=(38, 44, 110), anchor="mm")
-dan(cu(a, muc=.12), 1024, 0)
+d.text((30, 34), "BỆNH VIỆN UNG BƯỚU", font=f(17), fill=den, anchor="lm")
+d.text((30, 56), "Phòng Tài chính – Kế toán", font=f(14), fill=den, anchor="lm")
+d.text((530, 34), "Số: 0012407", font=f(16), fill=(176, 36, 36), anchor="rm")
+d.text((530, 56), "Liên 2: giao người bệnh", font=f(14), fill=den, anchor="rm")
+d.text((280, 104), "PHIẾU THU VIỆN PHÍ", font=f(36), fill=den, anchor="mm")
+d.text((280, 138), "Ngày 07 tháng 12 năm 2026", font=f(17), fill=den, anchor="mm")
+for y, a1, b1 in ((176, "Người bệnh:", "giường 14, phòng 302"), (204, "Khoa:", "Nội 2, hoá trị ban ngày"), (232, "Người nộp:", "Hạ An (con gái)")):
+    d.text((40, y), a1, font=f(18), fill=den, anchor="lm")
+    d.text((160, y), b1, font=f(27, True), fill=(38, 44, 110), anchor="lm")
+    for x in range(156, 520, 7):
+        d.line((x, y + 13, x + 2, y + 13), fill=(150, 150, 150), width=1)
+d.rectangle((40, 258, 520, 290), fill=(222, 220, 212))
+for x, c, an in ((54, "STT", "lm"), (120, "Nội dung", "lm"), (510, "Thành tiền (đ)", "rm")):
+    d.text((x, 274), c, font=f(17), fill=den, anchor=an)
+for i, (ten_, s) in enumerate((("Giường bệnh", "2.100.000"), ("Thuốc truyền", "9.850.000"), ("Xét nghiệm", "1.750.000"), ("Vật tư y tế", "900.000"))):
+    y = 314 + i * 46
+    d.text((66, y), str(i + 1), font=f(22), fill=den, anchor="mm")
+    d.text((120, y), ten_, font=f(23), fill=den, anchor="lm")
+    d.text((510, y), s, font=f(23), fill=den, anchor="rm")
+    d.line((40, y + 22, 520, y + 22), fill=(170, 170, 170), width=1)
+d.rectangle((40, 258, 520, 474), outline=(120, 120, 124), width=2)
+for x in (94, 330):
+    d.line((x, 258, x, 474), fill=(150, 150, 154), width=1)
+d.text((40, 512), "Còn phải nộp", font=f(26), fill=den, anchor="lm")
+d.text((520, 512), "14.600.000", font=f(40), fill=(176, 36, 36), anchor="rm")
+d.text((40, 548), "(Mười bốn triệu sáu trăm nghìn đồng)", font=f(17), fill=den, anchor="lm")
+d.text((130, 592), "Người nộp tiền", font=f(16), fill=den, anchor="mm")
+d.text((420, 592), "Thu ngân", font=f(16), fill=den, anchor="mm")
+dau_moc(a, 392, 668, 58, ("BỆNH VIỆN UNG BƯỚU • ", "THU", "VIỆN PHÍ"))
+d = Ve(a)
+d.text((432, 690), "Hoa", font=f(46, True), fill=(34, 40, 90), anchor="mm")
+o = Image.new("L", a.size, 0)
+q = Ve(o)
+q.rounded_rectangle((46, 626, 282, 684), 8, outline=230, width=5)
+q.text((164, 655), "CHƯA THANH TOÁN", font=f(23), fill=230, anchor="mm")
+o = ImageChops.multiply(o.rotate(7, center=(164 * K, 655 * K), resample=Image.BICUBIC), nhieu(a.size, 6, 120).point(lambda v: min(255, max(0, int((v - 20) * 3.2)))))
+a.paste(Image.new("RGB", a.size, (190, 40, 40)), (0, 0), o)
+d.text((160, 748), "hạn 31/12 !!", font=f(58, True), fill=(38, 44, 110), anchor="mm")
+d.line((62, 778, 150, 772, 262, 780), fill=(38, 44, 110), width=3)
+dan(cu(a, .22, (("ngang", .33), ("ngang", .665), ("doc", .5))), 1024, 0, "phieu_thu")
 
 # Lịch truyền thuốc của mẹ
-a = Image.new("RGB", (464, 640), (246, 240, 200))
-d = ImageDraw.Draw(a)
+a = to(464, 640, (246, 240, 200))
+d = Ve(a)
 muc = (34, 42, 104)
 d.text((232, 52), "Lịch truyền của mẹ", font=f(52, True), fill=muc, anchor="mm")
 for i, (t, xong) in enumerate((("đợt 1   14/9", 1), ("đợt 2   12/10", 1), ("đợt 3   9/11", 1), ("đợt 4   7/12", 1), ("đợt 5   tháng 1 ?", 0))):
@@ -83,24 +185,17 @@ for i, (t, xong) in enumerate((("đợt 1   14/9", 1), ("đợt 2   12/10", 1), 
     if xong:
         d.line((370, y, 388, y + 18, 424, y - 24), fill=(40, 120, 60), width=7)
 d.text((232, 570), "nhớ ăn sáng nha con", font=f(42, True), fill=(180, 40, 40), anchor="mm")
-dan(cu(a, muc=.15), 1584, 0)
-
-# Ảnh thờ: chân dung mờ, để trong khung kính tối
-a = Image.new("RGB", (360, 480), (150, 158, 164))
-d = ImageDraw.Draw(a)
-d.ellipse((-40, 320, 400, 700), fill=(58, 62, 72))
-d.polygon((180, 330, 128, 372, 180, 460, 232, 372), fill=(196, 198, 200))
-d.rectangle((150, 270, 210, 350), fill=(148, 134, 124))
-d.ellipse((108, 110, 252, 312), fill=(166, 150, 138))
-d.pieslice((98, 84, 262, 270), 178, 362, fill=(44, 42, 42))
-for x in (150, 210):
-    d.ellipse((x - 14, 196, x + 14, 208), fill=(84, 74, 70))
-d.line((156, 262, 204, 262), fill=(116, 92, 88), width=5)
-dan(a.filter(ImageFilter.GaussianBlur(5)), 1584, 640)
+for y, chu in ((606, "BS dặn: uống nhiều nước, kiêng đồ lạnh"),):
+    d.text((232, y), chu, font=f(20, True), fill=muc, anchor="mm")
+for x, y, g in ((40, 14, -8), (424, 14, 7)):  # băng dính
+    bd = Image.new("L", a.size, 0)
+    Ve(bd).rectangle((x - 40, y - 15, x + 40, y + 15), fill=110)
+    a.paste(Image.new("RGB", a.size, (226, 214, 170)), (0, 0), bd.rotate(g, center=(x * K, y * K)))
+dan(cu(a, .25, (("ngang", .5),)), 1584, 0, "lich_truyen")
 
 # Bàn phím laptop
-a = Image.new("RGB", (1024, 400), (34, 35, 38))
-d = ImageDraw.Draw(a)
+a = to(1024, 400, (34, 35, 38))
+d = Ve(a)
 hang = ["`1234567890-=<", ">QWERTYUIOP[]\\", "^ASDFGHJKL;'|", "~ZXCVBNM,./~", "ccc_______ccc"]
 for h, ds in enumerate(hang):
     x, w0 = 14, (1024 - 28) / (14 if h < 2 else len(ds))
@@ -117,36 +212,100 @@ for h, ds in enumerate(hang):
 dan(a, 0, 720)
 
 # Báo cũ, dán chỗ tường ẩm
-a = Image.new("RGB", (900, 900), (206, 196, 166))
-d = ImageDraw.Draw(a)
-d.text((450, 70), "TIN TỨC CUỐI TUẦN", font=f(70), fill=(50, 46, 42), anchor="mm")
-d.line((30, 124, 870, 124), fill=(60, 56, 50), width=4)
-for c in range(4):
-    x = 34 + c * 212
-    y = 150
-    while y < 870:
-        if c in (1, 2) and 200 < y < 470:
-            y = 480
-        for _ in range(1):
-            d.line((x, y, x + random.randint(130, 194), y), fill=(112, 104, 90), width=5)
-        y += 14
-d.rectangle((246, 200, 646, 464), fill=(122, 116, 104))
-d.polygon((246, 464, 380, 300, 470, 390, 560, 270, 646, 464), fill=(84, 80, 72))
-dan(cu(a, muc=.6), 0, 1120)
+a = to(900, 900, (212, 203, 176))
+d = Ve(a)
+nau = (50, 46, 42)
+d.text((30, 28), "Thứ Bảy, 19/12/2026", font=f(17), fill=nau, anchor="lm")
+d.text((870, 28), "Số 51  –  Giá 8.000 đ", font=f(17), fill=nau, anchor="rm")
+d.text((450, 84), "TIN TỨC CUỐI TUẦN", font=f(68), fill=nau, anchor="mm")
+d.line((30, 134, 870, 134), fill=nau, width=4)
+d.line((30, 141, 870, 141), fill=nau, width=1)
+
+
+def cot_bao(x, y, rong, y1, tit, co_tit, bai, co=12.5):
+    """Tít rồi các dòng chữ căn đều hai bên cột."""
+    for dg in tit:
+        d.text((x, y), dg, font=f(co_tit), fill=nau, anchor="lt")
+        y += co_tit * 1.18
+    y += 12
+    ft, tu, dong = f(co), bai.split(), []
+    while tu and y < y1:
+        dong = [tu.pop(0)]
+        while tu and ft.getlength(" ".join(dong + [tu[0]])) < rong * K:
+            dong.append(tu.pop(0))
+        cach = (rong * K - sum(ft.getlength(w_) for w_ in dong)) / max(1, len(dong) - 1) if tu else 5 * K
+        px = x * K
+        for w_ in dong:
+            d.d.text((px, y * K), w_, font=ft, fill=(74, 68, 60), anchor="ls")
+            px += ft.getlength(w_) + cach
+        y += co * 1.36
+    return y, " ".join(tu)
+
+
+RET = ("Theo cơ quan khí tượng, một đợt không khí lạnh mạnh sẽ tràn xuống vùng núi phía Bắc từ đêm 23. Vùng cao trên một nghìn mét có thể xuống dưới 0 độ, "
+       "nhiều nơi có băng giá và khả năng có mưa tuyết. Bà con được khuyên che chắn chuồng trại, dự trữ cỏ khô và củi, không để trâu bò thả rông trên núi. "
+       "Các tuyến đèo dễ trơn trượt vào ban đêm và sáng sớm, người đi đường nên kiểm tra phanh, lốp, đèn sương mù và mang theo áo ấm, nước nóng. "
+       "Một số điểm trường lẻ đã cho học sinh nghỉ hoặc lùi giờ vào lớp. Trạm y tế xã trực suốt đêm để kịp thời giúp người già và trẻ nhỏ. "
+       "Người dân cũng được nhắc không đốt than trong phòng kín để sưởi, vì năm nào cũng có người ngộ độc khí. ")
+CHO = ("Mới bốn giờ sáng, con dốc dẫn xuống chợ đã sáng ánh đèn pin. Phiên cuối năm bao giờ cũng đông: gà buộc chân nằm trong gùi, mật ong đựng chai nhựa, "
+       "vải lanh xếp thành chồng cao quá đầu người bán. Bên chảo thắng cố, mấy ông già ngồi từ lúc sương chưa tan, chén rượu ngô chuyền tay không ai nói to. "
+       "Chị bán chổi chít bảo năm nay bán chậm, người ta thích mua đồ nhựa dưới xuôi chở lên hơn. Vậy mà chị vẫn ngồi tới trưa, vì đi chợ đâu phải chỉ để bán. "
+       "Người đi chợ mua cái kim cuộn chỉ, xem nhau năm nay già thêm bao nhiêu, rồi hẹn phiên sau. ")
+VAT = ("Rau xanh tại các chợ đầu mối tăng nhẹ do trời rét, cải bắp 14 nghìn một cân, su hào 6 nghìn một củ. Thịt lợn giữ giá so với tuần trước. "
+       "Tiểu thương cho biết sức mua dịp cuối năm yếu hơn mọi năm, nhiều quầy dọn hàng từ đầu giờ chiều. Riêng quýt và cam sành bán chạy vì hợp để thắp hương. "
+       "Ngành công thương nói nguồn hàng Tết đã sẵn sàng, không lo thiếu. ")
+KE = ("Năm nay ban quản lý chợ kê thêm hai dãy lán lợp tôn cho bà con khỏi ngồi ngoài sương. Dãy ngoài cùng dành cho hàng thổ cẩm, dãy trong bán đồ rèn: "
+      "dao, cuốc, lưỡi cày và mấy cái chuông trâu bằng đồng treo lủng lẳng, gió lùa qua là kêu. Người thợ rèn già nói cả huyện giờ còn mỗi ông biết đúc chuông, "
+      "con cái đi làm công ty hết. Ông không buồn, chỉ tiếc cái lò. Trưa, sương tan, đám trẻ con kéo nhau ra bãi đất sau chợ đánh quay. Một đứa được mẹ mua cho đôi dép mới "
+      "thì xách tay chứ không dám đi, sợ bẩn. Quá trưa chợ vãn dần, người về bản xa phải đi trước khi trời tối. Trên dốc chỉ còn tiếng lục lạc ngựa thồ xa dần, "
+      "và mùi khói bếp của mấy hàng quán đang dọn. Phiên tới là phiên cuối cùng trước Tết, nghe nói sẽ có múa khèn. ")
+NHA = ("Bạn đọc hỏi: tường nhà trọ bị thấm, dán báo cũ lên có đỡ không? Trả lời: báo chỉ hút ẩm tạm thời, để lâu sẽ mốc. Nên cạo lớp vôi bong, "
+       "quét chống thấm rồi mới sơn lại. Trong lúc chờ, hãy kê đồ đạc cách tường một gang tay và mở cửa cho thoáng vào buổi trưa. ")
+y, _ = cot_bao(34, 156, 194, 640, ("Vùng cao", "đón rét đậm"), 27, RET)
+cot_bao(34, y + 14, 194, 880, ("Mẹo nhỏ trong nhà",), 20, NHA + VAT)
+_, con = cot_bao(246, 482, 194, 880, ("Chợ phiên", "cuối năm"), 27, CHO + KE)
+cot_bao(458, 482, 194, 880, (), 1, con)
+cot_bao(670, 156, 196, 500, ("Giá cả", "thị trường"), 27, VAT + NHA)
+d.rectangle((670, 520, 866, 700), outline=nau, width=2)
+for i, (chu, co) in enumerate((("NHẬN SỬA", 26), ("MÁI TÔN, CHỐNG DỘT", 15), ("Có mặt trong ngày", 15), ("Gặp anh Tám đầu hẻm", 15))):
+    d.text((768, 556 + i * 34), chu, font=f(co), fill=nau, anchor="mm")
+cot_bao(670, 718, 196, 880, ("Rao vặt",), 20, "Cho thuê phòng trọ gần bệnh viện, có gác, giờ giấc tự do. Mua đồng nát, giấy vụn, giá cao. Dạy kèm toán lớp 6 đến lớp 9. " + VAT)
+anh_ = nhieu((400 * K, 264 * K), 40 * K, 60).filter(ImageFilter.GaussianBlur(10))  # ảnh chợ phiên trong sương, in lưới chấm
+q = Ve(anh_)
+for lop, m_ in ((0, 150), (1, 112), (2, 78)):
+    ds = [(x_, 96 + lop * 44 + 34 * math.sin(x_ / (52 - lop * 9) + lop * 2) + 12 * math.sin(x_ / 17 + lop)) for x_ in range(0, 405, 5)]
+    q.polygon([(0, 264), *ds, (400, 264)], fill=m_)
+for i in range(9):  # lán chợ và người
+    x_, y_ = 20 + i * 44, 206 + 9 * math.sin(i * 2)
+    q.polygon([(x_ - 24, y_), (x_, y_ - 20), (x_ + 24, y_)], fill=46)
+    q.rectangle((x_ - 20, y_, x_ + 20, y_ + 22), fill=60)
+    for k_ in range(3):
+        px, py = x_ - 20 + 17 * k_, 234 + 7 * ((i + k_) % 3)
+        q.ellipse((px - 4, py - 18, px + 4, py - 9), fill=30)
+        q.polygon([(px - 5, py - 9), (px + 5, py - 9), (px + 8, py + 14), (px - 8, py + 14)], fill=36)
+luoi = np.indices((264 * K, 400 * K))
+cham = (np.sin((luoi[0] + luoi[1]) * .9) + np.sin((luoi[0] - luoi[1]) * .9)) * 26
+anh_ = np.clip(np.asarray(anh_, dtype=float) + cham, 0, 255)[..., None] / 255
+a.paste(Image.fromarray((np.array(nau) * (1 - anh_) + np.array([206, 197, 172]) * anh_).astype(np.uint8)), (246 * K, 156 * K))
+d.text((246, 430), "Chợ phiên cuối năm trong sương sớm.", font=f(13), fill=nau, anchor="lt")
+dan(cu(a, .75, (("ngang", .5), ("doc", .5))), 0, 1120, "bao_cu")
 
 # Lịch bloc hôm nay
-a = Image.new("RGB", (500, 700), (240, 238, 230))
-d = ImageDraw.Draw(a)
+a = to(500, 700, (240, 238, 230))
+d = Ve(a)
 d.rectangle((0, 0, 500, 110), fill=(176, 40, 36))
 d.text((250, 56), "THÁNG 12  –  2026", font=f(42), fill=(244, 236, 214), anchor="mm")
 d.text((250, 330), "24", font=f(300), fill=(38, 40, 48), anchor="mm")
 d.text((250, 545), "THỨ NĂM", font=f(56), fill=(38, 40, 48), anchor="mm")
 d.text((250, 625), "hạn bài!", font=f(60, True), fill=(38, 44, 120), anchor="mm")
-dan(a, 900, 1120)
+for x in (150, 350):
+    d.ellipse((x - 9, 6, x + 9, 24), fill=(70, 20, 18))
+d.text((250, 672), "Tết Dương lịch còn 8 ngày", font=f(18), fill=(120, 120, 120), anchor="mm")
+dan(cu(a, .12), 900, 1120, "lich")
 
 # Nhãn ly mì
-a = Image.new("RGB", (648, 300), (200, 44, 30))
-d = ImageDraw.Draw(a)
+a = to(648, 300, (200, 44, 30))
+d = Ve(a)
 for x in range(-300, 700, 60):
     d.polygon((x, 300, x + 30, 300, x + 330, 0, x + 300, 0), fill=(214, 62, 36))
 for x in (170, 494):
@@ -156,14 +315,18 @@ for x in (170, 494):
 dan(a, 1400, 1160)
 
 # Giấy báo tiền phòng
-a = Image.new("RGB", (400, 560), (226, 232, 240))
-d = ImageDraw.Draw(a)
+a = to(400, 560, (226, 232, 240))
+d = Ve(a)
 for y in range(90, 560, 44):
     d.line((0, y, 400, y), fill=(168, 186, 210), width=2)
 for i, t in enumerate(("Phòng 6 – T12", "phòng   1.800.000", "điện      214.000", "nước       80.000", "rác          20.000", "tổng   2.114.000", "", "An đóng sớm", "giúp cô nhé")):
     d.text((24, 62 + i * 53), t, font=f(44, True), fill=(180, 36, 36) if i == 5 else (36, 40, 60), anchor="lm")
-dan(cu(a, muc=.1), 1400, 1460)
+d.line((20, 352, 330, 348), fill=(180, 36, 36), width=3)
+d.text((300, 536), "cô Hòa", font=f(34, True), fill=(36, 40, 60), anchor="mm")
+dan(cu(a, .2, (("ngang", .5),)), 1400, 1460, "tien_phong")
 atlas.save(RA / "phong_giay.png")
+if "giay" in sys.argv:  # chỉ vẽ lại giấy tờ
+    sys.exit()
 
 # Gạch nền 2x2 viên: men vàng kem, hoa góc nhạt kiểu nhà trọ
 S = 1024

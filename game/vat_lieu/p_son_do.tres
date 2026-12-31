@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://models/tai_ve/poly_haven/textures/lacquered_cherry_wood/lacquered_cherry_wood_nor_gl_1k.jpg" id="n"]
+[ext_resource type="Texture2D" path="res://models/tai_ve/poly_haven/textures/lacquered_cherry_wood/lacquered_cherry_wood_arm_1k.jpg" id="arm"]
+
+[resource]
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+roughness = 0.62
+roughness_texture = ExtResource("arm")
+roughness_texture_channel = 1
+clearcoat_enabled = true
+clearcoat = 0.35
+clearcoat_roughness = 0.3
+normal_enabled = true
+normal_scale = 0.8
+normal_texture = ExtResource("n")

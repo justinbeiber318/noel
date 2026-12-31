@@ -27,6 +27,10 @@ var _thanh_suc := ProgressBar.new()
 var _man := ColorRect.new()
 var _mau := ColorRect.new()
 var _giay := PanelContainer.new()
+var _to := Control.new()  # tờ giấy cầm lên xem
+var _to_anh := TextureRect.new()
+var _to_lon: float = 1.0
+var _to_lech := Vector2.ZERO
 var _tieu_de := Label.new()
 var _noi_dung := Label.new()
 var _bang := ColorRect.new()
@@ -70,6 +74,8 @@ func _process(delta: float) -> void:
 func _unhandled_input(su_kien: InputEvent) -> void:
 	if so_tay.visible:
 		return
+	if _to.visible:
+		_xem_ky(su_kien)
 	if dang_doc and (su_kien.is_action_pressed(&"dung") or su_kien.is_action_pressed(&"ui_cancel")):
 		get_viewport().set_input_as_handled()
 		_dong_giay()
@@ -154,6 +160,50 @@ func doc(tieu_de: String, noi_dung: String) -> void:
 	_giay.visible = true
 	dang_doc = true
 	get_tree().paused = true
+
+
+## Cầm một tờ giấy lên xem to. Không dừng game để câu thoại vẫn chạy; cảnh gọi tự khoá người chơi và đợi dong_giay.
+func xem_to(anh: Texture2D) -> void:
+	AmThanh.phat(self, "giay", -8.0)
+	_to_anh.texture = anh
+	_to_lon = 1.0
+	_to_lech = Vector2.ZERO
+	_to.visible = true
+	dang_doc = true
+	_xep_to()
+	_to.modulate.a = 0.0
+	_to_anh.scale = Vector2.ONE * 0.45
+	_to_anh.rotation = randf_range(-0.12, 0.12)
+	var t := create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	t.tween_property(_to, "modulate:a", 1.0, 0.18)
+	t.tween_property(_to_anh, "scale", Vector2.ONE, 0.34)
+	t.tween_property(_to_anh, "rotation", randf_range(-0.012, 0.012), 0.34)
+
+
+## Lăn chuột để ghé sát, đưa chuột để dời tờ giấy.
+func _xem_ky(su_kien: InputEvent) -> void:
+	if su_kien is InputEventMouseButton and su_kien.pressed:
+		var nut := (su_kien as InputEventMouseButton).button_index
+		if nut == MOUSE_BUTTON_WHEEL_UP or nut == MOUSE_BUTTON_WHEEL_DOWN:
+			_to_lon = clampf(_to_lon * (1.18 if nut == MOUSE_BUTTON_WHEEL_UP else 1.0 / 1.18), 1.0, 2.6)
+			_xep_to()
+			get_viewport().set_input_as_handled()
+	elif su_kien is InputEventMouseMotion and _to_lon > 1.0:
+		_to_lech -= (su_kien as InputEventMouseMotion).relative * 1.3
+		_xep_to()
+		get_viewport().set_input_as_handled()
+
+
+func _xep_to() -> void:
+	var khung_nhin := _to.get_viewport_rect().size
+	var anh := _to_anh.texture.get_size()
+	var cho := Vector2(khung_nhin.x * 0.86, khung_nhin.y * 0.75)
+	var co := anh * minf(cho.x / anh.x, cho.y / anh.y) * _to_lon
+	var du := ((co - cho) * 0.5).max(Vector2.ZERO)
+	_to_lech = _to_lech.clamp(-du, du)
+	_to_anh.size = co
+	_to_anh.pivot_offset = co * 0.5
+	_to_anh.position = Vector2(khung_nhin.x * 0.5, khung_nhin.y * 0.4) - co * 0.5 + _to_lech
 
 
 ## Nối với máy ảnh của người chơi.
@@ -243,6 +293,9 @@ func dong_bang() -> void:
 
 # ---------- Dựng ----------
 func _dong_giay() -> void:
+	if _to.visible:
+		AmThanh.phat(self, "giay", -14.0)
+	_to.visible = false
 	_giay.visible = false
 	dang_doc = false
 	get_tree().paused = false
@@ -285,6 +338,7 @@ func _dung_man_choi() -> void:
 	_tam.offset_top = -2
 	_tam.offset_right = 2
 	_tam.offset_bottom = 2
+	_dung_to()
 	_dat(_nhac, 0.2, 0.56, 0.8, 0.61)
 	_phu_de.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_dat(_phu_de, 0.2, 0.8, 0.8, 0.92)
@@ -304,6 +358,28 @@ func _dung_man_choi() -> void:
 	_vong_giu.visible = false
 	_thanh_suc.modulate.a = 0.0
 	_dat(_thanh_suc, 0.44, 0.96, 0.56, 0.964)
+
+
+## Nằm dưới phụ đề, để vừa xem giấy vừa đọc được lời thoại.
+func _dung_to() -> void:
+	_dat(_to, 0, 0, 1, 1)
+	var toi := ColorRect.new()
+	toi.color = Color(0.01, 0.01, 0.012, 0.8)
+	toi.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_to.add_child(toi)
+	toi.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_to_anh.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_to_anh.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	_to_anh.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_to.add_child(_to_anh)
+	var chan := _nhan(20)
+	chan.text = tr("ui_cat_giay")
+	chan.modulate.a = 0.75
+	_to.add_child(chan)
+	chan.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	chan.offset_top = -58
+	chan.offset_bottom = -24
+	_to.visible = false
 
 
 func _dung_giay() -> void:
