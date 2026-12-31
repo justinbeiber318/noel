@@ -129,5 +129,6 @@ Ghi cả mẫu CC0, để sau này chứng minh được.
 | `tai_ve/poly_haven/textures/brown_leather` | Găng, ủng, thắt lưng | Poly Haven | https://polyhaven.com/a/brown_leather | CC0 | 31/12/2026 | Không sửa file gốc |
 | (không lưu trong dự án) | Nguồn render `the_thong.png` | Poly Haven | https://polyhaven.com/a/fir_sapling | CC0 | 31/12/2026 | Render thành ảnh thẻ có tuyết |
 | `cong_cu/nguon/sleigh_bells.wav` | Lục lạc của Lão Khang | The Midnite Wolf | https://commons.wikimedia.org/wiki/File:Sleigh_bells.wav | CC0 | 31/12/2026 | Cắt, hạ giọng, thêm vang; file gốc giữ nguyên |
+| `game/giao_dien/font/PatrickHand-Regular.ttf` | Chữ viết tay trong sổ | Patrick Wagesreiter | https://github.com/google/fonts/tree/main/ofl/patrickhand | SIL OFL 1.1 (kèm `OFL_PatrickHand.txt`) | 31/12/2026 | Không sửa |
 
 Bản lưu giấy phép Poly Haven: `blender/giay_phep/poly_haven_license.txt`. Danh mục được tra qua API của Poly Haven, API này yêu cầu ghi rõ nguồn là Poly Haven.

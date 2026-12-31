@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://bg7cmcr6k8wk2"
+
+[deps]
+
+files=["res://he_thong/chu.vi.translation", "res://he_thong/chu.en.translation"]
+
+source_file="res://he_thong/chu.csv"
+dest_files=["res://he_thong/chu.vi.translation", "res://he_thong/chu.en.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

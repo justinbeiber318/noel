@@ -255,3 +255,18 @@ function doi_giong(x, k) { // k < 1: trầm và dài hơn
   }
   ghi('tho_lao', x, 0.6);
 }
+
+// Máy ảnh: màn trập (gương lật, màn chạy, gương hạ), nấc vặn nét, báo hết pin
+{
+  const x = tao(0.42);
+  const cach = (luc, tan, k, tat) => cong(x, nhan(loc(trang(0.09), 'dai', tan, 2), (t) => Math.exp(-t * tat)), luc, k);
+  cach(0, 2100, 1, 90); cach(0.006, 700, 0.9, 70); cach(0.052, 3600, 0.6, 120); cach(0.118, 1700, 0.9, 80); cach(0.124, 520, 0.7, 60);
+  cong(x, nhan(tao(0.3).map((_, i) => Math.sin(TAU * (5200 + 1800 * i / SR) * i / SR)), (t) => 0.035 * Math.min(1, t * 20) * Math.exp(-t * 7)), 0.12);
+  ghi('man_trap', x, 0.7);
+}
+ghi('nac_net', nhan(loc(trang(0.05), 'dai', 3000, 3), (t) => Math.exp(-t * 160)), 0.5);
+{
+  const x = tao(0.34);
+  for (const luc of [0, 0.17]) cong(x, nhan(tao(0.09).map((_, i) => Math.sin(TAU * 1900 * i / SR)), (t) => Math.min(1, t * 300) * Math.min(1, (0.09 - t) * 300)), luc);
+  ghi('het_pin', x, 0.35);
+}

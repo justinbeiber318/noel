@@ -10,6 +10,8 @@ const MAU_CHU := Color(0.88, 0.86, 0.8)
 const MAU_MUC := Color(0.16, 0.12, 0.09)
 
 var dang_doc := false
+var khung := KhungNgam.new()
+var so_tay := TrangSo.new()
 
 var _nhac := _nhan(24)
 var _phu_de := _nhan(26)
@@ -34,9 +36,13 @@ var _gio_viec: float = 0.0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	# Chưa có mục chọn ngôn ngữ, mà các chữ khác vẫn là tiếng Việt
+	TranslationServer.set_locale("vi")
 	CaiDat.doc()
 	_dung_man_choi()
 	_dung_giay()
+	add_child(so_tay)
+	so_tay.dong.connect(_dong_so)
 	_dung_bang()
 
 
@@ -50,6 +56,8 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(su_kien: InputEvent) -> void:
+	if so_tay.visible:
+		return
 	if dang_doc and (su_kien.is_action_pressed(&"dung") or su_kien.is_action_pressed(&"ui_cancel")):
 		get_viewport().set_input_as_handled()
 		_dong_giay()
@@ -96,10 +104,49 @@ func doc(tieu_de: String, noi_dung: String) -> void:
 	get_tree().paused = true
 
 
+## Nối với máy ảnh của người chơi.
+func gan_may(may: MayAnh) -> void:
+	khung.may = may
+	may.doi_giu.connect(func(co: bool) -> void: _tam.visible = not co)
+	may.sap_chup.connect(hide)  # chữ không được lọt vào ảnh
+	may.da_chup.connect(_da_chup)
+	may.het_pin.connect(khung.bao.bind("bao_can_pin"))
+
+
+func _da_chup(kq: BangChung.KetQua, _ma: StringName, tam: Image) -> void:
+	show()
+	khung.chop()
+	khung.xem_tam(tam, 2.0)
+	var khoa: String = {BangChung.KetQua.DUOC: "bao_bang_chung", BangChung.KetQua.MO: "bao_mo", BangChung.KetQua.XA: "bao_xa",
+		BangChung.KetQua.CHE: "bao_bi_che", BangChung.KetQua.CO_ROI: "bao_co_roi"}.get(kq, "")
+	if khoa != "":
+		khung.bao(khoa)
+	elif SoTay.pin < 0.26 and SoTay.pin_du == 0:
+		khung.bao("bao_het_pin")
+
+
+func mo_so() -> void:
+	if dang_doc or _bang.visible:
+		return
+	AmThanh.phat(self, "giay", -10.0)
+	dang_doc = true
+	get_tree().paused = true
+	so_tay.mo()
+
+
+func _dong_so() -> void:
+	AmThanh.phat(self, "giay", -14.0)
+	dang_doc = false
+	get_tree().paused = false
+
+
 ## Giấu nhiệm vụ, gợi ý, phụ đề, thanh sức khi có cảnh dàn sẵn che màn hình.
 func an_chu(co: bool) -> void:
 	for c: CanvasItem in [_nhac, _phu_de, _viec, _tam, _vong_giu, _thanh_suc]:
 		c.self_modulate.a = 0.0 if co else 1.0
+	if co:
+		khung.cat_tam()
+	khung.visible = not co
 
 
 ## Máu bắn lên màn hình rồi chảy xuống trong số giây cho trước.
@@ -176,6 +223,7 @@ func _dung_man_choi() -> void:
 	_mau.material = vl_mau
 	_mau.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_mau.visible = false
+	add_child(khung)
 	_dat(_mau, 0, 0, 1, 1)
 	_man.color = Color(0, 0, 0, 1)
 	_dat(_man, 0, 0, 1, 1)
@@ -266,7 +314,7 @@ func _dung_bang() -> void:
 	nhay.toggled.connect(func(co: bool) -> void: CaiDat.giam_nhap_nhay = co)
 	cot.add_child(nhay)
 	var phim := _nhan(20)
-	phim.text = "WASD đi   ·   Chuột nhìn   ·   Shift chạy   ·   Alt đi rón rén   ·   Ctrl/C cúi\nĐi thường và chạy thì có tiếng chân. Rón rén hoặc cúi thì không.\nE dùng, nhặt, đọc   ·   F bật tắt đèn   ·   Esc tạm dừng"
+	phim.text = "WASD đi   ·   Chuột nhìn   ·   Shift chạy   ·   Alt đi rón rén   ·   Ctrl/C cúi\nĐi thường và chạy thì có tiếng chân. Rón rén hoặc cúi thì không.\nE dùng, nhặt, đọc   ·   F bật tắt đèn   ·   Tab sổ tay   ·   Esc tạm dừng\nChuột phải giơ máy ảnh   ·   Cuộn chuột (hoặc Z, X) lấy nét   ·   Chuột trái chụp"
 	phim.modulate.a = 0.7
 	cot.add_child(phim)
 	_bang.visible = false

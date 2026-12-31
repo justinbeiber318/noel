@@ -45,6 +45,9 @@ var _dang_trong_nha := false
 var _luc_lac_luc: int = -5000
 var _moc_cu: int = -1
 var _da_nhac_chia := false
+var _so_tam: int = 0
+var _bong_trong_anh := false
+var _da_co_bong := false
 var _bep_goc: Vector3
 var _anh_goc: Vector3
 var _ngo: Array[Array] = []
@@ -79,6 +82,10 @@ func _ready() -> void:
 	nguoi.nham_vao.connect(gd.nham)
 	nguoi.dang_giu.connect(gd.giu)
 	lao.da_bat.connect(_bi_bat)
+	gd.gan_may(nguoi.may)
+	nguoi.muon_mo_so.connect(gd.mo_so)
+	nguoi.may.sap_chup.connect(_dan_bong_trong_anh)
+	nguoi.may.da_chup.connect(_xong_tam_anh)
 	nao.tuyen = PackedVector3Array(TUYEN)
 	gd.tiep_tuc.connect(gd.dong_bang)
 	gd.bat_dau_moi.connect(choi_moi)
@@ -116,9 +123,14 @@ func _dung_loa() -> void:
 func choi_moi() -> void:
 	TienTrinh.lam_moi(Transform3D(Basis.IDENTITY, BAT_DAU))
 	_da_nhac_chia = false
+	_da_co_bong = false
+	_so_tam = 0
 	_khoi_phuc()
 	gd.dong_bang()
 	gd.noi("Khu nghỉ Thông Già. Quản lý gọi mình lên gấp, mà chẳng thấy ai.", 6.0)
+	await get_tree().create_timer(7.0, false).timeout
+	if not TienTrinh.roi(&"so") and _so_tam == 0:
+		gd.noi(tr("hd_may_anh"), 7.0)
 
 
 ## Đưa cả cảnh về đúng trạng thái của điểm lưu.
@@ -133,6 +145,7 @@ func _khoi_phuc() -> void:
 	_vat[&"dau"].hien(not TienTrinh.roi(&"dau"))
 	_vat[&"chia"].hien(not TienTrinh.roi(&"chia"))
 	_vat[&"xich"].hien(not TienTrinh.roi(&"cua"))
+	_vat[&"pin"].hien(not TienTrinh.roi(&"pin"))
 	_vat[&"danh_sach"].cho_dung(TienTrinh.roi(&"cua"))
 	_chan_cua.set_deferred(&"disabled", false)
 	_cua_trai.rotation.y = 0.0
@@ -186,7 +199,7 @@ func _process(delta: float) -> void:
 	_am_luong(_nen, -8.0 if cang else (-24.0 if lao.hoat_dong else -60.0), delta)
 	if not lao.hoat_dong and lao.visible:
 		lao.nhin_vao = nguoi.mat.global_position  # đứng yên mà đầu cứ quay theo
-	if not lao.hoat_dong and lao.visible and not _cho_dien and not nguoi.khoa:
+	if not lao.hoat_dong and lao.visible and not _cho_dien and not nguoi.khoa and not _bong_trong_anh:
 		_xoa_bong()
 	_kho_goi_y += delta
 	_nhac_thay_chia()
@@ -276,6 +289,49 @@ func _dung_vat(vat: VatTuongTac, _nguoi: NguoiChoi) -> void:
 			gd.noi("Than còn đỏ. Có người vừa đốt lò này.", 4.5)
 		&"danh_sach":
 			_doc_danh_sach(vat)
+		&"pin":
+			vat.hien(false)
+			AmThanh.phat(self, "kim_loai", -18.0)
+			TienTrinh.dat(&"pin")
+			nguoi.may.them_pin(1)
+			gd.noi(tr("bao_nhat_pin"))
+
+
+# ---------- Máy ảnh ----------
+## Lão chỉ có mặt trong tấm ảnh: hiện đúng lúc màn trập mở rồi mất. Một lần, khi chưa bị đuổi lần nào.
+func _dan_bong_trong_anh() -> void:
+	_so_tam += 1
+	if _da_co_bong or _so_tam < 2 or lao.visible or TienTrinh.roi(&"chia"):
+		return
+	var truoc := -nguoi.mat.global_basis.z * Vector3(1, 0, 1)
+	if truoc.length() < 0.5:
+		return
+	truoc = truoc.normalized().rotated(Vector3.UP, 0.1)
+	var ban_do := get_world_3d().navigation_map
+	for xa: float in [9.0, 7.5, 6.0, 4.5]:
+		var cho := nguoi.global_position * Vector3(1, 0, 1) + truoc * xa
+		var tren_duong := NavigationServer3D.map_get_closest_point(ban_do, cho)
+		if Vector2(tren_duong.x - cho.x, tren_duong.z - cho.z).length() > 0.3:
+			continue
+		var tia := PhysicsRayQueryParameters3D.create(nguoi.mat.global_position, tren_duong + Vector3.UP * 1.6, NaoAI.LOP_TUONG)
+		if not get_world_3d().direct_space_state.intersect_ray(tia).is_empty():
+			continue
+		_bong_trong_anh = true
+		_da_co_bong = true
+		lao.dung_yen(tren_duong, atan2(-truoc.x, -truoc.z))
+		lao.nhin_vao = nguoi.mat.global_position
+		return
+
+
+func _xong_tam_anh(_kq: BangChung.KetQua, _ma: StringName, tam: Image) -> void:
+	if not _bong_trong_anh:
+		return
+	_bong_trong_anh = false
+	lao.xuat_hien(false)
+	gd.khung.xem_tam(tam, 4.5)
+	await get_tree().create_timer(1.3, false).timeout
+	AmThanh.phat(self, "luc_lac_1", -20.0)
+	gd.noi(tr("c1_05_ha"), 4.0)
 
 
 func _thu_cham_den(neu_thieu: String) -> void:

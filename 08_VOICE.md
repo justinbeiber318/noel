@@ -8,7 +8,7 @@
 - Đang bị đuổi thì chỉ có hơi thở, không lời.
 - Hạ An gọi ông là **"lão"** ở chương 1–2, đổi thành **"ông"** từ cuối chương 3. Đừng thu nhầm.
 - Ông Khang **không có lời nào**. Chỉ có chuông, tiếng thở, tiếng bao tải.
-- Mọi câu đều có phụ đề, bật sẵn, chọn được tiếng Việt hoặc tiếng Anh (`09_CHU_VIET_ANH.csv`, cùng mã). Giọng luôn là tiếng Việt.
+- Mọi câu đều có phụ đề, bật sẵn, chọn được tiếng Việt hoặc tiếng Anh (`09_CHU_VIET_ANH.csv`, cùng mã; sửa xong chép đè sang `game/he_thong/chu.csv`). Giọng luôn là tiếng Việt.
 
 ## 2. Vai
 | Vai | Giọng | Tính cách | Số câu |

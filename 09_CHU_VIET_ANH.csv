@@ -68,6 +68,8 @@ ui_am_luong,Âm lượng,Volume
 ui_tam_dung,Tạm dừng,Paused
 ui_canh_bao,"Game có cảnh kinh dị, máu, ánh sáng nhấp nháy, và nhắc tới trẻ em bị hại, bệnh ung thư. Không có hình ảnh trẻ em bị hại.","This game contains horror, blood, flashing lights, and references to harm to children and to cancer. No harm to children is shown."
 ui_giong_viet,Lồng tiếng Việt,Vietnamese voices
+hd_may_anh,Giữ [Chuột phải] để giơ máy ảnh. [Tab] mở sổ tay.,Hold [Right mouse] to raise the camera. [Tab] opens the notebook.
+hd_ngam,[Cuộn chuột] Lấy nét   ·   [Chuột trái] Chụp,[Mouse wheel] Focus   ·   [Left mouse] Take photo
 hd_giu_may,Giơ máy ảnh,Raise camera
 hd_lay_net,Lấy nét,Focus
 hd_chup,Chụp,Take photo
@@ -83,6 +85,9 @@ bao_mo,Mờ quá,Too blurry
 bao_xa,Xa quá,Too far away
 bao_bi_che,Có gì đó che mất,Something's in the way
 bao_het_pin,Gần hết pin,Battery low
+bao_can_pin,Hết pin. Ủ máy trong áo một lúc.,Battery dead. Keep it warm in your coat for a while.
+bao_co_roi,Cái này chụp rồi,Already got this one
+bao_nhat_pin,Pin máy ảnh. Còn dùng được.,Camera batteries. Still good.
 bao_bang_chung,Đã thêm vào sổ tay,Added to notebook
 bao_so_doi,Sổ tay vừa thay đổi,Your notes have changed
 bao_mat_gio,45 phút đã trôi qua,45 minutes have passed
@@ -90,6 +95,10 @@ so_cho_minh,Cho mình,For me
 so_vien_phi,Viện phí,Hospital
 so_thuoc,Thuốc của mẹ,Mom's medicine
 so_dien,Tiền điện,Electricity
+so_tieu_de,Tháng 12 – phải trả,December – to pay
+so_anh_may,Ảnh trong máy,On the camera
+so_trong,Chưa có gì.,Nothing yet.
+so_lat_trang,[A] [D] Lật trang   ·   [Tab] Gấp sổ,[A] [D] Turn page   ·   [Tab] Close
 so_dong_dau,24/12 – bài Ban Mai,Dec 24 – the Ban Mai story
 bai_1,Chợ phiên cuối năm: những điều chưa kể,The Year-End Market: Untold Stories
 bai_2,Người giữ nghề làm chuông đồng,The Last Bronze Bell Maker

@@ -3,7 +3,7 @@ extends RefCounted
 ## Tiến trình cốt truyện: các cờ đã đạt và điểm lưu, ghi ra file để tắt game mở lại vẫn chơi tiếp được.
 
 const PHIEN_BAN: int = 1
-const CO_HOP_LE: Array[StringName] = [&"so", &"den", &"dau", &"chia", &"cua", &"trong_nha"]
+const CO_HOP_LE: Array[StringName] = [&"so", &"den", &"dau", &"chia", &"cua", &"trong_nha", &"pin"]
 
 ## Để trống thì không ghi file. Bot đổi sang file riêng để không đụng bản lưu của người chơi.
 static var tep: String = "user://tien_trinh.json"
@@ -38,6 +38,7 @@ static func lam_moi(cho: Transform3D) -> void:
 	_co.clear()
 	_luu_co.clear()
 	so_lan_bi_bat = 0
+	SoTay.xoa()
 	_luu_cho = cho
 
 
@@ -46,7 +47,7 @@ static func ghi_tep() -> void:
 	if tep.is_empty():
 		return
 	var noi_dung := {
-		"phien_ban": PHIEN_BAN, "chuong": 1, "co": _luu_co.keys(), "bi_bat": so_lan_bi_bat,
+		"phien_ban": PHIEN_BAN, "chuong": 1, "co": _luu_co.keys(), "bi_bat": so_lan_bi_bat, "so_tay": SoTay.xuat(),
 		"cho": [_luu_cho.origin.x, _luu_cho.origin.y, _luu_cho.origin.z, _luu_cho.basis.get_euler().y],
 	}
 	# Ghi sang file tạm rồi mới đổi tên, để mất điện giữa chừng không hỏng bản lưu cũ
@@ -79,7 +80,13 @@ static func doc_tep() -> bool:
 		if not ten is String or not StringName(ten) in CO_HOP_LE:
 			return false
 		co[StringName(ten)] = true
-	if co.is_empty():
+	# Bản lưu cũ chưa có mục sổ tay thì coi như sổ trống
+	if d.has("so_tay"):
+		if not SoTay.nhap(d["so_tay"]):
+			return false
+	else:
+		SoTay.xoa()
+	if co.is_empty() and SoTay.bang_chung.is_empty():
 		return false
 	_luu_co = co
 	_co = co.duplicate()
@@ -92,3 +99,5 @@ static func doc_tep() -> bool:
 static func xoa_tep() -> void:
 	if not tep.is_empty() and FileAccess.file_exists(tep):
 		DirAccess.remove_absolute(tep)
+	if not tep.is_empty():
+		SoTay.xoa_tep_anh()

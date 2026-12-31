@@ -18,6 +18,35 @@
 [ext_resource type="PackedScene" path="res://models/tu_dung/xich_khoa.glb" id="xich_khoa"]
 
 [ext_resource type="Script" path="res://vat_the/anh_loe.gd" id="loe"]
+[ext_resource type="Script" path="res://vat_the/bang_chung.gd" id="bc"]
+[ext_resource type="PackedScene" path="res://models/tu_dung/qua_do.glb" id="qua_do"]
+[ext_resource type="Texture2D" path="res://models/tu_dung/anh/bua.png" id="anh_bua"]
+[ext_resource type="Texture2D" path="res://models/tu_dung/anh/dau_tay.png" id="anh_tay"]
+
+[sub_resource type="StandardMaterial3D" id="vl_bua"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+cull_mode = 2
+albedo_texture = ExtResource("anh_bua")
+roughness = 0.95
+
+[sub_resource type="QuadMesh" id="to_bua"]
+material = SubResource("vl_bua")
+size = Vector2(0.105, 0.25)
+
+[sub_resource type="StandardMaterial3D" id="vl_pin"]
+albedo_color = Color(0.62, 0.5, 0.16, 1)
+metallic = 0.6
+roughness = 0.4
+
+[sub_resource type="CylinderMesh" id="vien_pin"]
+material = SubResource("vl_pin")
+top_radius = 0.0145
+bottom_radius = 0.0145
+height = 0.1
+
+[sub_resource type="BoxShape3D" id="h_Pin"]
+size = Vector3(0.28, 0.24, 0.28)
 
 [sub_resource type="NavigationMesh" id="luoi_duong"]
 geometry_parsed_geometry_type = 1
@@ -197,6 +226,25 @@ giu_giay = 0.0
 position = Vector3(0, 0, 0)
 shape = SubResource("h_LoSuoi")
 
+[node name="Pin" type="Area3D" parent="DoVat"]
+position = Vector3(1.75, 0.395, 3.3)
+script = ExtResource("vtt")
+ma = &"pin"
+loi_nhac = "Nhặt pin"
+
+[node name="Vien1" type="MeshInstance3D" parent="DoVat/Pin"]
+rotation_degrees = Vector3(90, 20, 0)
+mesh = SubResource("vien_pin")
+
+[node name="Vien2" type="MeshInstance3D" parent="DoVat/Pin"]
+position = Vector3(0.045, 0, 0.01)
+rotation_degrees = Vector3(90, 38, 0)
+mesh = SubResource("vien_pin")
+
+[node name="Vung" type="CollisionShape3D" parent="DoVat/Pin"]
+position = Vector3(0, 0.05, 0)
+shape = SubResource("h_Pin")
+
 [node name="DanhSach" type="Area3D" parent="DoVat"]
 position = Vector3(-2.2, 1.165, 0.86)
 rotation_degrees = Vector3(0, 14, 0)
@@ -239,3 +287,37 @@ position = Vector3(0.6, 0.1, 13.4)
 
 [node name="GiaoDien" type="CanvasLayer" parent="."]
 script = ExtResource("gd")
+
+[node name="BangChung" type="Node3D" parent="."]
+
+[node name="Bua" type="Node3D" parent="BangChung"]
+position = Vector3(-1.29, 1.55, 4.36)
+script = ExtResource("bc")
+ma = &"bc07"
+
+[node name="To" type="MeshInstance3D" parent="BangChung/Bua"]
+rotation_degrees = Vector3(0, 0, 2)
+mesh = SubResource("to_bua")
+
+[node name="DauTay" type="Node3D" parent="BangChung"]
+position = Vector3(1.32, 1.4, 2.52)
+script = ExtResource("bc")
+ma = &"bc01"
+
+[node name="Hinh" type="Decal" parent="BangChung/DauTay"]
+rotation_degrees = Vector3(90, 0, 0)
+size = Vector3(0.62, 0.3, 0.62)
+texture_albedo = ExtResource("anh_tay")
+cull_mask = 1
+
+[node name="QuaDo" type="Node3D" parent="BangChung"]
+position = Vector3(0.95, 0.5, 3.55)
+rotation_degrees = Vector3(-35, 0, 0)
+script = ExtResource("bc")
+ma = &"bc03"
+nua_goc = 80.0
+
+[node name="QuaDoHinh" parent="." instance=ExtResource("qua_do")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0.385, 3.5)
+script = ExtResource("gan")
+tu_tim = true

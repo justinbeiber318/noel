@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://vat_the/gan_vat_lieu.gd" id="gan"]
 [ext_resource type="Script" path="res://vat_the/den_chap_chon.gd" id="chap"]
 [ext_resource type="Material" path="res://vat_lieu/lua.tres" id="lua"]
+[ext_resource type="Script" path="res://nhan_vat/may_anh.gd" id="may"]
 
 [sub_resource type="CapsuleShape3D" id="vc"]
 radius = 0.25
@@ -73,6 +74,22 @@ light_energy = 0.35
 light_volumetric_fog_energy = 0.0
 omni_range = 0.6
 light_cull_mask = 2
+
+[node name="MayAnh" type="Node3D" parent="Dau/Mat"]
+script = ExtResource("may")
+
+[node name="Flash" type="SpotLight3D" parent="Dau/Mat/MayAnh"]
+position = Vector3(0.05, 0.09, 0)
+visible = false
+light_color = Color(0.93, 0.96, 1, 1)
+light_energy = 5.0
+light_size = 0.02
+light_volumetric_fog_energy = 0.0
+shadow_enabled = true
+shadow_bias = 0.05
+spot_range = 13.0
+spot_attenuation = 1.1
+spot_angle = 42.0
 
 [node name="BanPhim" type="Node" parent="."]
 script = ExtResource("phim")

@@ -13,6 +13,12 @@ var cui := false
 var dung := false
 var giu_dung := false
 var bat_den := false
+## Giơ máy ảnh lên ngắm.
+var giu_may := false
+var chup := false
+## Số nấc vặn nét: dương ra xa, âm lại gần.
+var lay_net: int = 0
+var mo_so := false
 
 
 func xoa() -> void:
@@ -23,3 +29,7 @@ func xoa() -> void:
 	dung = false
 	giu_dung = false
 	bat_den = false
+	giu_may = false
+	chup = false
+	lay_net = 0
+	mo_so = false

@@ -15,7 +15,7 @@ godot --headless --path game --quit-after 600
 ```
 Đọc **toàn bộ chữ in ra** và tìm `ERROR`, `SCRIPT ERROR`, `WARNING`. Đừng chỉ dựa vào việc lệnh chạy xong. Chế độ `--headless` không kiểm tra được hình ảnh.
 
-Cho bot chơi chương 1 bằng ý định, đi lại và va chạm như người thật (kịch bản: `thang`, `bi_bat`, `thu_tu`, `tuan_tra`, `trong_nha`, `phim`, `tieng_chan`, `thay_duoi`, `thoat`, `canh_bat`, `goc_bat`, `luu`, `ve_cua`; `ve_cua "" theo_doi hat=<số>` để thử nhiều lượt ngẫu nhiên; chạy song song được). Dòng `HONG` là lỗi:
+Cho bot chơi chương 1 bằng ý định, đi lại và va chạm như người thật (kịch bản: `thang`, `bi_bat`, `thu_tu`, `tuan_tra`, `trong_nha`, `phim`, `tieng_chan`, `thay_duoi`, `thoat`, `canh_bat`, `goc_bat`, `luu`, `may_anh`, `ve_cua`; `ve_cua "" theo_doi hat=<số>` để thử nhiều lượt ngẫu nhiên; chạy song song được). Dòng `HONG` là lỗi:
 ```bash
 godot --headless --fixed-fps 60 --path game -s res://kiem_tra/bot_choi.gd -- thang
 ```

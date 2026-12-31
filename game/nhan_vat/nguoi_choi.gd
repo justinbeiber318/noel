@@ -5,6 +5,7 @@ extends CharacterBody3D
 signal nham_vao(vat: VatTuongTac)
 signal dang_giu(ti_le: float)
 signal doi_den(sang: bool)
+signal muon_mo_so
 
 const NHOM := &"nguoi_choi"
 
@@ -13,6 +14,8 @@ const NHOM := &"nguoi_choi"
 @export var toc_chay: float = 4.7
 @export var toc_ron_ren: float = 1.15
 @export var toc_cui: float = 0.95
+## Nhân với tốc độ khi đang giơ máy ảnh. Lúc đó cũng không chạy được.
+@export var cham_khi_ngam: float = 0.6
 @export var gia_toc: float = 9.0
 @export var suc_toi_da: float = 7.0
 @export var toc_hoi_suc: float = 0.9
@@ -45,6 +48,7 @@ var _rung_tat: float = 1.0
 
 @onready var dau: Node3D = $Dau
 @onready var mat: Camera3D = $Dau/Mat
+@onready var may: MayAnh = $Dau/Mat/MayAnh
 @onready var _tia: RayCast3D = $Dau/Mat/Tia
 @onready var _den: Node3D = $Dau/Mat/DenCam
 @onready var _anh: OmniLight3D = $Dau/Mat/DenCam/Anh
@@ -68,6 +72,7 @@ func dang_cui() -> bool:
 
 func dat_cho(cho: Transform3D) -> void:
 	ra_khoi_tu()
+	may.ha_ngay()
 	_rung = 0.0
 	_lac_mat(0.0)
 	global_position = cho.origin
@@ -123,6 +128,8 @@ func _lac_mat(manh: float) -> void:
 ## Đứng khựng tại chỗ: hết đà chạy, không nhổm lên khi đang cúi. Thả ra bằng dung_khung(false).
 func dung_khung(co: bool) -> void:
 	velocity = Vector3.ZERO
+	may.ha_ngay()
+	_hien_den_cam()
 	set_physics_process(not co)
 	reset_physics_interpolation()
 
@@ -139,6 +146,12 @@ func _physics_process(delta: float) -> void:
 	dieu_khien.cap_nhat(y_dinh)
 	if khoa:
 		y_dinh.xoa()
+	if tu:
+		y_dinh.giu_may = false
+	may.cap_nhat(y_dinh, delta)
+	_hien_den_cam()
+	if y_dinh.mo_so:
+		muon_mo_so.emit()
 	_nhin()
 	if tu:
 		if y_dinh.dung:
@@ -156,8 +169,9 @@ func _physics_process(delta: float) -> void:
 
 
 func _nhin() -> void:
-	rotate_y(-y_dinh.nhin.x)
-	dau.rotation.x = clampf(dau.rotation.x + y_dinh.nhin.y, -1.45, 1.4)
+	var nhin := y_dinh.nhin * (may.goc_ngam / 70.0 if may.dang_giu else 1.0)
+	rotate_y(-nhin.x)
+	dau.rotation.x = clampf(dau.rotation.x + nhin.y, -1.45, 1.4)
 	if tu:
 		rotation.y = _goc_tu + clampf(angle_difference(_goc_tu, rotation.y), -0.6, 0.6)
 		dau.rotation.x = clampf(dau.rotation.x, -0.3, 0.3)
@@ -165,7 +179,7 @@ func _nhin() -> void:
 
 func _di(delta: float) -> void:
 	var dang_di := y_dinh.huong.length() > 0.1
-	var chay := y_dinh.chay and dang_di and y_dinh.huong.y > 0.0 and not _nhe_chan() and not _het_hoi
+	var chay := y_dinh.chay and dang_di and y_dinh.huong.y > 0.0 and not _nhe_chan() and not _het_hoi and not may.dang_giu
 	if chay:
 		suc -= delta
 		_het_hoi = suc <= 0.0
@@ -174,6 +188,8 @@ func _di(delta: float) -> void:
 		if suc > suc_toi_da * 0.35:
 			_het_hoi = false
 	var toc := toc_chay if chay else (toc_cui if y_dinh.cui else (toc_ron_ren if y_dinh.ron_ren else toc_di))
+	if may.dang_giu:
+		toc *= cham_khi_ngam
 	var muon := (basis * Vector3(y_dinh.huong.x, 0, -y_dinh.huong.y)).limit_length(1.0) * toc
 	var ngang := Vector3(velocity.x, 0, velocity.z).lerp(muon, 1.0 - exp(-gia_toc * delta))
 	velocity = Vector3(ngang.x, velocity.y + get_gravity().y * delta, ngang.z)
@@ -185,7 +201,7 @@ func _di(delta: float) -> void:
 		_quang_duong = 0.0
 		_buoc(chay)
 	_dung_mat(delta, mat_cui if y_dinh.cui else mat_dung, 0.022 * minf(1.0, that / toc_di))
-	mat.fov = lerpf(mat.fov, 74.0 if chay else 70.0, delta * 5.0)
+	mat.fov = lerpf(mat.fov, may.goc_ngam if may.dang_giu else (74.0 if chay else 70.0), minf(1.0, delta * (11.0 if may.dang_giu else 5.0)))
 
 
 func _buoc(chay: bool) -> void:
@@ -194,6 +210,12 @@ func _buoc(chay: bool) -> void:
 	AmThanh.phat(self, ten, -30.0 if _nhe_chan() else (-10.0 if chay else -15.0), 0.08)
 	if not _nhe_chan():
 		bao_tieng(tieng_chay if chay else tieng_di)
+
+
+## Đang ngắm thì cất hình cái đèn khỏi khung, ánh sáng vẫn còn.
+func _hien_den_cam() -> void:
+	$Dau/Mat/DenCam/Den.visible = not may.dang_giu
+	$Dau/Mat/DenCam/Ngon.visible = not may.dang_giu
 
 
 func _nhe_chan() -> bool:
@@ -207,7 +229,7 @@ func _dung_mat(delta: float, cao: float, nhun: float = 0.0) -> void:
 
 
 func _dung_do(delta: float) -> void:
-	var vat := _tia.get_collider() as VatTuongTac if _tia.is_colliding() else null
+	var vat := _tia.get_collider() as VatTuongTac if _tia.is_colliding() and not may.dang_giu else null
 	_dat_nham(vat)
 	if vat == null:
 		return

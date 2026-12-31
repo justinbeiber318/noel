@@ -23,6 +23,11 @@ texture={
 "mipmaps/generate": true
 }
 
+[internationalization]
+
+locale/translations=PackedStringArray("res://he_thong/chu.vi.translation", "res://he_thong/chu.en.translation")
+locale/fallback="vi"
+
 [navigation]
 
 3d/default_cell_size=0.15

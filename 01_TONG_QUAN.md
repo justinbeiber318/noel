@@ -53,6 +53,13 @@ Mục ghi **(mặc định)** là Claude đề xuất, chờ duyệt.
 
 **Thấy là đuổi (đã chốt 31/12/2026):** lão thấy người ở bất cứ khoảng cách nào trong tầm nhìn thì chạy hết tốc độ ngay (4,0 m/s; người chạy 4,7 m/s nhưng có hạn hơi), không đi bộ lại gần, không rình. Chui vào tủ khi lão còn trong 4 m và vừa nhìn thấy thì bị lôi ra. Chỉnh ở `nao_ai.gd` và `lao_khang.gd`.
 
+**Máy ảnh và sổ tay (các con số là mặc định):**
+- Giữ chuột phải để giơ máy, cuộn chuột (hoặc Z, X) lấy nét, chuột trái chụp. Đang ngắm thì đi chậm, không chạy được; tiếng màn trập lão nghe trong 6 m.
+- Chỉ ảnh đủ gần, đúng nét, không bị che mới vào sổ. Bằng chứng lưu ngay, bị bắt không mất.
+- Mỗi viên pin chụp 12 tấm. Hết pin thì ủ 20 giây chụp được thêm một tấm, để không bao giờ kẹt.
+- Tab mở sổ, game dừng. Ghi chú đổi nghĩa thì dòng cũ bị gạch, dòng mới viết ra bên dưới.
+- Chỉnh ở `may_anh.gd`; bằng chứng là node `bang_chung.gd`, dữ liệu ở `so_tay.gd`.
+
 **Bị bắt (đã chốt 31/12/2026):** Lão Khang vồ tới dí mặt nạ sát mắt, máu bắn lên màn hình, camera rung, tối đen, rồi tỉnh dậy dưới cổng, giữ nguyên đồ và bằng chứng **(mặc định)**. **Có máu là đúng truyện:** lão tưởng An là người của trại nên ra tay thật. Cảnh vồ dài khoảng 1,2 giây; độ rung và âm lượng tiếng hù chỉnh được trong tùy chọn. Tự lưu khi giải xong câu đố hoặc vào khu mới.
 
 ## Lão Khang
@@ -190,7 +197,8 @@ dem-24/
 
 ## Đang ở đâu
 - **Giai đoạn 1, mốc 1.2, đang làm lại theo kịch bản mới.** Chương 1 trong game (`game/canh/chuong_1.tscn`) vẫn là **truyện cũ**: Vy, đèn bão, Danh Sách. Dùng lại được Lão Khang và AI, tủ trốn, cảnh bị bắt, sân tuyết, âm thanh, lưu game
-- **Việc tiếp theo:** làm máy ảnh và sổ bằng chứng, rồi dựng sảnh và phòng khách của trại. Còn nợ: nghe thử âm thanh, chỉnh độ khó, đo trên GTX 1660
+- Máy ảnh và sổ tay đã chạy, đang **thử tạm** trong cảnh cũ: bùa trên cột hiên, dấu tay cạnh cửa sổ, quà đổ trước cửa. Dựng xong sảnh thì dời sang đúng chỗ
+- **Việc tiếp theo:** dựng sảnh và phòng khách của trại; đèn pin thay đèn bão. Còn nợ: nghe thử âm thanh, chỉnh độ khó, đo trên GTX 1660
 - **Cập nhật:** 31/12/2026
 
 | Ngày | Đã xong | Còn dở, lưu ý |
@@ -206,3 +214,4 @@ dem-24/
 | 31/12/2026 | Mốc 1.2: Lão Khang có xương và cử động, lục lạc thu thật, tiếng thở, tiếng qua tường nghe đục, lưu tiến trình và tùy chọn ra file, nút Thoát | Ngoài lục lạc, các tiếng khác vẫn là tổng hợp. Chưa ai nghe duyệt. Chưa đo trên GTX 1660 |
 | 31/12/2026 | Lão thấy hoặc nghe là chạy ngay, bỏ trạng thái RÌNH. Sau khi bị bắt, lão xuất phát ở mốc khác, xa và khuất | Độ khó mới chỉ thử bằng bot |
 | 31/12/2026 | Nhận kịch bản, voice, chữ Việt Anh; chốt thay truyện cũ, giữ máu khi bị bắt | Code chưa đổi theo truyện mới. Luật mất giờ là mặc định, chưa thử |
+| 31/12/2026 | Máy ảnh (ngắm, lấy nét, flash, pin), sổ tay bằng chứng, lão chỉ hiện trong ảnh, chữ Việt Anh nạp từ CSV | Chưa có mục chọn ngôn ngữ. Số tiền trong sổ chi tiêu là mặc định. Màn trập là âm tổng hợp. Chưa đo trên GTX 1660 |

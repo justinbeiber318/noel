@@ -10,6 +10,7 @@ extends SceneTree
 ## goc_bat (mặt nạ ở giữa màn hình dù bị vồ ở góc nào),
 ## luu (tắt mở lại game, file lưu hỏng, chơi xong),
 ## canh_duoi (chụp lão đi tới rồi đuổi),
+## may_anh (giơ máy, lấy nét, chụp, báo lỗi, pin, sổ tay, lưu),
 ## canh_bat (chụp cảnh bị bắt ở sân, trong tủ, sát tường).
 
 class BotDieuKhien:
@@ -44,8 +45,15 @@ func dien(y: YDinh) -> void:
 	y.dung = _y.dung
 	y.giu_dung = _y.giu_dung
 	y.bat_den = _y.bat_den
+	y.giu_may = _y.giu_may
+	y.chup = _y.chup
+	y.lay_net = _y.lay_net
+	y.mo_so = _y.mo_so
 	_y.dung = false
 	_y.bat_den = false
+	_y.chup = false
+	_y.lay_net = 0
+	_y.mo_so = false
 	y.nhin = Vector2.ZERO
 	if _ngam != Vector3.INF:
 		var toi := _ngam - _nguoi.mat.global_position
@@ -157,6 +165,7 @@ func _chay() -> void:
 		"thu_tu": await _thu_tu()
 		"tuan_tra": await _tuan_tra()
 		"canh_bat": await _canh_bat()
+		"may_anh": await _may_anh()
 		"goc_bat": await _goc_bat()
 		"phim": await _phim()
 		"ve_cua": await _chi_ve_cua()
@@ -319,6 +328,142 @@ func _trong_nha() -> void:
 	_kt(_xong, "tới màn kết")
 	_kt(not FileAccess.file_exists(TienTrinh.tep), "xong chương thì bản lưu được xoá")
 	await _chup("ket")
+
+
+## Đứng trước một bằng chứng, giơ máy, đặt nét rồi bấm. Trả về kết quả của lần chụp.
+func _chup_thu(cho: Vector3, nhin: Vector3, net: float) -> int:
+	_nguoi.global_position = cho
+	_ngam = nhin
+	_y.giu_may = true
+	await _cho(1.2)
+	_y.lay_net = roundi((1.0 / _nguoi.may.net - 1.0 / net) / _nguoi.may.nac_net)
+	await _cho(0.1)
+	var ra: Array = []
+	var nghe := func(kq: BangChung.KetQua, _ma: StringName, _tam: Image) -> void: ra.append(kq)
+	_nguoi.may.da_chup.connect(nghe)
+	_y.chup = true
+	await _cho(0.25)
+	_nguoi.may.da_chup.disconnect(nghe)
+	await _cho(0.9)
+	return ra[0] if ra.size() == 1 else -1
+
+
+func _may_anh() -> void:
+	var kq := BangChung.KetQua
+	# Chữ trong game phải trùng file gốc của người làm game
+	var goc := ProjectSettings.globalize_path("res://").path_join("../09_CHU_VIET_ANH.csv")
+	_kt(FileAccess.get_file_as_string(goc) == FileAccess.get_file_as_string("res://he_thong/chu.csv"), "chữ trong game trùng 09_CHU_VIET_ANH.csv")
+	for k: String in ["bao_mo", "bao_can_pin", "hd_ngam", "so_tieu_de", "bc01_dau", "bc01_sau"]:
+		_kt(TranslationServer.translate(k) != k, "có chữ cho %s: %s" % [k, TranslationServer.translate(k)])
+	var thieu := ""
+	for c in FileAccess.get_file_as_string("res://he_thong/chu.csv"):
+		if c.unicode_at(0) > 32 and not TrangSo.PHONG.has_char(c.unicode_at(0)) and not c in thieu:
+			thieu += c
+	_kt(thieu == "", "font viết tay đủ dấu (thiếu: '%s')" % thieu)
+	var may := _nguoi.may
+	var bua := _c.get_node("BangChung/Bua") as Node3D
+	var tay := _c.get_node("BangChung/DauTay") as Node3D
+	var truoc_bua := Vector3(-1.2, 0.05, 6.0)
+	await _cho(0.5)
+	_lao.xuat_hien(false)
+	_kt(await _chup_thu(truoc_bua, bua.global_position, 0.5) == kq.MO, "sai nét thì mờ")
+	await _chup("mo")
+	_kt(not SoTay.co(&"bc07"), "ảnh mờ không vào sổ")
+	_kt(await _chup_thu(truoc_bua + Vector3(0, 0, 3.0), bua.global_position, 4.6) == kq.XA, "đứng xa thì báo xa")
+	_kt(await _chup_thu(Vector3(-1.2, 0.45, 3.4), bua.global_position, 1.0) == kq.KHONG, "đứng sau cột thì không thấy bùa")
+	_kt(await _chup_thu(truoc_bua, bua.global_position, 1.6) == kq.DUOC, "đủ gần, đúng nét thì được")
+	await _chup("ngam_bua")
+	_kt(may.giua_net, "khung ngắm báo đã nét")
+	for c: Control in [_c.gd.khung, _c.gd.so_tay]:
+		_kt(c.size.is_equal_approx(root.get_visible_rect().size), "%s phủ kín màn hình (%s)" % [c.get_script().get_global_name(), c.size])
+	_kt(SoTay.co(&"bc07") and FileAccess.file_exists(TienTrinh.tep), "vào sổ và lưu ngay")
+	_kt(await _chup_thu(truoc_bua, bua.global_position, 1.6) == kq.CO_ROI, "chụp lại thì báo có rồi")
+	_kt(await _chup_thu(Vector3(1.0, 0.45, 3.9), tay.global_position, 1.4) == kq.DUOC, "chụp được dấu tay")
+	await _chup("ngam_dau_tay")
+	_kt(await _chup_thu(Vector3(0.7, 0.05, 5.2), _c.get_node("BangChung/QuaDo").global_position, 2.0) == kq.DUOC, "chụp được chỗ quà")
+	await _chup("ngam_qua")
+	_y.giu_may = false
+	await _cho(1.0)
+	_kt(not may.dang_giu and absf(_nguoi.mat.fov - 70.0) < 1.0 and _nguoi.mat.attributes == null, "hạ máy thì góc nhìn trở lại")
+	# Đang ngắm thì chậm và không chạy được
+	for ngam: bool in [false, true]:
+		_nguoi.global_position = Vector3(0, 0.05, 9.0)
+		_ngam = Vector3(0, 1.6, 0)
+		_y.giu_may = ngam
+		await _cho(0.6)
+		_y.huong = Vector2(0, 1)
+		_y.chay = true
+		await _cho(0.8)
+		var v := Vector2(_nguoi.velocity.x, _nguoi.velocity.z).length()
+		_y.huong = Vector2.ZERO
+		_y.chay = false
+		_kt(v < 1.4 if ngam else v > 4.0, "chạy khi %s: %.1f m/s" % ["đang ngắm" if ngam else "không ngắm", v])
+	# Bóng trong ảnh: chỉ có mặt trong lúc màn trập mở
+	_c._da_co_bong = false
+	var thay: Array = [false]
+	var theo := func() -> void: thay[0] = _lao.visible
+	may.sap_chup.connect(theo)
+	await _chup_thu(Vector3(0, 0.05, 6.5), Vector3(0, 1.5, 14.0), 6.0)
+	may.sap_chup.disconnect(theo)
+	_kt(thay[0] and _c._da_co_bong and not _lao.visible, "lão chỉ có trong ảnh, nhìn lại thì không có ai")
+	await _chup("bong_trong_anh")
+	# Pin
+	SoTay.pin = may._moi_tam()
+	SoTay.pin_du = 1
+	var con := func() -> int: return roundi(SoTay.pin * may.so_lan_moi_pin)
+	await _chup_thu(truoc_bua, Vector3(5, 3, 6), 2.0)
+	await _chup_thu(truoc_bua, Vector3(5, 3, 6), 2.0)
+	_kt(SoTay.pin_du == 0 and con.call() == may.so_lan_moi_pin - 1, "hết pin thì tự thay viên dự phòng (còn %d tấm)" % con.call())
+	SoTay.pin = 0.0
+	var het: Array = [0]
+	may.het_pin.connect(func() -> void: het[0] += 1)
+	_kt(await _chup_thu(truoc_bua, Vector3(5, 3, 6), 2.0) == -1 and het[0] == 1, "hết sạch pin thì không chụp được")
+	_y.giu_may = false
+	may.giay_u_pin = 2.0
+	await _cho(2.1)
+	_kt(await _chup_thu(truoc_bua, Vector3(5, 3, 6), 2.0) == kq.KHONG, "ủ ấm một lúc thì chụp thêm được một tấm")
+	_y.giu_may = false
+	# Sổ tay
+	_y.mo_so = true
+	for _i in 100:
+		await process_frame
+	_kt(paused and _c.gd.so_tay.visible, "mở sổ thì game dừng")
+	_kt(_c.gd.so_tay._so.scale.x > 0.4, "cuốn sổ vừa màn hình (tỉ lệ %.2f)" % _c.gd.so_tay._so.scale.x)
+	await _chup("so_1")
+	for i in _c.gd.so_tay._so_doi() - 1:
+		_c.gd.so_tay.lat(1)
+		await process_frame
+		await process_frame
+		await _chup("so_%d" % (i + 2))
+	_kt(SoTay.doi_nghia(&"bc01") and not SoTay.doi_nghia(&"bc01"), "ghi chú đổi nghĩa đúng một lần")
+	_c.gd.so_tay.mo()
+	for _i in 160:
+		await process_frame
+	await _chup("so_doi_nghia")
+	_c.gd.so_tay.visible = false
+	_c.gd.so_tay.dong.emit()
+	_kt(not paused, "gấp sổ thì chơi tiếp")
+	# Bị vồ lúc đang ngắm
+	_nguoi.global_position = Vector3(0, 0.05, 8.6)
+	_y.giu_may = true
+	await _cho(0.6)
+	_lao.xuat_hien(true, Vector3(0.8, 0, 8.0), 0.0)
+	_c._bi_bat(_nguoi)
+	await _cho(0.4)
+	_kt(not may.dang_giu and is_equal_approx(_nguoi.mat.fov, 70.0) and _nguoi.mat.attributes == null, "bị vồ lúc đang ngắm thì máy hạ ngay")
+	_y.giu_may = false
+	await _cho(6.0)
+	_kt(SoTay.bang_chung.size() == 3 and not _nguoi.khoa, "bị bắt không mất bằng chứng")
+	# Tắt mở lại
+	SoTay.pin = 0.5
+	SoTay.pin_du = 2
+	TienTrinh.ghi_tep()
+	await _tat_mo()
+	_kt(SoTay.bang_chung == ({&"bc07": false, &"bc01": true, &"bc03": false} as Dictionary[StringName, bool]) and is_equal_approx(SoTay.pin, 0.5) and SoTay.pin_du == 2, "mở lại còn đủ sổ và pin")
+	_kt(_anh == "" or SoTay.anh.size() == 3, "mở lại còn ảnh (%d)" % SoTay.anh.size())
+	for hong: Variant in [null, [], {}, {"bang_chung": [["bc99", true]]}, {"bang_chung": [["bc01", 1]]}, {"bang_chung": [], "pin": "x"}]:
+		_kt(not SoTay.nhap(hong) and SoTay.bang_chung.size() == 3, "bỏ qua sổ hỏng: %s" % str(hong))
+	await _vao_choi()
 
 
 func _canh_bat() -> void:
@@ -583,6 +728,16 @@ func _bam(ma: Key, giu: float = 0.1) -> void:
 			await process_frame
 
 
+func _nut_chuot(nut: MouseButton, nhan: bool) -> void:
+	var c := InputEventMouseButton.new()
+	c.button_index = nut
+	c.pressed = nhan
+	c.position = root.get_visible_rect().size * 0.5
+	Input.parse_input_event(c)
+	for _i in 4:
+		await process_frame
+
+
 func _phim() -> void:
 	_c.gd.set_process_unhandled_input(true)
 	_nguoi.dieu_khien = _nguoi.get_node("BanPhim")
@@ -602,6 +757,31 @@ func _phim() -> void:
 	_c.gd._nut.pressed.emit()
 	await _cho(0.2)
 	_kt(not paused, "bấm Chơi tiếp thì chạy lại")
+	await _nut_chuot(MOUSE_BUTTON_RIGHT, true)
+	await _cho(0.3)
+	var net := _nguoi.may.net
+	await _nut_chuot(MOUSE_BUTTON_WHEEL_UP, true)
+	await _nut_chuot(MOUSE_BUTTON_WHEEL_UP, false)
+	_kt(_nguoi.may.dang_giu and _nguoi.may.net > net, "giữ chuột phải giơ máy, cuộn lên thì nét ra xa (%.1f m -> %.1f m)" % [net, _nguoi.may.net])
+	await _bam(KEY_Z)
+	_kt(is_equal_approx(_nguoi.may.net, net), "Z vặn nét lại gần")
+	var so_tam: Array = [0]
+	_nguoi.may.da_chup.connect(func(_a: int, _b: StringName, _t: Image) -> void: so_tam[0] += 1)
+	await _nut_chuot(MOUSE_BUTTON_LEFT, true)
+	await _nut_chuot(MOUSE_BUTTON_LEFT, false)
+	await _cho(0.3)
+	await _nut_chuot(MOUSE_BUTTON_RIGHT, false)
+	await _cho(0.2)
+	_kt(so_tam[0] == 1 and not _nguoi.may.dang_giu, "chuột trái chụp một tấm, thả chuột phải thì hạ máy")
+	await _bam(KEY_TAB)
+	_kt(paused and _c.gd.so_tay.visible, "Tab mở sổ tay")
+	await _bam(KEY_D)
+	_kt(_c.gd.so_tay._doi == 1, "D lật trang")
+	await _bam(KEY_ESCAPE)
+	_kt(not paused and not _c.gd.so_tay.visible and not _c.gd._bang.visible, "Esc gấp sổ, không nhảy ra bảng tạm dừng")
+	await _bam(KEY_TAB)
+	await _bam(KEY_TAB)
+	_kt(not paused and not _c.gd.so_tay.visible, "Tab lần nữa thì gấp sổ")
 	_nguoi.co_den = true
 	await _bam(KEY_F)
 	_kt(_nguoi.den_sang, "F bật đèn")
