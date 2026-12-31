@@ -42,7 +42,7 @@
 | Lão Khang | 20.000 |
 | Đồ nhỏ | 1.500 |
 | Đồ lớn, cây | 4.000 |
-| Nhà gỗ | 15.000 |
+| Nhà | 15.000 |
 
 4. File gốc tải về không sửa đè. Bản đã sửa lưu tên khác.
 

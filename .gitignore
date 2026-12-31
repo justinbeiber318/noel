@@ -7,3 +7,6 @@
 # Riêng từng máy
 CLAUDE.local.md
 .claude/settings.local.json
+
+# Python
+__pycache__/

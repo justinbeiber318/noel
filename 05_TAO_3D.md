@@ -97,16 +97,20 @@ Ghi cả mẫu CC0, để sau này chứng minh được.
 
 | File | Dùng ở đâu | Tác giả | Link | Giấy phép | Ngày tải | Đã sửa gì |
 |---|---|---|---|---|---|---|
-| `tai_ve/poly_haven/textures/rough_wood` | Thân gỗ, khung, cột | Poly Haven | https://polyhaven.com/a/rough_wood | CC0 | 31/12/2026 | Không sửa file gốc |
-| `tai_ve/poly_haven/textures/weathered_planks` | Cửa, sàn, trần hiên | Poly Haven | https://polyhaven.com/a/weathered_planks | CC0 | 31/12/2026 | Không sửa file gốc |
+| `tai_ve/poly_haven/textures/rough_wood` | Cột, xà, khung cửa | Poly Haven | https://polyhaven.com/a/rough_wood | CC0 | 31/12/2026 | Không sửa file gốc |
+| `tai_ve/poly_haven/textures/weathered_planks` | Cánh cửa, biển hiệu | Poly Haven | https://polyhaven.com/a/weathered_planks | CC0 | 31/12/2026 | Không sửa file gốc |
 | `tai_ve/poly_haven/textures/snow_02` | Tuyết | Poly Haven | https://polyhaven.com/a/snow_02 | CC0 | 31/12/2026 | Không sửa file gốc |
-| `tai_ve/poly_haven/textures/old_stone_wall` | Móng đá | Poly Haven | https://polyhaven.com/a/old_stone_wall | CC0 | 31/12/2026 | Không sửa file gốc |
 | `tai_ve/poly_haven/textures/pine_bark` | Củi | Poly Haven | https://polyhaven.com/a/pine_bark | CC0 | 31/12/2026 | Không sửa file gốc |
 | `tai_ve/poly_haven/Lantern_01` | Đèn bão | Poly Haven | https://polyhaven.com/a/Lantern_01 | CC0 | 31/12/2026 | Không sửa file gốc |
-| `tai_ve/poly_haven/Rockingchair_01` | Ghế bập bênh | Poly Haven | https://polyhaven.com/a/Rockingchair_01 | CC0 | 31/12/2026 | Không sửa file gốc |
 | `tai_ve/poly_haven/wooden_axe_02` | Rìu | Poly Haven | https://polyhaven.com/a/wooden_axe_02 | CC0 | 31/12/2026 | Không sửa file gốc |
 | `tai_ve/poly_haven/wooden_bucket_01` | Xô gỗ | Poly Haven | https://polyhaven.com/a/wooden_bucket_01 | CC0 | 31/12/2026 | Không sửa file gốc |
 | `tai_ve/poly_haven/tree_stump_01` | Gốc cây chẻ củi | Poly Haven | https://polyhaven.com/a/tree_stump_01 | CC0 | 31/12/2026 | Không sửa file gốc |
+| `tai_ve/poly_haven/textures/clay_plaster` | Tường đất nện, ngói | Poly Haven | https://polyhaven.com/a/clay_plaster | CC0 | 31/12/2026 | Không sửa file gốc |
+| `tai_ve/poly_haven/textures/lichen_rock` | Đá kè, bờ rào, ống khói, núi | Poly Haven | https://polyhaven.com/a/lichen_rock | CC0 | 31/12/2026 | Không sửa file gốc |
+| `tai_ve/poly_haven/textures/stone_pathway` | Sàn hiên, lối đi | Poly Haven | https://polyhaven.com/a/stone_pathway | CC0 | 31/12/2026 | Không sửa file gốc |
+| `tai_ve/poly_haven/textures/brown_mud_dry` | Đất sân, ruộng | Poly Haven | https://polyhaven.com/a/brown_mud_dry | CC0 | 31/12/2026 | Không sửa file gốc |
+| `tai_ve/poly_haven/wicker_basket_02` | Gùi tre | Poly Haven | https://polyhaven.com/a/wicker_basket_02 | CC0 | 31/12/2026 | Không sửa file gốc |
+| `tai_ve/poly_haven/wooden_stool_02` | Ghế gỗ | Poly Haven | https://polyhaven.com/a/wooden_stool_02 | CC0 | 31/12/2026 | Không sửa file gốc |
 | (không lưu trong dự án) | Nguồn render `the_thong.png` | Poly Haven | https://polyhaven.com/a/fir_sapling | CC0 | 31/12/2026 | Render thành ảnh thẻ có tuyết |
 
 Bản lưu giấy phép Poly Haven: `blender/giay_phep/poly_haven_license.txt`. Danh mục được tra qua API của Poly Haven, API này yêu cầu ghi rõ nguồn là Poly Haven.

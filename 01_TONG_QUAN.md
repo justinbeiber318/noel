@@ -18,7 +18,7 @@ Bốn nhân viên kẹt ở khu nghỉ dưỡng trên núi đêm Giáng sinh, b�
 | Nền tảng | Windows **(mặc định)** |
 
 ## Cốt truyện
-- **Bối cảnh:** khu nghỉ dưỡng Thông Già, vùng núi phía Bắc. Sương dày, băng tuyết, đường sạt lở, mất điện.
+- **Bối cảnh:** khu nghỉ dưỡng Thông Già, vùng cao phía Bắc Việt Nam, kiểu Sa Pa, Cao Bằng. Sương dày, băng tuyết, đường sạt lở, mất điện.
 - **Quá khứ:** 20 năm trước, ông Khang đóng Noel phát quà. Đêm 24, chủ khu nghỉ khóa cửa kho để giấu một vụ cháy, ông chết bên trong. Năm người ký giấy im lặng; năm chữ ký thành **Danh Sách**.
 - **Hiện tại:** đêm 24 nào lò sưởi chính được đốt, ông trở lại gạch tên người trong Danh Sách và con cháu họ.
 - **Cú lật:** cả bốn nhân vật là con cháu người đã ký. Quản lý là người thứ năm, gọi họ tới để chết thay mình.
@@ -84,7 +84,11 @@ Yên tĩnh → Đi săn → Nửa đêm (lão nhanh hơn, đèn tắt dần) →
 3. Kết thật: đủ 5 mảnh Danh Sách, đốt ở kho cháy.
 
 ## Hình ảnh
-3D chi tiết, không low-poly: bề mặt cong mượt, vật liệu PBR (gỗ, vải, tuyết, kim loại có vân và độ nhám thật). Vật trong tầm tay phải đẹp khi nhìn sát vì chơi góc nhìn thứ nhất. Tối, nhiều sương, tương phản mạnh. Tuyết và trời xanh lạnh; chỉ cửa sổ vàng ấm và áo đỏ của lão nổi lên.
+3D chi tiết, không low-poly: bề mặt cong mượt, vật liệu PBR (gỗ, vải, tuyết, kim loại có vân và độ nhám thật). Vật trong tầm tay phải đẹp khi nhìn sát vì chơi góc nhìn thứ nhất. Tối, nhiều sương, tương phản mạnh.
+
+**Kiến trúc vùng cao (mặc định):** nhà trình tường đất vàng, mái ngói âm dương, cột gỗ kê đá, bờ rào đá xếp, ngô treo dưới mái, gùi tre, ruộng bậc thang, núi đá vôi, rừng thông. Tuyết mỏng và loang lổ, không dày kiểu châu Âu. Nhà nào có lò sưởi thì có **ống khói đá**, vì đó là đường đi tắt của Lão Khang. Mất điện nên chỉ có đèn dầu và lửa. Dấu Giáng sinh ít và cũ: vòng lá thông, chuông, hộp quà giấy nâu. **Màu đỏ để dành cho áo Lão Khang.**
+
+Tuyết và trời xanh lạnh; chỉ cửa sổ vàng ấm và áo đỏ của lão nổi lên.
 
 | Dùng cho | Màu |
 |---|---|
@@ -102,7 +106,7 @@ Máy điều khiển Lão Khang.
 
 | Mốc | Nội dung | Đạt khi |
 |---|---|---|
-| **1.0 – Một cảnh đẹp** | Sân tuyết, một nhà gỗ sáng đèn, lão đứng trong sương | Nhìn ảnh chụp là ưng |
+| **1.0 – Một cảnh đẹp** | Sân tuyết, một nhà trình tường sáng đèn, lão đứng trong sương | Nhìn ảnh chụp là ưng |
 | **1.1 – Khối thô chơi được** | Đi lại, trốn, lão tuần tra và đuổi, 1 lối thoát, toàn khối xám | Người chơi thử thấy căng |
 | **1.2 – Nhà chính hoàn chỉnh** | Mô hình thật, âm thanh, đèn | Chơi trọn 1 ván không lỗi Chặn |
 | **1.3 – Đủ nội dung** | Cả bản đồ, 4 nhân vật, 3 lối thoát, đủ kỹ năng của lão | Cả 3 kết thúc đều tới được |
@@ -127,7 +131,7 @@ Một người làm Lão Khang, 3–4 người sống sót (tổng 4–5 ngườ
 
 Phòng thiếu người làm Noel thì máy làm thay.
 
-**Bản đồ đầy đủ:** nhà chính, bếp, 4 nhà gỗ, kho cháy, rừng thông, hồ băng, trạm phát điện.
+**Bản đồ đầy đủ:** nhà chính, bếp, 4 nhà nghỉ trình tường, kho cháy, rừng thông, hồ băng, trạm phát điện.
 
 ## Cấu trúc thư mục
 ```
@@ -142,6 +146,7 @@ dem-24/
     ├── canh/       bản đồ, màn chơi (.tscn)
     ├── nhan_vat/   người chơi, lao_khang
     ├── vat_the/    đồ nhặt, cửa, lò sưởi
+    ├── vat_lieu/   shader và vật liệu dùng chung
     ├── he_thong/   tiếng ồn, nhiệm vụ, lưu
     ├── giao_dien/  menu, HUD, font
     ├── models/     GLB, chia tu_dung/ và tai_ve/
@@ -149,7 +154,7 @@ dem-24/
 ```
 
 ## Đang ở đâu
-- **Giai đoạn 1, mốc 1.0**, chưa đạt. Góc hiên tả thực `game/canh/goc_hien.tscn` đã dựng, chờ duyệt ảnh trong `anh_chup/goc_hien/`. Cảnh `san_tuyet.tscn` là bản nháp low-poly cũ
+- **Giai đoạn 1, mốc 1.0**, chưa đạt. Góc hiên nhà trình tường `game/canh/goc_hien.tscn` đã dựng, chờ duyệt ảnh trong `anh_chup/goc_hien/`. Cảnh `san_tuyet.tscn` là bản nháp low-poly cũ
 - **Việc tiếp theo:** duyệt góc hiên; sau đó làm Lão Khang tả thực, rồi ghép lại cảnh mốc 1.0
 - **Cập nhật:** 31/12/2026
 
@@ -157,4 +162,4 @@ dem-24/
 |---|---|---|
 | 31/12/2026 | Sửa tài liệu, tạo skill và `CLAUDE.md`, khởi tạo Git | Luật chơi và trạng thái AI đã duyệt cùng ngày |
 | 31/12/2026 | Dựng nháp low-poly mốc 1.0: sân tuyết, nhà gỗ, Lão Khang, rừng thông, sương, tuyết rơi | Lão là tượng tự dựng, chưa có xương; mốc cần cử động thì chuyển sang thân Quaternius. Chưa có va chạm, chưa đi lại được. Mới đo tốc độ trên RTX 3060 Laptop |
-| 31/12/2026 | Chốt tả thực, máy yếu nhất GTX 1660. Dựng góc hiên tả thực | Chưa có va chạm, chưa đi lại được, chưa có ống khói. Rừng nền là ảnh thẻ, không lại gần được. Chưa đo trên GTX 1660 |
+| 31/12/2026 | Chốt tả thực, máy yếu nhất GTX 1660. Dựng góc hiên, đổi từ nhà gỗ tròn sang nhà trình tường vùng cao; bản nhà gỗ tròn còn trong lịch sử Git | Chưa có va chạm, chưa đi lại được. Rừng nền là ảnh thẻ, không lại gần được. Chưa đo trên GTX 1660 |

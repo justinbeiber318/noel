@@ -142,11 +142,17 @@ class Luoi:
                 hang.append(self.d(p, [max(0, min(1, q * c)) for q in sac] + [tuyet]))
             vong.append((hang, s))
         m8 = len(cat)
+        vien = [0.0]  # chu vi cộng dồn, để vân không bị kéo giãn ở mặt bên
+        for j in range(m8):
+            j2 = (j + 1) % m8
+            vien.append(vien[-1] + math.hypot(cat[j2][0] - cat[j][0], cat[j2][1] - cat[j][1]))
         for i in range(k):
             (h1, s1), (h2, s2) = vong[i], vong[i + 1]
             for j in range(m8):
                 j2 = (j + 1) % m8
                 ua, ub = ((u0 + ur * (cat[q][0] + x) / rong + (.0 if abs(cat[q][1]) >= y - 1e-6 else .004)) for q in (j, j2))
+                if vl != "go_van":
+                    ua, ub = u0 + vien[j] / .75, u0 + vien[j + 1] / .75
                 self.m((h1[j2], h1[j], h2[j], h2[j2]),
                        ((ub, v0 + s1 / vs), (ua, v0 + s1 / vs), (ua, v0 + s2 / vs), (ub, v0 + s2 / vs)), vl)
         for (hang, s), dao in ((vong[0], False), (vong[-1], True)):

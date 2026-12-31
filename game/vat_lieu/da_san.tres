@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://vat_lieu/phu_tuyet.gdshader" id="s"]
+[ext_resource type="Texture2D" path="res://models/tai_ve/poly_haven/textures/stone_pathway/stone_pathway_diff_2k.jpg" id="d"]
+[ext_resource type="Texture2D" path="res://models/tai_ve/poly_haven/textures/stone_pathway/stone_pathway_nor_gl_2k.jpg" id="n"]
+[ext_resource type="Texture2D" path="res://models/tai_ve/poly_haven/textures/stone_pathway/stone_pathway_arm_2k.jpg" id="a"]
+[ext_resource type="Texture2D" path="res://vat_lieu/nhieu.tres" id="z"]
+
+[resource]
+shader = ExtResource("s")
+shader_parameter/anh_mau = ExtResource("d")
+shader_parameter/anh_phap_tuyen = ExtResource("n")
+shader_parameter/anh_arm = ExtResource("a")
+shader_parameter/nhieu = ExtResource("z")
+shader_parameter/do_noi = 1.3

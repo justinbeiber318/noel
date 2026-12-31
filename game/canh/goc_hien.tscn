@@ -1,29 +1,35 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://models/tu_dung/hien_nha.glb" id="nha"]
-[ext_resource type="PackedScene" path="res://models/tu_dung/nen_hien.glb" id="nen"]
+[ext_resource type="PackedScene" path="res://models/tu_dung/nha_trinh_tuong.glb" id="nha"]
+[ext_resource type="PackedScene" path="res://models/tu_dung/san_vung_cao.glb" id="san"]
 [ext_resource type="PackedScene" path="res://models/tai_ve/poly_haven/Lantern_01/Lantern_01_2k.gltf" id="den"]
-[ext_resource type="PackedScene" path="res://models/tai_ve/poly_haven/Rockingchair_01/Rockingchair_01_2k.gltf" id="ghe"]
+[ext_resource type="PackedScene" path="res://models/tai_ve/poly_haven/wicker_basket_02/wicker_basket_02_2k.gltf" id="gui"]
+[ext_resource type="PackedScene" path="res://models/tai_ve/poly_haven/wooden_stool_02/wooden_stool_02_2k.gltf" id="ghe"]
 [ext_resource type="PackedScene" path="res://models/tai_ve/poly_haven/wooden_axe_02/wooden_axe_02_2k.gltf" id="riu"]
 [ext_resource type="PackedScene" path="res://models/tai_ve/poly_haven/wooden_bucket_01/wooden_bucket_01_2k.gltf" id="xo"]
 [ext_resource type="PackedScene" path="res://models/tai_ve/poly_haven/tree_stump_01/tree_stump_01_2k.gltf" id="goc"]
 [ext_resource type="Script" path="res://vat_the/gan_vat_lieu.gd" id="s_gan"]
 [ext_resource type="Script" path="res://vat_the/den_chap_chon.gd" id="s_den"]
 [ext_resource type="Script" path="res://he_thong/chup_anh.gd" id="s_chup"]
-[ext_resource type="Script" path="res://canh/rung_the.gd" id="s_rung"]
-[ext_resource type="Material" path="res://vat_lieu/the_thong.tres" id="m_the"]
 [ext_resource type="Material" path="res://vat_lieu/go_than.tres" id="m_go_than"]
 [ext_resource type="Material" path="res://vat_lieu/go_van.tres" id="m_go_van"]
-[ext_resource type="Material" path="res://vat_lieu/da_mong.tres" id="m_da_mong"]
 [ext_resource type="Material" path="res://vat_lieu/vo_thong.tres" id="m_vo_thong"]
-[ext_resource type="Material" path="res://vat_lieu/tuyet.tres" id="m_tuyet"]
-[ext_resource type="Material" path="res://vat_lieu/kinh.tres" id="m_kinh"]
-[ext_resource type="Material" path="res://vat_lieu/bang.tres" id="m_bang"]
-[ext_resource type="Material" path="res://vat_lieu/lua.tres" id="m_lua"]
 [ext_resource type="Material" path="res://vat_lieu/sat.tres" id="m_sat"]
 [ext_resource type="Material" path="res://vat_lieu/gom.tres" id="m_gom"]
-[ext_resource type="Material" path="res://vat_lieu/vai_rem.tres" id="m_vai_rem"]
+[ext_resource type="Material" path="res://vat_lieu/bang.tres" id="m_bang"]
+[ext_resource type="Material" path="res://vat_lieu/dat_nen.tres" id="m_dat_nen"]
+[ext_resource type="Material" path="res://vat_lieu/da.tres" id="m_da"]
+[ext_resource type="Material" path="res://vat_lieu/da_san.tres" id="m_da_san"]
+[ext_resource type="Material" path="res://vat_lieu/ngoi.tres" id="m_ngoi"]
+[ext_resource type="Material" path="res://vat_lieu/ngo.tres" id="m_ngo"]
+[ext_resource type="Material" path="res://vat_lieu/be_ngo.tres" id="m_be_ngo"]
+[ext_resource type="Material" path="res://vat_lieu/lua.tres" id="m_lua"]
+[ext_resource type="Material" path="res://vat_lieu/la_thong.tres" id="m_la_thong"]
+[ext_resource type="Material" path="res://vat_lieu/dong.tres" id="m_dong"]
+[ext_resource type="Material" path="res://vat_lieu/the_thong.tres" id="m_the_thong"]
 [ext_resource type="Material" path="res://vat_lieu/goc_cay.tres" id="m_goc_cay"]
+[ext_resource type="Material" path="res://vat_lieu/nen_dat.tres" id="m_nen_dat"]
+[ext_resource type="Material" path="res://vat_lieu/nui.tres" id="m_nui"]
 
 [sub_resource type="Environment" id="moi_truong"]
 background_mode = 1
@@ -47,11 +53,12 @@ volumetric_fog_albedo = Color(0.72, 0.77, 0.82, 1)
 volumetric_fog_emission = Color(0.05, 0.085, 0.13, 1)
 volumetric_fog_emission_energy = 1.5
 volumetric_fog_anisotropy = 0.4
-volumetric_fog_length = 48.0
+volumetric_fog_length = 64.0
 volumetric_fog_ambient_inject = 0.1
 adjustment_enabled = true
 adjustment_contrast = 1.05
 adjustment_saturation = 0.9
+
 
 [sub_resource type="ParticleProcessMaterial" id="hat_tuyet"]
 emission_shape = 3
@@ -69,9 +76,11 @@ turbulence_influence_max = 0.08
 scale_min = 0.5
 scale_max = 1.3
 
+
 [sub_resource type="Gradient" id="mo_dan"]
 offsets = PackedFloat32Array(0, 0.4, 1)
 colors = PackedColorArray(1, 1, 1, 0.9, 1, 1, 1, 0.5, 1, 1, 1, 0)
+
 
 [sub_resource type="GradientTexture2D" id="cham_tron"]
 gradient = SubResource("mo_dan")
@@ -80,6 +89,7 @@ height = 32
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
+
 
 [sub_resource type="StandardMaterial3D" id="vl_tuyet"]
 transparency = 1
@@ -94,14 +104,60 @@ distance_fade_mode = 1
 distance_fade_min_distance = 0.6
 distance_fade_max_distance = 1.8
 
+
 [sub_resource type="QuadMesh" id="o_tuyet"]
 material = SubResource("vl_tuyet")
 size = Vector2(0.024, 0.024)
+
 
 [sub_resource type="SphereMesh" id="ngon_lua"]
 material = ExtResource("m_lua")
 radius = 0.011
 height = 0.05
+
+
+[sub_resource type="Curve" id="duong_khoi"]
+max_value = 1.0
+_data = [Vector2(0, 0.25), 0.0, 1.0, 0, 0, Vector2(1, 1), 0.5, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="khoi_lon"]
+curve = SubResource("duong_khoi")
+
+[sub_resource type="Gradient" id="g_khoi"]
+offsets = PackedFloat32Array(0, 0.12, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="khoi_mo"]
+gradient = SubResource("g_khoi")
+
+[sub_resource type="ParticleProcessMaterial" id="hat_khoi"]
+emission_shape = 1
+emission_sphere_radius = 0.12
+direction = Vector3(0.25, 1, 0)
+spread = 8.0
+initial_velocity_min = 0.5
+initial_velocity_max = 0.8
+gravity = Vector3(0.06, 0, 0)
+scale_min = 0.7
+scale_max = 1.3
+scale_curve = SubResource("khoi_lon")
+color_ramp = SubResource("khoi_mo")
+
+[sub_resource type="StandardMaterial3D" id="vl_khoi"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.2, 0.23, 0.28, 0.2)
+albedo_texture = SubResource("cham_tron")
+billboard_mode = 3
+billboard_keep_scale = true
+proximity_fade_enabled = true
+proximity_fade_distance = 0.5
+
+[sub_resource type="QuadMesh" id="o_khoi"]
+material = SubResource("vl_khoi")
+size = Vector2(1.7, 1.7)
 
 [node name="GocHien" type="Node3D"]
 
@@ -115,39 +171,54 @@ light_energy = 0.4
 light_angular_distance = 0.6
 light_volumetric_fog_energy = 0.4
 shadow_enabled = true
-directional_shadow_max_distance = 35.0
+directional_shadow_max_distance = 40.0
+
 
 [node name="Nha" parent="." instance=ExtResource("nha")]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
 script = ExtResource("s_gan")
 bang_vat_lieu = Dictionary[String, Material]({
 "go_than": ExtResource("m_go_than"),
 "go_van": ExtResource("m_go_van"),
-"da_mong": ExtResource("m_da_mong"),
 "vo_thong": ExtResource("m_vo_thong"),
-"tuyet": ExtResource("m_tuyet"),
-"kinh": ExtResource("m_kinh"),
-"bang": ExtResource("m_bang"),
-"lua": ExtResource("m_lua"),
 "sat": ExtResource("m_sat"),
 "gom": ExtResource("m_gom"),
-"vai_rem": ExtResource("m_vai_rem"),
-"goc_cay": ExtResource("m_goc_cay")
+"bang": ExtResource("m_bang"),
+"dat_nen": ExtResource("m_dat_nen"),
+"da": ExtResource("m_da"),
+"da_san": ExtResource("m_da_san"),
+"ngoi": ExtResource("m_ngoi"),
+"ngo": ExtResource("m_ngo"),
+"be_ngo": ExtResource("m_be_ngo"),
+"la_thong": ExtResource("m_la_thong"),
+"dong": ExtResource("m_dong")
 })
-khong_do_bong = PackedStringArray("kinh", "bang_nhon")
+khong_do_bong = PackedStringArray("bang_nhon")
 
-[node name="Nen" parent="." instance=ExtResource("nen")]
+
+[node name="San" parent="." instance=ExtResource("san")]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
 script = ExtResource("s_gan")
 bang_vat_lieu = Dictionary[String, Material]({
-"tuyet": ExtResource("m_tuyet")
+"da": ExtResource("m_da"),
+"nen_dat": ExtResource("m_nen_dat"),
+"nui": ExtResource("m_nui"),
+"the_thong": ExtResource("m_the_thong")
 })
 
+
 [node name="DenBao" parent="." instance=ExtResource("den")]
-position = Vector3(0, 2.275, 3.85)
+position = Vector3(0, 2.25, 3.6)
 rotation_degrees = Vector3(0, 25, 0)
 scale = Vector3(1, 1, 1)
 script = ExtResource("s_gan")
 khong_do_bong = PackedStringArray("Lantern_01", "Lantern_01_glass")
 lop_hien_thi = 2
+
 
 [node name="NgonLua" type="MeshInstance3D" parent="DenBao"]
 position = Vector3(0, 0.095, 0)
@@ -156,12 +227,12 @@ mesh = SubResource("ngon_lua")
 
 [node name="AnhDenBao" type="OmniLight3D" parent="DenBao"]
 position = Vector3(0, 0.105, 0)
-light_color = Color(1, 0.56, 0.23, 1)
+light_color = Color(1, 0.68, 0.4, 1)
 light_energy = 1.5
 light_size = 0.03
-light_volumetric_fog_energy = 0.55
-omni_range = 8
-omni_attenuation = 1.3
+light_volumetric_fog_energy = 0.5
+omni_range = 9
+omni_attenuation = 1.25
 shadow_enabled = true
 shadow_bias = 0.06
 shadow_normal_bias = 2.0
@@ -169,37 +240,9 @@ shadow_blur = 1.5
 light_cull_mask = 1
 script = ExtResource("s_den")
 
-[node name="DenTrong" parent="." instance=ExtResource("den")]
-position = Vector3(1.5, 1.165, 2.18)
-rotation_degrees = Vector3(0, 60, 0)
-scale = Vector3(1, 1, 1)
-script = ExtResource("s_gan")
-khong_do_bong = PackedStringArray("Lantern_01", "Lantern_01_glass")
-lop_hien_thi = 2
-
-[node name="NgonLua" type="MeshInstance3D" parent="DenTrong"]
-position = Vector3(0, 0.095, 0)
-cast_shadow = 0
-mesh = SubResource("ngon_lua")
-
-[node name="AnhTrongNha" type="OmniLight3D" parent="."]
-position = Vector3(1.1, 1.75, 1.0)
-light_color = Color(1, 0.56, 0.24, 1)
-light_energy = 7
-light_size = 0.03
-light_volumetric_fog_energy = 0.35
-omni_range = 10
-omni_attenuation = 1.1
-shadow_enabled = true
-shadow_bias = 0.06
-shadow_normal_bias = 2.0
-shadow_blur = 1.5
-light_specular = 0.0
-script = ExtResource("s_den")
-
 [node name="AnhVoDen" type="OmniLight3D" parent="DenBao"]
 position = Vector3(0.02, 0.1, 0.12)
-light_color = Color(1, 0.56, 0.23, 1)
+light_color = Color(1, 0.68, 0.4, 1)
 light_energy = 0.06
 light_size = 0.03
 light_volumetric_fog_energy = 0
@@ -211,13 +254,28 @@ shadow_normal_bias = 2.0
 shadow_blur = 1.5
 light_cull_mask = 2
 
+[node name="AnhBep" type="OmniLight3D" parent="."]
+position = Vector3(0.6, 1.1, 0.4)
+light_color = Color(1, 0.6, 0.3, 1)
+light_energy = 7
+light_size = 0.03
+light_volumetric_fog_energy = 0.3
+omni_range = 11
+omni_attenuation = 1
+shadow_enabled = true
+shadow_bias = 0.06
+shadow_normal_bias = 2.0
+shadow_blur = 1.5
+light_specular = 0.0
+script = ExtResource("s_den")
+
 [node name="AnhDoi" type="OmniLight3D" parent="."]
-position = Vector3(0, 1.0, 3.7)
-light_color = Color(1, 0.58, 0.3, 1)
-light_energy = 0.14
+position = Vector3(0, 1.0, 3.5)
+light_color = Color(1, 0.7, 0.45, 1)
+light_energy = 0.16
 light_size = 0.03
 light_volumetric_fog_energy = 0
-omni_range = 4.5
+omni_range = 5.5
 omni_attenuation = 0.8
 shadow_enabled = false
 shadow_bias = 0.06
@@ -225,36 +283,37 @@ shadow_normal_bias = 2.0
 shadow_blur = 1.5
 light_specular = 0.0
 
+[node name="Gui" parent="." instance=ExtResource("gui")]
+position = Vector3(1.12, 0.385, 3.0)
+rotation_degrees = Vector3(0, -25, 0)
+scale = Vector3(1.3, 1.3, 1.3)
+
 [node name="Ghe" parent="." instance=ExtResource("ghe")]
-position = Vector3(-1.45, 0.2, 3.25)
-rotation_degrees = Vector3(0, 28, 0)
+position = Vector3(-1.55, 0.385, 3.35)
+rotation_degrees = Vector3(0, 18, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Xo" parent="." instance=ExtResource("xo")]
-position = Vector3(0.86, 0.3, 3.62)
+position = Vector3(-2.05, 0.385, 2.95)
 rotation_degrees = Vector3(0, 40, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="GocCay" parent="." instance=ExtResource("goc")]
-position = Vector3(3.35, 0.1, 5.7)
+position = Vector3(3.5, 0.02, 7.0)
 rotation_degrees = Vector3(0, 70, 0)
-scale = Vector3(0.8, 0.8, 0.8)
+scale = Vector3(0.75, 0.75, 0.75)
 script = ExtResource("s_gan")
 bang_vat_lieu = Dictionary[String, Material]({
 "tree_stump_01": ExtResource("m_goc_cay")
 })
 
 [node name="Riu" parent="." instance=ExtResource("riu")]
-position = Vector3(3.33, 0.62, 5.68)
+position = Vector3(3.48, 0.5, 6.98)
 rotation_degrees = Vector3(28, 35, 158)
 scale = Vector3(1, 1, 1)
 
-[node name="Rung" type="MultiMeshInstance3D" parent="."]
-script = ExtResource("s_rung")
-vat_lieu = ExtResource("m_the")
-
 [node name="TuyetRoi" type="GPUParticles3D" parent="."]
-position = Vector3(0, 4.5, 9.8)
+position = Vector3(0, 4.5, 9.7)
 amount = 4500
 lifetime = 9.0
 preprocess = 9.0
@@ -262,35 +321,64 @@ visibility_aabb = AABB(-16, -12, -16, 32, 20, 32)
 process_material = SubResource("hat_tuyet")
 draw_pass_1 = SubResource("o_tuyet")
 
+
 [node name="GocHienChinh" type="Camera3D" parent="." groups=["goc_chup"]]
-position = Vector3(1.9, 1.65, 7.3)
-rotation_degrees = Vector3(-1, 17, 0)
+position = Vector3(1.7, 1.62, 8.2)
+rotation_degrees = Vector3(-1, 13, 0)
 current = true
 fov = 60
 near = 0.03
 
-[node name="GocTrenHien" type="Camera3D" parent="." groups=["goc_chup"]]
-position = Vector3(-0.5, 1.95, 4.1)
-rotation_degrees = Vector3(-12, -56, 0)
-fov = 68
+[node name="GocTuXa" type="Camera3D" parent="." groups=["goc_chup"]]
+position = Vector3(0.6, 1.65, 13.0)
+rotation_degrees = Vector3(4, 2, 0)
+fov = 62
 near = 0.03
 
-[node name="GocSatDen" type="Camera3D" parent="." groups=["goc_chup"]]
-position = Vector3(0.62, 1.95, 4.75)
-rotation_degrees = Vector3(20, 35, 0)
+[node name="GocTrenHien" type="Camera3D" parent="." groups=["goc_chup"]]
+position = Vector3(-0.95, 2.0, 4.0)
+rotation_degrees = Vector3(-9, -58, 0)
+fov = 66
+near = 0.03
+
+[node name="GocSatNgo" type="Camera3D" parent="." groups=["goc_chup"]]
+position = Vector3(1.75, 1.9, 4.05)
+rotation_degrees = Vector3(7, -40, 0)
 fov = 42
 near = 0.03
 
-[node name="GocTuXa" type="Camera3D" parent="." groups=["goc_chup"]]
-position = Vector3(3.4, 1.65, 10.2)
-rotation_degrees = Vector3(0, 21, 0)
-fov = 58
+[node name="GocCuaHe" type="Camera3D" parent="." groups=["goc_chup"]]
+position = Vector3(0.75, 1.95, 4.4)
+rotation_degrees = Vector3(-6, 24, 0)
+fov = 50
 near = 0.03
 
-[node name="GocLanCan" type="Camera3D" parent="." groups=["goc_chup"]]
-position = Vector3(2.9, 1.5, 5.3)
-rotation_degrees = Vector3(-14, 38, 0)
-fov = 55
+[node name="KhoiBep" type="GPUParticles3D" parent="."]
+position = Vector3(2.3, 6.15, -0.55)
+amount = 48
+lifetime = 7.0
+preprocess = 7.0
+visibility_aabb = AABB(-4, -1, -4, 10, 10, 8)
+process_material = SubResource("hat_khoi")
+draw_pass_1 = SubResource("o_khoi")
+
+[node name="BienHieu" type="Label3D" parent="."]
+position = Vector3(-3.34, 1.385, 7.329)
+pixel_size = 0.0022
+shaded = true
+double_sided = false
+modulate = Color(0.85, 0.79, 0.64, 1)
+outline_modulate = Color(0.1, 0.07, 0.05, 0.8)
+text = "KHU NGHỈ DƯỠNG
+THÔNG GIÀ"
+font_size = 60
+outline_size = 6
+line_spacing = 2.0
+
+[node name="GocHopQua" type="Camera3D" parent="." groups=["goc_chup"]]
+position = Vector3(0.15, 1.75, 4.55)
+rotation_degrees = Vector3(-24, 4, 0)
+fov = 58.0
 near = 0.03
 
 [node name="ChupAnh" type="Node" parent="."]
