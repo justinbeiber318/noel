@@ -13,6 +13,7 @@ c0_11_ha,Con không đi thì lấy gì đóng tiền cho mẹ…,"If I don't go,
 c0_12_radio,"Tròn hai mươi năm vụ cháy trại trẻ Ban Mai, bốn cháu nhỏ đến nay vẫn…","Twenty years since the fire at Ban Mai orphanage, the four children are still…"
 c0_13_bacu,Cô lên trại Ban Mai đấy à?,"You heading up to Ban Mai, miss?"
 c0_14_bacu,Bùa dán để nhốt nó đấy. Nghe chuông thì chạy.,"Those charms keep it locked in. If you hear the bell, run."
+c0_15_ha,Trong ảnh là đống tro. Vậy căn nhà này ở đâu ra?,The photo shows a pile of ash. So where did this house come from?
 c1_01_ha,"Ma. Được, miễn là có lượt đọc.","A ghost. Fine, as long as it gets views."
 c1_02_ha,Chụp vài tấm rồi về.,"A few photos, then I'm gone."
 c1_03_ha,Mùi khói. Hai mươi năm rồi mà…,Smoke. After twenty years…
@@ -20,41 +21,53 @@ c1_04_ha,Chuông?,A bell?
 c1_05_ha,Lúc nãy… làm gì có ai.,There was… no one there.
 c1_06_ha,Viện phí… tiền thuốc… tiền điện…,Hospital… medicine… electricity…
 c1_07_ha,Lão kéo mình ra tận đây…,It dragged me all the way out here…
-c2_01_ha,Thẻ của tòa soạn mình.,This badge is from my paper.
-c2_02_ha,Anh Hải. Sếp bảo anh ấy nghỉ việc rồi cơ mà.,Hải. My boss told me he quit.
+c1_08_tre,Suỵt.,Shh.
+c1_09_ha,Tháng 12… của năm năm trước.,December… five years ago.
+c1_10_ha,Qua ống kính… sao lại cháy hết thế này?,Through the lens… why is everything burned?
+c1_11_ha,Vôi còn mới mà vết cháy vẫn thấm ra.,"The paint is new, but the burns still bleed through."
+c2_01_ha,Hải. Thám tử tư.,Hải. Private detective.
+c2_02_ha,Có người tìm tới đây trước mình.,Someone came here before me.
 c2_03_ha,Sếp nói dối.,My boss lied.
 c2_04_ha,Tí. Na. Bo. Sóc.,Tí. Na. Bo. Sóc.
-c2_05_ha,Lão giết anh ấy rồi.,That thing killed him.
+c2_05_ha,Lão giết cả hai người họ rồi.,That thing killed them both.
 c3_01_ha,Nhóm máu… cân nặng… giá tiền?,Blood type… weight… price?
 c3_02_ha,Đây không phải hồ sơ nhận nuôi.,These aren't adoption papers.
 c3_03_ha,Lão… không qua được hàng rào.,It… can't cross the fence.
-c3_04_ha,Ta chỉ xin ông ấy đợi.,I only asked him to wait.
-c3_05_ha,Dấu tay hướng lên trên.,The handprints go up.
-c3_06_ha,Lửa ở trên. Ông chạy lên làm gì?,The fire was up there. Why would he run up?
-c4_01_ha,Hầm. Cửa sau.,Cellar. Back door.
-c4_02_ha,Dấu chân… trẻ con.,Footprints… a child's.
-c4_03_ha,Khoan! Cháu có chìa khóa đây!,Wait! I have the key!
-c4_04_ha,"Ông ơi, cháu lấy được chìa rồi.",Look… I got the key. I got it.
-c4_05_ha,Ông bảo đợi ông.,He told us to wait for him.
-c4_06_ha,Ông tưởng mình là người của trại.,You thought I was one of them.
+c3_04_ha,Ta không cứu được ông ấy. Ta chỉ xin ông ấy đợi.,I could not save him. I only asked him to wait.
+c4_01_ha,Dấu tay hướng lên trên.,The handprints go up.
+c4_02_ha,Lửa ở trên. Ông chạy lên làm gì?,The fire was up there. Why would he run up?
+c4_03_ti,Người lớn nói dối.,Grown-ups lie.
+c4_04_ti,Ông bảo nghe đủ ba tiếng chuông mới được ra.,Grandpa said we can't come out until we hear three bells.
+c4_05_ti,Chị có mệt không?,Are you tired?
+c4_06_ha,Khoan! Cháu có chìa khóa đây!,Wait! I have the key!
+c4_07_ha,"Ông ơi, cháu lấy được chìa rồi.",Look… I got the key. I got it.
+c4_08_ha,Ông bảo đợi ông.,He told us to wait for him.
+c4_09_ha,Ông tưởng mình là người của trại.,You thought I was one of them.
 c5_01_gd,Đốt cho sạch. Lần này đừng để sót gì.,Burn it all. Leave nothing this time.
 c5_02_gd,Cô nhà báo đâu? Quân bảo nó còn ở đây.,Where's the reporter? Quân said she's still here.
-c5_03_hai,Ông ấy… thả mình ra. Ông ấy chỉ thả mình ra thôi.,He… let me go. That's all he did. He let me go.
-c5_04_hai,Có xe tới. May quá. Anh ơi! Ở đây!,A car. Thank God. Hey! Over here!
-c5_05_hai,Khoan… sao anh lại biết tên tôi?,Wait… how do you know my name?
-c5_06_hai,Ai tìm được cái này… cửa sau. Có cái hầm.,Whoever finds this… the back door. There's a cellar.
-c5_07_ha,Chuông. Đi theo tiếng chuông.,The bell. Follow the bell.
+c5_03_hai,"Đừng, ông ơi, ngoài đó có người!","Don't! Please, sir, there are people out there!"
+c5_04_ha,Chuông. Đi theo tiếng chuông.,The bell. Follow the bell.
 c6_01_ha,Dấu tay ở cầu thang hướng lên. Ông không bỏ chạy.,The handprints on the stairs go up. You weren't running away.
 c6_02_ha,Hồ sơ của trại ghi giá từng đứa trẻ. Ông không phải kẻ ác.,Their files put a price on every child. You weren't the monster.
-c6_03_ha,Anh Hải còn sống khi rời khỏi đây. Ông đã thả anh ấy.,Hải was alive when he left here. You let him go.
+c6_03_ha,Anh Hải còn sống khi rời tay ông.,Hải was alive when you let him go.
 c6_04_ha,Bọn trẻ đợi ông. Và ông đã quay lại lấy chìa.,The children waited for you. And you went back for the key.
 c6_05_ha,Ông tên là Trần Văn Khang.,Your name is Trần Văn Khang.
 c6_06_ha,Ông không giết ai cả.,You didn't kill anyone.
 c6_07_tre,Ông ơi! Mình về được chưa ạ?,Grandpa! Can we go home now?
-c7_01_me,Chuyện con viết có thật không?,"Is your story true, An?"
-c7_02_ha,Mẹ ơi… con mất việc rồi.,Mom… I lost my job.
-c7_03_me,Ừ. Lại đây với mẹ.,I know. Come here.
-c7_04_me,Thế là có người đợi được rồi.,So someone's wait is finally over.
+c7_01_sep,Tôi xem tin rồi. Nhà cháy sạch. Thế thì càng hay.,I saw the news. Burned to the ground. Even better.
+c7_02_sep,"Viết thế này. Ông già Noel hiện về, thú nhận đã giết bốn đứa trẻ. Cô tận mắt thấy.",Write this. Santa came back and confessed to killing four children. You saw it yourself.
+c7_03_ha,Ông ấy không giết ai cả. Tôi có bằng chứng.,He didn't kill anyone. I have proof.
+c7_04_sep,Bằng chứng thì được mấy lượt đọc?,And how many views does proof get?
+c7_05_sep,"Viết theo ý tôi, cô lên trưởng ban, viện phí của mẹ cô tòa soạn lo. Không thì từ mai khỏi đi làm.","Write it my way and you're head of desk, and the paper covers your mother's bills. Otherwise, don't come in tomorrow."
+c7_06_sep,Người chết thì có kiện ai bao giờ. Tám giờ.,The dead never sued anybody. Eight o'clock.
+c8_01_gd,Xong rồi anh Quân.,"It's done, Quân."
+c8_02_me,An à… hôm nay con có về không? Mẹ đợi được.,"An, dear… are you coming home today? I can wait."
+c8_03_me,Chuyện con viết có thật không?,"Is your story true, An?"
+c8_04_me,Mẹ đọc sổ của con rồi. Tiền này mẹ không dùng được.,I read your notebook. I can't use this money.
+c8_05_me,"Mẹ về trước. Lần này… mẹ không đợi được nữa, An ạ.","I'm going on ahead. This time… I can't wait any longer, An."
+c8_06_ha,Mẹ ơi… con mất việc rồi.,Mom… I lost my job.
+c8_07_me,Ừ. Lại đây với mẹ.,I know. Come here.
+c8_08_me,Thế là có người đợi được rồi.,So someone's wait is finally over.
 ui_ten_game,Đêm 24,Night of the 24th
 ui_choi_moi,Chơi mới,New game
 ui_choi_tiep,Chơi tiếp,Continue
@@ -90,7 +103,7 @@ bao_co_roi,Cái này chụp rồi,Already got this one
 bao_nhat_pin,Pin máy ảnh. Còn dùng được.,Camera batteries. Still good.
 bao_bang_chung,Đã thêm vào sổ tay,Added to notebook
 bao_so_doi,Sổ tay vừa thay đổi,Your notes have changed
-bao_mat_gio,45 phút đã trôi qua,45 minutes have passed
+bao_mat_gio,20 phút đã trôi qua,20 minutes have passed
 so_cho_minh,Cho mình,For me
 so_vien_phi,Viện phí,Hospital
 so_thuoc,Thuốc của mẹ,Mom's medicine
@@ -105,38 +118,60 @@ bai_2,Người giữ nghề làm chuông đồng,The Last Bronze Bell Maker
 bai_3,Vì sao cây thông trước ủy ban bị nghiêng?,Why Is the Town Hall Pine Leaning?
 bai_luot_doc,lượt đọc,views
 giay_khen,Phóng viên trẻ triển vọng,Promising Young Reporter
-sep_01,Dậy chưa?,You up?
-sep_02,Anh vừa xem số tháng này. Em biết bài cao nhất của em được bao nhiêu không?,Just looked at this month's numbers. Know what your best story got?
-sep_03,41.,41.
-sep_04,Bốn mươi mốt lượt đọc An ạ. Trong đó chắc 5 lượt là anh.,"Forty-one views, An. And about five of those were me."
+sep_ten,Sếp Quân,Boss Quân
+sep_01,Dậy chưa? 11 giờ rồi đấy.,You up? It's eleven.
+sep_02,Tôi trả lương cho cô để ngủ à?,Am I paying you to sleep?
+sep_03,"Bài cao nhất tháng này của cô được bao nhiêu, nói tôi nghe.",Your best story this month. Tell me the number.
+sep_04,41.,41.
+sep_05,Tôi đăng ảnh con mèo còn hơn thế.,I could post a cat and beat that.
 chon_01a,Em xin lỗi anh.,I'm sorry.
 chon_01b,Bài đó em viết kỹ lắm mà.,I worked really hard on that one.
 chon_01c,(Không trả lời),(Say nothing)
-sep_05,Kỹ mà không ai đọc thì cũng như không viết.,"If nobody reads it, you might as well not have written it."
-sep_06,Bên trên bảo anh cắt em từ đầu tháng. Anh xin cho em một bài nữa. Một bài thôi.,They told me to let you go weeks ago. I got you one more story. Just one.
-sep_07,"Trại trẻ Ban Mai. Ông già Noel trộm đồ, thiêu chết 4 đứa trẻ. Tối nay tròn 20 năm.","Ban Mai orphanage. Santa robs the place, burns four kids alive. Twenty years ago tonight."
-sep_08,"Lên đó ngủ một đêm, chụp vài tấm rợn rợn, viết cho người ta sợ. Không cần đào sâu.","Spend the night, get some creepy shots, scare people. No need to dig."
-sep_09,Sáng 25 anh phải có bài. Không có thì khỏi lên cơ quan.,"I need it by the morning of the 25th. No story, don't bother coming in."
-sep_10,Anh biết mẹ em đang nằm viện. Nên anh mới cho em cơ hội này đấy.,I know your mother's in the hospital. That's why I'm giving you this chance.
-chon_02,Trước giờ có ai lên đó viết chưa anh?,Has anyone covered it before?
+sep_06,Kỹ thì có bán được quảng cáo không?,Does hard work sell ads?
+sep_06a,Xin lỗi thì có bán được quảng cáo không?,Does sorry sell ads?
+sep_07,Tôi cần lượt đọc. Tôi không cần sự thật.,I need views. I don't need the truth.
+sep_08,"Trại trẻ Ban Mai. Ông già Noel trộm đồ, thiêu chết 4 đứa trẻ. Tối nay tròn 20 năm. Sau đó ai tới ở cũng mất tích.",Ban Mai orphanage. Santa robbed the place and burned four kids alive. Twenty years ago tonight. Everyone who moved in since has gone missing.
+sep_09,Lên đó đêm nay. Viết sao cho người ta sợ mà bấm vào. Không cần đào sâu.,Go up there tonight. Make people scared enough to click. No need to dig.
+sep_10,8 giờ sáng mai không có bài thì dọn đồ.,"No story by 8 tomorrow morning, clear your desk."
+sep_11,"À, lương tháng này trừ 30%, không đủ chỉ tiêu.","Oh, and 30% off your pay this month. You missed the target."
+sep_12,Tôi biết mẹ cô nằm viện. Liệu mà làm.,I know your mother's in the hospital. Think it over.
+chon_02,Có ai từng lên đó tìm hiểu chưa anh?,Has anyone gone up there to look into it before?
 sep_dang_nhap,Đang nhập…,Typing…
-sep_11,Chưa.,No.
-sep_12,Có gì lạ không em?,Anything strange up there?
-chon_03a,Anh Hải lên đây rồi đúng không?,"Hải was here, wasn't he?"
+sep_13,Chưa. Hỏi lắm thế.,No. You ask too much.
+sep_14,Có gì bán được chưa?,Got anything that sells yet?
+chon_03a,Anh biết ai tên Hải không?,Do you know anyone named Hải?
 chon_03b,Chưa có gì anh ạ.,Nothing yet.
-sep_13,Chụp xong thì về sớm đi. Đừng đi lung tung.,Get your shots and leave early. Don't go wandering.
-sep_14,Bài đâu? Nghĩ tới mẹ em đi.,Where's the story? Think of your mother.
+sep_15,Chụp vài tấm rồi về mà viết. Đừng có đi lung tung.,"Take a few shots, go home and write. Don't go wandering."
+sep_16,Cô xong rồi.,You're finished.
+sep_17,Có vụ này cho cậu. Trại trẻ Ban Mai. Lên đó đêm nay.,Got one for you. Ban Mai orphanage. Go up there tonight.
+moi_01,Dậy chưa?,You up?
+moi_02,Có ai từng lên đó tìm hiểu chưa chị?,Has anyone gone up there to look into it before?
+la_01,Tôi là em gái anh Lâm. Tôi tin chị.,I'm Lâm's sister. I believe you.
 di_01,"Con gái con đứa, kiếm tấm chồng cho đỡ khổ.",You're a girl. Find a husband and stop making life so hard.
-giay_nhan_chia,Hầm – cửa sau,Cellar – back door
-giay_chu_phan,Ông bảo đợi ông.,He told us to wait for him.
+dt_tin_thoai,Tin thoại,Voice message
+dt_me,Mẹ,Mom
+dt_anh,"Trại trẻ Ban Mai, 20 năm trước","Ban Mai orphanage, 20 years ago"
+dt_bo_qua,[E] Đọc nhanh,[E] Skip ahead
+dt_nghe,[E] Nghe tin thoại,[E] Play voice message
+dt_cat,[E] Cất điện thoại,[E] Put phone away
+dt_sang,Sáng 24/12,"Morning, December 24"
+dt_dem,22:00. Xe chết máy trước cổng.,10:00 PM. The car dies at the gate.
+ui_vao_nha,Bắt đầu,Start
+hd_ong_kinh,Giơ máy ảnh lên xem thử.,Try looking through the camera.
+hd_xem,Xem,Look
+giay_chu_phan,Ông bảo đợi ông. Nghe ba tiếng chuông mới được ra.,He told us to wait for him. Don't come out until you hear three bells.
 giay_bua,"Xin ông ráng đợi, sẽ có người tới.",Please hold on. Someone will come.
 giay_ong_pha,"Ta nói, không ai nghe. Ta không cứu được ông ấy. Ta chỉ xin ông ấy đợi.","I spoke, and no one listened. I could not save him. I only asked him to wait."
 giay_bao_cu,ÔNG GIÀ NOEL SÁT NHÂN Ở TRẠI TRẺ BAN MAI,KILLER SANTA AT BAN MAI ORPHANAGE
 giay_hop_dong,"Người được thuê: Trần Văn Khang. Công việc: đóng ông già Noel, đúng đêm 24/12.","Hired: Trần Văn Khang. Job: play Santa Claus, on the night of December 24."
 giay_nhan_nuoi,Nhóm máu / Cân nặng / Giá,Blood type / Weight / Price
+giay_danh_thiep,Hải – Thám tử tư,Hải – Private Detective
+giay_hai,Có xe đậu ngoài cổng từ chiều. Mình không ra được. Giấu hết lại đây.,There's been a car outside the gate since this afternoon. I can't leave. Hiding everything here.
+giay_hen,"20 giờ, 24/12, cổng trại. Quân.","8 PM, Dec 24, at the gate. Quân."
+giay_ong_pha_2,"Đêm nghe tiếng trẻ con cười, chắc ta lẩn thẩn rồi.",I hear children laughing at night. I must be losing my mind.
 bc01_dau,Dấu tay ở cầu thang. Ngã khi bỏ chạy.,Handprints on the stairs. Fell while running away.
 bc01_sau,Dấu tay hướng lên. Ông chạy vào trong lửa.,The handprints go up. He ran into the fire.
-bc02_dau,Bao tải đầy đồ quý. Kẻ trộm.,A sack full of valuables. A thief.
+bc02_dau,Phim của Hải. Bao tải đầy đồ quý. Kẻ trộm.,Hải's film. A sack full of valuables. A thief.
 bc02_sau,Đồ không hề ám khói. Có người bỏ vào sau vụ cháy.,No smoke on any of it. Someone put it there after the fire.
 bc03_dau,Quà đổ tung tóe. Lão lục đồ.,Presents thrown everywhere. He was looting.
 bc03_sau,Ông đổ quà ra để lấy chỗ giấu bọn trẻ.,He emptied the sack to make room for the children.
@@ -146,14 +181,16 @@ bc05_dau,Hợp đồng. Lão có mặt đêm đó.,A contract. He was there that
 bc05_sau,Họ thuê ông tới đúng đêm đó để đổ tội.,They hired him for that night to take the blame.
 bc06_dau,Bài báo cũ. Tên người viết bị xé.,An old article. The byline is torn off.
 bc06_sau,Người viết: Quân. Sếp mình.,Written by Quân. My boss.
-bc07_dau,Bùa nhốt quỷ.,Charms to lock a demon in.
+bc07_dau,Bùa chôn bốn góc đất. Nhốt quỷ.,Charms buried at the four corners. To lock a demon in.
 bc07_sau,Không phải để nhốt. Để xin ông đợi.,Not to lock him in. To ask him to wait.
 bc08_dau,Ghi chép của một ông thầy điên.,The ramblings of a mad old shaman.
 bc08_sau,Ông Phả là người duy nhất nói thật.,Old Phả was the only one telling the truth.
 bc09_sau,Bốn đứa trẻ đã đợi ở đây.,Four children waited here.
-bc10_sau,Ông Khang thả Hải ra. Hải còn sống.,Khang let Hải go. Hải was alive.
-kt_chon_ma,Đăng bài ma,Publish the ghost story
-kt_chon_that,Đăng sự thật,Publish the truth
-kt_troi_sang,Trời sáng,Daybreak
+bc10_sau,Ông Khang đặt Hải xuống. Hải còn sống.,Khang set Hải down. Hải was alive.
+kt_chon_ma,Tôi đã gặp ông già Noel sát nhân,I Met the Killer Santa
+kt_chon_that,Người đàn ông tên Trần Văn Khang,The Man Named Trần Văn Khang
 kt_trieu_luot,Triệu lượt đọc,A Million Views
 kt_doi_duoc,Đợi được rồi,The Wait Is Over
+kt_vong_lap,Vòng lặp,The Loop
+kt_nguoi_4,Người thứ tư.,The fourth.
+kt_trang_cuoi,Tôi là Hạ An. Tôi không kịp. Ai đọc được dòng này thì tìm cái hầm ở sân sau.,"I am Hạ An. I ran out of time. If you can read this, find the cellar in the backyard."

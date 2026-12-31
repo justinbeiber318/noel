@@ -9,12 +9,17 @@ signal dong_giay
 const MAU_CHU := Color(0.88, 0.86, 0.8)
 const MAU_MUC := Color(0.16, 0.12, 0.09)
 
+const THOAI := "res://am_thanh/voice/%s.wav"
+
 var dang_doc := false
 var khung := KhungNgam.new()
 var so_tay := TrangSo.new()
+var dien_thoai := DienThoai.new()
 
 var _nhac := _nhan(24)
 var _phu_de := _nhan(26)
+var _dong := _nhan(34)
+var _loa_thoai := AudioStreamPlayer.new()
 var _viec := _nhan(22)
 var _tam := ColorRect.new()
 var _vong_giu := ProgressBar.new()
@@ -41,6 +46,12 @@ func _ready() -> void:
 	CaiDat.doc()
 	_dung_man_choi()
 	_dung_giay()
+	add_child(dien_thoai)
+	dien_thoai.phat_thoai.connect(thoai)
+	_dat(_dong, 0.1, 0.4, 0.9, 0.6)
+	_dong.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_dong.modulate.a = 0.0
+	add_child(_loa_thoai)
 	add_child(so_tay)
 	so_tay.dong.connect(_dong_so)
 	_dung_bang()
@@ -70,6 +81,37 @@ func _unhandled_input(su_kien: InputEvent) -> void:
 func noi(cau: String, giay: float = 4.0) -> void:
 	_phu_de.text = cau
 	_gio_phu_de = giay
+
+
+## Một câu thoại: hiện phụ đề, có file am_thanh/voice/<mã>.wav thì phát. Đợi được tới khi nói xong.
+func thoai(ma: String) -> void:
+	var giay := giay_thoai(ma)
+	noi(tr(ma), giay)
+	if ResourceLoader.exists(THOAI % ma):
+		_loa_thoai.stream = load(THOAI % ma)
+		_loa_thoai.play()
+	await get_tree().create_timer(giay, false).timeout
+
+
+static func giay_thoai(ma: String) -> float:
+	if ResourceLoader.exists(THOAI % ma):
+		return (load(THOAI % ma) as AudioStream).get_length() + 0.4
+	return clampf(1.2 + String(TranslationServer.translate(ma)).length() * 0.06, 1.8, 6.0)
+
+
+## Dòng chữ giữa màn hình đen, tự hiện rồi tự mờ.
+func dong_chu(ma: String, giay: float, co: int = 34) -> void:
+	_dong.text = tr(ma)
+	_dong.add_theme_font_size_override(&"font_size", co)
+	var t := create_tween()
+	t.tween_property(_dong, "modulate:a", 1.0, 0.7)
+	t.tween_interval(giay)
+	t.tween_property(_dong, "modulate:a", 0.0, 0.7)
+	await t.finished
+
+
+func hien_tam(co: bool) -> void:
+	_tam.visible = co
 
 
 func viec(cau: String) -> void:
@@ -126,7 +168,7 @@ func _da_chup(kq: BangChung.KetQua, _ma: StringName, tam: Image) -> void:
 
 
 func mo_so() -> void:
-	if dang_doc or _bang.visible:
+	if dang_doc or dien_thoai.visible or _bang.visible:
 		return
 	AmThanh.phat(self, "giay", -10.0)
 	dang_doc = true

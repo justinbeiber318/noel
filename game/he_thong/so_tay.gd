@@ -4,8 +4,8 @@ extends RefCounted
 ## Không mất khi bị bắt. TienTrinh ghi chung vào file lưu.
 
 const MA_HOP_LE: Array[StringName] = [&"bc01", &"bc02", &"bc03", &"bc04", &"bc05", &"bc06", &"bc07", &"bc08", &"bc09", &"bc10"]
-## Thiếu một trong số này thì không có kết thật.
-const BAT_BUOC: Array[StringName] = [&"bc01", &"bc04", &"bc05", &"bc09", &"bc10"]
+## Bản 4: cả mười đều phải có mới mở được hầm và viết bài.
+const BAT_BUOC := MA_HOP_LE
 const PIN_DU_TOI_DA: int = 9
 const ANH_TAM_TOI_DA: int = 6
 

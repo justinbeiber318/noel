@@ -1,6 +1,7 @@
 extends SceneTree
 ## Kiểm nhà ông Lâm: đường đi nối đủ phòng, người đi được thật, ống kính đổi cảnh. Có thư mục thì chỉ chụp ảnh.
 ## godot --headless --fixed-fps 60 --path game -s res://kiem_tra/bot_nha.gd -- [thư mục ảnh]
+## Thêm mo_dau: chỉ chạy đoạn mở đầu bằng phím thật (điện thoại, chọn câu, vào nhà).
 
 class Tay:
 	extends Node
@@ -44,15 +45,24 @@ func _chay() -> void:
 	CaiDat.tep = "user://bot_nha.cfg"
 	TienTrinh.tep = "user://bot_nha.json"
 	var c: Node3D = (load("res://canh/nha_ong_lam.tscn") as PackedScene).instantiate()
+	c.co_mo_dau = "mo_dau" in OS.get_cmdline_user_args()
 	root.add_child(c)
 	current_scene = c
 	var nguoi: NguoiChoi = c.nguoi
 	c.add_child(_tay)
 	nguoi.dieu_khien = _tay
 	_kt(paused, "mo man thi hien bang")
-	c.gd.bat_dau_moi.emit()
+	c.gd._nut.pressed.emit()
 	_kt(not paused and (DisplayServer.get_name() == "headless" or Input.mouse_mode == Input.MOUSE_MODE_CAPTURED), "bam nut thi vao choi, khoa chuot")
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	if c.co_mo_dau:
+		await _mo_dau(c, nguoi)
+		print("XONG loi=%d" % _loi)
+		quit(1 if _loi else 0)
+		return
+	for _i in 60 * 5:
+		await physics_frame
+	_kt(not nguoi.khoa, "vao nha thi di duoc")
 	for _i in 10:
 		await physics_frame
 	var tham_so := OS.get_cmdline_user_args()
@@ -78,6 +88,67 @@ func _chay() -> void:
 	_kt(c.get_node(^"NhaBayGio").visible and not c.get_node(^"TraiChay").visible, "ha may thi nha tro lai")
 	print("XONG loi=%d" % _loi)
 	quit(1 if _loi else 0)
+
+
+func _bam(phim: Key) -> void:
+	for nhan: bool in [true, false]:
+		var p := InputEventKey.new()
+		p.physical_keycode = phim
+		p.keycode = phim
+		p.pressed = nhan
+		Input.parse_input_event(p)
+		await process_frame
+		await process_frame
+
+
+func _anh_man(ten: String) -> void:
+	for t in OS.get_cmdline_user_args():
+		if t != "mo_dau":
+			await RenderingServer.frame_post_draw
+			root.get_texture().get_image().save_png(t.path_join(ten + ".png"))
+
+
+## Lần chọn đầu bấm số 1, lần sau bấm chuột vào nút; còn lại bấm E.
+func _mo_dau(c: Node3D, nguoi: NguoiChoi) -> void:
+	var dt: DienThoai = c.gd.dien_thoai
+	var lan := 0
+	var dem := 0
+	var tran := false
+	var thay_thoai := false
+	while nguoi.khoa and dem < 60 * 100:
+		await process_frame
+		dem += 1
+		if not dt.visible:
+			continue
+		if dt.dang_chon():
+			for _i in 12:
+				await process_frame
+			var day: Control = dt._nut.get_child(-1)
+			tran = tran or not dt._than.get_global_rect().grow(1).encloses(day.get_global_rect()) or not root.get_visible_rect().encloses(dt._than.get_global_rect())
+			_kt(Input.mouse_mode == Input.MOUSE_MODE_VISIBLE or DisplayServer.get_name() == "headless", "luc chon thi hien chuot")
+			lan += 1
+			await _anh_man("chon_%d" % lan)
+			if lan == 1:
+				await _bam(KEY_1)
+			else:
+				(dt._nut.get_child(0) as Button).pressed.emit()
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			continue
+		if dt._nhac.text == tr("dt_nghe") or dt._nhac.text == tr("dt_cat"):
+			await _anh_man("may_%s" % ("nghe" if dt._nhac.text == tr("dt_nghe") else "cat_%d" % lan))
+			await _bam(KEY_E)
+			if dt._ten.text == tr("dt_me"):
+				thay_thoai = true
+				for _i in (100 if dt._nhac.text.is_empty() else 1):
+					await process_frame
+				await _anh_man("me_noi")
+		elif dem % 20 == 0:
+			await _bam(KEY_E)
+	_kt(lan == 2 and dt.da_chon.get("chon_01a") == "chon_01a", "chon du hai cau, phim so an")
+	_kt(thay_thoai, "nghe tin thoai cua me")
+	_kt(not tran, "dien thoai va nut chon nam gon trong man hinh")
+	_kt(not nguoi.khoa and not dt.visible, "mo dau xong thi vao nha, di duoc (%.0f s)" % (dem / 60.0))
+	await _anh_man("vao_nha")
 
 
 ## Thả lão vào nhà: nghe tiếng thì có vòng được qua phòng khác ra sau lưng không.

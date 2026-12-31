@@ -1,7 +1,14 @@
 class_name NhaOngLam
 extends Node3D
 ## Tầng trệt nhà ông Lâm. Giơ máy ảnh thì nhà bây giờ đổi thành trại trẻ cháy đen (07_KICH_BAN, chương 1).
-## Mới là bước D1: đi lại và ngắm nhà. Chuông, Lão Khang và mạch truyện làm ở D2–D5.
+## Bản demo tới bước D2: mở đầu, vào nhà, ngắm quanh. Chồng ảnh, chuông và Lão Khang làm ở D3–D5.
+
+const CHO_BAT_DAU := Vector3(-0.3, 0.05, 0.2)
+
+## Tắt khi chỉ cần xem nhà.
+@export var co_mo_dau := true
+
+var _da_noi: Dictionary[String, bool] = {}
 
 @onready var nguoi: NguoiChoi = $NguoiChoi
 @onready var gd: Node = $GiaoDien
@@ -12,7 +19,11 @@ extends Node3D
 
 
 func _ready() -> void:
+	# Chưa có điểm lưu cho bản mới (làm ở D5); file riêng để không đè bản lưu của chương cũ
+	TienTrinh.tep = ""
+	SoTay.xoa()
 	AmThanh.dung_kenh()
+	AmThanh.trong_nha(true)
 	nguoi.nham_vao.connect(gd.nham)
 	nguoi.dang_giu.connect(gd.giu)
 	nguoi.muon_mo_so.connect(gd.mo_so)
@@ -23,14 +34,46 @@ func _ready() -> void:
 	NavigationServer3D.map_set_cell_size(get_world_3d().navigation_map, $DuongDi.navigation_mesh.cell_size)
 	$DuongDi.bake_navigation_mesh(false)
 	nguoi.mat.make_current()
-	gd.tiep_tuc.connect(gd.dong_bang)
-	gd.bat_dau_moi.connect(_lam_lai)
-	gd.mo_bang("ĐÊM 24", "Bản dựng nhà, chưa có Lão Khang. Giữ chuột phải để nhìn qua máy ảnh, F bật tắt đèn pin.", "Vào nhà", false)
+	gd.tiep_tuc.connect(_tiep_tuc)
+	gd.bat_dau_moi.connect(func() -> void:
+		gd.dong_bang()
+		get_tree().reload_current_scene())
+	for vat: VatTuongTac in $NhaBayGio/XemDuoc.get_children():
+		vat.da_dung.connect(func(v: VatTuongTac, _n: NguoiChoi) -> void: gd.thoai(v.ma))
+	nguoi.dat_cho(Transform3D(Basis.IDENTITY, CHO_BAT_DAU))
+	nguoi.khoa = true
+	gd.mo_bang(tr("ui_ten_game").to_upper(), tr("ui_canh_bao"), tr("ui_vao_nha"), false)
 
 
-func _lam_lai() -> void:
-	nguoi.dat_cho(Transform3D(Basis.IDENTITY, Vector3(0, 0.05, 0.5)))
+## Nút đầu bảng: lần đầu là bắt đầu chơi, các lần sau là chơi tiếp.
+func _tiep_tuc() -> void:
 	gd.dong_bang()
+	if _noi_mot_lan("bat_dau"):
+		_mo_dau()
+	elif gd.dien_thoai.dang_chon():
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+
+func _mo_dau() -> void:
+	gd.hien_tam(false)
+	if co_mo_dau:
+		await MoDauDemo.chay(gd)
+	await gd.man_den(0.0, 1.6)
+	if co_mo_dau:
+		await gd.thoai("c0_15_ha")
+		await gd.dong_chu("ui_ten_game", 2.2, 92)
+	nguoi.khoa = false
+	gd.hien_tam(true)
+	gd.viec(tr("hd_may_anh"))
+	await get_tree().create_timer(1.0, false).timeout
+	await gd.thoai("c1_01_ha")
+
+
+func _noi_mot_lan(ten: String) -> bool:
+	if _da_noi.has(ten):
+		return false
+	_da_noi[ten] = true
+	return true
 
 
 ## Đèn pin thay đèn bão; vẫn dùng phím và trạng thái đèn có sẵn của người chơi.
@@ -49,6 +92,8 @@ func _cam_den_pin() -> void:
 
 
 func _nhin_qua_ong_kinh(co: bool) -> void:
+	if co and _noi_mot_lan("ong_kinh"):
+		gd.thoai("c1_10_ha")
 	_lanh.visible = not co
 	_chay.visible = co
 	# Đêm cháy: trời ám khói cam sẫm, không phải đêm sương xanh

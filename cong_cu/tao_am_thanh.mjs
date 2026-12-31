@@ -270,3 +270,10 @@ ghi('nac_net', nhan(loc(trang(0.05), 'dai', 3000, 3), (t) => Math.exp(-t * 160))
   for (const luc of [0, 0.17]) cong(x, nhan(tao(0.09).map((_, i) => Math.sin(TAU * 1900 * i / SR)), (t) => Math.min(1, t * 300) * Math.min(1, (0.09 - t) * 300)), luc);
   ghi('het_pin', x, 0.35);
 }
+// Điện thoại: rung trên mặt bàn, tiếng tin đến
+{
+  const x = tao(1.5);
+  for (const luc of [0, 0.62]) cong(x, nhan(tao(0.42).map((_, i) => Math.sin(TAU * 158 * i / SR) + 0.5 * Math.sin(TAU * 316 * i / SR) + 0.35 * Math.sign(Math.sin(TAU * 158 * i / SR)) * nhieu()), (t) => Math.min(1, t * 60) * Math.min(1, (0.42 - t) * 30)), luc);
+  ghi('rung_may', loc(x, 'thap', 1900), 0.55);
+}
+ghi('tin_den', nhan(tao(0.22).map((_, i) => Math.sin(TAU * (i / SR < 0.07 ? 740 : 990) * i / SR)), (t) => Math.min(1, t * 200) * Math.exp(-t * 18)), 0.35);

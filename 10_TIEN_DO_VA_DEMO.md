@@ -25,7 +25,7 @@ Mục tiêu: người chơi hiểu máy ảnh thấy được quá khứ, bị l
 
 | # | Cảnh | Phút |
 |---|---|---|
-| 1 | Trong xe trước cổng, 22:00. Đọc tin nhắn của sếp và tin của mẹ trên điện thoại. So ảnh đống tro với căn nhà nguyên vẹn. Hiện tên game | 2–3 |
+| 1 | 11:07 sáng, nền đen: đọc tin nhắn của sếp, nghe tin thoại của mẹ trên điện thoại. 22:00, xe chết máy trước cổng. So ảnh đống tro với căn nhà nguyên vẹn. Hiện tên game | 2–3 |
 | 2 | Vào sảnh và phòng khách: bụi, cây thông khô, lịch cũ, tên Lâm | 3–4 |
 | 3 | Giơ máy ảnh: trong ống kính là trại cháy đen. Mini game Chồng ảnh, lấy bằng chứng 1 | 2–3 |
 | 4 | Hai tiếng chuông. Flash thấy lão cuối hành lang. Trốn tủ, có tiếng "Suỵt" | 2 |
@@ -53,7 +53,7 @@ Mục tiêu: người chơi hiểu máy ảnh thấy được quá khứ, bị l
 | Bước | Việc | Đạt khi |
 |---|---|---|
 | D1 **(đã dựng, chờ duyệt)** | Dựng sảnh, cầu thang đá, hành lang, phòng khách, bản cháy trong ống kính | Đi lại được, ảnh chụp nhìn ưng |
-| D2 | Tin nhắn điện thoại, chữ theo bản 4 | Không còn Vy, đèn bão, Danh Sách |
+| D2 **(đã làm, chờ duyệt)** | Tin nhắn điện thoại, chữ theo bản 4 | Không còn Vy, đèn bão, Danh Sách |
 | D3 | Mini game Chồng ảnh | Người mới tự hiểu trong 10 giây |
 | D4 | Chuông, lão cuối hành lang, trốn tủ, bị bắt sắp đặt | Chạy trọn không kẹt |
 | D5 | Đoạn săn thật, phòng trẻ em, tranh của Na, màn kết demo | Chơi từ đầu tới cuối |

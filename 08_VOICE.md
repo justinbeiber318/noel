@@ -3,25 +3,27 @@
 > Đi kèm `07_KICH_BAN.md`, **lộ cốt truyện**. Giọng Bắc **(mặc định)**. Sửa lời ở đây thì sửa cả trong kịch bản.
 
 ## 1. Nguyên tắc
-- Ít mà đúng chỗ. **Không** lồng tiếng: tin nhắn sếp, tin nhắn dì, ghi chép, nhận xét trong sổ tay.
+- Ít mà đúng chỗ. **Không** lồng tiếng: tin nhắn sếp (chỉ nghe giọng ông ta ở cuộc gọi cuối), tin nhắn dì, ghi chép, nhận xét trong sổ tay.
 - Nội tâm nói như thì thầm với chính mình, không như kể cho người nghe.
 - Đang bị đuổi thì chỉ có hơi thở, không lời.
-- Hạ An gọi ông là **"lão"** ở chương 1–2, đổi thành **"ông"** từ cuối chương 3. Đừng thu nhầm.
+- Hạ An gọi ông là **"lão"** ở chương 1–2, đổi thành **"ông"** từ chương 4, sau khi dựng lại vụ án. Đừng thu nhầm.
 - Ông Khang **không có lời nào**. Chỉ có chuông, tiếng thở, tiếng bao tải.
 - Mọi câu đều có phụ đề, bật sẵn, chọn được tiếng Việt hoặc tiếng Anh (`09_CHU_VIET_ANH.csv`, cùng mã; sửa xong chép đè sang `game/he_thong/chu.csv`). Giọng luôn là tiếng Việt.
 
 ## 2. Vai
 | Vai | Giọng | Tính cách | Số câu |
 |---|---|---|---|
-| **Hạ An** | Nữ, 27, giọng Bắc | Trầm vừa, mệt, thông minh. Không ngọt, không diễn. Đầu game mỉa, giữa game run, cuối game dịu | 39 |
-| **Mẹ** | Nữ, khoảng 55, giọng Bắc | Ấm, yếu hơi, luôn cố vui. Không rên rỉ | 7 |
-| **Hải** | Nam, khoảng 30, giọng Bắc | Nhanh nhẹn, thân thiện; đoạn phim thở dốc | 4 |
+| **Hạ An** | Nữ, 27, giọng Bắc | Trầm vừa, mệt, thông minh. Không ngọt, không diễn. Đầu game mỉa, giữa game run, cuối game dịu | 42 |
+| **Mẹ** | Nữ, khoảng 55, giọng Bắc | Ấm, yếu hơi, luôn cố vui. Không rên rỉ | 10 |
+| **Sếp Quân** | Nam, khoảng 50, giọng Bắc | Hách dịch mà không quát. Coi mọi chuyện là món hàng. Chỉ có tiếng ở cuộc gọi cuối | 5 |
+| **Hải** | Nam, khoảng 30, giọng Bắc | Thám tử tư. Chỉ có một câu, trong phim, thở dốc | 1 |
+| **Tí** | Bé trai 9 tuổi hoặc người lớn giả giọng | Anh cả, lì, không tin người lớn. Không ma quái | 3 |
 | **Bà cụ** | Nữ, khoảng 75 | Khàn, chậm, giọng quê miền Bắc | 2 |
 | **Radio** | Bất kỳ | Giọng phát thanh viên | 1 |
-| **Giám đốc** | Nam, khoảng 60, giọng Bắc | Lịch sự, đều đều. Càng nhẹ càng đáng sợ | 2 |
-| **Bọn trẻ** | Trẻ em hoặc người lớn giả giọng | Hồn nhiên, vui | 1 |
+| **Giám đốc** | Nam, khoảng 60, giọng Bắc | Lịch sự, đều đều. Càng nhẹ càng đáng sợ | 3 |
+| **Bọn trẻ** | Trẻ em hoặc người lớn giả giọng | Hồn nhiên, vui | 2 |
 
-Tổng: **56 câu**. Hai vai nên thu người thật trước nhất: Mẹ và Hạ An.
+Tổng: **69 câu**. Hai vai nên thu người thật trước nhất: Mẹ và Hạ An.
 
 ## 3. Toàn bộ lời thoại
 Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`.
@@ -43,6 +45,7 @@ Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`
 | `c0_12_radio` | Radio | Tròn hai mươi năm vụ cháy trại trẻ Ban Mai, bốn cháu nhỏ đến nay vẫn… | Bản tin | Mất sóng giữa câu |
 | `c0_13_bacu` | Bà cụ | Cô lên trại Ban Mai đấy à? | Dò xét | Già, chậm, đứng ngoài cửa xe |
 | `c0_14_bacu` | Bà cụ | Bùa dán để nhốt nó đấy. Nghe chuông thì chạy. | Sợ thật | Hạ giọng, không dọa |
+| `c0_15_ha` | Hạ An | Trong ảnh là đống tro. Vậy căn nhà này ở đâu ra? | Khựng lại | So ảnh trên điện thoại với căn nhà trước mặt |
 
 ### Chương 1
 | Mã | Ai | Lời | Cảm xúc | Cách đọc |
@@ -54,15 +57,19 @@ Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`
 | `c1_05_ha` | Hạ An | Lúc nãy… làm gì có ai. | Hoảng, thì thầm | Khi xem lại ảnh |
 | `c1_06_ha` | Hạ An | Viện phí… tiền thuốc… tiền điện… | Sợ tột độ | Thì thào theo nhịp thở, trong tủ |
 | `c1_07_ha` | Hạ An | Lão kéo mình ra tận đây… | Hoảng, đau | Khàn, vừa tỉnh dậy |
+| `c1_08_tre` | Bọn trẻ | Suỵt. | Rủ rê | Một bé thì thầm sát tai, như đang chơi trốn. Không ma quái |
+| `c1_09_ha` | Hạ An | Tháng 12… của năm năm trước. | Chững lại | Nhìn tờ lịch trên tường |
+| `c1_10_ha` | Hạ An | Qua ống kính… sao lại cháy hết thế này? | Không tin nổi | Thì thầm, lần đầu thấy trại cháy |
+| `c1_11_ha` | Hạ An | Vôi còn mới mà vết cháy vẫn thấm ra. | Rợn | Sờ tay lên tường |
 
 ### Chương 2
 | Mã | Ai | Lời | Cảm xúc | Cách đọc |
 |---|---|---|---|---|
-| `c2_01_ha` | Hạ An | Thẻ của tòa soạn mình. | Sững | Chậm từng chữ |
-| `c2_02_ha` | Hạ An | Anh Hải. Sếp bảo anh ấy nghỉ việc rồi cơ mà. | Lạnh người | Hạ giọng dần |
-| `c2_03_ha` | Hạ An | Sếp nói dối. | Tức, nén | Phẳng, không cao giọng |
-| `c2_04_ha` | Hạ An | Tí. Na. Bo. Sóc. | Chùng xuống | Đọc tên khắc ở đầu giường, nghỉ giữa mỗi tên |
-| `c2_05_ha` | Hạ An | Lão giết anh ấy rồi. | Sợ và tin chắc | Câu này sẽ bị lật lại sau |
+| `c2_01_ha` | Hạ An | Hải. Thám tử tư. | Tò mò | Đọc danh thiếp |
+| `c2_02_ha` | Hạ An | Có người tìm tới đây trước mình. | Lạnh người | Hạ giọng dần |
+| `c2_03_ha` | Hạ An | Sếp nói dối. | Tức, nén | Đọc tờ hẹn có tên Quân. Phẳng, không cao giọng |
+| `c2_04_ha` | Hạ An | Tí. Na. Bo. Sóc. | Chùng xuống | Đọc tên ghi dưới tranh của Na, nghỉ giữa mỗi tên |
+| `c2_05_ha` | Hạ An | Lão giết cả hai người họ rồi. | Sợ và tin chắc | Câu này sẽ bị lật lại sau |
 
 ### Chương 3
 | Mã | Ai | Lời | Cảm xúc | Cách đọc |
@@ -70,49 +77,61 @@ Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`
 | `c3_01_ha` | Hạ An | Nhóm máu… cân nặng… giá tiền? | Không tin nổi | Chữ cuối gần như mất tiếng |
 | `c3_02_ha` | Hạ An | Đây không phải hồ sơ nhận nuôi. | Ghê sợ | Rất khẽ |
 | `c3_03_ha` | Hạ An | Lão… không qua được hàng rào. | Nhận ra | Còn thở dốc |
-| `c3_04_ha` | Hạ An | Ta chỉ xin ông ấy đợi. | Đọc chậm | Đọc ghi chép ông Phả, giọng mềm đi |
-| `c3_05_ha` | Hạ An | Dấu tay hướng lên trên. | Bừng tỉnh | Giọng nghề nghiệp trở lại |
-| `c3_06_ha` | Hạ An | Lửa ở trên. Ông chạy lên làm gì? | Day dứt | Lần đầu gọi là "ông", không phải "lão" |
+| `c3_04_ha` | Hạ An | Ta không cứu được ông ấy. Ta chỉ xin ông ấy đợi. | Đọc chậm | Đọc ghi chép ông Phả, giọng mềm đi |
 
 ### Chương 4
 | Mã | Ai | Lời | Cảm xúc | Cách đọc |
 |---|---|---|---|---|
-| `c4_01_ha` | Hạ An | Hầm. Cửa sau. | Tập trung | Đọc nhãn chìa |
-| `c4_02_ha` | Hạ An | Dấu chân… trẻ con. | Nín lặng | Thì thầm |
-| `c4_03_ha` | Hạ An | Khoan! Cháu có chìa khóa đây! | Hét, liều | Câu to nhất của cô trong cả game |
-| `c4_04_ha` | Hạ An | Ông ơi, cháu lấy được chìa rồi. | Vỡ ra | Run, nói như dỗ dành |
-| `c4_05_ha` | Hạ An | Ông bảo đợi ông. | Nghẹn | Đọc chữ phấn; ngắt sau "đợi" |
-| `c4_06_ha` | Hạ An | Ông tưởng mình là người của trại. | Hiểu ra | Gần như không thành tiếng |
+| `c4_01_ha` | Hạ An | Dấu tay hướng lên trên. | Bừng tỉnh | Giọng nghề nghiệp trở lại |
+| `c4_02_ha` | Hạ An | Lửa ở trên. Ông chạy lên làm gì? | Day dứt | Lần đầu gọi là "ông", không phải "lão" |
+| `c4_03_ti` | Tí | Người lớn nói dối. | Lì, giận | Trẻ con, không gằn giọng |
+| `c4_04_ti` | Tí | Ông bảo nghe đủ ba tiếng chuông mới được ra. | Nghiêm túc | Như đọc luật chơi |
+| `c4_05_ti` | Tí | Chị có mệt không? | Quan tâm | Hỏi thật. Hạ An lặng đi, không trả lời được ngay |
+| `c4_06_ha` | Hạ An | Khoan! Cháu có chìa khóa đây! | Hét, liều | Câu to nhất của cô trong cả game |
+| `c4_07_ha` | Hạ An | Ông ơi, cháu lấy được chìa rồi. | Vỡ ra | Run, nói như dỗ dành |
+| `c4_08_ha` | Hạ An | Ông bảo đợi ông. | Nghẹn | Đọc chữ phấn; ngắt sau "đợi" |
+| `c4_09_ha` | Hạ An | Ông tưởng mình là người của trại. | Hiểu ra | Gần như không thành tiếng |
 
 ### Chương 5
 | Mã | Ai | Lời | Cảm xúc | Cách đọc |
 |---|---|---|---|---|
 | `c5_01_gd` | Giám đốc | Đốt cho sạch. Lần này đừng để sót gì. | Lạnh, bình thản | Như giao việc vặt |
 | `c5_02_gd` | Giám đốc | Cô nhà báo đâu? Quân bảo nó còn ở đây. | Khó chịu | Từ xa, vọng lại |
-| `c5_03_hai` | Hải | Ông ấy… thả mình ra. Ông ấy chỉ thả mình ra thôi. | Bàng hoàng, mừng | Thở dốc, tự quay phim |
-| `c5_04_hai` | Hải | Có xe tới. May quá. Anh ơi! Ở đây! | Mừng rỡ | Gọi to, chưa biết gì |
-| `c5_05_hai` | Hải | Khoan… sao anh lại biết tên tôi? | Lạnh dần | Lùi lại, máy rung |
-| `c5_06_hai` | Hải | Ai tìm được cái này… cửa sau. Có cái hầm. | Gấp, thì thầm | Phim tắt ngay sau chữ "hầm" |
-| `c5_07_ha` | Hạ An | Chuông. Đi theo tiếng chuông. | Quyết tâm | Ho vì khói |
+| `c5_03_hai` | Hải | Đừng, ông ơi, ngoài đó có người! | Van xin | Trong phim, hụt hơi, không phải sợ ông mà sợ người ngoài cổng |
+| `c5_04_ha` | Hạ An | Chuông. Đi theo tiếng chuông. | Quyết tâm | Ho vì khói |
 
 ### Chương 6
 | Mã | Ai | Lời | Cảm xúc | Cách đọc |
 |---|---|---|---|---|
 | `c6_01_ha` | Hạ An | Dấu tay ở cầu thang hướng lên. Ông không bỏ chạy. | Run mà rõ | Đọc như đọc bài báo |
 | `c6_02_ha` | Hạ An | Hồ sơ của trại ghi giá từng đứa trẻ. Ông không phải kẻ ác. | Giận | Chắc dần |
-| `c6_03_ha` | Hạ An | Anh Hải còn sống khi rời khỏi đây. Ông đã thả anh ấy. | Biết ơn | Nhìn thẳng vào ông |
+| `c6_03_ha` | Hạ An | Anh Hải còn sống khi rời tay ông. | Biết ơn | Nhìn thẳng vào ông |
 | `c6_04_ha` | Hạ An | Bọn trẻ đợi ông. Và ông đã quay lại lấy chìa. | Nghẹn | Nghỉ dài trước câu sau |
 | `c6_05_ha` | Hạ An | Ông tên là Trần Văn Khang. | Trang trọng | Chậm, rõ từng chữ. **Câu quan trọng nhất game** |
 | `c6_06_ha` | Hạ An | Ông không giết ai cả. | Dịu | Như báo tin cho người thân |
 | `c6_07_tre` | Bọn trẻ | Ông ơi! Mình về được chưa ạ? | Hồn nhiên | Một bé nói, ba bé cười. Không vang, không ma quái |
 
+### Cuộc gọi lúc 7:40
+| Mã | Ai | Lời | Cảm xúc | Cách đọc |
+|---|---|---|---|---|
+| `c7_01_sep` | Sếp Quân | Tôi xem tin rồi. Nhà cháy sạch. Thế thì càng hay. | Hài lòng | Lần đầu nghe giọng ông ta. Thong thả, như bàn giá |
+| `c7_02_sep` | Sếp Quân | Viết thế này. Ông già Noel hiện về, thú nhận đã giết bốn đứa trẻ. Cô tận mắt thấy. | Ra lệnh | Đọc như đọc chính tả |
+| `c7_03_ha` | Hạ An | Ông ấy không giết ai cả. Tôi có bằng chứng. | Mệt mà cứng | Lần đầu xưng "tôi" với sếp |
+| `c7_04_sep` | Sếp Quân | Bằng chứng thì được mấy lượt đọc? | Cười | Cười trước rồi mới nói |
+| `c7_05_sep` | Sếp Quân | Viết theo ý tôi, cô lên trưởng ban, viện phí của mẹ cô tòa soạn lo. Không thì từ mai khỏi đi làm. | Mua bán | Đều giọng ở cả hai vế |
+| `c7_06_sep` | Sếp Quân | Người chết thì có kiện ai bao giờ. Tám giờ. | Lạnh | Tắt máy ngay sau chữ "giờ" |
+
 ### Ba kết thúc
 | Mã | Ai | Lời | Cảm xúc | Cách đọc |
 |---|---|---|---|---|
-| `c7_01_me` | Mẹ | Chuyện con viết có thật không? | Hiền, dò hỏi | Kết "Triệu lượt đọc". An không trả lời |
-| `c7_02_ha` | Hạ An | Mẹ ơi… con mất việc rồi. | Buông xuống | Kết thật. Lần đầu không giấu |
-| `c7_03_me` | Mẹ | Ừ. Lại đây với mẹ. | Bình yên | Không ngạc nhiên, mẹ biết từ lâu |
-| `c7_04_me` | Mẹ | Thế là có người đợi được rồi. | Xúc động, mỉm cười | Câu thoại cuối cùng của game |
+| `c8_01_gd` | Giám đốc | Xong rồi anh Quân. | Bình thản | Kết C. Nói vào điện thoại |
+| `c8_02_me` | Mẹ | An à… hôm nay con có về không? Mẹ đợi được. | Lo mà giấu | Kết C. Tin thoại, điện thoại nằm trong tuyết |
+| `c8_03_me` | Mẹ | Chuyện con viết có thật không? | Hiền, dò hỏi | Kết A. An không trả lời |
+| `c8_04_me` | Mẹ | Mẹ đọc sổ của con rồi. Tiền này mẹ không dùng được. | Buồn, không trách | Kết A. Tin thoại |
+| `c8_05_me` | Mẹ | Mẹ về trước. Lần này… mẹ không đợi được nữa, An ạ. | Dịu, dứt khoát | Kết A. Lần duy nhất câu "đợi được" bị lật lại |
+| `c8_06_ha` | Hạ An | Mẹ ơi… con mất việc rồi. | Buông xuống | Kết B. Lần đầu không giấu |
+| `c8_07_me` | Mẹ | Ừ. Lại đây với mẹ. | Bình yên | Không ngạc nhiên, mẹ biết từ lâu |
+| `c8_08_me` | Mẹ | Thế là có người đợi được rồi. | Xúc động, mỉm cười | Câu thoại cuối cùng của game |
 
 ## 4. Âm không lời cần thu
 | Ai | Âm |

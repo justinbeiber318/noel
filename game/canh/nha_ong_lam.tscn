@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" path="res://models/tu_dung/anh/dau_tay.png" id="tay"]
 [ext_resource type="Texture2D" path="res://models/tu_dung/anh/lich.png" id="lich"]
 [ext_resource type="Script" path="res://vat_the/den_chap_chon.gd" id="chap"]
+[ext_resource type="Script" path="res://vat_the/vat_tuong_tac.gd" id="vtt"]
 
 [sub_resource type="Environment" id="moi_truong"]
 background_mode = 1
@@ -67,7 +68,7 @@ roughness = 0.9
 
 [sub_resource type="PlaneMesh" id="san_truoc"]
 material = SubResource("vl_tuyet_san")
-size = Vector2(60, 60)
+size = Vector2(160, 160)
 
 [sub_resource type="BoxShape3D" id="chan_cua"]
 size = Vector3(10, 3, 0.2)
@@ -200,6 +201,15 @@ size = Vector3(2.4, 0.1, 7.3)
 [sub_resource type="BoxMesh" id="mai_sanh"]
 size = Vector3(5.1, 0.1, 6.9)
 
+[sub_resource type="BoxShape3D" id="h_Lich"]
+size = Vector3(0.4, 0.55, 0.12)
+
+[sub_resource type="BoxShape3D" id="h_VetChay"]
+size = Vector3(0.2, 1.6, 1.0)
+
+[sub_resource type="BoxShape3D" id="h_KhoiLo"]
+size = Vector3(0.6, 1.0, 1.1)
+
 [node name="NhaOngLam" type="Node3D"]
 script = ExtResource("s")
 
@@ -264,6 +274,35 @@ preprocess = 14.0
 visibility_aabb = AABB(-6, -2, -7, 12, 4, 14)
 process_material = SubResource("hat_bui")
 draw_pass_1 = SubResource("o_bui")
+
+[node name="XemDuoc" type="Node3D" parent="NhaBayGio"]
+
+[node name="Lich" type="Area3D" parent="NhaBayGio/XemDuoc"]
+position = Vector3(-4.76, 1.6, -0.16)
+script = ExtResource("vtt")
+ma = &"c1_09_ha"
+loi_nhac = "Xem"
+
+[node name="Vung" type="CollisionShape3D" parent="NhaBayGio/XemDuoc/Lich"]
+shape = SubResource("h_Lich")
+
+[node name="VetChay" type="Area3D" parent="NhaBayGio/XemDuoc"]
+position = Vector3(2.1, 1.6, -1.35)
+script = ExtResource("vtt")
+ma = &"c1_11_ha"
+loi_nhac = "Xem"
+
+[node name="Vung" type="CollisionShape3D" parent="NhaBayGio/XemDuoc/VetChay"]
+shape = SubResource("h_VetChay")
+
+[node name="KhoiLo" type="Area3D" parent="NhaBayGio/XemDuoc"]
+position = Vector3(-6.9, 0.6, -3.1)
+script = ExtResource("vtt")
+ma = &"c1_03_ha"
+loi_nhac = "Xem"
+
+[node name="Vung" type="CollisionShape3D" parent="NhaBayGio/XemDuoc/KhoiLo"]
+shape = SubResource("h_KhoiLo")
 
 [node name="TraiChay" type="Node3D" parent="."]
 visible = false
@@ -376,7 +415,7 @@ position = Vector3(-2.34, 0, -7.3)
 rotation_degrees = Vector3(0, -90, 0)
 
 [node name="SanTruoc" type="MeshInstance3D" parent="."]
-position = Vector3(0, -0.2, 30.1)
+position = Vector3(0, -0.075, 0)
 mesh = SubResource("san_truoc")
 
 [node name="ChanCua" type="StaticBody3D" parent="."]

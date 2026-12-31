@@ -203,9 +203,10 @@ dem-24/
 
 ## Đang ở đâu
 - **Đang làm bản demo (mốc 1.2b)**, xem bước D1–D7 ở `10_TIEN_DO_VA_DEMO.md`. Bước D1 đã dựng xong, chờ người làm game duyệt hình
-- Nhà ông Lâm: `game/canh/nha_ong_lam.tscn`, dựng bằng `blender/dung_nha_ong_lam.py`. Có sảnh, cầu thang đá, hành lang, phòng khách, phòng ăn; giơ máy ảnh thì thành trại cháy. Mới đi lại và ngắm được, **chưa có lão và chưa có mạch truyện**
+- Cảnh mới: `game/canh/nha_ong_lam.tscn`, dựng bằng `blender/dung_nha_ong_lam.py`. Có mở đầu (điện thoại, tin thoại của mẹ), vào nhà, đi lại, xem lịch, vết cháy, lò sưởi; giơ máy ảnh thì thành trại cháy. **Chưa có lão, chưa có Chồng ảnh, chưa lưu game**
+- Đoạn tin nhắn viết trong `game/canh/mo_dau_demo.gd`, điện thoại ở `game/giao_dien/dien_thoai.gd`. Giọng thu xong bỏ vào `game/am_thanh/voice/<mã>.wav` là tự phát
 - Game bấm chạy vẫn vào `chuong_1.tscn`, tức **truyện cũ**. Đổi sang cảnh mới khi xong D5
-- **Việc tiếp theo:** D2, tin nhắn điện thoại, chữ và voice theo bản 4. Còn nợ: nghe thử âm thanh, đo trên GTX 1660
+- **Việc tiếp theo:** D3, mini game Chồng ảnh. Còn nợ: nghe thử âm thanh, đo trên GTX 1660
 - **Cập nhật:** 31/12/2026
 
 | Ngày | Đã xong | Còn dở, lưu ý |
@@ -224,3 +225,4 @@ dem-24/
 | 31/12/2026 | Máy ảnh (ngắm, lấy nét, flash, pin), sổ tay bằng chứng, lão chỉ hiện trong ảnh, chữ Việt Anh nạp từ CSV | Chưa có mục chọn ngôn ngữ. Số tiền trong sổ chi tiêu là mặc định. Màn trập là âm tổng hợp. Chưa đo trên GTX 1660 |
 | 31/12/2026 | Nhận kịch bản bản 4, chia tiến độ, cắt phạm vi demo. D1: tầng trệt nhà ông Lâm và bản cháy trong ống kính, đèn pin, dấu tay ở bậc thứ bảy | Phạm vi demo và năm 2021 trên lịch là mặc định. `08_VOICE.md` và `09_CHU_VIET_ANH.csv` chưa theo bản 4. Mặt ngoài nhà chưa dựng |
 | 31/12/2026 | Lão nghe tiếng thì im chuông vòng ra sau lưng rồi vồ. Nhà: vết cháy thấm qua lớp vôi mới; trong ống kính là trại còn đỏ than, có khói | Trong nhà mới thử bằng bot, chưa đặt lão vào cảnh. Tỉ lệ 85% là mặc định |
+| 31/12/2026 | D2: điện thoại với tin nhắn sếp, tin thoại của mẹ, mở đầu bản demo. `08_VOICE.md` (69 câu) và `09_CHU_VIET_ANH.csv` theo kịch bản bản 4 | Câu sếp đáp khi chọn xin lỗi và các câu cảm thán mới của Hạ An là mặc định. Chưa có giọng thu, mới có phụ đề |
