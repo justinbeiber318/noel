@@ -31,12 +31,14 @@ var _so_buoc: int = 0
 @onready var _hinh: Node3D = $Hinh
 @onready var _duong: NavigationAgent3D = $Duong
 @onready var _keo: AudioStreamPlayer3D = $KeoBao
+@onready var _tho: AudioStreamPlayer3D = $Tho
 @onready var dang: DangLao = $Dang
 
 
 func _ready() -> void:
 	dang.gan(_hinh)
 	_keo.stream = AmThanh.lay_lap("keo_bao")
+	_tho.stream = AmThanh.lay_lap("tho_lao")
 	xuat_hien(false)
 
 
@@ -53,8 +55,11 @@ func xuat_hien(co: bool, cho := Vector3.INF, goc: float = 0.0) -> void:
 		rotation.y = goc
 		reset_physics_interpolation()
 		dang.dat_lai()
-	if not co:
+	if co:
+		_tho.play()
+	else:
 		_keo.stop()
+		_tho.stop()
 
 
 ## Đặt lão sao cho mặt nạ ở đúng khoảng cách trước mắt người bị bắt.
@@ -67,6 +72,7 @@ func dung_yen(cho: Vector3, goc: float) -> void:
 	xuat_hien(true, cho, goc)
 	hoat_dong = false
 	_keo.stop()
+	_tho.stop()
 
 
 func diem_mat() -> Vector3:
@@ -124,13 +130,30 @@ func _dang_di(delta: float, toc: float) -> void:
 		nhin_vao = Vector3.INF
 	if toc > 0.2 and int(dang.pha / PI) != _so_buoc:
 		_so_buoc = int(dang.pha / PI)
-		AmThanh.phat_tai(get_parent(), "buoc_lao", global_position, -10.0 if im_lang else -2.0, 3.0)
-		if im_lang:
-			if _so_buoc % 3 == 0:
-				AmThanh.phat_tai(get_parent(), "go_ket", global_position, -7.0, 3.0)
-		else:
-			AmThanh.phat_tai(get_parent(), "chuong_%d" % (1 + _so_buoc % 3), global_position + Vector3.UP, 2.0, 5.0)
+		_tieng_buoc()
 	if toc > 0.2 and not _keo.playing:
 		_keo.play()
 	elif toc <= 0.2 and _keo.playing:
 		_keo.stop()
+
+
+func _tieng_buoc() -> void:
+	var kenh := AmThanh.KENH_TUONG if _bi_tuong_chan() else AmThanh.KENH
+	_keo.bus = kenh
+	_tho.bus = kenh
+	AmThanh.phat_tai(get_parent(), "buoc_lao", global_position, -10.0 if im_lang else -2.0, 3.0, 0.07, kenh)
+	if im_lang:
+		if _so_buoc % 3 == 0:
+			AmThanh.phat_tai(get_parent(), "go_ket", global_position, -7.0, 3.0, 0.1, kenh)
+		return
+	AmThanh.phat_tai(get_parent(), "chuong_%d" % (1 + _so_buoc % 3), global_position + Vector3.UP, 0.0, 5.0, 0.03, kenh)
+	AmThanh.phat_tai(get_parent(), "luc_lac_%d" % randi_range(1, 4), global_position + Vector3.UP, 0.0 if nhip == Nhip.DUOI else -5.0, 4.5, 0.05, kenh)
+
+
+## Có tường giữa lão và tai người nghe thì tiếng đục đi.
+func _bi_tuong_chan() -> bool:
+	var tai := get_viewport().get_camera_3d()
+	if tai == null:
+		return false
+	var tia := PhysicsRayQueryParameters3D.create(diem_mat(), tai.global_position, NaoAI.LOP_TUONG)
+	return not get_world_3d().direct_space_state.intersect_ray(tia).is_empty()

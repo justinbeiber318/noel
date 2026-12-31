@@ -70,13 +70,14 @@ Mỗi bước render 3 góc: trước, bên, chéo trên. **Phải nhìn ảnh**
 - Script: `blender/dung_lao_khang_ta_thuc.py`, công cụ vải ở `blender/vai_mo_phong.py`. Ra `lao_khang.glb`, dùng qua cảnh `game/nhan_vat/lao_khang.tscn`.
 - Áo, mũ, bao tải là vải **mô phỏng** phủ lên người mẫu. Kết quả được nhớ ở `blender/.nho_vai/`; xoá thư mục này thì lần dựng sau chạy lại từ đầu, lâu hơn.
 - Vết cháy, bẩn, tuyết nằm ở màu đỉnh và shader `vai_cu`: R = cháy, G = bẩn, A = hứng tuyết.
-- Đang là tượng đứng yên, **chưa có xương**. Thân Quaternius chưa dùng tới.
+- Xương và trọng số ở `blender/gan_xuong.py`, tự dựng, không dùng thân Quaternius. Dáng nghỉ trùng dáng tượng.
+- Cử động tính bằng code trong `game/nhan_vat/dang_lao.gd` (bảng `NHIP` theo tốc độ), không có clip hoạt ảnh. Xem thử và đo trượt chân: `kiem_tra/xem_dang.gd`.
 
 ### Khu chơi chương 1
 `blender/dung_khu_choi.py` dựng trong nhà, lán củi, tủ trốn, bờ rào, đồ nhặt và **toàn bộ va chạm** (`va_cham.glb`); chạy nó là dựng lại luôn nhà và sân. Đổi vị trí tường, rào trong Blender thì sửa khối va chạm trong cùng file.
 
 ### Âm thanh
-Toàn bộ tiếng của mốc 1.1 do `cong_cu/tao_am_thanh.mjs` tổng hợp (`node cong_cu/tao_am_thanh.mjs`), không dùng bản thu nào nên không có nguồn cần ghi. Là bản tạm; mốc 1.2 thay bằng bản thu CC0 nếu cần.
+Do `cong_cu/tao_am_thanh.mjs` tạo (`node cong_cu/tao_am_thanh.mjs`). Tiếng lục lạc cắt từ bản thu CC0 ở `cong_cu/nguon/`, còn lại là tổng hợp. Muốn thay bằng bản thu thật thì tự tải: Kenney, OpenGameArt và BigSoundBank không cho công cụ tự động lấy file; tải xong thì ghi vào bảng nguồn.
 
 ### Xuất sang Godot
 ```python
@@ -127,5 +128,6 @@ Ghi cả mẫu CC0, để sau này chứng minh được.
 | `tai_ve/poly_haven/textures/hessian_230` | Bao tải, dây buộc | Poly Haven | https://polyhaven.com/a/hessian_230 | CC0 | 31/12/2026 | Không sửa file gốc |
 | `tai_ve/poly_haven/textures/brown_leather` | Găng, ủng, thắt lưng | Poly Haven | https://polyhaven.com/a/brown_leather | CC0 | 31/12/2026 | Không sửa file gốc |
 | (không lưu trong dự án) | Nguồn render `the_thong.png` | Poly Haven | https://polyhaven.com/a/fir_sapling | CC0 | 31/12/2026 | Render thành ảnh thẻ có tuyết |
+| `cong_cu/nguon/sleigh_bells.wav` | Lục lạc của Lão Khang | The Midnite Wolf | https://commons.wikimedia.org/wiki/File:Sleigh_bells.wav | CC0 | 31/12/2026 | Cắt, hạ giọng, thêm vang; file gốc giữ nguyên |
 
 Bản lưu giấy phép Poly Haven: `blender/giay_phep/poly_haven_license.txt`. Danh mục được tra qua API của Poly Haven, API này yêu cầu ghi rõ nguồn là Poly Haven.

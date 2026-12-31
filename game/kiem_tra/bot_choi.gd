@@ -1,10 +1,12 @@
 extends SceneTree
 ## Bot chơi thử chương 1 bằng ý định, đi lại và va chạm như người thật. Không dùng trong game.
 ## godot --headless --fixed-fps 60 --path game -s res://kiem_tra/bot_choi.gd -- <kịch bản> [thư mục ảnh]
-## Kịch bản: thang (chơi tới hết), bi_bat (cho bắt 3 lần rồi chơi tiếp), thu_tu (làm lộn thứ tự), tuan_tra (lão đi 10 phút),
+## Thêm theo_doi để in các lần lão đổi trạng thái, hat=<số> để đổi chuỗi ngẫu nhiên.
+## Kịch bản: ve_cua (có sẵn đèn và chìa, từ lán về cửa), thang (chơi tới hết), bi_bat (cho bắt 3 lần rồi chơi tiếp), thu_tu (làm lộn thứ tự), tuan_tra (lão đi 10 phút),
 ## trong_nha (vào thẳng đoạn cuối), phim (gửi phím thật qua bàn phím),
 ## tieng_chan (lão nghe thấy đi thường và chạy, không nghe thấy rón rén và cúi),
 ## goc_bat (mặt nạ ở giữa màn hình dù bị vồ ở góc nào),
+## luu (tắt mở lại game, file lưu hỏng, chơi xong),
 ## canh_duoi (chụp lão đi tới rồi đuổi),
 ## canh_bat (chụp cảnh bị bắt ở sân, trong tủ, sát tường).
 
@@ -119,21 +121,19 @@ func _chay() -> void:
 	var ts := OS.get_cmdline_user_args()
 	var kich_ban := ts[0] if ts.size() > 0 else "thang"
 	_anh = ts[1] if ts.size() > 1 else ""
-	seed(24)
-	_c = (load("res://canh/chuong_1.tscn") as PackedScene).instantiate()
-	root.add_child(_c)
+	var hat: int = 24
+	for t: String in ts:
+		if t.begins_with("hat="):
+			hat = int(t.trim_prefix("hat="))
+	seed(hat)
+	# File lưu riêng cho từng kịch bản, không đụng bản lưu và tùy chọn của người chơi
+	TienTrinh.tep = "user://bot_%s_%d.json" % [kich_ban, hat]
+	CaiDat.tep = "user://bot_%s_%d.cfg" % [kich_ban, hat]
+	TienTrinh.xoa_tep()
 	RenderingServer.viewport_set_measure_render_time(root.get_viewport_rid(), true)
-	current_scene = _c
-	_nguoi = _c.nguoi
-	_lao = _c.lao
-	_nao = _c.nao
+	_mo_canh()
 	if "theo_doi" in ts:
 		_nao.doi_trang_thai.connect(func(m: int) -> void: print("       %6.1fs lão %s ở %s, người %s ẩn=%s" % [Engine.get_physics_frames() / 60.0, NaoAI.TrangThai.keys()[m], _lao.global_position.snappedf(0.1), _nguoi.global_position.snappedf(0.1), _nguoi.dang_tron()]))
-	_c.da_xong.connect(func() -> void: _xong = true)
-	var bdk := BotDieuKhien.new()
-	bdk.bot = self
-	_c.add_child(bdk)
-	_nguoi.dieu_khien = bdk
 	for _i in 10:
 		await process_frame
 	await _chup("bang")
@@ -152,11 +152,30 @@ func _chay() -> void:
 		"canh_bat": await _canh_bat()
 		"goc_bat": await _goc_bat()
 		"phim": await _phim()
+		"ve_cua": await _chi_ve_cua()
+		"luu": await _luu()
 		"canh_duoi": await _canh_duoi()
 		"tieng_chan": await _tieng_chan()
 		"trong_nha": await _chi_trong_nha()
+	TienTrinh.xoa_tep()
+	if FileAccess.file_exists(CaiDat.tep):
+		DirAccess.remove_absolute(CaiDat.tep)
 	print("KET QUA %s: %s" % [kich_ban, "ĐẠT" if _loi == 0 else "%d HỎNG" % _loi])
 	quit(1 if _loi else 0)
+
+
+func _mo_canh() -> void:
+	_c = (load("res://canh/chuong_1.tscn") as PackedScene).instantiate()
+	root.add_child(_c)
+	current_scene = _c
+	_nguoi = _c.nguoi
+	_lao = _c.lao
+	_nao = _c.nao
+	_c.da_xong.connect(func() -> void: _xong = true)
+	var bdk := BotDieuKhien.new()
+	bdk.bot = self
+	_c.add_child(bdk)
+	_nguoi.dieu_khien = bdk
 
 
 func _lay_den_dau() -> void:
@@ -187,13 +206,26 @@ func _ve_cua() -> void:
 	_ron_ren = true
 	await _tron()
 	for _lan in 8:
-		var den := await _di(Vector3(0, 0.4, 3.3), false, 0.35, func() -> bool: return _lao.global_position.distance_to(_nguoi.global_position) < 8.0)
+		var den := await _di(Vector3(0, 0.4, 3.3), false, 0.35, _lao_gan)
 		if den:
 			break
+		print("     quay lại trốn: người ở %s, lão ở %s" % [_nguoi.global_position.snappedf(0.1), _lao.global_position.snappedf(0.1)])
 		await _tron()
 	_ron_ren = false
 	await _dung(&"xich", 2.4)
 	_kt(TienTrinh.roi(&"cua"), "giữ E thì mở được xích")
+
+
+## Người chơi thật sẽ trốn khi lão ở sát, hoặc ở gần mà không có gì che.
+func _lao_gan() -> bool:
+	var xa := _lao.global_position.distance_to(_nguoi.global_position)
+	if xa > 8.0:
+		return false
+	var cua := Vector3(0, 0.4, 3.3)
+	if xa > 5.0 and _nguoi.global_position.distance_to(cua) + 2.0 < _lao.global_position.distance_to(cua):
+		return false  # sắp tới cửa mà lão còn xa thì đi luôn
+	var tia := PhysicsRayQueryParameters3D.create(_lao.diem_mat(), _nguoi.mat.global_position, 1)
+	return xa < 3.5 or _nguoi.get_world_3d().direct_space_state.intersect_ray(tia).is_empty()
 
 
 func _tron() -> void:
@@ -275,6 +307,7 @@ func _trong_nha() -> void:
 			break
 		await process_frame
 	_kt(_xong, "tới màn kết")
+	_kt(not FileAccess.file_exists(TienTrinh.tep), "xong chương thì bản lưu được xoá")
 	await _chup("ket")
 
 
@@ -352,6 +385,69 @@ func _goc_bat() -> void:
 		_kt(_lao.visible and lech < 0.12 and che == 0, "vồ ở %s: lệch tối đa %.0f%% màn hình, bị che %d khung" % [c[0], lech * 100.0, che])
 		await _cho(4.0)
 	_kt(not _nguoi.khoa and _nguoi.is_physics_processing(), "xong thì đi lại được")
+
+
+## Đóng cảnh rồi mở lại như tắt game, xoá sạch những gì còn trong bộ nhớ.
+func _tat_mo() -> void:
+	paused = false
+	_c.queue_free()
+	await process_frame
+	await process_frame
+	TienTrinh.lam_moi(Transform3D.IDENTITY)
+	_mo_canh()
+	for _i in 10:
+		await process_frame
+
+
+func _vao_choi() -> void:
+	_c.gd._nut.pressed.emit()
+	_c.gd.set_process_unhandled_input(false)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	await _cho(1.0)
+
+
+func _luu() -> void:
+	_kt(not FileAccess.file_exists(TienTrinh.tep), "mới vào thì chưa ghi file lưu")
+	await _lay_den_dau()
+	_kt(FileAccess.file_exists(TienTrinh.tep), "có đèn sáng thì ghi file lưu")
+	await _lay_chia()
+	var cho := _nguoi.global_position
+	CaiDat.do_nhay_chuot = 0.004
+	CaiDat.giam_nhap_nhay = true
+	CaiDat.ghi()
+	CaiDat.do_nhay_chuot = 0.0022
+	CaiDat.giam_nhap_nhay = false
+	await _tat_mo()
+	_kt(paused and _c.gd._nut.text == "Chơi tiếp" and _c.gd._nut_lai.visible, "mở lại thì có nút Chơi tiếp")
+	await _chup("choi_tiep")
+	_kt(is_equal_approx(CaiDat.do_nhay_chuot, 0.004) and CaiDat.giam_nhap_nhay, "nhớ tùy chọn")
+	CaiDat.do_nhay_chuot = 0.0022
+	CaiDat.giam_nhap_nhay = false
+	await _vao_choi()
+	_kt(_nguoi.global_position.distance_to(cho) < 0.6 and _nguoi.den_sang and TienTrinh.roi(&"chia") and not _c._vat[&"chia"].visible and _lao.hoat_dong, "chơi tiếp đúng chỗ, còn đèn và chìa, lão vẫn rình")
+	# Vào nhà rồi tắt
+	_lao.xuat_hien(false)
+	_nguoi.global_position = Vector3(0, 0.45, 3.4)
+	await _cho(0.4)
+	await _dung(&"xich", 2.4)
+	await _cho(1.3)
+	await _di_thang(Vector3(0, 0.4, 1.2))
+	await _cho(0.5)
+	await _tat_mo()
+	await _vao_choi()
+	_kt(TienTrinh.roi(&"trong_nha") and not _lao.hoat_dong and not _lao.visible and not _c._chan_cua.disabled and _nguoi.global_position.z < 2.3, "lưu trong nhà: mở lại vẫn trong nhà, cửa đóng, không có lão")
+	await _di_thang(Vector3(-2.2, 0.4, 1.75))
+	await _dung(&"danh_sach")
+	_kt(_c.gd.dang_doc, "lưu trong nhà rồi vẫn đọc được Danh Sách")
+	# File hỏng thì bắt đầu mới chứ không sập
+	for hong: String in ["", "{", "[]", "{\"phien_ban\":1}", "{\"phien_ban\":1,\"co\":[\"la_hoac\"],\"cho\":[0,0,0,0]}", "{\"phien_ban\":1,\"co\":[\"den\"],\"cho\":[0,\"x\",0,0]}", "{\"phien_ban\":1,\"co\":[\"den\"],\"cho\":[0,1e9,0,0]}", "{\"phien_ban\":99,\"co\":[\"den\"],\"cho\":[0,0,0,0]}"]:
+		var tep := FileAccess.open(TienTrinh.tep, FileAccess.WRITE)
+		tep.store_string(hong)
+		tep.close()
+		_kt(not TienTrinh.doc_tep(), "bỏ qua file hỏng: %s" % hong.left(40))
+	await _tat_mo()
+	_kt(_c.gd._nut.text == "Bắt đầu" and not TienTrinh.roi(&"den"), "file hỏng thì vào game mới bình thường")
+	await _vao_choi()
 
 
 ## Lão từ cuối sân đi tới rồi đuổi, chụp từ mắt người chơi.
@@ -467,6 +563,18 @@ func _chi_trong_nha() -> void:
 	await _cho(0.5)
 	await _dung(&"xich", 2.4)
 	await _trong_nha()
+
+
+## Chỉ thử đoạn khó: vừa lấy chìa xong, tìm đường về cửa.
+func _chi_ve_cua() -> void:
+	for co: StringName in [&"so", &"den", &"dau", &"chia"]:
+		TienTrinh.dat(co)
+	TienTrinh.luu(Transform3D(Basis.IDENTITY, Vector3(-4.6, 0.05, -8.6)))
+	_c._khoi_phuc()
+	await _cho(0.5)
+	var luc := Engine.get_physics_frames()
+	await _ve_cua()
+	print("     mất %d giây, bị bắt %d lần" % [(Engine.get_physics_frames() - luc) / 60, TienTrinh.so_lan_bi_bat])
 
 
 func _di_thang(toi: Vector3) -> void:

@@ -1,4 +1,4 @@
-// Tổng hợp toàn bộ âm thanh của mốc 1.1, không dùng bản thu nào. Chạy: node cong_cu/tao_am_thanh.mjs
+// Tổng hợp âm thanh. Bản thu duy nhất là lục lạc CC0 ở cong_cu/nguon (xem bảng nguồn trong 05_TAO_3D.md). Chạy: node cong_cu/tao_am_thanh.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -212,4 +212,46 @@ ghi('go_ket', vang(ket(1.1, 26, 58), 0.6), 0.6);
     for (let i = 0; i < 26; i++) cong(y, nhan(loc(trang(0.05), 'dai', 500 + rnd() * 1300, 3), (t) => Math.exp(-t / 0.012)), l + rnd() * 0.22, 0.7 * rnd());
   }
   ghi('vo_mat', vang(y, 0.7, 0.15), 0.95);
+}
+// Lục lạc đeo hông lão: cắt từ bản thu thật, hạ giọng cho nặng và cũ
+function doc_thu(ten) {
+  const b = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'nguon', ten));
+  let o = 12, day = 0, dai = 0, byte = 3, hz = SR;
+  while (o < b.length - 8) {
+    const id = b.toString('latin1', o, o + 4), n = b.readUInt32LE(o + 4);
+    if (id === 'fmt ') { if (b.readUInt16LE(o + 10) !== 1) throw new Error('cần bản thu một kênh'); hz = b.readUInt32LE(o + 12); byte = b.readUInt16LE(o + 22) / 8; }
+    if (id === 'data') { day = o + 8; dai = Math.min(n, b.length - day); }
+    o += 8 + n + (n & 1);
+  }
+  if (hz !== SR || byte !== 3) throw new Error('bản thu phải 44100 Hz, 24 bit');
+  const x = new Float32Array(Math.floor(dai / 3));
+  for (let i = 0; i < x.length; i++) x[i] = b.readIntLE(day + i * 3, 3) / 8388608;
+  return x;
+}
+function doi_giong(x, k) { // k < 1: trầm và dài hơn
+  const y = new Float32Array(Math.floor((x.length - 2) / k));
+  for (let i = 0; i < y.length; i++) { const p = i * k, j = Math.floor(p); y[i] = x[j] + (x[j + 1] - x[j]) * (p - j); }
+  return y;
+}
+{
+  const thu = doc_thu('sleigh_bells.wav');
+  const em = (x, vao, ra) => x.map((v, i) => v * Math.min(1, i / SR / vao, (x.length - i) / SR / ra));
+  [2.27, 2.88, 5.95, 6.42].forEach((tu, k) => {
+    const x = em(doi_giong(thu.slice(Math.round(tu * SR), Math.round((tu + 0.42) * SR)), 0.74), 0.004, 0.2);
+    ghi('luc_lac_' + (k + 1), vang(x, 0.4, 0.12), 0.7);
+  });
+  const x = em(doi_giong(thu.slice(Math.round(4.3 * SR), Math.round(6.85 * SR)), 0.8), 0.01, 0.9);
+  ghi('luc_lac_dai', vang(x, 1.0, 0.2), 0.8);
+}
+// Hơi thở nặng sau mặt nạ gỗ: hít rít, thở ra trầm, hốc gỗ cộng hưởng
+{
+  const g = 9, chu = 3, x = tao(g);
+  const hit = loc(trang(g), 'dai', 1150, 2.2), tho = loc(trang(g), 'dai', 420, 1.8), kh = loc(trang(g), 'dai', 210, 5);
+  for (let i = 0; i < x.length; i++) {
+    const t = (i / SR) % chu;
+    const a = t < 1.05 ? Math.sin(Math.PI * t / 1.05) ** 1.4 : 0;
+    const b = t > 1.25 && t < 2.85 ? Math.sin(Math.PI * ((t - 1.25) / 1.6) ** 0.7) ** 1.2 : 0;
+    x[i] = hit[i] * a * 0.55 + (tho[i] + kh[i] * (0.7 + 0.5 * Math.sin(TAU * 23 * t))) * b;
+  }
+  ghi('tho_lao', x, 0.6);
 }

@@ -46,6 +46,8 @@ Mục ghi **(mặc định)** là Claude đề xuất, chờ duyệt.
 - Không jumpscare khi đang đọc giấy tờ hoặc giải đố khó. Không làm người chơi thua ngay lập tức.
 - Theo luật nhấp nháy ở Rules mục 6, và có tùy chọn giảm âm lượng tiếng hù.
 
+**Tiếng chân (đã chốt 31/12/2026):** đi thường và chạy thì lão nghe thấy và tìm tới (khoảng 9 m và 17 m). Giữ Alt đi rón rén, hoặc cúi, thì chậm nhưng lão không nghe; lão vẫn nhìn thấy được. Chỉnh ở `nguoi_choi.gd`.
+
 **Bị bắt (đã chốt 31/12/2026):** Lão Khang vồ tới dí mặt nạ sát mắt, máu bắn lên màn hình, camera rung, tối đen, rồi mới quay lại điểm lưu gần nhất. Cảnh vồ dài khoảng 1,2 giây; độ rung và âm lượng tiếng hù chỉnh được trong tùy chọn. Tự lưu khi giải xong câu đố hoặc vào khu mới.
 
 ## Lão Khang
@@ -184,8 +186,8 @@ dem-24/
 ```
 
 ## Đang ở đâu
-- **Giai đoạn 1, mốc 1.1**, chờ người chơi thử. Cảnh `game/canh/chuong_1.tscn` chơi được từ đầu tới hết: đọc sổ → đèn và dầu → chìa trong lán → trốn lão → mở xích → mảnh Danh Sách → jumpscare. Mốc 1.0 đã qua
-- **Việc tiếp theo:** chơi thử, chỉnh độ khó và độ sợ; đạt thì sang mốc 1.2 (xương và hoạt ảnh Lão Khang, âm thanh thật, lưu ra file)
+- **Giai đoạn 1, mốc 1.2**, chờ người chơi thử. Chương 1 (`game/canh/chuong_1.tscn`) chơi trọn từ đầu tới hết, lưu được ra file. Mốc 1.0 và 1.1 đã qua
+- **Việc tiếp theo:** nghe thử âm thanh bằng tai, chỉnh độ khó, đo trên GTX 1660; đạt thì sang mốc 1.3 (các chương sau)
 - **Cập nhật:** 31/12/2026
 
 | Ngày | Đã xong | Còn dở, lưu ý |
@@ -197,3 +199,5 @@ dem-24/
 | 31/12/2026 | Dựng Lão Khang tả thực, đặt cạnh hiên nhà | Tượng đứng yên, chưa có xương và hoạt ảnh. Khoảng 364.000 tam giác, chưa đo trên GTX 1660 |
 | 31/12/2026 | Mốc 1.1: đi lại, đèn, đọc, nhặt, câu đố đèn dầu và chìa, AI Lão Khang, tủ trốn, điểm lưu, jumpscare cửa sổ, bảng cảnh báo và tùy chọn, bot chơi thử | Lão chưa có xương, đi bằng cách lắc người. Âm thanh tổng hợp tạm. Điểm lưu chỉ trong bộ nhớ. Họ "Đinh" của Vy và lời trong sổ trực là mặc định |
 | 31/12/2026 | Cảnh bị bắt mới: lão dí sát mặt, máu, rung camera, tiếng gầm `vo_mat.wav` | Ngô treo dưới hiên bị giấu trong lúc vồ để không che mặt nạ. Tiếng gầm là âm tổng hợp tạm |
+| 31/12/2026 | Đi rón rén, lão nghe tiếng chân; chìa khóa loé sáng, gợi ý sau 45 giây | Cân bằng mới thử bằng bot, chưa thử với người chơi mới |
+| 31/12/2026 | Mốc 1.2: Lão Khang có xương và cử động, lục lạc thu thật, tiếng thở, tiếng qua tường nghe đục, lưu tiến trình và tùy chọn ra file, nút Thoát | Ngoài lục lạc, các tiếng khác vẫn là tổng hợp. Chưa ai nghe duyệt. Chưa đo trên GTX 1660 |

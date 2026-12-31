@@ -39,6 +39,7 @@ const LO_SUOI := Vector3(2.3, 0.78, -0.25)
 
 var _kho_goi_y: float = 0.0
 var _cho_dien := false
+var _dang_trong_nha := false
 var _da_nhac_chia := false
 var _bep_goc: Vector3
 var _anh_goc: Vector3
@@ -77,12 +78,19 @@ func _ready() -> void:
 	nao.tuyen = PackedVector3Array(TUYEN)
 	gd.tiep_tuc.connect(gd.dong_bang)
 	gd.bat_dau_moi.connect(choi_moi)
+	nao.doi_trang_thai.connect(_lao_doi_trang_thai)
 	$VaoNha.body_entered.connect(_vao_nha)
+	AmThanh.dung_kenh()
 	_dung_loa()
 	_duong.bake_navigation_mesh(false)
 	nguoi.mat.make_current()
-	choi_moi()
-	gd.mo_bang("ĐÊM 24", "Trò chơi có cảnh rùng rợn, âm thanh lớn bất ngờ và ánh lửa chập chờn. Nên đeo tai nghe.\nĐây là bản thử mốc 1.1, chơi khoảng 5 phút.", "Bắt đầu", false)
+	const CANH_BAO := "Trò chơi có cảnh rùng rợn, máu, âm thanh lớn bất ngờ và ánh lửa chập chờn. Nên đeo tai nghe."
+	if TienTrinh.doc_tep():
+		_khoi_phuc()
+		gd.mo_bang("ĐÊM 24", CANH_BAO + "\nCó bản lưu chương 1. Chơi tiếp hoặc bắt đầu lại.", "Chơi tiếp", true)
+	else:
+		choi_moi()
+		gd.mo_bang("ĐÊM 24", CANH_BAO + "\nChương 1, chơi khoảng 5–10 phút.", "Bắt đầu", false)
 
 
 func _dung_loa() -> void:
@@ -95,6 +103,7 @@ func _dung_loa() -> void:
 	_lua.stream = AmThanh.lay_lap("lua")
 	_lua.unit_size = 1.6
 	_lua.max_distance = 12.0
+	_lua.bus = AmThanh.KENH
 	add_child(_lua)
 	_lua.position = LO_SUOI
 	_lua.play()
@@ -131,7 +140,11 @@ func _khoi_phuc() -> void:
 	gd.lau_mau()
 	gd.an_chu(false)
 	_an_ngo(false)
-	if TienTrinh.roi(&"chia"):
+	if TienTrinh.roi(&"trong_nha"):
+		lao.xuat_hien(false)
+		_bep.position = LO_SUOI
+		_cua_phai.rotation.y = 0.0
+	elif TienTrinh.roi(&"chia"):
 		lao.xuat_hien(true, TUYEN[0], PI)
 		nao.bat_dau(1)
 	else:
@@ -145,6 +158,9 @@ func _process(delta: float) -> void:
 	gd.suc(nguoi.suc / nguoi.suc_toi_da)
 	gd.trong_tu(nguoi.dang_tron())
 	var trong_nha := nguoi.global_position.z < 2.3 and nguoi.global_position.z > -2.5 and absf(nguoi.global_position.x) < 4.2
+	if trong_nha != _dang_trong_nha:
+		_dang_trong_nha = trong_nha
+		AmThanh.trong_nha(trong_nha)
 	_am_luong(_gio_loa, -60.0 if _cho_dien else (-26.0 if trong_nha else -13.0), delta)
 	var gan := lao.global_position.distance_to(nguoi.global_position) if lao.hoat_dong else INF
 	_am_luong(_tim, lerpf(-4.0, -40.0, clampf(gan / tam_nghe_tim, 0.0, 1.0)) if gan < tam_nghe_tim else -60.0, delta)
@@ -272,6 +288,12 @@ func _lay_chia(vat: VatTuongTac) -> void:
 		gd.noi("Nó nghe được tiếng chân. Giữ [Alt] để đi rón rén.", 6.0)
 
 
+## Lục lạc rung dồn đúng lúc lão bắt đầu đuổi, để người chơi biết mà chạy.
+func _lao_doi_trang_thai(moi: NaoAI.TrangThai) -> void:
+	if moi == NaoAI.TrangThai.DUOI:
+		AmThanh.phat_tai(self, "luc_lac_dai", lao.global_position + Vector3.UP, 4.0, 7.0, 0.04)
+
+
 func _mo_xich(vat: VatTuongTac) -> void:
 	if not TienTrinh.roi(&"chia"):
 		gd.noi("Xích khóa chặt. Bên trong có ánh lửa…")
@@ -313,6 +335,7 @@ func _bi_bat(_ai: NguoiChoi) -> void:
 		return
 	nguoi.khoa = true
 	TienTrinh.so_lan_bi_bat += 1
+	TienTrinh.ghi_tep()
 	nguoi.dat_den(false)
 	var tu_truoc := lao.global_position - nguoi.global_position
 	if nguoi.dang_tron():
@@ -451,9 +474,9 @@ func _hu_cua_so() -> void:
 	nguoi.khoa = false
 	await get_tree().create_timer(6.0, false).timeout
 	await gd.man_den(1.0, 1.5)
-	TienTrinh.dat(&"xong")
+	TienTrinh.xoa_tep()
 	da_xong.emit()
-	gd.mo_bang("Hết bản thử 1.1", "Bị bắt %d lần." % TienTrinh.so_lan_bi_bat, "Chơi lại từ đầu", false)
+	gd.mo_bang("Hết chương 1", "Bị bắt %d lần." % TienTrinh.so_lan_bi_bat, "Chơi lại từ đầu", false)
 	await gd.tiep_tuc
 	_bep.muc = 1.0
 	_lua.volume_db = 0.0

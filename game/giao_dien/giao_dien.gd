@@ -27,12 +27,14 @@ var _ten_bang := _nhan(64)
 var _chu_bang := _nhan(22)
 var _nut := Button.new()
 var _nut_lai := Button.new()
+var _nut_thoat := Button.new()
 var _gio_phu_de: float = 0.0
 var _gio_viec: float = 0.0
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	CaiDat.doc()
 	_dung_man_choi()
 	_dung_giay()
 	_dung_bang()
@@ -134,6 +136,7 @@ func mo_bang(ten: String, chu: String, nut: String, co_choi_lai: bool) -> void:
 
 
 func dong_bang() -> void:
+	CaiDat.ghi()
 	_bang.visible = false
 	get_tree().paused = dang_doc
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -243,10 +246,14 @@ func _dung_bang() -> void:
 	cot.add_child(_ten_bang)
 	_chu_bang.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	cot.add_child(_chu_bang)
-	for nut: Button in [_nut, _nut_lai]:
+	for nut: Button in [_nut, _nut_lai, _nut_thoat]:
 		nut.add_theme_font_size_override(&"font_size", 28)
 		cot.add_child(nut)
 	_nut_lai.text = "Chơi lại từ đầu"
+	_nut_thoat.text = "Thoát game"
+	_nut_thoat.pressed.connect(func() -> void:
+		CaiDat.ghi()
+		get_tree().quit())
 	_nut.pressed.connect(func() -> void: tiep_tuc.emit())
 	_nut_lai.pressed.connect(func() -> void: bat_dau_moi.emit())
 	_thanh_keo(cot, "Độ nhạy chuột", 0.0006, 0.006, CaiDat.do_nhay_chuot, func(v: float) -> void: CaiDat.do_nhay_chuot = v)
@@ -254,6 +261,7 @@ func _dung_bang() -> void:
 	_thanh_keo(cot, "Rung camera", 0.0, 1.0, CaiDat.muc_rung, func(v: float) -> void: CaiDat.muc_rung = v)
 	var nhay := CheckBox.new()
 	nhay.text = "Giảm nhấp nháy"
+	nhay.button_pressed = CaiDat.giam_nhap_nhay
 	nhay.add_theme_font_size_override(&"font_size", 22)
 	nhay.toggled.connect(func(co: bool) -> void: CaiDat.giam_nhap_nhay = co)
 	cot.add_child(nhay)
