@@ -98,3 +98,5 @@ Mức: **Chặn** / **Nặng** / **Nhẹ** (nghĩa ở `04_REVIEW_CODE.md`). Tr�
 
 | Mã | Ngày | Mức | Hiện tượng | Cách tái hiện | Nguyên nhân | Trạng thái |
 |---|---|---|---|---|---|---|
+
+**Nhà ông Lâm:** `godot --headless --fixed-fps 60 --path game -s res://kiem_tra/bot_nha.gd` kiểm đường đi và ống kính đổi cảnh. Thêm `-- <thư mục>` và bỏ `--headless` thì chụp ảnh các góc.

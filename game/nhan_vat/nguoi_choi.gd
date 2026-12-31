@@ -33,6 +33,8 @@ var y_dinh := YDinh.new()
 var dieu_khien: Node
 ## Khoá khi đọc giấy, bị bắt, hoặc cảnh dàn sẵn.
 var khoa := false
+## Trong nhà: tiếng chân cứng ở mọi độ cao.
+var san_cung := false
 var co_den := false
 var den_sang := false
 var tu: ChoTron
@@ -205,7 +207,7 @@ func _di(delta: float) -> void:
 
 
 func _buoc(chay: bool) -> void:
-	var tren_da := global_position.y > 0.25
+	var tren_da := san_cung or global_position.y > 0.25
 	var ten := "buoc_da_%d" % randi_range(1, 3) if tren_da else "buoc_tuyet_%d" % randi_range(1, 4)
 	AmThanh.phat(self, ten, -30.0 if _nhe_chan() else (-10.0 if chay else -15.0), 0.08)
 	if not _nhe_chan():

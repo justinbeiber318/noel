@@ -199,9 +199,10 @@ dem-24/
 ```
 
 ## Đang ở đâu
-- **Giai đoạn 1, mốc 1.2, đang làm lại theo kịch bản mới.** Chương 1 trong game (`game/canh/chuong_1.tscn`) vẫn là **truyện cũ**: Vy, đèn bão, Danh Sách. Dùng lại được Lão Khang và AI, tủ trốn, cảnh bị bắt, sân tuyết, âm thanh, lưu game
-- Máy ảnh và sổ tay đã chạy, đang **thử tạm** trong cảnh cũ: bùa trên cột hiên, dấu tay cạnh cửa sổ, quà đổ trước cửa. Dựng xong sảnh thì dời sang đúng chỗ
-- **Việc tiếp theo:** dựng sảnh và phòng khách của trại; đèn pin thay đèn bão. Còn nợ: nghe thử âm thanh, chỉnh độ khó, đo trên GTX 1660
+- **Đang làm bản demo (mốc 1.2b)**, xem bước D1–D7 ở `10_TIEN_DO_VA_DEMO.md`. Bước D1 đã dựng xong, chờ người làm game duyệt hình
+- Nhà ông Lâm: `game/canh/nha_ong_lam.tscn`, dựng bằng `blender/dung_nha_ong_lam.py`. Có sảnh, cầu thang đá, hành lang, phòng khách, phòng ăn; giơ máy ảnh thì thành trại cháy. Mới đi lại và ngắm được, **chưa có lão và chưa có mạch truyện**
+- Game bấm chạy vẫn vào `chuong_1.tscn`, tức **truyện cũ**. Đổi sang cảnh mới khi xong D5
+- **Việc tiếp theo:** D2, tin nhắn điện thoại, chữ và voice theo bản 4. Còn nợ: nghe thử âm thanh, đo trên GTX 1660
 - **Cập nhật:** 31/12/2026
 
 | Ngày | Đã xong | Còn dở, lưu ý |
@@ -218,3 +219,4 @@ dem-24/
 | 31/12/2026 | Lão thấy hoặc nghe là chạy ngay, bỏ trạng thái RÌNH. Sau khi bị bắt, lão xuất phát ở mốc khác, xa và khuất | Độ khó mới chỉ thử bằng bot |
 | 31/12/2026 | Nhận kịch bản, voice, chữ Việt Anh; chốt thay truyện cũ, giữ máu khi bị bắt | Code chưa đổi theo truyện mới. Luật mất giờ là mặc định, chưa thử |
 | 31/12/2026 | Máy ảnh (ngắm, lấy nét, flash, pin), sổ tay bằng chứng, lão chỉ hiện trong ảnh, chữ Việt Anh nạp từ CSV | Chưa có mục chọn ngôn ngữ. Số tiền trong sổ chi tiêu là mặc định. Màn trập là âm tổng hợp. Chưa đo trên GTX 1660 |
+| 31/12/2026 | Nhận kịch bản bản 4, chia tiến độ, cắt phạm vi demo. D1: tầng trệt nhà ông Lâm và bản cháy trong ống kính, đèn pin, dấu tay ở bậc thứ bảy | Phạm vi demo và năm 2021 trên lịch là mặc định. `08_VOICE.md` và `09_CHU_VIET_ANH.csv` chưa theo bản 4. Mặt ngoài nhà chưa dựng |
