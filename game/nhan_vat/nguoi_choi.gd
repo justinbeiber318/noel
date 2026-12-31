@@ -107,7 +107,7 @@ func chui_vao(cho: ChoTron) -> void:
 
 
 func bao_tieng(tam: float) -> void:
-	get_tree().call_group(&"nghe_tieng", &"nghe", global_position, tam)
+	get_tree().call_group(&"nghe_tieng", &"nghe", global_position, tam, -global_basis.z)
 
 
 ## Rung camera, độ mạnh giảm về 0 trong số giây cho trước.

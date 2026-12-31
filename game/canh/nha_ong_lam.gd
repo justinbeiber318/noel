@@ -51,5 +51,12 @@ func _cam_den_pin() -> void:
 func _nhin_qua_ong_kinh(co: bool) -> void:
 	_lanh.visible = not co
 	_chay.visible = co
-	_moi_truong.volumetric_fog_density = 0.05 if co else 0.012
-	_moi_truong.ambient_light_energy = 0.4 if co else 0.3
+	# Đêm cháy: trời ám khói cam sẫm, không phải đêm sương xanh
+	_moi_truong.volumetric_fog_density = 0.045 if co else 0.012
+	_moi_truong.volumetric_fog_emission = Color(0.075, 0.034, 0.016) if co else Color(0.05, 0.085, 0.13)
+	_moi_truong.background_color = Color(0.06, 0.032, 0.02) if co else Color(0.043, 0.078, 0.125)
+	_moi_truong.ambient_light_color = Color(0.6, 0.44, 0.34) if co else Color(0.361, 0.478, 0.6)
+	_moi_truong.ambient_light_energy = 0.4 if co else 0.36
+	$Trang.light_color = Color(0.95, 0.6, 0.4) if co else Color(0.62, 0.74, 0.92)
+	$Trang.light_energy = 0.3 if co else 0.9
+	$TrangCuoiHanhLang.visible = not co

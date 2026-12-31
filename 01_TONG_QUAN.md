@@ -51,7 +51,9 @@ Căn nhà là **nhà ông Lâm xây mới trên nền trại cũ**; trại cháy
 - Không jumpscare khi đang đọc giấy tờ hoặc giải đố khó. Không làm người chơi thua ngay lập tức.
 - Theo luật nhấp nháy ở Rules mục 6, và có tùy chọn giảm âm lượng tiếng hù.
 
-**Tiếng chân (đã chốt 31/12/2026):** đi thường và chạy thì lão nghe thấy và **chạy thẳng tới chỗ có tiếng** (nghe được trong khoảng 6,5 m và 11 m; lão khựng khoảng 0,3 giây rồi mới lao). Giữ Alt đi rón rén, hoặc cúi, thì chậm nhưng lão không nghe; lão vẫn nhìn thấy được. Chỉnh ở `nguoi_choi.gd`.
+**Tiếng chân (đã chốt 31/12/2026):** đi thường và chạy thì lão nghe thấy và **thường chạy vòng ra sau lưng rồi vồ** (85% số lần, **(mặc định)**; không có đường lén thì chạy thẳng tới chỗ có tiếng; nghe được trong khoảng 6,5 m và 11 m; lão khựng khoảng 0,3 giây rồi mới lao). Giữ Alt đi rón rén, hoặc cúi, thì chậm nhưng lão không nghe; lão vẫn nhìn thấy được. Chỉnh ở `nguoi_choi.gd`.
+
+**Vòng ra sau (đã chốt 31/12/2026):** đang vòng thì chuông **im bặt**, chỉ còn tiếng chân nặng; đó là dấu hiệu để quay lại, chạy hoặc trốn. Lúc lao vào thì chuông rung dồn. Đang vòng mà bị nhìn thấy, hoặc còn cách dưới 2,4 m, thì lão lao thẳng. Chỉnh ở `nao_ai.gd`.
 
 **Thấy là đuổi (đã chốt 31/12/2026):** lão thấy người ở bất cứ khoảng cách nào trong tầm nhìn thì chạy hết tốc độ ngay (4,0 m/s; người chạy 4,7 m/s nhưng có hạn hơi), không đi bộ lại gần, không rình. Chui vào tủ khi lão còn trong 4 m và vừa nhìn thấy thì bị lôi ra. Chỉnh ở `nao_ai.gd` và `lao_khang.gd`.
 
@@ -69,7 +71,7 @@ Căn nhà là **nhà ông Lâm xây mới trên nền trại cũ**; trại cháy
 
 | Kỹ năng | Hoạt động | Cách đối phó |
 |---|---|---|
-| Chuông | Càng gần càng rõ | Nhỏ dần: lão đi xa. Dồn dập: lão đang chạy. Đang rõ mà tắt đột ngột: lão đang đứng lại nghe ngóng |
+| Chuông | Càng gần càng rõ | Nhỏ dần: lão đi xa. Dồn dập: lão đang chạy. Đang rõ mà tắt đột ngột: lão đang đứng nghe ngóng **hoặc đang vòng ra sau lưng** |
 | Ống khói (Co-op) | Đi tắt giữa các lò sưởi | Đốt lửa để chặn, tốn củi |
 | Danh Sách (Co-op) | Đuổi dai một mục tiêu | Trốn, cắt tầm nhìn |
 | Hộp quà (Co-op) | Đặt quà giả làm bẫy | Quà giả có tiếng tích tắc |
@@ -79,14 +81,15 @@ Căn nhà là **nhà ông Lâm xây mới trên nền trại cũ**; trại cháy
 
 | Đang ở | Khi | Chuyển sang |
 |---|---|---|
-| TUẦN TRA | Nghe tiếng | KIỂM TRA (chạy tới chỗ có tiếng) |
+| TUẦN TRA, TÌM, NGHỈ | Nghe tiếng | VÒNG (im chuông, chạy ra sau lưng); không vòng được thì KIỂM TRA |
+| VÒNG | Tới sau lưng, hoặc quá 11 giây | KIỂM TRA (lao tới chỗ có tiếng) |
+| VÒNG | Bị người nhìn thấy, hoặc sát bên | ĐUỔI |
 | TUẦN TRA | Thấy người, gần hay xa | ĐUỔI (chạy hết tốc độ ngay) |
 | KIỂM TRA | Thấy người | ĐUỔI |
 | KIỂM TRA | Hết giờ, không thấy gì | TUẦN TRA |
 | ĐUỔI | Chạm người | BẮT |
 | ĐUỔI | Mất dấu | TÌM |
 | TÌM | Thấy lại | ĐUỔI |
-| TÌM | Nghe tiếng | KIỂM TRA |
 | TÌM | Hết giờ | NGHỈ |
 | BẮT | Người chơi thoát khỏi bao tải | CHOÁNG |
 | BẮT | Vác tới kho cháy | NGHỈ (cốt truyện: quay lại điểm lưu) |
@@ -220,3 +223,4 @@ dem-24/
 | 31/12/2026 | Nhận kịch bản, voice, chữ Việt Anh; chốt thay truyện cũ, giữ máu khi bị bắt | Code chưa đổi theo truyện mới. Luật mất giờ là mặc định, chưa thử |
 | 31/12/2026 | Máy ảnh (ngắm, lấy nét, flash, pin), sổ tay bằng chứng, lão chỉ hiện trong ảnh, chữ Việt Anh nạp từ CSV | Chưa có mục chọn ngôn ngữ. Số tiền trong sổ chi tiêu là mặc định. Màn trập là âm tổng hợp. Chưa đo trên GTX 1660 |
 | 31/12/2026 | Nhận kịch bản bản 4, chia tiến độ, cắt phạm vi demo. D1: tầng trệt nhà ông Lâm và bản cháy trong ống kính, đèn pin, dấu tay ở bậc thứ bảy | Phạm vi demo và năm 2021 trên lịch là mặc định. `08_VOICE.md` và `09_CHU_VIET_ANH.csv` chưa theo bản 4. Mặt ngoài nhà chưa dựng |
+| 31/12/2026 | Lão nghe tiếng thì im chuông vòng ra sau lưng rồi vồ. Nhà: vết cháy thấm qua lớp vôi mới; trong ống kính là trại còn đỏ than, có khói | Trong nhà mới thử bằng bot, chưa đặt lão vào cảnh. Tỉ lệ 85% là mặc định |

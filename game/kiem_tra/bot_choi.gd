@@ -6,6 +6,7 @@ extends SceneTree
 ## trong_nha (vào thẳng đoạn cuối), phim (gửi phím thật qua bàn phím),
 ## thoat (bị đuổi ở nhiều khoảng cách thì chạy có thoát được không),
 ## thay_duoi (lão thấy người ở xa thì chạy ngay),
+## vong_sau (nghe tiếng thì lão im chuông vòng ra sau lưng rồi vồ; bị nhìn thấy thì lao thẳng),
 ## tieng_chan (lão nghe thấy đi thường và chạy, không nghe thấy rón rén và cúi),
 ## goc_bat (mặt nạ ở giữa màn hình dù bị vồ ở góc nào),
 ## luu (tắt mở lại game, file lưu hỏng, chơi xong),
@@ -96,7 +97,7 @@ func _di(toi: Vector3, chay := false, sai := 0.35, dung_khi := Callable()) -> bo
 			_ngam = Vector3(diem.x, _nguoi.mat.global_position.y, diem.z)
 			var lech := absf(angle_difference(_nguoi.rotation.y, atan2(_nguoi.global_position.x - diem.x, _nguoi.global_position.z - diem.z)))
 			_y.huong = Vector2(0, 1) if lech < 0.6 else Vector2.ZERO
-			var bi_duoi := _ron_ren and _nao.trang_thai in [NaoAI.TrangThai.DUOI, NaoAI.TrangThai.KIEM_TRA]
+			var bi_duoi := _ron_ren and _nao.trang_thai in [NaoAI.TrangThai.DUOI, NaoAI.TrangThai.KIEM_TRA, NaoAI.TrangThai.VONG]
 			_y.chay = chay or bi_duoi
 			# Lão ở gần thì cúi: không tiếng và khó bị nhìn thấy
 			_y.cui = _ron_ren and not _y.chay and _lao.global_position.distance_to(_nguoi.global_position) < 11.0
@@ -174,6 +175,7 @@ func _chay() -> void:
 		"thoat": await _thoat()
 		"thay_duoi": await _thay_duoi()
 		"tieng_chan": await _tieng_chan()
+		"vong_sau": await _vong_sau()
 		"trong_nha": await _chi_trong_nha()
 	TienTrinh.xoa_tep()
 	if FileAccess.file_exists(CaiDat.tep):
@@ -678,6 +680,70 @@ func _thay_duoi() -> void:
 
 
 ## Lão đứng quay lưng ngoài sân, người đi sau lưng ở 6 m theo bốn kiểu.
+func _vong_sau() -> void:
+	var sau := 0
+	var tong := 0
+	# [chỗ người, hướng nhìn, chỗ lão]: lão ở hai bên, chéo trước mặt, sau lưng
+	for ca: Array in [[Vector3(0, 0.05, 9.5), 0.0, Vector3(4.6, 0, 9.0)], [Vector3(0, 0.05, 9.5), PI / 2, Vector3(-3.6, 0, 6.0)], [Vector3(0, 0.05, 9.5), -PI / 2, Vector3(4.2, 0, 12.6)],
+			[Vector3(0, 0.05, 9.0), PI, Vector3(-4.2, 0, 9.6)], [Vector3(2, 0.05, 9.5), PI / 2, Vector3(2.5, 0, 5.2)], [Vector3(-2, 0.05, 9.5), -PI / 2, Vector3(-1.5, 0, 13.6)]]:
+		_c.choi_moi()
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		await _cho(0.3)
+		_ngam = Vector3.INF
+		_nao.tuyen = PackedVector3Array()
+		_nao.ti_le_vong = 1.0
+		_nguoi.global_position = ca[0]
+		_nguoi.rotation.y = ca[1]
+		var ra := ((ca[2] - ca[0]) as Vector3)
+		_lao.xuat_hien(true, ca[2], atan2(ra.x, ra.z))  # quay lưng lại người, chỉ nghe chứ không thấy
+		_nao.bat_dau(0)
+		_nao._doi(NaoAI.TrangThai.TUAN_TRA)
+		await _cho(0.3)
+		var t0 := Time.get_ticks_usec()
+		_nguoi.bao_tieng(9.0)
+		var ms := (Time.get_ticks_usec() - t0) / 1000.0
+		var vong := _nao.trang_thai == NaoAI.TrangThai.VONG
+		var im := _lao.im_lang
+		var giay := 0.0
+		while giay < 14.0 and not _nguoi.khoa:
+			await physics_frame
+			giay += 1.0 / 60.0
+			if _lao.global_position.distance_to(_nguoi.global_position) < 1.5:
+				break
+		var toi := (_lao.global_position - _nguoi.global_position) * Vector3(1, 0, 1)
+		_lao.xuat_hien(false)
+		var goc := rad_to_deg((-_nguoi.global_basis.z).angle_to(toi))
+		tong += 1
+		sau += 1 if goc > 100.0 else 0
+		print("     vòng=%s im=%s, tới nơi sau %.1f s, lệch %.0f° so với mặt, tính đường %.1f ms" % [vong, im, giay, goc, ms])
+		_kt(not vong or im, "đang vòng thì im chuông")
+		_kt(giay < 14.0, "lão tới nơi")
+		await _cho(0.3)
+	_kt(sau >= tong - 1, "vồ từ sau lưng %d/%d lần" % [sau, tong])
+	# Đang vòng mà quay lại nhìn thấy thì lao thẳng
+	_c.choi_moi()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	await _cho(0.3)
+	_nao.tuyen = PackedVector3Array()
+	_nguoi.global_position = Vector3(0, 0.05, 9.5)
+	_nguoi.rotation.y = PI / 2
+	_lao.xuat_hien(true, Vector3(-5.6, 0, 8.0), -PI / 2)
+	_nao.bat_dau(0)
+	_nao._doi(NaoAI.TrangThai.TUAN_TRA)
+	await _cho(0.2)
+	_nguoi.bao_tieng(9.0)
+	_kt(_nao.trang_thai == NaoAI.TrangThai.VONG, "nghe tiếng thì vòng")
+	var thay := false
+	for _i in 60 * 4:
+		_ngam = _lao.global_position + Vector3.UP * 1.6
+		await physics_frame
+		if _nao.trang_thai == NaoAI.TrangThai.DUOI:
+			thay = true
+			break
+	_kt(thay and not _lao.im_lang, "bị nhìn thấy thì lao thẳng, chuông rung lại")
+	_ngam = Vector3.INF
+
+
 func _tieng_chan() -> void:
 	for kieu: Array in [["đi thường", true, 6.0], ["đi thường ở xa", false, 8.0], ["chạy", true, 6.0], ["chạy ở xa", true, 8.0], ["rón rén", false, 6.0], ["cúi", false, 6.0], ["rón rén sát lưng", false, 2.6], ["giữ cả Alt lẫn Shift", false, 6.0]]:
 		_c.choi_moi()

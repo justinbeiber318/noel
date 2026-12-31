@@ -41,6 +41,8 @@ func _kt(dung: bool, ten: String) -> void:
 
 
 func _chay() -> void:
+	CaiDat.tep = "user://bot_nha.cfg"
+	TienTrinh.tep = "user://bot_nha.json"
 	var c: Node3D = (load("res://canh/nha_ong_lam.tscn") as PackedScene).instantiate()
 	root.add_child(c)
 	current_scene = c
@@ -65,6 +67,7 @@ func _chay() -> void:
 		_kt(not duong.is_empty() and duong[-1].distance_to(DIEM[ten]) < 0.6, "duong toi " + ten)
 	for ten: String in DIEM:
 		_kt(await _di(nguoi, ban_do, DIEM[ten]), "di bo toi " + ten)
+	await _vong_trong_nha(c, nguoi)
 	_tay.giu = true
 	for _i in 20:
 		await physics_frame
@@ -75,6 +78,40 @@ func _chay() -> void:
 	_kt(c.get_node(^"NhaBayGio").visible and not c.get_node(^"TraiChay").visible, "ha may thi nha tro lai")
 	print("XONG loi=%d" % _loi)
 	quit(1 if _loi else 0)
+
+
+## Thả lão vào nhà: nghe tiếng thì có vòng được qua phòng khác ra sau lưng không.
+func _vong_trong_nha(c: Node3D, nguoi: NguoiChoi) -> void:
+	var lao: LaoKhang = (load("res://nhan_vat/lao_khang_song.tscn") as PackedScene).instantiate()
+	c.add_child(lao)
+	var nao: NaoAI = lao.find_children("*", "NaoAI", true, false)[0]
+	nao.ti_le_vong = 1.0
+	var sau := 0
+	# [chỗ người, hướng nhìn, chỗ lão]
+	var ca: Array[Array] = [[Vector3(-1.0, 0.05, -8.0), 0.0, Vector3(-3.2, 0, -7.0)], [Vector3(-0.4, 0.05, -4.0), 0.0, Vector3(-3.0, 0, -8.6)],
+		[Vector3(-3.4, 0.05, -2.8), PI / 2, Vector3(-3.2, 0, -7.0)], [Vector3(-1.0, 0.05, -9.5), PI, Vector3(-3.2, 0, -8.6)]]
+	for k in ca:
+		nguoi.global_position = k[0]
+		nguoi.rotation.y = k[1]
+		lao.xuat_hien(true, k[2], PI)
+		nao.bat_dau(0)
+		nao._doi(NaoAI.TrangThai.TUAN_TRA)
+		await physics_frame
+		await physics_frame
+		nguoi.bao_tieng(9.0)
+		var vong := nao.trang_thai == NaoAI.TrangThai.VONG
+		var giay := 0.0
+		while giay < 13.0 and lao.global_position.distance_to(nguoi.global_position) > 1.5:
+			await physics_frame
+			giay += 1.0 / 60.0
+		var toi := (lao.global_position - nguoi.global_position) * Vector3(1, 0, 1)
+		var goc := rad_to_deg((-nguoi.global_basis.z).angle_to(toi))
+		sau += 1 if goc > 100.0 else 0
+		print("  vong=%s sau %.1f s, lech %.0f do" % [vong, giay, goc])
+		_kt(giay < 13.0, "trong nha: lao toi noi")
+		lao.xuat_hien(false)
+		await physics_frame
+	_kt(sau >= 3, "trong nha: vo tu sau lung %d/4" % sau)
 
 
 func _di(nguoi: NguoiChoi, ban_do: RID, toi: Vector3) -> bool:

@@ -136,7 +136,32 @@ for _ in range(22):
 da(chung, (LX + .42, LY, .015), (.95, 2.1, .07), (.42, .4, .38), 5, .04, .05)
 
 
-# ==================== Tường ====================
+# ==================== Vết cháy ====================
+def g2(d, r):
+    return math.exp(-(d / r) ** 2)
+
+
+def tham(p):
+    """Mức cháy thấm qua lớp vôi mới của nhà ông Lâm: quanh cầu thang, ống khói, trên các cửa."""
+    x, y, z = p
+    m = .10 + .16 * max(0, nhieu((x * .5, y * .5, z * .5), 1, 5))
+    m += 1.0 * g2(math.hypot(x + 7.4, max(0, abs(y - LY) - LR - .1 - .16 * z)), .55) * min(1, .45 + z / 3)     # loang hai bên ống khói
+    if x > .5 and y < 6.4:  # lưỡi lửa bò dọc tường cầu thang
+        bac = max(0, min(3.2, (y - T["y0"]) / T["sau"] * T["cao"]))
+        cao_lua = 1.5 + 1.1 * nhieu((y * 1.7, 0, 2), 1) + .5 * nhieu((y * 5, 0, 4), 1)
+        m += .74 * max(0, 1 - max(0, z - bac) / max(.4, cao_lua)) * (1 if y > 1.2 else .3)
+    for (ax, ay), (bx, by), cao, lo in TUONG:  # muội phụt lên từ mép trên cửa
+        for s0, s1, z0, z1 in lo:
+            s = (s0 + s1) / 2
+            ngang, xa = (abs(x - ax - s), abs(y - ay)) if ay == by else (abs(y - ay - s), abs(x - ax))
+            if xa < .35 and z > z1 - .25:
+                m += .85 * g2(max(0, ngang - (s1 - s0) * .38 - .1 * (z - z1)), .28) * max(0, 1 - (z - z1) / 1.5)
+    m += .5 * g2(math.hypot(x + 1, y - 12.9), 1.3) + .6 * g2(math.hypot(x + 7.4, y - 9.9), 1.1)
+    if z < .05:  # sàn: cháy lan từ chân thang và miệng lò
+        m += .7 * g2(math.hypot(x - .7, y - 2.6), 1.0) + .8 * g2(math.hypot(x + 6.5, y - LY), .8)
+    return max(0, min(1, m))
+
+
 def tuong(l, a, b, cao, lo, chay):
     a, b = V((*a, 0)), V((*b, 0))
     dai, h = (b - a).length, (b - a).normalized()
@@ -161,20 +186,22 @@ def tuong(l, a, b, cao, lo, chay):
             am = math.exp(-(z / .35) ** 2) * (.5 + .3 * nhieu((s + lech, 0, 3), 1.5))
             vet = max(0, nhieu((s * 4 + lech, z * .3, m), 1)) * max(0, z - cao * .55) / cao
             if chay:
-                c = .11 + .05 * g + .05 * max(0, nhieu((s * 2, z * 2, lech), 1))
-                mau = (c, c * .93, c * .87, 0)
+                c = .62 + .12 * g
+                # Còn sót vài mảng vôi vàng úa, còn lại thành than; càng lên cao càng cháy
+                k = .62 + .3 * z / cao + .45 * nhieu((s * .55 + lech, z * .5, m * 5), 1)
+                mau = (c * .78, c * .74, c * .7, max(.3, min(1, k)))
             else:
                 goc = min([z, cao - z, .5] + [abs(s - x) for x in (0, dai)])
                 c = (.8 + .1 * g) * (1 - .45 * am - .6 * vet) * (.72 + .28 * min(1, goc / .3))
                 nua = z < 1.02  # chân tường sơn xanh kiểu nhà cũ
-                mau = (c * .30, c * .52, c * .60, 0) if nua else (c * .8, c * .95, min(1, c * 1.18), 0)
+                mau = (c * .30, c * .52, c * .60, tham(p)) if nua else (c * .8, c * .95, min(1, c * 1.18), tham(p))
             return p, mau, ((s + lech) / 1.8, z / 1.8)
-        mat_luoi(l, ham, chia(0, dai, .09 if chay else .22, ms), chia(0, cao, .12 if chay else .22, [*mz, 1.0, 1.04]),
-                 "tuong_voi", n * m, trong)
+        mat_luoi(l, ham, chia(0, dai, .09 if chay else .13, ms), chia(0, cao, .12 if chay else .13, [*mz, 1.0, 1.04]),
+                 "tuong_chay" if chay else "tuong_voi", n * m, trong)
     for s0, s1, z0, z1 in lo:
         w, tam = s1 - s0, a + h * (s0 + s1) / 2
-        sac = (.1, .09, .085) if chay else (.5, .38, .28)
-        vl = "go_than" if chay else "go_van"
+        sac = (.5, .4, .32) if chay else (.5, .38, .28)
+        vl = "go_than_do" if chay else "go_van"
         r = DAY + .05
         if chay and z1 > cao * .7:
             continue
@@ -216,7 +243,7 @@ for x0, x1, y0, y1, cao in PHONG:
             if b - a > .05:
                 d = bui(x, (a + b) / 2)
                 s = [.52 + .2 * d, .42 + .26 * d, .33 + .31 * d]
-                lanh.van((x + w / 2, (a + b) / 2, -.012), b - a - .004, w - .005, .024, (0, 1, 0), (0, 0, 1), "go_van", s, venh=.002, bo=.003, doan=.8)
+                lanh.van((x + w / 2, (a + b) / 2, -.012), b - a - .004, w - .005, .024, (0, 1, 0), (0, 0, 1), "go_van", s, venh=.002, bo=.003, doan=.3)
         x += w
     x = x0
     lanh.van(((x0 + x1) / 2, (y0 + y1) / 2, cao + .09), y1 - y0 + .14, x1 - x0 + .14, .06, (0, 1, 0), (0, 0, 1), "go_van", (.2, .16, .13), venh=0, doan=2)  # chặn sáng lọt khe
@@ -234,14 +261,14 @@ for x0, x1, y0, y1, cao in PHONG:
             xb = x0 if random.random() < .5 else x1
             dau = 1 if xb == x0 else -1
             chay.than_go((xb, y, cao * .66), (xb + dau * dai, y + random.uniform(-.5, .5), max(1.95, cao * .66 - random.uniform(.1, 1.2)) if x1 - x0 < 2 else random.uniform(.1, 1.6)), .085, .04,
-                         sac=(.09, .08, .078), go_ghe=.2, cong=.05)
+                         sac=(.45, .36, .3), go_ghe=.2, cong=.05)
 
     # Nền tro của trại cũ
     def ham(u, v):
         z = .012 + .03 * max(0, nhieu((u, v, 0), 1.6)) + .012 * nhieu((u, v, 2), 6)
-        c = .13 + .1 * max(0, nhieu((u, v, 7), 2.2)) + .04 * nhieu((u, v, 1), 9)
-        return V((u, v, z)), (c, c * .97, c * .95, 0), (u / 1.6, v / 1.6)
-    mat_luoi(chay, ham, chia(x0, x1, .14), chia(y0, y1, .14), "dat_nen", (0, 0, 1))
+        c = .5 + .1 * nhieu((u, v, 1), 9)
+        return V((u, v, z)), (c, c * .97, c * .95, max(.35, min(1, .72 + .5 * nhieu((u, v, 7), 1.1)))), (u / 1.6, v / 1.6)
+    mat_luoi(chay, ham, chia(x0, x1, .14), chia(y0, y1, .14), "nen_tro", (0, 0, 1))
 
 
 # ==================== Lan can, cửa ====================
@@ -488,7 +515,7 @@ giuong_sat(-4.9, 1.1, .06)
 giuong_sat(-6.3, 5.5, -.1)
 giuong_sat(-3.3, 4.7, math.pi / 2 + .2)
 giuong_sat(-5.0, 8.4, .3)
-SAC_CHAY = (.1, .085, .08)
+SAC_CHAY = (.45, .36, .3)
 ghe(chay, -4.6, 3.2, .7, .3, SAC_CHAY, True)
 ghe(chay, -.9, 4.6, 2.2, .3, SAC_CHAY)
 for _ in range(46):  # xà rơi, gạch vụn; chừa lối đi
@@ -506,10 +533,47 @@ for _ in range(170):
         continue
     r = random.uniform(.02, .075)
     da(chay, (x, y, r * .35), (r * 2, r * 1.6, r), (.14, .125, .115), 2, .3, .4)
+# Đống xà sập còn đỏ than: phòng khách, chân thang, phòng ăn, cuối hành lang
+for cx, cy, so, r in ((-5.9, 4.3, 16, .8), (-3.9, .9, 9, .6), (.35, 5.4, 10, .45), (-5.4, 8.6, 14, .9), (-1.45, 11.9, 6, .3), (-6.6, .7, 8, .5)):
+    for i in range(so):
+        g, d = random.uniform(0, math.tau), random.uniform(.5, 1.5) * (.6 + r * .5)
+        p = V((cx + random.uniform(-r, r), cy + random.uniform(-r, r), .04 + .035 * i))
+        h = V((math.cos(g), math.sin(g), random.uniform(-.08, .3))) * d * .5
+        chay.than_go(p - V((h.x, h.y, 0)), p + h, random.uniform(.03, .065), .025, sac=SAC_CHAY, n=9, go_ghe=.25)
+# Khung vách gỗ trơ xương dựa tường
+for (x, y), h in (((-7.3, 1.2), (0, 1)), ((-7.3, 4.6), (0, 1)), ((-2.35, 4.2), (0, 1)), ((-4.0, 6.05), (1, 0)), ((-6.8, 9.85), (1, 0))):
+    for i in range(4):
+        a = V((x + h[0] * i * .42, y + h[1] * i * .42, 0))
+        chay.van(a + V((0, 0, .5)), random.uniform(.9, 1.1) if i % 2 else 1.0, .09, .05, (random.uniform(-.05, .05), random.uniform(-.05, .05), 1), (h[1], h[0], 0), "go_than", SAC_CHAY)
+        chay.than_go(a + V((0, 0, .9)), a + V((random.uniform(-.06, .06), random.uniform(-.06, .06), random.uniform(1.3, 2.3))), .045, .012, sac=SAC_CHAY, n=8, go_ghe=.3)
+# Nệm cháy quắt trên giường tầng
+for x, y, g in ((-4.9, 1.1, .06), (-6.3, 5.5, -.1), (-3.3, 4.7, math.pi / 2 + .2), (-5.0, 8.4, .3)):
+    for z in (.4, 1.06):
+        for i in range(5):
+            if random.random() < .7:
+                a = -.55 + i * .27
+                da(chay, (x + a * math.cos(g), y + a * math.sin(g), z), (.3, .55, .07), (.3, .26, .22), 3, .35, .2, "go_than")
 # Lan can cháy dở
 for i in range(0, 9, 2):
     p = V((T["x0"] + .07, T["y0"] + T["sau"] * (i + .5), T["cao"] * (i + 1)))
     chay.than_go(p, p + V((random.uniform(-.05, .05), 0, random.uniform(.25, .8))), .022, .01, sac=SAC_CHAY, n=8, go_ghe=.2)
+
+# Gỗ trong trại cháy đều thành than; mức cháy theo từng chỗ để còn thớ gỗ nâu
+for i, p in enumerate(chay.dinh):
+    if len(chay.mau[i]) == 4 and chay.mau[i][3] == 0:
+        chay.mau[i] = (*chay.mau[i][:3], max(.55, min(1, .92 + .3 * nhieu(p, 1.4, 3))))
+chay.vl = [{"go_than": "go_than_do", "go_van": "go_than_do", "da": "tuong_chay"}.get(v, v) for v in chay.vl]
+# Nhà bây giờ: gỗ, sàn, đá thang chỉ sém ở gần nguồn lửa cũ
+for l, bat in ((lanh, 1.0), (chung, .27)):
+    ten = {i: v for i, v in enumerate(l.vl)}
+    dung = {}
+    for o, v in zip(l.mat, l.chi_so):
+        if ten[v] in ("go_van", "da_cu"):
+            for i in o:
+                dung[i] = True
+    for i in dung:
+        l.mau[i] = (*l.mau[i][:3], tham(l.dinh[i]) * bat)
+    l.vl = [{"go_van": "go_sem"}.get(v, v) for v in l.vl]
 
 xuat("nha_chung", [chung.tao(50)])
 xuat("nha_lanh", [lanh.tao(), kinh.tao()])

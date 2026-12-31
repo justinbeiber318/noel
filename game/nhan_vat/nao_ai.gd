@@ -5,7 +5,7 @@ extends Node
 
 signal doi_trang_thai(moi: TrangThai)
 
-enum TrangThai { TUAN_TRA, KIEM_TRA, DUOI, TIM, BAT, NGHI }
+enum TrangThai { TUAN_TRA, KIEM_TRA, DUOI, TIM, BAT, NGHI, VONG }
 
 const LOP_TUONG: int = 1
 
@@ -17,6 +17,15 @@ const LOP_TUONG: int = 1
 @export var tam_cam_thay: float = 1.4
 ## Giây nhìn liên tục để nhận ra người ở tầm xa nhất; càng gần càng nhanh.
 @export var giay_nhan_ra: float = 0.35
+@export_group("Vòng ra sau lưng")
+## Nghe tiếng thì ngần này phần trăm số lần lão vòng ra sau, còn lại chạy thẳng tới.
+@export_range(0.0, 1.0) var ti_le_vong: float = 0.85
+## Đường vòng dài hơn ngần này mét thì thôi, chạy thẳng.
+@export var vong_toi_da: float = 26.0
+@export var giay_vong: float = 11.0
+## Đang vòng mà người quay mặt về phía lão trong góc này (độ), hoặc gần hơn tam_lo, thì lão lao thẳng luôn.
+@export var goc_lo: float = 38.0
+@export var tam_lo: float = 2.4
 @export_group("Nhịp độ")
 @export var giay_kiem_tra: float = 3.5
 ## Nghe tiếng thì khựng lại, ngoảnh về phía đó ngần này giây rồi mới lao tới.
@@ -46,6 +55,8 @@ var _khung: float = 0.0
 var _da_toi := false
 var _tu_nghi: ChoTron
 var _dung_gio: float = 0.0
+var _duong_vong: PackedVector3Array = []
+var _tu_tinh: float = 0.0
 var _vi_tri_cu := Vector3.ZERO
 
 @onready var _than: LaoKhang = get_parent()
@@ -64,8 +75,8 @@ func bat_dau(moc: int) -> void:
 	_doi(TrangThai.NGHI)
 
 
-## Gọi khi có tiếng động; tam là khoảng cách còn nghe được.
-func nghe(cho: Vector3, tam: float) -> void:
+## Gọi khi có tiếng động; tam là khoảng cách còn nghe được, huong là phía người đó đang hướng tới (nghe bước chân đoán được).
+func nghe(cho: Vector3, tam: float, huong := Vector3.ZERO) -> void:
 	if not _than.hoat_dong or _than.global_position.distance_to(cho) > tam:
 		return
 	match trang_thai:
@@ -74,7 +85,13 @@ func nghe(cho: Vector3, tam: float) -> void:
 				return
 			_cho_kiem = cho
 			_khung = giay_khung
-			_doi(TrangThai.KIEM_TRA)
+			var vong := huong != Vector3.ZERO and randf() < ti_le_vong and _tinh_vong(cho, huong)
+			_doi(TrangThai.VONG if vong else TrangThai.KIEM_TRA)
+		TrangThai.VONG:  # người đi tiếp thì tính lại đường, vẫn nhắm sau lưng
+			if _tu_tinh > 0.6 and cho.distance_to(_cho_kiem) > 1.0:
+				_cho_kiem = cho
+				if not _tinh_vong(cho, huong):
+					_doi(TrangThai.KIEM_TRA)
 		TrangThai.KIEM_TRA:  # đang lao tới mà nghe thêm thì đổi hướng theo tiếng mới
 			_cho_kiem = cho
 			_gio = 0.0
@@ -92,6 +109,7 @@ func _physics_process(delta: float) -> void:
 	match trang_thai:
 		TrangThai.TUAN_TRA: _tuan_tra()
 		TrangThai.KIEM_TRA: _kiem_tra()
+		TrangThai.VONG: _vong(delta)
 		TrangThai.DUOI: _duoi()
 		TrangThai.TIM: _tim()
 		TrangThai.NGHI: _nghi()
@@ -104,6 +122,7 @@ func _doi(moi: TrangThai) -> void:
 	_gio = 0.0
 	_dung_gio = 0.0
 	_da_toi = false
+	_than.im_lang = moi == TrangThai.VONG
 	doi_trang_thai.emit(moi)
 
 
@@ -129,6 +148,8 @@ func _cam_nhan(delta: float) -> void:
 				and _than.global_position.distance_to(_nguoi.global_position) < tam_thay_chui_tu:
 			_tu_nghi = _nguoi.tu
 		return
+	if trang_thai == TrangThai.VONG and not _bi_lo(thay, gan):
+		return
 	_nghi_ngo = minf(1.0, _nghi_ngo + delta / (giay_nhan_ra * clampf(gan / tam_nhin_co_den, 0.15, 1.0)))
 	if _nghi_ngo < 1.0 and trang_thai != TrangThai.DUOI:
 		return
@@ -136,7 +157,7 @@ func _cam_nhan(delta: float) -> void:
 	_lan_cuoi = thay.global_position
 	_tu_mat_dau = 0.0
 	# Thấy là đuổi ngay, dù còn ở xa
-	if trang_thai in [TrangThai.TUAN_TRA, TrangThai.KIEM_TRA, TrangThai.TIM] or trang_thai == TrangThai.NGHI and _gio > giay_an_toan:
+	if trang_thai in [TrangThai.TUAN_TRA, TrangThai.KIEM_TRA, TrangThai.VONG, TrangThai.TIM] or trang_thai == TrangThai.NGHI and _gio > giay_an_toan:
 		_doi(TrangThai.DUOI)
 
 
@@ -163,7 +184,7 @@ func _tuan_tra() -> void:
 		_moc += 1
 
 
-## Nghe thấy là chạy thẳng tới chỗ có tiếng, tới nơi không thấy ai mới đứng ngó quanh.
+## Chạy thẳng tới chỗ có tiếng (không vòng được, hoặc vừa vòng xong), tới nơi không thấy ai mới đứng ngó quanh.
 func _kiem_tra() -> void:
 	if _khung > 0.0:
 		_khung -= get_physics_process_delta_time()
@@ -179,6 +200,86 @@ func _kiem_tra() -> void:
 		_ngo_quanh()
 		if _gio < 16.5:
 			_gio = 20.0 - giay_kiem_tra
+
+
+## Im chuông, chạy vòng ra sau lưng chỗ có tiếng. Tới nơi thì lao vào, chuông rung lại.
+func _vong(delta: float) -> void:
+	_tu_tinh += delta
+	if _khung > 0.0:
+		_khung -= delta
+		_than.nhip = LaoKhang.Nhip.DUNG
+		return
+	while not _duong_vong.is_empty() and Vector2(_duong_vong[0].x - _than.global_position.x, _duong_vong[0].z - _than.global_position.z).length() < 0.6:
+		_duong_vong.remove_at(0)
+	if _duong_vong.is_empty() or _gio > giay_vong:
+		_doi(TrangThai.KIEM_TRA)
+		return
+	_dat(_duong_vong[0], LaoKhang.Nhip.DUOI)
+
+
+## Người đang vòng bị phát hiện: người đó nhìn về phía lão, hoặc đã sát bên.
+func _bi_lo(nguoi: NguoiChoi, xa: float) -> bool:
+	var toi := (_than.global_position - nguoi.global_position) * Vector3(1, 0, 1)
+	return xa < tam_lo or xa < tam_nhin_toi and rad_to_deg((-nguoi.global_basis.z).angle_to(toi)) < goc_lo
+
+
+## Tìm đường ngắn nhất ra sau lưng mà ít đi qua trước mặt người. false: không có đường nào lén được.
+func _tinh_vong(cho: Vector3, huong: Vector3) -> bool:
+	_tu_tinh = 0.0
+	var ban_do := _than.get_world_3d().navigation_map
+	var sau := Vector3.INF
+	for goc: float in [0.0, 0.5, -0.5, 0.9, -0.9]:
+		for xa: float in [2.6, 1.8]:
+			var p := cho - huong.rotated(Vector3.UP, goc) * xa
+			var q := NavigationServer3D.map_get_closest_point(ban_do, p)
+			if sau == Vector3.INF and Vector2(p.x - q.x, p.z - q.z).length() < 0.35 and _thong(q, cho):
+				sau = q
+	if sau == Vector3.INF:
+		return false
+	var tot := vong_toi_da
+	_duong_vong = []
+	var qua: Array[Vector3] = [sau]
+	for r: float in [4.0, 7.0]:
+		for i in 10:
+			var p := cho + Vector3(r, 0, 0).rotated(Vector3.UP, TAU * i / 10.0)
+			var q := NavigationServer3D.map_get_closest_point(ban_do, p)
+			if p.distance_to(q) < 1.5:
+				qua.append(q)
+	for giua in qua:
+		var duong := NavigationServer3D.map_get_path(ban_do, _than.global_position, giua, true)
+		if giua != sau:
+			duong.append_array(NavigationServer3D.map_get_path(ban_do, giua, sau, true))
+		if duong.is_empty() or duong[-1].distance_to(sau) > 0.7:
+			continue
+		var gia := _gia_duong(duong, cho, huong, tot)
+		if gia < tot:
+			tot = gia
+			_duong_vong = duong
+	return not _duong_vong.is_empty()
+
+
+## Mét đường, cộng phạt nặng cho đoạn nằm trong tầm mắt hoặc sát người.
+func _gia_duong(duong: PackedVector3Array, cho: Vector3, huong: Vector3, tran: float) -> float:
+	var gia := 0.0
+	for i in range(1, duong.size()):
+		var dai := duong[i - 1].distance_to(duong[i])
+		var so := maxi(1, ceili(dai / 0.6))
+		for k in so:
+			gia += dai / so
+			var diem := duong[i - 1].lerp(duong[i], (k + 1.0) / so)
+			var toi := (diem - cho) * Vector3(1, 0, 1)
+			if toi.length() < 1.5:
+				gia += 6.0
+			elif toi.length() < 10.0 and huong.angle_to(toi) < 1.0 and _thong(diem, cho):
+				gia += 2.5
+			if gia >= tran:
+				return gia
+	return gia
+
+
+func _thong(a: Vector3, b: Vector3) -> bool:
+	var tia := PhysicsRayQueryParameters3D.create(a + Vector3.UP * 1.5, b + Vector3.UP * 1.5, LOP_TUONG)
+	return _than.get_world_3d().direct_space_state.intersect_ray(tia).is_empty()
 
 
 func _duoi() -> void:
@@ -245,6 +346,8 @@ func _chong_ket(delta: float) -> void:
 	_dung_gio = 0.0
 	if trang_thai in [TrangThai.TUAN_TRA, TrangThai.NGHI]:
 		_moc += 1
+	elif trang_thai == TrangThai.VONG:
+		_doi(TrangThai.KIEM_TRA)
 	elif trang_thai != TrangThai.BAT:
 		_moc = _moc_gan_nhat()
 		_doi(TrangThai.TUAN_TRA)

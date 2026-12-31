@@ -380,7 +380,7 @@ func _mo_xich(vat: VatTuongTac) -> void:
 	AmThanh.phat_tai(self, "xich", vat.global_position, 0.0)
 	AmThanh.phat_tai(self, "cua", vat.global_position, 0.0)
 	nguoi.bao_tieng(tieng_mo_xich)
-	if nao.trang_thai in [NaoAI.TrangThai.KIEM_TRA, NaoAI.TrangThai.DUOI]:
+	if nao.trang_thai in [NaoAI.TrangThai.KIEM_TRA, NaoAI.TrangThai.VONG, NaoAI.TrangThai.DUOI]:
 		gd.noi("Nó nghe thấy rồi. Vào nhà mau!", 3.0)
 	_xoay_cua(goc_cua_mo, 1.1)
 	_chan_cua.set_deferred(&"disabled", true)
