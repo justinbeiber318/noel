@@ -63,7 +63,7 @@ Không ai trong game khen cô mạnh mẽ hay than hộ cô. Người chơi tự
 | Sao bằng chứng nằm rải rác và bị khóa? | Hải thấy có người rình ngoài cổng nên giấu, cài khóa mà kẻ thô bạo không mở được |
 | Sao người của trại không đốt nhà từ trước? | Cháy lần hai sẽ có điều tra. Lời đồn ma giữ người ta tránh xa, rẻ hơn |
 | Ai làm ông Lâm và Hải biến mất? | Người của trại, chờ ngoài cổng |
-| Hải bị bắt rồi, ai bỏ thẻ nhớ vào hòm thư? **(mặc định)** | Không ai cả. Hải giấu sẵn máy quay **trong** hòm thư, ống kính nhìn qua khe về phía cổng. Máy tự quay tới lúc hết pin |
+| Hải bị bắt rồi, ai bỏ thẻ nhớ vào hòm thư? | Không ai cả. Hải giấu sẵn máy quay **trong** hòm thư, ống kính nhìn qua khe về phía cổng. Máy tự quay tới lúc hết pin |
 | Ông Phả không biết có hầm? | Không. Ghi chép chỉ có câu: "Đêm nghe tiếng trẻ con cười, chắc ta lẩn thẩn rồi" |
 | Sao sếp chọn Hạ An? | Đang túng, sẽ viết đúng thứ được bảo. Nếu có biến mất cũng ít người hỏi |
 
@@ -227,7 +227,7 @@ Trời tối dần, sương xuống, đường đèo. Radio nhắc vụ cháy n�
 3. **Bo** *(mini game 6)*: hợp đồng thuê, có tên thật **Trần Văn Khang** *(bằng chứng 5)*.
 4. **Bị đuổi ra sân sau, chui qua hàng rào.** Ông đứng lại sát rào, không bước qua.
 5. **Chòi ông Phả** *(bằng chứng 8)*. Không có mini game, đây là chỗ thở. Có mảnh báo còn thiếu: người viết là **Quân**. Trang cuối: *"Ta không cứu được ông ấy. Ta chỉ xin ông ấy đợi."*
-6. **Đào bùa** *(mini game 7, bằng chứng 7)*: *"Xin ông ráng đợi, sẽ có người tới."*
+6. **Đào bùa** *(mini game 7, bằng chứng 7)*: *"Xin ông ráng đợi, sẽ có người tới."* In chữ xong, cô **chôn lá bùa lại chỗ cũ**, nên cuối game vẫn đủ bốn lá.
 
 ### Chương 4 – Chiếc chìa khóa
 1. **Dựng lại vụ án** *(mini game 8)*. Cô ghép bằng chứng thành ba câu. Đúng cả ba thì các dòng ghi chú cũ tự gạch đi, viết lại. Từ đây cô gọi "lão" thành "ông".
@@ -252,9 +252,9 @@ Trời tối dần, sương xuống, đường đèo. Radio nhắc vụ cháy n�
 2. **Cô quay lại.** Mở sổ, đọc to từng bằng chứng, mỗi cái một câu. Câu cuối là tên ông.
 3. Mặt nạ rơi. Một ông già bình thường, mắt ướt. Lần đầu có người gọi đúng tên mình. Ông đặt chiếc chuông vào tay cô.
 4. **Người chơi tự rung chuông.** Một tiếng. Hai tiếng. Màn hình lặng đi. **Ba tiếng.**
-5. Sóc ló đầu ra trước, rồi Bo, Na. Tí ra sau cùng, đếm đủ các em rồi mới khóc. Chúng chạy tới ôm ông.
+5. Sóc ló đầu ra trước, rồi Bo, Na. Tí ra sau cùng, đếm đủ các em rồi mới khóc. Chúng chạy tới ôm ông. Máy ảnh còn đúng **một lần chụp**: người chơi tự bấm. Đây là **tấm thứ 11**, không phải bằng chứng.
 6. Bọn trẻ đi trước, vào vùng sáng. Ông bước theo thì bị giữ lại: **bùa vẫn còn**. Sự thật mới chỉ có một người biết. Ông nhìn cô, gật đầu, như muốn nói: *cứ thong thả, ông đợi được*.
-7. Trời sáng. Căn nhà sập. Dân làng kéo lên, người của trại đã rút êm. **Mọi dấu vết đã thành tro, chỉ còn mười tấm ảnh trong máy của Hạ An.**
+7. Trời sáng. Căn nhà sập. Dân làng kéo lên, người của trại đã rút êm. **Mọi dấu vết đã thành tro, chỉ còn mười tấm bằng chứng và một tấm ảnh chụp chung trong máy của Hạ An.**
 
 ## 7. Bằng chứng
 **Cả 10 bằng chứng đều bắt buộc**, lấy theo mạch truyện.
@@ -351,7 +351,7 @@ Không đếm ngược, không gợi ý, không nhạc. Game không nói chọn 
 
 ### Kết A – Triệu lượt đọc
 **Phần được, đến ngay**
-1. **Người chơi phải tự tay xóa từng tấm trong mười tấm ảnh.** Tấm cuối là bọn trẻ đứng cạnh ông Khang.
+1. **Người chơi phải tự tay xóa từng tấm trong mười một tấm ảnh.** Tấm cuối là tấm thứ 11, bọn trẻ ôm ông Khang.
 2. Lượt đọc nhảy vùn vụt. Bàn mới, biển tên "Trưởng ban". Mẹ được chuyển sang phòng tốt.
 3. > **Mẹ:** Chuyện con viết có thật không?
 
@@ -371,7 +371,7 @@ Không đếm ngược, không gợi ý, không nhạc. Game không nói chọn 
 **Vì sao đau:** cô nói dối để giữ mẹ, và mất mẹ vì lời nói dối đó. Câu "mẹ đợi được" theo suốt cả game chỉ bị lật lại đúng một lần, ở đây. Game không cho thấy mẹ mất, chỉ cho thấy mẹ đã đi.
 
 ### Kết B – Đợi được rồi
-1. **Người chơi gắn từng tấm ảnh vào bài**, mỗi tấm hiện một dòng cô viết. Cô đăng ở trang cá nhân, nêu cả tên sếp Quân.
+1. **Người chơi gắn từng tấm ảnh vào bài**, mỗi tấm hiện một dòng cô viết. Tấm thứ 11 cô giữ lại cho riêng mình. Cô đăng ở trang cá nhân, nêu cả tên sếp Quân.
 2. Tin nhắn cuối của sếp: *"Cô xong rồi."* Cô mất việc. Tờ viện phí vẫn nằm đó.
 3. Cô thôi nói "con ổn", lần đầu kể thật với mẹ. Mẹ nắm tay cô: *"Thế là có người đợi được rồi."*
 4. Trên đống tro, bốn lá bùa cháy, lửa vàng ấm. Ông Khang đứng dậy. Bọn trẻ **đã đợi ông ở cổng** từ sáng. Sóc chìa tay ra.
