@@ -13,7 +13,7 @@ Bốn nhân viên kẹt ở khu nghỉ dưỡng trên núi đêm Giáng sinh, b�
 | Engine | Godot 4.7.2 **(mặc định)**. Cả dự án dùng đúng phiên bản này |
 | Số người chơi | Giai đoạn 1: 1 người. Giai đoạn 2: 3–4 người. Giai đoạn 3: người chơi làm Noel. **Đã chốt 31/12/2026** |
 | Góc nhìn | Thứ nhất. **Đã chốt 31/12/2026** |
-| Đồ họa | 3D chi tiết, **không low-poly**. **Đã chốt 31/12/2026** |
+| Đồ họa | Tả thực, vật liệu PBR, **không low-poly**. **Đã chốt 31/12/2026** |
 | Tông | Kinh dị nghiêm túc, ít máu me **(mặc định)** |
 | Nền tảng | Windows **(mặc định)** |
 
@@ -149,11 +149,12 @@ dem-24/
 ```
 
 ## Đang ở đâu
-- **Giai đoạn 1, mốc 1.0**, chưa đạt. Cảnh `game/canh/san_tuyet.tscn` là bản nháp low-poly, chỉ giữ bố cục, ánh sáng, sương
-- **Việc tiếp theo:** điền máy yếu nhất muốn hỗ trợ trong `03_RULES.md` mục 5; chốt mức chân thực, dựng lại mô hình mốc 1.0 theo hướng không low-poly
+- **Giai đoạn 1, mốc 1.0**, chưa đạt. Góc hiên tả thực `game/canh/goc_hien.tscn` đã dựng, chờ duyệt ảnh trong `anh_chup/goc_hien/`. Cảnh `san_tuyet.tscn` là bản nháp low-poly cũ
+- **Việc tiếp theo:** duyệt góc hiên; sau đó làm Lão Khang tả thực, rồi ghép lại cảnh mốc 1.0
 - **Cập nhật:** 31/12/2026
 
 | Ngày | Đã xong | Còn dở, lưu ý |
 |---|---|---|
 | 31/12/2026 | Sửa tài liệu, tạo skill và `CLAUDE.md`, khởi tạo Git | Luật chơi và trạng thái AI đã duyệt cùng ngày |
 | 31/12/2026 | Dựng nháp low-poly mốc 1.0: sân tuyết, nhà gỗ, Lão Khang, rừng thông, sương, tuyết rơi | Lão là tượng tự dựng, chưa có xương; mốc cần cử động thì chuyển sang thân Quaternius. Chưa có va chạm, chưa đi lại được. Mới đo tốc độ trên RTX 3060 Laptop |
+| 31/12/2026 | Chốt tả thực, máy yếu nhất GTX 1660. Dựng góc hiên tả thực | Chưa có va chạm, chưa đi lại được, chưa có ống khói. Rừng nền là ảnh thẻ, không lại gần được. Chưa đo trên GTX 1660 |

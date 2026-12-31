@@ -18,6 +18,8 @@ func _ready() -> void:
 
 func _chup_tat_ca(thu_muc: String) -> void:
 	var ma_thoat := 0
+	var khung := get_viewport().get_viewport_rid()
+	RenderingServer.viewport_set_measure_render_time(khung, true)
 	for goc: Camera3D in get_tree().get_nodes_in_group("goc_chup"):
 		goc.make_current()
 		for _i in khung_cho:
@@ -28,5 +30,5 @@ func _chup_tat_ca(thu_muc: String) -> void:
 		if loi != OK:
 			push_error("Không lưu được ảnh %s (lỗi %d)" % [duong_dan, loi])
 			ma_thoat = 1
-		print("ANH %s | FPS %d" % [duong_dan, Engine.get_frames_per_second()])
+		print("ANH %s | GPU %.1f ms" % [duong_dan, RenderingServer.viewport_get_measured_render_time_gpu(khung)])
 	get_tree().quit(ma_thoat)

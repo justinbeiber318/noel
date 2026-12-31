@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://vat_lieu/tuyet.gdshader" id="s"]
+[ext_resource type="Texture2D" path="res://models/tai_ve/poly_haven/textures/snow_02/snow_02_nor_gl_2k.jpg" id="n"]
+[ext_resource type="Texture2D" path="res://vat_lieu/nhieu.tres" id="d"]
+
+[resource]
+shader = ExtResource("s")
+shader_parameter/anh_phap_tuyen = ExtResource("n")
+shader_parameter/nhieu = ExtResource("d")

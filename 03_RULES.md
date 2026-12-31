@@ -35,7 +35,7 @@
 ## 4. Mô hình
 1. Đơn vị mét. Người cao khoảng 1,7 m, Lão Khang khoảng 2,1 m, cửa 2,1 m × 1 m.
 2. Tên không dấu, nối `_`. Scale 1, 1, 1. Origin ở chân hoặc ở bản lề.
-3. Giới hạn tam giác dưới đây đặt cho bản low-poly cũ, **không còn áp dụng**. Đặt lại sau khi chốt mức chân thực và máy yếu nhất:
+3. Giới hạn tam giác dưới đây đặt cho bản low-poly cũ, **không còn áp dụng**. Đặt lại sau khi đo được trên GTX 1660:
 
 | Loại | Tối đa |
 |---|---|
@@ -47,7 +47,7 @@
 4. File gốc tải về không sửa đè. Bản đã sửa lưu tên khác.
 
 ## 5. Hiệu năng
-1. Mục tiêu 60 khung hình/giây trên máy: `__________` (điền máy yếu nhất muốn hỗ trợ).
+1. Mục tiêu 60 khung hình/giây ở 1080p trên GTX 1660 hoặc tương đương.
 2. Đèn có bóng đổ: tối đa khoảng 4 cái trong tầm nhìn.
 3. Cây và vật lặp lại dùng `MultiMeshInstance3D`.
 

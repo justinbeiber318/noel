@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://models/tu_dung/the_thong.png" id="t"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.35
+albedo_color = Color(0.5, 0.55, 0.6, 1)
+albedo_texture = ExtResource("t")
+roughness = 1.0
+cull_mode = 2
