@@ -6,8 +6,14 @@ const MAU := Color(0.92, 0.93, 0.9)
 const MAU_NET := Color(1.0, 0.78, 0.36)
 
 var may: MayAnh
+## Mũi tên chỉ chỗ cần bước tới: x sang phải, y âm là tiến lên, tính bằng mét. ZERO là không hiện.
+var mui_ten := Vector2.ZERO
+## Vòng tròn cần đưa tâm máy vào, tính bằng điểm ảnh. INF là không hiện.
+var vong := Vector2.INF
+## Đã giữ được bao nhiêu phần, vẽ thành cung chạy quanh vòng.
+var phan_giu: float = 0.0
 
-var _huong_dan := GiaoDien._nhan(22)
+var _huong_dan := GiaoDien._nhan(28)
 var _bao := GiaoDien._nhan(28)
 var _tam := PanelContainer.new()
 var _hinh := TextureRect.new()
@@ -44,17 +50,17 @@ func _ready() -> void:
 		l.anchor_left = 0.2
 		l.anchor_right = 0.8
 		add_child(l)
-	_huong_dan.anchor_top = 0.86
-	_huong_dan.anchor_bottom = 0.9
-	_bao.anchor_top = 0.68
-	_bao.anchor_bottom = 0.73
+	_huong_dan.anchor_top = 0.72
+	_huong_dan.anchor_bottom = 0.76
+	_bao.anchor_top = 0.64
+	_bao.anchor_bottom = 0.69
 
 
 func _process(delta: float) -> void:
 	_gio_bao -= delta
 	_bao.modulate.a = clampf(_gio_bao * 2.0, 0.0, 1.0)
 	_huong_dan.visible = may != null and may.dang_giu and (SoTay.bang_chung.size() < 2 or _dan != "")
-	_huong_dan.text = tr(_dan if _dan != "" else "hd_ngam")
+	_huong_dan.text = tr(_dan if _dan != "" else ("hd_ngam_tu" if may != null and may.tu_net else "hd_ngam"))
 	queue_redraw()
 
 
@@ -120,9 +126,38 @@ func _draw() -> void:
 		_goc(Rect2(giua - co * 0.5, co), 22, mau)
 	if may.co_bang_chung:
 		draw_circle(giua + Vector2(0, co.y * 0.5 + 16), 5.0, mau)
-	if not may.cuon_de_phong:
+	else:
+		draw_circle(giua, 5.0, MAU_NET)
+	if mui_ten != Vector2.ZERO:
+		_ve_mui_ten(giua)
+	if vong != Vector2.INF:
+		_ve_vong(giua)
+	if not may.tu_net and not may.khoa_chup:
 		_thuoc_net(Vector2(o.end.x - 84, giua.y), o.size.y * 0.5)
 	_pin(Vector2(o.end.x - 128, o.position.y + 44))
+
+
+func _ve_mui_ten(giua: Vector2) -> void:
+	var h := mui_ten.normalized()
+	var ngang := h.orthogonal()
+	var nhip := 10.0 * sin(Time.get_ticks_msec() * 0.006)
+	var dau := giua + h * (120.0 + nhip)
+	var hinh := PackedVector2Array([dau, dau - h * 52 + ngang * 40, dau - h * 52 + ngang * 15, giua + h * (26.0 + nhip) + ngang * 15,
+		giua + h * (26.0 + nhip) - ngang * 15, dau - h * 52 - ngang * 15, dau - h * 52 - ngang * 40])
+	draw_colored_polygon(hinh, Color(MAU_NET, 0.9))
+	hinh.append(hinh[0])
+	draw_polyline(hinh, Color(0, 0, 0, 0.6), 3.0, true)
+
+
+func _ve_vong(giua: Vector2) -> void:
+	var r := 34.0
+	var toi := vong - giua
+	if toi.length() > r + 14.0:
+		draw_line(giua + toi.normalized() * 12.0, vong - toi.normalized() * r, Color(MAU_NET, 0.6), 3.0, true)
+	draw_arc(vong, r, 0.0, TAU, 48, Color(0, 0, 0, 0.6), 9.0, true)
+	draw_arc(vong, r, 0.0, TAU, 48, MAU_NET, 4.0, true)
+	if phan_giu > 0.0:
+		draw_arc(vong, r + 10.0, -PI * 0.5, -PI * 0.5 + TAU * phan_giu, 48, MAU, 7.0, true)
 
 
 func _goc(o: Rect2, dai: float, mau: Color) -> void:

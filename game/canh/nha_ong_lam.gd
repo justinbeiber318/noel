@@ -41,6 +41,7 @@ func _ready() -> void:
 	nguoi.dang_giu.connect(gd.giu)
 	nguoi.muon_mo_so.connect(gd.mo_so)
 	gd.gan_may(nguoi.may)
+	nguoi.may.tu_net = true
 	nguoi.may.doi_giu.connect(_doi_ong_kinh)
 	chong.gan(nguoi, gd.khung)
 	chong.doi.connect(_doi_ong_kinh.unbind(1))
@@ -80,6 +81,8 @@ func _tiep_tuc() -> void:
 ## Vào trong hay ra ngoài: đổi tiếng vang, tiếng chân và sương.
 func _process(delta: float) -> void:
 	gd.suc(nguoi.suc / nguoi.suc_toi_da)
+	$ChongAnh/DauChan.visible = not chong.xong
+	$ChongAnh/DenChan.visible = not chong.xong
 	gd.trong_tu(nguoi.dang_tron())
 	var trong := nguoi.global_position.z < 0.0
 	if trong != trong_nha:
@@ -119,14 +122,12 @@ func _doi_ong_kinh(_co := false) -> void:
 	if chong.dang_lam and _noi_mot_lan("chong_anh"):
 		gd.thoai("c1_12_ha")
 	elif giu and not chong.dang_lam and _noi_mot_lan("ong_kinh"):
-		await gd.thoai("c1_10_ha")
-		if not chong.xong and trong_nha:
-			gd.viec(tr("ca_viec"))
+		gd.thoai("c1_10_ha")
 
 
 func _chong_khop() -> void:
 	$DauTay.visible = true
-	nguoi.may.net_vao(nguoi.mat.global_position.distance_to($DauTay.global_position))
+	gd.viec(tr("ca_viec_chup"), true)
 	gd.khung.chop()
 	AmThanh.phat(self, "bo_hong", -10.0)
 	nguoi.rung(0.35, 0.5)

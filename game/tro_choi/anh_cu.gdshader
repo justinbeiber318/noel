@@ -15,5 +15,5 @@ void fragment() {
 	mau = mix(mau, vec3(sang) * vec3(1.35, 0.85, 0.5), 0.55) * (1.25 + 0.5 * khop);
 	float mep = smoothstep(0.0, 0.06, UV.x) * smoothstep(1.0, 0.94, UV.x) * smoothstep(0.0, 0.08, UV.y) * smoothstep(1.0, 0.92, UV.y);
 	float cho = 1.0 - 0.12 * (1.0 - ro) * sin(TIME * 13.0 + UV.y * 9.0);
-	COLOR = vec4(mau * COLOR.rgb, mix(0.5, 0.68, ro) * mix(cho, 1.0, khop) * mep);
+	COLOR = vec4(mau * COLOR.rgb, mix(0.2, 0.68, ro) * mix(cho, 1.0, khop) * mep);
 }

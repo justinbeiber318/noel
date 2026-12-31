@@ -58,7 +58,7 @@ Căn nhà là **nhà ông Lâm xây mới trên nền trại cũ**; trại cháy
 **Thấy là đuổi (đã chốt 31/12/2026):** lão thấy người ở bất cứ khoảng cách nào trong tầm nhìn thì chạy hết tốc độ ngay (4,0 m/s; người chạy 4,7 m/s nhưng có hạn hơi), không đi bộ lại gần, không rình. Chui vào tủ khi lão còn trong 4 m và vừa nhìn thấy thì bị lôi ra. Chỉnh ở `nao_ai.gd` và `lao_khang.gd`.
 
 **Máy ảnh và sổ tay (các con số là mặc định):**
-- Giữ chuột phải để giơ máy, cuộn chuột (hoặc Z, X) lấy nét, chuột trái chụp. Đang ngắm thì đi chậm, không chạy được; tiếng màn trập lão nghe trong 6 m.
+- Giữ chuột phải để giơ máy, chuột trái chụp. Máy **tự lấy nét** (sửa sau khi người làm game chơi thử thấy khó; muốn lấy nét tay bằng cuộn chuột thì tắt `tu_net` trong `may_anh.gd`). Đang ngắm thì đi chậm, không chạy được; tiếng màn trập lão nghe trong 6 m.
 - Chỉ ảnh đủ gần, đúng nét, không bị che mới vào sổ. Bằng chứng lưu ngay, bị bắt không mất.
 - Mỗi viên pin chụp 12 tấm. Hết pin thì ủ 20 giây chụp được thêm một tấm, để không bao giờ kẹt.
 - Tab mở sổ, game dừng. Ghi chú đổi nghĩa thì dòng cũ bị gạch, dòng mới viết ra bên dưới.

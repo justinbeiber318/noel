@@ -162,7 +162,7 @@ Phòng trọ cấp 4 trong hẻm: tường vôi vàng, chân tường xanh, mái
 Câu "Chưa" là lời nói dối đầu tiên. Sếp chọn Hạ An **vì** Hạ An đang tuyệt vọng: sẽ viết một bài ma giật gân và chôn sự thật thêm lần nữa.
 
 ### Cảnh 3 – Cầm máy ảnh (dạy cách chơi)
-Hạ An lấy máy ảnh trên kệ. Người chơi học ngắm, lấy nét, chụp, xem lại ảnh bằng cách chụp tờ giấy khen. Máy còn 1 vạch pin.
+Hạ An lấy máy ảnh trên kệ. Người chơi học ngắm, chụp, xem lại ảnh bằng cách chụp tờ giấy khen. Máy còn 1 vạch pin.
 
 ### Cảnh 4 – Thắp hương cho bố
 Chiều, trước khi ra xe. Bàn thờ nhỏ, ảnh bố, đĩa quýt. Người chơi tự tay châm ba nén hương.
@@ -286,7 +286,7 @@ Trời tối dần, sương xuống, đường đèo. Radio nhắc vụ cháy n�
 
 | # | Trò | Cách chơi | Điều căng hoặc hay |
 |---|---|---|---|
-| 1 | **Chồng ảnh** | Đứng đúng chỗ, xoay và phóng cho cảnh cũ trong ống kính khớp với cầu thang thật | Dạy cơ chế chính: máy ảnh thấy quá khứ |
+| 1 | **Chồng ảnh** | Đứng vào dấu chân sáng, đưa tâm máy vào vòng tròn cho cảnh cũ khớp với cầu thang thật, rồi chụp. Độ phóng và lấy nét máy tự làm | Dạy cơ chế chính: máy ảnh thấy quá khứ |
 | 2 | **Xếp tranh của Na** | 6 bức vẽ, xếp theo thứ tự thời gian | Xếp sai ra chuyện bắt cóc, xếp đúng ra chuyện cứu người |
 | 3 | **Ghép báo** | Xoay, ghép các mảnh giấy | Thiếu đúng mảnh tên người viết |
 | 4 | **Nghe khóa két** | Vặn núm, nghe tiếng "tách" khác thường. Có hình rung cho người không nghe được | Phải im lặng để nghe, mà lúc đó cũng nghe thấy chuông |

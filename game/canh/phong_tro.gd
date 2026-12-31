@@ -67,6 +67,7 @@ func _ready() -> void:
 	nguoi.dang_giu.connect(gd.giu)
 	nguoi.san_cung = true
 	nguoi.co_may = false
+	nguoi.may.tu_net = true
 	nguoi.khoa = true
 	nguoi.dat_cho(Transform3D(Basis(Vector3.UP, PI), CHO_DUNG))
 	for doi: Array in [[_vat_laptop, "pt_mo_may"], [_vat_may, "pt_may_anh"], [_cua, "pt_ra_cua"]]:

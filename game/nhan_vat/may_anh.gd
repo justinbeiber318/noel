@@ -13,8 +13,6 @@ signal bam_khi_khoa
 
 const NET_GAN: float = 0.5
 const NET_XA: float = 12.0
-const PHONG_GAN: float = 26.0
-const PHONG_XA: float = 60.0
 const CO_ANH := Vector2i(720, 480)
 
 @export var goc_ngam: float = 44.0
@@ -25,11 +23,11 @@ const CO_ANH := Vector2i(720, 480)
 @export var nac_net: float = 0.12
 @export var sai_net: float = 0.2
 @export var tieng_chup: float = 6.0
+## Máy tự lấy nét vào bằng chứng trong khung, không có thì vào thứ ở giữa. Tắt thì cuộn chuột để lấy nét.
+@export var tu_net := false
 
 var dang_giu := false
 var khoa_chup := false
-## Cuộn chuột để phóng ống kính thay vì lấy nét.
-var cuon_de_phong := false
 ## Khoảng cách lấy nét (mét).
 var net: float = 2.0
 ## Thứ ở giữa khung có đang rõ nét không, và trong khung có gì đáng chụp không.
@@ -64,24 +62,18 @@ func cap_nhat(y: YDinh, delta: float) -> void:
 		_gio(y.giu_may)
 	if not dang_giu:
 		return
-	if y.lay_net != 0 and cuon_de_phong:
-		goc_ngam = clampf(goc_ngam * pow(0.95, y.lay_net), PHONG_GAN, PHONG_XA)
-		AmThanh.phat(self, "nac_net", -26.0, 0.04)
+	var tam := khung(_mat.get_viewport().get_visible_rect().size)
+	if tu_net:
+		_dat_net(lerpf(1.0 / net, 1.0 / _xa_can_net(tam), 1.0 - exp(-9.0 * delta)))
 	elif y.lay_net != 0:
 		_dat_net(1.0 / net - y.lay_net * nac_net)
 		AmThanh.phat(self, "nac_net", -26.0, 0.04)
-	var tam := khung(_mat.get_viewport().get_visible_rect().size)
 	co_bang_chung = _tim(tam)[0] >= BangChung.KetQua.MO
 	giua_net = absf(1.0 / _xa_giua() - 1.0 / net) <= sai_net
 	if y.chup and khoa_chup:
 		bam_khi_khoa.emit()
 	elif y.chup:
 		_chup()
-
-
-## Đặt nét sẵn vào khoảng cách cho trước (mét).
-func net_vao(xa: float) -> void:
-	_dat_net(1.0 / xa)
 
 
 ## Hạ máy tức thì, khi bị vồ hoặc về điểm lưu.
@@ -132,19 +124,25 @@ func _dat_net(nghich: float) -> void:
 		_ong_kinh.dof_blur_far_transition = 0.6 / xa_nghich
 
 
+## Khoảng cách máy nên tự lấy nét.
+func _xa_can_net(khung_anh: Rect2) -> float:
+	var tim := _tim(khung_anh)
+	return maxf(0.1, tim[2]) if tim[0] >= BangChung.KetQua.MO else _xa_giua()
+
+
 func _xa_giua() -> float:
 	var tia := PhysicsRayQueryParameters3D.create(_mat.global_position, _mat.global_position - _mat.global_basis.z * NET_XA, 1)
 	var cham := get_world_3d().direct_space_state.intersect_ray(tia)
 	return NET_XA if cham.is_empty() else maxf(0.1, _mat.global_position.distance_to(cham["position"]))
 
 
-## Bằng chứng tốt nhất trong khung: [kết quả, mã].
+## Bằng chứng tốt nhất trong khung: [kết quả, mã, cách máy bao nhiêu mét].
 func _tim(khung_anh: Rect2) -> Array:
-	var tot: Array = [BangChung.KetQua.KHONG, &""]
+	var tot: Array = [BangChung.KetQua.KHONG, &"", 0.0]
 	for bc: BangChung in get_tree().get_nodes_in_group(BangChung.NHOM):
 		var kq := bc.xet(_mat, khung_anh, net, sai_net)
 		if kq > tot[0]:
-			tot = [kq, bc.ma]
+			tot = [kq, bc.ma, _mat.global_position.distance_to(bc.global_position)]
 	return tot
 
 
@@ -159,6 +157,8 @@ func _chup() -> void:
 		return
 	SoTay.pin = maxf(0.0, SoTay.pin - _moi_tam())
 	var khung_anh := khung(_mat.get_viewport().get_visible_rect().size)
+	if tu_net:
+		_dat_net(1.0 / _xa_can_net(khung_anh))  # bấm lúc nào cũng nét
 	var kq := _tim(khung_anh)
 	_dang_chup = true
 	sap_chup.emit()

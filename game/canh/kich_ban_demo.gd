@@ -148,7 +148,7 @@ func _physics_process(delta: float) -> void:
 				_sang(Doan.CHONG_ANH)
 				if nha.co_mo_dau:
 					gd.thoai("c1_02_ha")
-				gd.viec(tr("hd_may_anh"))
+				gd.viec(tr("ca_viec"), true)
 		Doan.CHUONG:
 			if _cho_bong and _gio > giay_cho_chup and not nguoi.may._dang_chup:
 				_cho_bong = false
@@ -170,6 +170,7 @@ func _da_chup(kq: BangChung.KetQua, ma: StringName, tam: Image) -> void:
 		_xong_tam_bong(tam)
 	elif doan <= Doan.CHONG_ANH and kq == BangChung.KetQua.DUOC and ma == &"bc01":
 		gd.khung.chi_dan("")
+		gd.viec("")
 		TienTrinh.dat(&"d_chong")
 		TienTrinh.luu(nguoi.global_transform)
 		# Đợi hạ máy, để tiếng chuông không đè lên lúc còn đang ngắm
@@ -190,7 +191,7 @@ func _chuong() -> void:
 	await gd.thoai("c1_04_ha")
 	await _tat_den_pin()
 	gd.thoai("c1_21_ha")
-	gd.viec(tr("d_flash"))
+	gd.viec(tr("d_flash"), true)
 	_gio = 0.0
 	_cho_bong = true
 

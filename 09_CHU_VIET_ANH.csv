@@ -98,8 +98,9 @@ ui_am_luong,Âm lượng,Volume
 ui_tam_dung,Tạm dừng,Paused
 ui_canh_bao,"Game có cảnh kinh dị, máu, ánh sáng nhấp nháy, và nhắc tới trẻ em bị hại, bệnh ung thư. Không có hình ảnh trẻ em bị hại.","This game contains horror, blood, flashing lights, and references to harm to children and to cancer. No harm to children is shown."
 ui_giong_viet,Lồng tiếng Việt,Vietnamese voices
-hd_may_anh,Giữ [Chuột phải] để giơ máy ảnh. [Tab] mở sổ tay.,Hold [Right mouse] to raise the camera. [Tab] opens the notebook.
+hd_may_anh,"Giữ [Chuột phải] để giơ máy ảnh, bấm [Chuột trái] để chụp. [Tab] mở sổ tay.","Hold [Right mouse] to raise the camera, press [Left mouse] to take a photo. [Tab] opens the notebook."
 hd_ngam,[Cuộn chuột] Lấy nét   ·   [Chuột trái] Chụp,[Mouse wheel] Focus   ·   [Left mouse] Take photo
+hd_ngam_tu,Bấm [Chuột trái] để chụp,Press [Left mouse] to take the photo
 hd_giu_may,Giơ máy ảnh,Raise camera
 hd_lay_net,Lấy nét,Focus
 hd_chup,Chụp,Take photo
@@ -239,22 +240,14 @@ mt_nhom,Tổ phóng viên,Reporters' group
 mt_nhom_1,Tối nay ai đi nhà thờ chụp không?,Anyone shooting the church tonight?
 mt_roi,[E] Gấp máy lại,[E] Close laptop
 mt_bam_me,Mẹ vừa gửi tin thoại,Mom sent a voice message
-ca_viec,"Có gì đó lạ ở cầu thang. Lại gần, giơ máy lên xem.",Something's off about the stairs. Get closer and raise the camera.
-ca_luat,"Đi, xoay máy và [Cuộn chuột] cho ảnh cũ khớp với cầu thang thật","Move, turn and [Mouse wheel] until the old image lines up with the real stairs"
-ca_tien,Tiến lên một chút,Step forward a little
-ca_lui,Lùi lại một chút,Step back a little
-ca_trai,Dịch sang trái,Move left
-ca_phai,Dịch sang phải,Move right
-ca_xoay_trai,Xoay máy sang trái,Turn the camera left
-ca_xoay_phai,Xoay máy sang phải,Turn the camera right
-ca_nguoc,Ngước máy lên,Tilt the camera up
-ca_cui,Chúc máy xuống,Tilt the camera down
-ca_phong,[Cuộn chuột lên] Phóng gần,[Wheel up] Zoom in
-ca_thu,[Cuộn chuột xuống] Thu ra xa,[Wheel down] Zoom out
+ca_viec,"Đứng vào dấu chân sáng trước cầu thang, nhìn lên cầu thang rồi giữ [Chuột phải]","Stand on the glowing footprints, face the stairs and hold [Right mouse]"
+ca_di,Đi theo mũi tên tới dấu chân sáng,Follow the arrow to the glowing footprints
+ca_ngam,"Rê chuột, đưa chấm giữa vào vòng tròn",Move the mouse to bring the dot into the circle
+ca_viec_chup,"Giữ [Chuột phải], bấm [Chuột trái] để chụp dấu tay trên bậc thang","Hold [Right mouse], press [Left mouse] to photograph the handprints on the stairs"
 ca_giu,Giữ yên…,Hold still…
 ca_khop,Khớp rồi. [Chuột trái] Chụp,It lines up. [Left mouse] Take the photo
 d_vao_nha,Vào nhà xem thử,Take a look inside the house
-d_flash,"Tối quá. Giơ máy ảnh về phía tiếng chuông, chụp để lấy ánh đèn flash",Too dark. Raise the camera toward the bell and use the flash
+d_flash,"Tối quá. Giữ [Chuột phải] giơ máy về phía hành lang, bấm [Chuột trái] cho đèn flash loé lên","Too dark. Hold [Right mouse] toward the hallway, press [Left mouse] to fire the flash"
 d_tron,Có người trong nhà. Tìm tủ mà trốn!,Someone's in the house. Find a closet and hide!
 d_san,Quay lại căn phòng cuối hành lang. Đừng để bị bắt,Get back to the room at the end of the hall. Don't get caught
 d_ron_ren,Nó nghe được tiếng chân. Giữ [Alt] để đi rón rén,It can hear footsteps. Hold [Alt] to sneak

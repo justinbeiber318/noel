@@ -115,9 +115,10 @@ func hien_tam(co: bool) -> void:
 	_tam.visible = co
 
 
-func viec(cau: String) -> void:
+## giu: để nguyên trên màn hình tới khi có việc khác.
+func viec(cau: String, giu_lai := false) -> void:
 	_viec.text = cau
-	_gio_viec = 9.0
+	_gio_viec = INF if giu_lai else 9.0
 
 
 func nham(vat: VatTuongTac) -> void:

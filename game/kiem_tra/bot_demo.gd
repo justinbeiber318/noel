@@ -334,7 +334,7 @@ func _chong_anh() -> void:
 	_kt(not _c.get_node(^"DauTay").visible, "chua khop thi chua co dau tay")
 	_tay.y.giu_may = false
 	await _cho(0.3)
-	await _di(ch.global_position + ch.global_basis * Vector3(-0.5, 0, 0.35))
+	await _di(ch.global_position + ch.global_basis * Vector3(-1.5, 0, -0.3))
 	_nhin(Vector3(1.2, 1.1, -3.3))
 	_tay.y.giu_may = true
 	await _cho(0.6)
@@ -343,38 +343,42 @@ func _chong_anh() -> void:
 	_tay.y.chup = true
 	await _cho(0.2)
 	_kt(not SoTay.co(&"bc01") and ch._so_sai == 1 and SoTay.pin > 0.99, "chup khi chua khop: khong an, khong mat pin")
-	await _doi(func() -> bool: return ch._goi_y != "ca_luat", 16)
-	_kt(ch._goi_y in ["ca_trai", "ca_phai", "ca_tien", "ca_lui"], "lau qua thi co goi y: " + ch._goi_y)
-	# Làm theo đúng gợi ý, không đọc đáp án
-	var buoc := 0
-	while not ch.xong and buoc < 400:
-		buoc += 1
-		ch._doi_y = 0.0
-		await physics_frame
-		await physics_frame
-		match ch._goi_y if ch._giu <= 0.0 else "ca_giu":
-			"ca_trai": _tay.y.huong = Vector2(-0.6, 0)
-			"ca_phai": _tay.y.huong = Vector2(0.6, 0)
-			"ca_tien": _tay.y.huong = Vector2(0, 0.6)
-			"ca_lui": _tay.y.huong = Vector2(0, -0.6)
-			"ca_xoay_trai": _nguoi.rotation.y += deg_to_rad(1.5)
-			"ca_xoay_phai": _nguoi.rotation.y -= deg_to_rad(1.5)
-			"ca_nguoc": _nguoi.dau.rotation.x += deg_to_rad(1.5)
-			"ca_cui": _nguoi.dau.rotation.x -= deg_to_rad(1.5)
-			"ca_phong": _tay.y.lay_net = 1
-			"ca_thu": _tay.y.lay_net = -1
-		if buoc == 25:
-			await _anh("2_gan_khop")
-		await _cho(0.08)
+	# Chỉ làm theo mũi tên và vòng tròn trên màn hình, không đọc đáp án
+	var kh := _c.gd.khung
+	_kt(kh.mui_ten != Vector2.ZERO and kh.vong == Vector2.INF, "vao tro la co mui ten ngay")
+	_nguoi.rotation.y += 0.5
+	var nhip := 0
+	var da_chup_vong := false
+	while not ch.xong and nhip < 60 * 30:
+		nhip += 1
 		_tay.y.huong = Vector2.ZERO
-		await _cho(0.08)
-		if ch._giu > 0.1 and ch._giu < 0.4:
-			await _anh("3_khop")
-	_kt(ch.xong, "lam theo goi y thi khop (%d buoc)" % buoc)
+		if kh.mui_ten != Vector2.ZERO:
+			_tay.y.huong = Vector2(kh.mui_ten.x, -kh.mui_ten.y).normalized() * 0.7
+		elif kh.vong != Vector2.INF:
+			if not da_chup_vong:
+				da_chup_vong = true
+				await _anh("2_vong")
+			var lech := kh.vong - kh.size * 0.5
+			if lech.length() > 90.0:
+				_nguoi.rotation.y -= signf(lech.x) * minf(0.012, absf(lech.x) * 0.0004)
+				_nguoi.dau.rotation.x -= signf(lech.y) * minf(0.012, absf(lech.y) * 0.0004)
+			elif ch._giu > 0.2:
+				await _anh("3_khop")
+		await physics_frame
+	_tay.y.huong = Vector2.ZERO
+	_kt(ch.xong and da_chup_vong, "di theo mui ten roi vong tron thi khop (%.1f s)" % (nhip / 60.0))
 	await _cho(0.3)
 	_kt(_c.get_node(^"DauTay").visible and _c.get_node(^"TraiChay").visible, "khop thi hien dau tay trong trai chay")
 	await _anh("4_dau_tay")
 	_kt(may.co_bang_chung and not may.khoa_chup, "dau tay nam trong khung, bam la chup duoc")
+	# Hạ máy, bước lùi rồi giơ lại: máy tự lấy nét, vẫn chụp được
+	_tay.y.giu_may = false
+	await _cho(0.4)
+	_tay.y.huong = Vector2(0, -0.5)
+	await _cho(0.25)
+	_tay.y.huong = Vector2.ZERO
+	_tay.y.giu_may = true
+	await _cho(0.5)
 	_tay.y.chup = true
 	await _cho(1.0)
 	_kt(SoTay.co(&"bc01"), "chup duoc bang chung 1")

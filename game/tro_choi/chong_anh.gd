@@ -1,6 +1,7 @@
 class_name ChongAnh
 extends Node3D
-## Mini game 1, Chồng ảnh: trong ống kính, tấm ảnh cũ mờ mờ đè lên cảnh thật. Đứng đúng chỗ, xoay và phóng cho khớp.
+## Mini game 1, Chồng ảnh: trong ống kính, tấm ảnh cũ mờ mờ đè lên cảnh thật. Hai bước, mỗi lúc một chỉ dẫn:
+## đứng vào dấu chân (mũi tên), rồi đưa tâm máy vào vòng tròn. Gần đúng thì máy tự hút vào, độ phóng tự chỉnh.
 ## Gốc nút là chỗ chân người chụp ảnh cũ đã đứng, -Z là hướng ngang của máy. Ảnh cũ chụp bằng kiem_tra/chup_chong_anh.gd.
 
 ## Bắt đầu hoặc thôi chồng ảnh.
@@ -11,17 +12,22 @@ signal khop
 @export var goc_nguoc: float = -7.0
 @export var goc_phong: float = 37.0
 @export_group("Vùng chơi")
-@export var tam: float = 2.3
+@export var tam: float = 2.6
 @export var nua_goc_nhin: float = 75.0
 @export_group("Độ lệch cho phép")
-@export var sai_cho: float = 0.3
-@export var sai_goc: float = 3.6
-## Tỉ lệ góc phóng, 0.1 là lệch 10%.
-@export var sai_phong: float = 0.1
-@export var giay_giu: float = 0.7
+@export var sai_cho: float = 0.35
+@export var sai_goc: float = 4.0
+@export var giay_giu: float = 0.6
+@export_group("Hút vào")
+## Buông phím trong tầm này (mét) thì tự trượt vào đúng chỗ.
+@export var hut_cho: float = 0.6
+@export var toc_hut_cho: float = 0.7
+## Ngừng rê chuột trong tầm này (độ) thì máy tự xoay nốt.
+@export var hut_goc: float = 9.0
+@export var toc_hut_goc: float = 14.0
 @export_group("Gợi ý")
-@export var giay_goi_y: float = 12.0
-@export var giay_de: float = 40.0
+## Lâu quá hoặc bấm sai 5 lần thì cho lệch gấp đôi.
+@export var giay_de: float = 30.0
 
 var dang_lam := false
 var xong := false
@@ -31,8 +37,8 @@ var _lop := TextureRect.new()
 var _gio: float = 0.0
 var _giu: float = 0.0
 var _so_sai: int = 0
-var _doi_y: float = 0.0
-var _goi_y := "ca_luat"
+## Đã đứng đúng chỗ, đang ngắm.
+var _dung_cho := false
 var _u := AudioStreamPlayer.new()
 
 
@@ -58,14 +64,13 @@ func gan(nguoi: NguoiChoi, khung: KhungNgam) -> void:
 	add_child(_u)
 
 
-## Độ lệch hiện tại so với chỗ chụp cũ: x sang phải, y về sau (mét); xoay, ngước (độ); phóng (log).
+## Độ lệch hiện tại so với chỗ chụp cũ: x sang phải, y về sau (mét); xoay, ngước (độ).
 func lech() -> Dictionary[StringName, float]:
 	var cho := to_local(_nguoi.global_position)
 	var goc := _nguoi.mat.global_basis.get_euler()
 	return {
 		&"phai": cho.x, &"sau": cho.z,
 		&"xoay": rad_to_deg(angle_difference(global_rotation.y, goc.y)), &"nguoc": rad_to_deg(goc.x) - goc_nguoc,
-		&"phong": log(_nguoi.may.goc_ngam / goc_phong),
 	}
 
 
@@ -78,30 +83,71 @@ func _process(delta: float) -> void:
 	if not dang_lam:
 		return
 	_gio += delta
+	_nguoi.may.goc_ngam = lerpf(_nguoi.may.goc_ngam, goc_phong, 1.0 - exp(-4.0 * delta))
 	var l := lech()
 	var rong := 2.0 if _so_sai >= 5 or _gio > giay_de else 1.0
 	var cho := Vector2(l[&"phai"], l[&"sau"]).length() / (sai_cho * rong)
 	var goc := Vector2(l[&"xoay"], l[&"nguoc"]).length() / (sai_goc * rong)
-	var phong := absf(l[&"phong"]) / (sai_phong * rong)
-	var te := maxf(cho, maxf(goc, phong))  # dưới 1 là khớp
-	_giu = minf(giay_giu, _giu + delta) if te < 1.0 else maxf(0.0, _giu - delta * 2.0)
-	var ro := clampf(1.0 - (te - 1.0) / 6.0, 0.0, 1.0)
+	_dung_cho = cho < (1.5 if _dung_cho else 1.0)  # bước lệch một chút chưa quay lại bước đầu
+	var khop_roi := _dung_cho and goc < 1.0
+	_giu = minf(giay_giu, _giu + delta) if khop_roi else maxf(0.0, _giu - delta * 2.0)
+	var ro := clampf(1.0 - (goc - 1.0) / 6.0, 0.0, 1.0) if _dung_cho else 0.0
 	var vl: ShaderMaterial = _lop.material
 	vl.set_shader_parameter(&"ro", ro)
 	vl.set_shader_parameter(&"khop", _giu / giay_giu)
 	_u.volume_db = lerpf(-34.0, -10.0, ro)
 	_u.pitch_scale = lerpf(0.8, 1.25, ro)
 	_dat_khung()
-	_doi_y -= delta
-	if _giu > 0.0:
-		_khung.chi_dan("ca_giu")
-		_doi_y = 0.0
-	elif _doi_y <= 0.0:
-		_doi_y = 1.6
-		_goi_y = _tim_goi_y(l, cho, goc, phong) if _so_sai >= 3 or _gio > giay_goi_y else "ca_luat"
-		_khung.chi_dan(_goi_y)
+	_chi_duong()
 	if _giu >= giay_giu:
 		_xong()
+
+
+func _physics_process(delta: float) -> void:
+	if not dang_lam:
+		return
+	var y := _nguoi.y_dinh
+	var toi := (global_position - _nguoi.global_position) * Vector3(1, 0, 1)
+	if y.huong.length() < 0.1 and toi.length() < hut_cho:
+		_nguoi.move_and_collide(toi.limit_length(toc_hut_cho * delta))
+	var l := lech()
+	var goc := Vector2(l[&"xoay"], l[&"nguoc"])
+	if _dung_cho and y.nhin.length() < 0.0005 and goc.length() < hut_goc:
+		var bu := goc.limit_length(toc_hut_goc * delta)
+		_nguoi.rotation.y -= deg_to_rad(bu.x)
+		_nguoi.dau.rotation.x -= deg_to_rad(bu.y)
+
+
+## Mỗi lúc đúng một chỉ dẫn: mũi tên, hoặc vòng tròn.
+func _chi_duong() -> void:
+	_khung.phan_giu = _giu / giay_giu
+	if not _dung_cho:
+		var di := _nguoi.to_local(global_position)
+		_khung.mui_ten = Vector2(di.x, di.z)
+		_khung.vong = Vector2.INF
+		_khung.chi_dan("ca_di")
+		return
+	_khung.mui_ten = Vector2.ZERO
+	_khung.vong = _cho_vong()
+	_khung.chi_dan("ca_giu" if _giu > 0.0 else "ca_ngam")
+
+
+## Hướng ngắm của ảnh cũ trên màn hình, kẹp trong khung khi còn ở ngoài.
+func _cho_vong() -> Vector2:
+	var mat := _nguoi.mat
+	var huong := Basis.from_euler(Vector3(deg_to_rad(goc_nguoc), global_rotation.y, 0.0)) * Vector3.FORWARD
+	var o := mat.global_basis.inverse() * huong
+	var nua := _khung.size * 0.5
+	var ti_le := nua.y / tan(deg_to_rad(mat.fov) * 0.5)
+	var lech_man := Vector2(o.x, -o.y) * ti_le / maxf(0.05, -o.z)
+	var k := MayAnh.khung(_khung.size).size * _khung.size * 0.5 - Vector2(60, 60)
+	return nua + lech_man * minf(1.0, minf(k.x / maxf(1.0, absf(lech_man.x)), k.y / maxf(1.0, absf(lech_man.y))))
+
+
+func _tat_chi_duong() -> void:
+	_khung.mui_ten = Vector2.ZERO
+	_khung.vong = Vector2.INF
+	_khung.chi_dan("")
 
 
 func _trong_vung() -> bool:
@@ -121,11 +167,10 @@ func _trong_vung() -> bool:
 func _dat_lam(co: bool) -> void:
 	dang_lam = co
 	_giu = 0.0
-	_doi_y = 0.0
+	_dung_cho = false
 	_lop.visible = co
 	_nguoi.may.khoa_chup = co
-	_nguoi.may.cuon_de_phong = co
-	_khung.chi_dan("ca_luat" if co else "")
+	_tat_chi_duong()
 	if co:
 		_u.play()
 	else:
@@ -149,25 +194,9 @@ func _xong() -> void:
 ## Chụp khi chưa khớp: nhấp nháy lớp ảnh, tính là một lần sai.
 func _bam_som() -> void:
 	_so_sai += 1
-	_doi_y = 0.0
 	AmThanh.phat(self, "het_pin", -22.0)
 	_lop.modulate = Color(1.0, 0.5, 0.4)
 	_lop.create_tween().tween_property(_lop, "modulate", Color.WHITE, 0.4)
-
-
-## Chỉ nói thứ đang lệch nhiều nhất. Chỗ đứng đúng trước, rồi tới xoay, rồi phóng.
-func _tim_goi_y(l: Dictionary[StringName, float], cho: float, goc: float, phong: float) -> String:
-	if cho > 1.0:
-		# Nói theo hướng người đang nhìn, không theo hướng ảnh cũ
-		var di := _nguoi.to_local(global_position)
-		if absf(di.x) > absf(di.z):
-			return "ca_phai" if di.x > 0.0 else "ca_trai"
-		return "ca_tien" if di.z < 0.0 else "ca_lui"
-	if goc > 1.0:
-		if absf(l[&"xoay"]) > absf(l[&"nguoc"]):
-			return "ca_xoay_phai" if l[&"xoay"] > 0.0 else "ca_xoay_trai"
-		return "ca_cui" if l[&"nguoc"] > 0.0 else "ca_nguoc"
-	return ("ca_phong" if l[&"phong"] > 0.0 else "ca_thu") if phong > 1.0 else "ca_giu"
 
 
 func _dat_khung() -> void:
