@@ -3,7 +3,7 @@ config_version=5
 [application]
 
 config/name="Đêm 24"
-run/main_scene="res://canh/goc_hien.tscn"
+run/main_scene="res://canh/chuong_1.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 boot_splash/bg_color=Color(0.043, 0.078, 0.125, 1)
 
@@ -22,6 +22,11 @@ texture={
 "detect_3d/compress_to": 0,
 "mipmaps/generate": true
 }
+
+[navigation]
+
+3d/default_cell_size=0.15
+3d/default_cell_height=0.1
 
 [rendering]
 

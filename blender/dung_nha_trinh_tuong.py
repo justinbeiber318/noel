@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 from luoi_chi_tiet import Luoi, huong_ra_ngoai, nhieu, xuat
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -148,11 +148,12 @@ for s in (-1, 1):
 mat_luoi(nha, lambda u, v: (Vector((u, v, SAN - .01)), (.5, .4, .3, 0), (u / 2, v / 2)), chia(-NUA, NUA, .7), chia(-SAU, .9, .7), "dat_nen", (0, 0, 1))
 for i in range(5):
     go.than_go((-NUA, -2 + i * .7, 2.75), (NUA, -2 + i * .7, 2.75), .06, sac=NAU_TOI, n=10, doan=.6)
+bo_ke = Luoi("bo_ke")  # kệ bên phải nhường chỗ lò sưởi; vẫn dựng để chuỗi ngẫu nhiên không đổi
 for x0 in (-2.95, 1.85):  # kệ chum vại
-    go.van((x0 + .6, .72, 1.28), 1.3, .28, .035, (1, 0, 0), (0, 0, 1), sac=(.8, .7, .6))
+    (go if x0 < 0 else bo_ke).van((x0 + .6, .72, 1.28), 1.3, .28, .035, (1, 0, 0), (0, 0, 1), sac=(.8, .7, .6))
     for i in range(4):
         r = random.uniform(.06, .1)
-        do.tron_xoay((x0 + .15 + i * .32, .72, 1.3), [(r * .6, 0), (r, r * .8), (r, r * 1.6), (r * .55, r * 2.3), (r * .62, r * 2.5)], "gom",
+        (do if x0 < 0 else bo_ke).tron_xoay((x0 + .15 + i * .32, .72, 1.3), [(r * .6, 0), (r, r * .8), (r, r * 1.6), (r * .55, r * 2.3), (r * .62, r * 2.5)], "gom",
                      (.15, .085 + .012 * i, .05, 0), n=16)
 
 # ---------- Móng và nền hiên đá ----------
@@ -273,25 +274,24 @@ khung(-.72, .72, SAN, 2.42, YK)
 go.van((0, YK - .03, SAN + .1), 1.5, .2, .2, (1, 0, 0), (0, -1, 0), "go_than", (.5, .4, .31), .05, bo=.015)  # bậu cửa cao
 
 
-def canh_cua(ban_le, dau, goc):
-    """Cánh cửa ván, mở vào trong một góc (độ)."""
-    g = math.radians(goc)
-    e = Vector((dau * math.cos(g), math.sin(g), 0))
-    n = Vector((e.y * dau, -e.x * dau, 0))
-    if n.y > 0:
-        n = -n
+cua_t, cua_p = Luoi("canh_cua_trai"), Luoi("canh_cua_phai")
+
+
+def canh_cua(l, ban_le, dau):
+    """Cánh cửa ván ở thế đóng; góc mở đặt lúc xuất, bằng cách xoay vật quanh bản lề."""
+    e, n = Vector((dau, 0, 0)), Vector((0, -1, 0))
     g0 = Vector((ban_le, YK + .03, 0))
     for i in range(3):
-        go.van(g0 + e * (.098 + i * .192) + Vector((0, 0, SAN + 1.05)), 1.74, .188, .042, (0, 0, 1), n, sac=(.72, .62, .54), venh=.003)
+        l.van(g0 + e * (.098 + i * .192) + Vector((0, 0, SAN + 1.05)), 1.74, .188, .042, (0, 0, 1), n, sac=(.72, .62, .54), venh=.003)
     for z in (SAN + .42, SAN + 1.66):
-        go.van(g0 + e * .29 + n * .034 + Vector((0, 0, z)), .54, .09, .03, e, n, sac=(.62, .53, .46), venh=.002)
+        l.van(g0 + e * .29 + n * .034 + Vector((0, 0, z)), .54, .09, .03, e, n, sac=(.62, .53, .46), venh=.002)
     p = g0 + e * .5 + n * .05
     for z in (1.35, 1.42):
-        do.tron_xoay(p + Vector((0, 0, z)), [(.012, 0), (.02, .008), (.02, .016), (.012, .024)], "sat", (1, 1, 1, 0), 10)
+        l.tron_xoay(p + Vector((0, 0, z)), [(.012, 0), (.02, .008), (.02, .016), (.012, .024)], "sat", (1, 1, 1, 0), 10)
 
 
-canh_cua(-.59, 1, 0)
-canh_cua(.59, -1, 24)   # hé mở
+canh_cua(cua_t, -.59, 1)
+canh_cua(cua_p, .59, -1)
 
 
 def cua_so(xc):
@@ -396,11 +396,11 @@ for _ in range(1900):
     w = h.cross(Vector((0, 1, 0))).normalized() * .0022
     kho = random.random()
     mau = (.025 + .06 * kho, .05 + .025 * kho, .02 + .008 * kho, 0)
-    i = [do.d(p, mau) for p in (c - w, c + w, c + h * random.uniform(.035, .06))]
-    do.m(tuple(i), ((0, 0), (1, 0), (.5, 1)), "la_thong")
-go.than_go((VX, VY - .03, VZ + .1), (VX, VY - .03, VZ + .19), .004, vl="sat", sac=(1, 1, 1), n=5, cong=0)
-do.tron_xoay((VX, VY - .045, VZ - .2), [(.045, 0), (.041, .012), (.031, .04), (.026, .07), (.013, .088), (.006, .1)], "dong", (1, 1, 1, 0), 18)
-do.tron_xoay((VX, VY - .045, VZ - .215), [(.004, 0), (.01, .006), (.01, .014), (.003, .02)], "dong", (1, 1, 1, 0), 10)
+    i = [cua_t.d(p, mau) for p in (c - w, c + w, c + h * random.uniform(.035, .06))]
+    cua_t.m(tuple(i), ((0, 0), (1, 0), (.5, 1)), "la_thong")
+cua_t.than_go((VX, VY - .03, VZ + .1), (VX, VY - .03, VZ + .19), .004, vl="sat", sac=(1, 1, 1), n=5, cong=0)
+cua_t.tron_xoay((VX, VY - .045, VZ - .2), [(.045, 0), (.041, .012), (.031, .04), (.026, .07), (.013, .088), (.006, .1)], "dong", (1, 1, 1, 0), 18)
+cua_t.tron_xoay((VX, VY - .045, VZ - .215), [(.004, 0), (.01, .006), (.01, .014), (.003, .02)], "dong", (1, 1, 1, 0), 10)
 
 # Hộp quà gói giấy nâu buộc dây gai, đặt ngay trước cửa hé
 HX, HY, gx = .33, -3.02, math.radians(-17)
@@ -427,14 +427,25 @@ for i in range(3):
 for s in (-1, 1):
     go.than_go((BX + s * .55, BY, 1.66), (BX + s * .55, BY, 1.85), .006, vl="sat", sac=(1, 1, 1), n=6, cong=0)
 
-xuat("nha_trinh_tuong", [l.tao() for l in (nha, go, ngoi, do, bang)])
+
+def cua_co_ban_le(l, x, goc):
+    """Gốc toạ độ ở bản lề để Godot xoay được cánh cửa."""
+    vat = l.tao()
+    p = Vector((x, YK + .03, 0))
+    vat.data.transform(Matrix.Translation(-p))
+    vat.location, vat.rotation_euler.z = p, math.radians(goc)
+    return vat
+
+
+xuat("nha_trinh_tuong", [l.tao() for l in (nha, go, ngoi, do, bang)] + [cua_co_ban_le(cua_t, -.59, 0), cua_co_ban_le(cua_p, .59, -24)])
 
 # ==================== Sân, bờ rào đá, ruộng bậc thang, núi ====================
 random.seed(5)
+bo_di = Luoi("bo_di")  # đá không dùng, vẫn dựng để chuỗi ngẫu nhiên phía sau không đổi
 rao, dat, xa, cay = Luoi("bo_rao"), Luoi("san_dat"), Luoi("ruong_nui"), Luoi("cay_xa")
 
 
-def bo_rao(a, b, cao_r=.85):
+def bo_rao(a, b, cao_r=.85, l_ra=None, chua=lambda p: False, k=3):
     a, b = Vector(a), Vector(b)
     l, h = (b - a).length, (b - a).normalized()
     ng = Vector((-h.y, h.x, 0))
@@ -452,8 +463,8 @@ def bo_rao(a, b, cao_r=.85):
                     continue
                 p = a + h * (s + w / 2) + ng * mat_ * day * .27
                 dz = cao(p.x, p.y)
-                rao.da(p + Vector((0, 0, dz + z + ct * .4 + random.uniform(-.015, .015))),
-                       (w * 1.05, day * (.62 if mat_ else 1.05), ct * random.uniform(1.0, 1.3)), (.82, .83, .87), .95, 3, .2, g + random.uniform(-.2, .2), .45)
+                (bo_di if chua(p) else l_ra or rao).da(p + Vector((0, 0, dz + z + ct * .4 + random.uniform(-.015, .015))),
+                       (w * 1.05, day * (.62 if mat_ else 1.05), ct * random.uniform(1.0, 1.3)), (.82, .83, .87), .95, k, .2, g + random.uniform(-.2, .2), .45)
                 s += w
         z += ct
         tang += 1
@@ -511,8 +522,9 @@ def san(x, y):
 
 
 mat_luoi(dat, san, truc(-30, -3.2, 4.4, 30, .045), truc(-22, -10.8, -4.5, 16, .045), "nen_dat", (0, 0, 1))
-bo_rao((5.5, -4.2, 0), (6.1, -11.5, 0))
-bo_rao((-5.7, -4.0, 0), (-6.2, -11.5, 0))
+LOI_DI = lambda p: p.y > -6.3  # chừa lối vòng ra sau nhà
+bo_rao((5.5, -4.2, 0), (6.1, -11.5, 0), chua=LOI_DI)
+bo_rao((-5.7, -4.0, 0), (-6.2, -11.5, 0), chua=LOI_DI)
 
 
 def doi(x, y):

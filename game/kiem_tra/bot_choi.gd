@@ -1,0 +1,403 @@
+extends SceneTree
+## Bot chơi thử chương 1 bằng ý định, đi lại và va chạm như người thật. Không dùng trong game.
+## godot --headless --fixed-fps 60 --path game -s res://kiem_tra/bot_choi.gd -- <kịch bản> [thư mục ảnh]
+## Kịch bản: thang (chơi tới hết), bi_bat (cho bắt 3 lần rồi chơi tiếp), thu_tu (làm lộn thứ tự), tuan_tra (lão đi 10 phút),
+## trong_nha (vào thẳng đoạn cuối), phim (gửi phím thật qua bàn phím).
+
+class BotDieuKhien:
+	extends Node
+	var bot: SceneTree
+	func cap_nhat(y: YDinh) -> void:
+		bot.call(&"dien", y)
+
+var _c: Node
+var _nguoi: NguoiChoi
+var _lao: LaoKhang
+var _nao: NaoAI
+var _y := YDinh.new()
+var _ngam := Vector3.INF
+var _anh := ""
+var _loi: int = 0
+var _xong := false
+
+
+func _init() -> void:
+	_chay.call_deferred()
+
+
+func dien(y: YDinh) -> void:
+	y.huong = _y.huong
+	y.chay = _y.chay
+	y.cui = _y.cui
+	y.dung = _y.dung
+	y.giu_dung = _y.giu_dung
+	y.bat_den = _y.bat_den
+	_y.dung = false
+	_y.bat_den = false
+	y.nhin = Vector2.ZERO
+	if _ngam != Vector3.INF:
+		var toi := _ngam - _nguoi.mat.global_position
+		var lech := angle_difference(_nguoi.rotation.y, atan2(-toi.x, -toi.z))
+		var len := atan2(toi.y, Vector2(toi.x, toi.z).length()) - _nguoi.dau.rotation.x
+		y.nhin = Vector2(-clampf(lech, -0.12, 0.12), clampf(len, -0.1, 0.1))
+
+
+func _kt(dung: bool, ten: String) -> void:
+	print(("DAT  " if dung else "HONG ") + ten)
+	if not dung:
+		_loi += 1
+
+
+func _cho(giay: float) -> void:
+	for _i in int(giay * 60.0):
+		await physics_frame
+
+
+func _chup(ten: String) -> void:
+	if _anh.is_empty():
+		return
+	await RenderingServer.frame_post_draw
+	print("     GPU %s: %.1f ms" % [ten, RenderingServer.viewport_get_measured_render_time_gpu(root.get_viewport_rid())])
+	root.get_texture().get_image().save_png(_anh.path_join(ten + ".png"))
+
+
+## Đi theo đường; dung_khi trả về true thì bỏ dở.
+func _di(toi: Vector3, chay := false, sai := 0.35, dung_khi := Callable()) -> bool:
+	var duong := NavigationServer3D.map_get_path(_nguoi.get_world_3d().navigation_map, _nguoi.global_position, toi, true)
+	duong.append(toi)
+	var gio: float = 0.0
+	for i in duong.size():
+		var diem := duong[i]
+		while Vector2(diem.x - _nguoi.global_position.x, diem.z - _nguoi.global_position.z).length() > (sai if i == duong.size() - 1 else 0.15):
+			if _nguoi.khoa or dung_khi.is_valid() and dung_khi.call():
+				_y.huong = Vector2.ZERO
+				return false
+			_ngam = Vector3(diem.x, _nguoi.mat.global_position.y, diem.z)
+			var lech := absf(angle_difference(_nguoi.rotation.y, atan2(_nguoi.global_position.x - diem.x, _nguoi.global_position.z - diem.z)))
+			_y.huong = Vector2(0, 1) if lech < 0.6 else Vector2.ZERO
+			_y.chay = chay
+			await physics_frame
+			gio += 1.0 / 60.0
+			if gio > 60.0:
+				_y.huong = Vector2.ZERO
+				_kt(false, "kẹt khi đi tới %s, đang ở %s" % [toi, _nguoi.global_position])
+				return false
+	_y.huong = Vector2.ZERO
+	_y.chay = false
+	return true
+
+
+func _dung(ma: StringName, giu: float = 0.0) -> void:
+	var vat: VatTuongTac = _c._vat[ma]
+	_ngam = (vat.get_node("Vung") as Node3D).global_position
+	await _cho(0.7)
+	_kt(_nguoi._dang_nham == vat, "ngắm trúng '%s'" % ma)
+	_y.dung = true
+	_y.giu_dung = giu > 0.0
+	await _cho(maxf(0.1, giu))
+	_y.giu_dung = false
+
+
+func _gap_giay() -> void:
+	for _i in 30:
+		await process_frame
+	_kt(_c.gd.dang_doc and paused, "đang đọc thì game dừng")
+	await _chup("doc_%d" % randi_range(100, 999))
+	_c.gd._dong_giay()
+	await physics_frame
+
+
+func _chay() -> void:
+	var ts := OS.get_cmdline_user_args()
+	var kich_ban := ts[0] if ts.size() > 0 else "thang"
+	_anh = ts[1] if ts.size() > 1 else ""
+	seed(24)
+	_c = (load("res://canh/chuong_1.tscn") as PackedScene).instantiate()
+	root.add_child(_c)
+	RenderingServer.viewport_set_measure_render_time(root.get_viewport_rid(), true)
+	current_scene = _c
+	_nguoi = _c.nguoi
+	_lao = _c.lao
+	_nao = _c.nao
+	_c.da_xong.connect(func() -> void: _xong = true)
+	var bdk := BotDieuKhien.new()
+	bdk.bot = self
+	_c.add_child(bdk)
+	_nguoi.dieu_khien = bdk
+	for _i in 10:
+		await process_frame
+	await _chup("bang")
+	_kt(paused and _c.gd._bang.visible, "mở game có bảng cảnh báo, game dừng")
+	_c.gd.dong_bang()
+	# Người ngồi máy lỡ bấm phím thì không ảnh hưởng, và không bị giữ mất chuột
+	_c.gd.set_process_unhandled_input(false)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	await _cho(2.0)
+	await _chup("bat_dau")
+	match kich_ban:
+		"thang": await _thang()
+		"bi_bat": await _bi_bat()
+		"thu_tu": await _thu_tu()
+		"tuan_tra": await _tuan_tra()
+		"phim": await _phim()
+		"trong_nha": await _chi_trong_nha()
+	print("KET QUA %s: %s" % [kich_ban, "ĐẠT" if _loi == 0 else "%d HỎNG" % _loi])
+	quit(1 if _loi else 0)
+
+
+func _lay_den_dau() -> void:
+	await _di(Vector3(-1.2, 0.4, 4.0))
+	await _dung(&"so")
+	await _gap_giay()
+	await _dung(&"den")
+	_kt(not _nguoi.co_den, "có đèn chưa có dầu thì chưa sáng")
+	await _di(Vector3(1.9, 0, 8.2))
+	await _dung(&"dau")
+	_kt(_nguoi.den_sang, "đủ đèn và dầu thì sáng")
+	await _chup("co_den")
+
+
+func _lay_chia() -> void:
+	await _di(Vector3(-4.6, 0, -8.6))
+	_ngam = _c._vat[&"chia"].global_position
+	await _cho(0.6)
+	await _chup("trong_lan")
+	await _dung(&"chia")
+	_kt(TienTrinh.roi(&"chia") and _lao.hoat_dong, "lấy chìa thì lão xuất hiện")
+
+
+## Về cửa: hễ lão thấy hoặc ở gần thì chui tủ gần nhất, nếu không thì đi tiếp.
+func _ve_cua() -> void:
+	if _nguoi.den_sang:
+		_y.bat_den = true
+	await _tron()
+	for _lan in 8:
+		var den := await _di(Vector3(0, 0.4, 3.3), false, 0.35, func() -> bool: return _lao.global_position.distance_to(_nguoi.global_position) < 8.0)
+		if den:
+			break
+		await _tron()
+	await _dung(&"xich", 2.4)
+	_kt(TienTrinh.roi(&"cua"), "giữ E thì mở được xích")
+
+
+func _tron() -> void:
+	var tu: ChoTron = null
+	for t: ChoTron in [_c.get_node("TuLan"), _c.get_node("TuSauNha"), _c.get_node("TuSan")]:
+		var d_nguoi := t.global_position.distance_to(_nguoi.global_position)
+		if t.global_position.distance_to(_lao.global_position) < d_nguoi + 2.0:
+			continue  # lão tới tủ này trước
+		if tu == null or d_nguoi < tu.global_position.distance_to(_nguoi.global_position):
+			tu = t
+	if tu == null:
+		tu = _c.get_node("TuLan")
+	await _di(tu.vi_tri_ra(), true)
+	if _nguoi.khoa:
+		print("     bị bắt trên đường tới tủ")
+		await _cho(7.0)
+		return
+	_ngam = (tu.get_node("Vung") as Node3D).global_position
+	await _cho(0.5)
+	if _nguoi.khoa:
+		print("     bị bắt ngay trước tủ")
+		await _cho(7.0)
+		return
+	_y.dung = true
+	await _cho(0.2)
+	_kt(_nguoi.dang_tron(), "chui được vào tủ %s" % tu.name)
+	_ngam = Vector3.INF
+	await _cho(1.0)
+	await _chup("trong_tu")
+	var gan := 99.0
+	for _i in 60 * 40:
+		await physics_frame
+		var d := _lao.global_position.distance_to(_nguoi.global_position)
+		if d < gan:
+			gan = d
+			if d < 3.0 and int(d * 10.0) % 5 == 0:
+				await _chup("lao_qua_tu")
+		if _nguoi.khoa:
+			print("     bị lôi ra khỏi tủ")
+			await _cho(7.0)
+			return
+		if gan < 8.0 and d > 9.0:
+			break
+	print("     lão lại gần nhất %.1f m khi đang trốn" % gan)
+	_y.dung = true
+	await _cho(0.3)
+	_kt(not _nguoi.dang_tron(), "ra được khỏi tủ")
+
+
+func _trong_nha() -> void:
+	await _cho(1.3)
+	await _chup("cua_mo")
+	await _di_thang(Vector3(0, 0.4, 1.2))
+	await _cho(0.8)
+	_kt(TienTrinh.roi(&"trong_nha") and not _lao.hoat_dong, "vào nhà thì lão thôi đuổi")
+	await _cho(1.2)
+	_ngam = Vector3(1.2, 1.2, -0.6)
+	await _cho(0.8)
+	await _chup("trong_nha")
+	await _di_thang(Vector3(2.3, 0.4, 1.0))
+	await _dung(&"lo")
+	await _di_thang(Vector3(0, 0.4, 1.75))
+	await _di_thang(Vector3(-2.2, 0.4, 1.75))
+	await _dung(&"danh_sach")
+	await _gap_giay()
+	await _cho(5.5)
+	await _chup("truoc_hu")
+	_ngam = _c.CUA_SO + Vector3.UP * 1.8
+	await _cho(0.5)
+	await _chup("hu_1")
+	await _cho(0.5)
+	await _chup("hu_2")
+	_kt(_lao.visible, "lão hiện ở cửa sổ")
+	await _cho(3.5)
+	_kt(not _lao.visible, "hù xong lão biến mất")
+	for _i in 60 * 15:
+		if _xong:
+			break
+		await process_frame
+	_kt(_xong, "tới màn kết")
+	await _chup("ket")
+
+
+func _bam(ma: Key, giu: float = 0.1) -> void:
+	for nhan: bool in [true, false]:
+		var p := InputEventKey.new()
+		p.physical_keycode = ma
+		p.keycode = ma
+		p.pressed = nhan
+		Input.parse_input_event(p)
+		for _i in int(giu * 60.0):
+			await process_frame
+
+
+func _phim() -> void:
+	_c.gd.set_process_unhandled_input(true)
+	_nguoi.dieu_khien = _nguoi.get_node("BanPhim")
+	var dau := _nguoi.global_position
+	await _bam(KEY_W, 1.5)
+	_kt(dau.z - _nguoi.global_position.z > 2.0, "W đi tới được %.1f m" % (dau.z - _nguoi.global_position.z))
+	_nguoi.global_position = Vector3(-1.55, 0.4, 4.2)
+	_nguoi.rotation.y = 0.0
+	_nguoi.dau.rotation.x = -1.0
+	await _cho(0.3)
+	await _bam(KEY_E)
+	_kt(_c.gd.dang_doc and paused, "E mở sổ")
+	await _bam(KEY_E)
+	_kt(not _c.gd.dang_doc and not paused, "E gấp sổ, không mở lại ngay")
+	await _bam(KEY_ESCAPE)
+	_kt(paused and _c.gd._bang.visible, "Esc tạm dừng")
+	_c.gd._nut.pressed.emit()
+	await _cho(0.2)
+	_kt(not paused, "bấm Chơi tiếp thì chạy lại")
+	_nguoi.co_den = true
+	await _bam(KEY_F)
+	_kt(_nguoi.den_sang, "F bật đèn")
+	await _bam(KEY_CTRL, 0.5)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+
+## Có sẵn đèn và chìa, đứng ngay trước cửa.
+func _chi_trong_nha() -> void:
+	for co: StringName in [&"so", &"den", &"dau", &"chia"]:
+		TienTrinh.dat(co)
+	TienTrinh.luu(Transform3D(Basis.IDENTITY, Vector3(0, 0.45, 3.4)))
+	_c._khoi_phuc()
+	await _cho(0.5)
+	await _dung(&"xich", 2.4)
+	await _trong_nha()
+
+
+func _di_thang(toi: Vector3) -> void:
+	for _i in 60 * 12:
+		if Vector2(toi.x - _nguoi.global_position.x, toi.z - _nguoi.global_position.z).length() < 0.2:
+			break
+		_ngam = Vector3(toi.x, _nguoi.mat.global_position.y, toi.z)
+		_y.huong = Vector2(0, 1)
+		await physics_frame
+	_y.huong = Vector2.ZERO
+	_kt(Vector2(toi.x - _nguoi.global_position.x, toi.z - _nguoi.global_position.z).length() < 0.35, "đi trong nhà tới %s" % toi)
+
+
+func _thang() -> void:
+	await _lay_den_dau()
+	await _di(Vector3(0.2, 0.4, 3.9))
+	await _dung(&"qua")
+	await _gap_giay()
+	await _lay_chia()
+	await _ve_cua()
+	await _trong_nha()
+
+
+func _bi_bat() -> void:
+	await _lay_den_dau()
+	await _lay_chia()
+	var cho_luu := _nguoi.global_position
+	for lan in 3:
+		await _di(Vector3(-2.5, 0, -6.5))
+		for _i in 60 * 120:
+			await physics_frame
+			_ngam = _lao.diem_mat()
+			if _nguoi.khoa:
+				break
+		_kt(_nguoi.khoa, "đứng giữa sân thì bị bắt lần %d" % (lan + 1))
+		await _cho(0.3)
+		await _chup("bi_bat_%d" % lan)
+		await _cho(5.0)
+		_kt(_nguoi.global_position.distance_to(cho_luu) < 0.6 and not _nguoi.khoa, "về đúng điểm lưu, điều khiển được")
+		_kt(TienTrinh.roi(&"chia") and _nguoi.den_sang and _lao.hoat_dong and _nao.trang_thai == NaoAI.TrangThai.NGHI, "giữ chìa, đèn; lão đang nghỉ")
+	_kt(TienTrinh.so_lan_bi_bat == 3, "đếm đúng 3 lần")
+	await _ve_cua()
+	await _trong_nha()
+
+
+func _thu_tu() -> void:
+	await _di(Vector3(0, 0.4, 3.3))
+	await _dung(&"xich", 2.4)
+	_kt(not TienTrinh.roi(&"cua"), "chưa có chìa thì không mở được")
+	await _di(Vector3(-4.6, 0, -8.6))
+	await _dung(&"chia")
+	_kt(not TienTrinh.roi(&"chia"), "không đèn thì không lấy được chìa")
+	await _di(Vector3(1.9, 0, 8.2))
+	await _dung(&"dau")
+	await _di(Vector3(-1.2, 0.4, 4.0))
+	await _dung(&"den")
+	_kt(_nguoi.den_sang, "lấy dầu trước đèn sau vẫn sáng")
+	await _di(Vector3(-4.6, 0, -8.6))
+	_y.bat_den = true
+	await _cho(0.2)
+	await _dung(&"chia")
+	_kt(not TienTrinh.roi(&"chia"), "tắt đèn thì không lấy được chìa")
+	_y.bat_den = true
+	await _cho(0.2)
+	await _dung(&"chia")
+	_kt(TienTrinh.roi(&"chia"), "bật đèn lại thì lấy được, chưa đọc sổ vẫn chơi tiếp được")
+	_c.choi_moi()
+	await _cho(1.0)
+	_kt(not TienTrinh.roi(&"chia") and not _nguoi.co_den and not _lao.hoat_dong and _c._vat[&"chia"].visible, "chơi lại từ đầu thì sạch trạng thái")
+	await _thang()
+
+
+func _tuan_tra() -> void:
+	_nguoi.chui_vao(_c.get_node("TuSan"))
+	_lao.xuat_hien(true, _c.TUYEN[0], PI)
+	_nao.bat_dau(1)
+	var qua: Dictionary[int, bool] = {}
+	var cu := _lao.global_position
+	var dung_im: float = 0.0
+	var im_max: float = 0.0
+	for i in 60 * 600:
+		await physics_frame
+		for m in _nao.tuyen.size():
+			if _lao.global_position.distance_to(_nao.tuyen[m]) < 1.2:
+				qua[m] = true
+		if i % 1800 == 900:  # thỉnh thoảng có tiếng động để lão đi kiểm tra
+			_nao.nghe(_nao.tuyen[randi() % _nao.tuyen.size()] + Vector3(randf_range(-2, 2), 0, randf_range(-2, 2)), 99.0)
+		dung_im = dung_im + 1.0 / 60.0 if _lao.global_position.distance_to(cu) < 0.3 else 0.0
+		if dung_im == 0.0:
+			cu = _lao.global_position
+		im_max = maxf(im_max, dung_im)
+	_kt(qua.size() == _nao.tuyen.size(), "10 phút đi qua đủ %d/%d mốc" % [qua.size(), _nao.tuyen.size()])
+	_kt(im_max < 12.0, "không đứng kẹt (lâu nhất %.1f giây)" % im_max)
+	_kt(_nguoi.dang_tron() and not _nguoi.khoa, "trốn trong tủ cả buổi không bị bắt")

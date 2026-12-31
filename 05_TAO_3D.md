@@ -72,6 +72,12 @@ Mỗi bước render 3 góc: trước, bên, chéo trên. **Phải nhìn ảnh**
 - Vết cháy, bẩn, tuyết nằm ở màu đỉnh và shader `vai_cu`: R = cháy, G = bẩn, A = hứng tuyết.
 - Đang là tượng đứng yên, **chưa có xương**. Thân Quaternius chưa dùng tới.
 
+### Khu chơi chương 1
+`blender/dung_khu_choi.py` dựng trong nhà, lán củi, tủ trốn, bờ rào, đồ nhặt và **toàn bộ va chạm** (`va_cham.glb`); chạy nó là dựng lại luôn nhà và sân. Đổi vị trí tường, rào trong Blender thì sửa khối va chạm trong cùng file.
+
+### Âm thanh
+Toàn bộ tiếng của mốc 1.1 do `cong_cu/tao_am_thanh.mjs` tổng hợp (`node cong_cu/tao_am_thanh.mjs`), không dùng bản thu nào nên không có nguồn cần ghi. Là bản tạm; mốc 1.2 thay bằng bản thu CC0 nếu cần.
+
 ### Xuất sang Godot
 ```python
 from pathlib import Path

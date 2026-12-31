@@ -1,0 +1,195 @@
+// Tổng hợp toàn bộ âm thanh của mốc 1.1, không dùng bản thu nào. Chạy: node cong_cu/tao_am_thanh.mjs
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const RA = path.join(path.dirname(fileURLToPath(import.meta.url)), '../game/am_thanh');
+const SR = 44100, TAU = Math.PI * 2;
+let hat = 1224;
+const rnd = () => ((hat = (hat * 1664525 + 1013904223) >>> 0) / 4294967296);
+const nhieu = () => rnd() * 2 - 1;
+const tao = (giay) => new Float32Array(Math.round(giay * SR));
+
+/** Lọc hai cực: 'thap', 'cao', 'dai'. tan có thể là hàm theo thời gian. */
+function loc(x, kieu, tan, q = 0.7) {
+  const y = new Float32Array(x.length);
+  let lo = 0, ba = 0;
+  for (let i = 0; i < x.length; i++) {
+    const f = 2 * Math.sin(Math.PI * Math.min(0.24, (typeof tan === 'function' ? tan(i / SR) : tan) / SR));
+    lo += f * ba;
+    const hi = x[i] - lo - ba / q;
+    ba += f * hi;
+    y[i] = kieu === 'thap' ? lo : kieu === 'cao' ? hi : ba;
+  }
+  return y;
+}
+const trang = (g) => tao(g).map(nhieu);
+const nhan = (x, ham) => x.map((v, i) => v * ham(i / SR));
+function cong(dich, x, luc = 0, k = 1) {
+  const o = Math.round(luc * SR);
+  for (let i = 0; i < x.length && i + o < dich.length; i++) dich[i + o] += x[i] * k;
+  return dich;
+}
+/** Trộn đuôi vào đầu để lặp không nghe tiếng vấp. */
+function lap(x, giao = 1) {
+  const n = Math.round(giao * SR), l = x.length - n, y = x.slice(0, l);
+  for (let i = 0; i < n; i++) { const t = i / n; y[i] = x[i] * Math.sqrt(t) + x[l + i] * Math.sqrt(1 - t); }
+  return y;
+}
+function vang(x, dai = 1.2, k = 0.25) {
+  const y = tao(x.length / SR + dai);
+  cong(y, x);
+  for (let i = 0; i < 26; i++) { const t = 0.013 + rnd() * dai * 0.8; cong(y, x, t, k * Math.exp(-3.2 * t / dai) * (rnd() < 0.5 ? -1 : 1)); }
+  return y;
+}
+function ghi(ten, x, dinh = 0.8) {
+  let m = 0;
+  for (const v of x) { if (!Number.isFinite(v)) throw new Error(ten + ' hỏng'); m = Math.max(m, Math.abs(v)); }
+  const b = Buffer.alloc(44 + x.length * 2);
+  b.write('RIFF', 0); b.writeUInt32LE(36 + x.length * 2, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16);
+  b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(SR, 24); b.writeUInt32LE(SR * 2, 28);
+  b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(x.length * 2, 40);
+  x.forEach((v, i) => b.writeInt16LE(Math.round(v / m * dinh * 32767), 44 + i * 2));
+  fs.writeFileSync(path.join(RA, ten + '.wav'), b);
+  console.log(ten, (x.length / SR).toFixed(2) + 's');
+}
+fs.mkdirSync(RA, { recursive: true });
+
+// Gió: nhiễu lọc dải, cường độ và cao độ trôi chậm
+{
+  const g = 17, a = trang(g), b = trang(g);
+  const song = (t, p) => 0.5 + 0.5 * Math.sin(TAU * t / 8 + p) * Math.sin(TAU * t / 16 + p * 2);
+  const x = nhan(loc(a, 'dai', (t) => 260 + 220 * song(t, 0.4), 1.6), (t) => 0.35 + 0.65 * song(t, 1.1));
+  cong(x, nhan(loc(b, 'dai', (t) => 700 + 500 * song(t, 2.2), 5), (t) => 0.22 * song(t, 2.6) ** 2));
+  cong(x, loc(trang(g), 'thap', 90), 0, 0.8);
+  ghi('gio', lap(x, 1), 0.6);
+}
+// Lửa bếp: nền trầm và tiếng nổ lách tách
+{
+  const x = loc(trang(9), 'thap', 240).map((v) => v * 0.5);
+  for (let i = 0; i < 70; i++) { const d = 0.004 + rnd() * 0.02; cong(x, nhan(loc(trang(0.06), 'dai', 1500 + rnd() * 3500, 2), (t) => Math.exp(-t / d)), rnd() * 8.8, 0.3 + rnd() ** 3 * 1.6); }
+  ghi('lua', lap(x, 1), 0.6);
+}
+// Chuông trâu: hoạ âm không đều, hơi rè
+[[410, 1], [545, 2], [352, 3]].forEach(([f, so]) => {
+  const x = tao(2.6);
+  for (const [r, k, d] of [[1, 1, 1.0], [1.007, 0.6, 0.9], [2.02, 0.55, 0.55], [2.74, 0.5, 0.4], [3.76, 0.35, 0.28], [5.1, 0.25, 0.16], [6.8, 0.18, 0.09]])
+    for (let i = 0; i < x.length; i++) { const t = i / SR; x[i] += k * Math.sin(TAU * f * r * t + so) * Math.exp(-t / (d * 0.8)); }
+  cong(x, nhan(loc(trang(0.03), 'dai', 3200, 1.5), (t) => Math.exp(-t / 0.004)), 0, 1.6);
+  cong(x, x.slice(), 0.17 + so * 0.02, 0.35); // quả lắc chạm lần hai
+  ghi('chuong_' + so, x, 0.75);
+});
+// Bước chân
+for (let so = 1; so <= 4; so++) {
+  const x = tao(0.42);
+  for (let i = 0; i < 46; i++) { const t = 0.02 + 0.24 * rnd() ** 1.3; cong(x, nhan(loc(trang(0.03), 'dai', 900 + rnd() * 2600, 1.2), (s) => Math.exp(-s / 0.006)), t, (0.3 + rnd()) * Math.exp(-t * 5)); }
+  cong(x, nhan(loc(trang(0.2), 'thap', 160), (t) => Math.exp(-t / 0.04)), 0, 1.6);
+  ghi('buoc_tuyet_' + so, x, 0.6);
+}
+for (let so = 1; so <= 3; so++) {
+  const x = tao(0.3);
+  cong(x, nhan(loc(trang(0.2), 'thap', 300 + so * 40), (t) => Math.exp(-t / 0.03)), 0, 2);
+  cong(x, nhan(loc(trang(0.1), 'dai', 1700 + so * 300, 2), (t) => Math.exp(-t / 0.012)), 0.004, 0.5);
+  cong(x, nhan(loc(trang(0.2), 'cao', 3500), (t) => Math.exp(-t / 0.05)), 0.03, 0.08);
+  ghi('buoc_da_' + so, x, 0.6);
+}
+// Bước nặng của lão
+{
+  const x = tao(0.7);
+  for (let i = 0; i < x.length; i++) { const t = i / SR; x[i] = Math.sin(TAU * (62 * t - 30 * t * t)) * Math.exp(-t / 0.09); }
+  for (let i = 0; i < 60; i++) cong(x, nhan(loc(trang(0.03), 'dai', 500 + rnd() * 1500, 1.2), (s) => Math.exp(-s / 0.008)), 0.3 * rnd() ** 1.5, 0.25);
+  ghi('buoc_lao', x, 0.85);
+}
+// Kéo bao tải: vải thô rê trên tuyết
+{
+  const x = nhan(loc(trang(6), 'dai', (t) => 420 + 160 * Math.sin(TAU * t / 1.25), 0.9), (t) => 0.35 + 0.65 * Math.max(0, Math.sin(TAU * t / 1.25)) ** 1.5);
+  ghi('keo_bao', lap(x, 1), 0.55);
+}
+// Gỗ kẽo kẹt: ma sát dính trượt qua cộng hưởng gỗ
+function ket(giay, f0, f1) {
+  const xung = tao(giay);
+  let t = 0;
+  while (t < giay - 0.02) { const p = t / giay; xung[Math.round(t * SR)] = 0.6 + 0.4 * rnd(); t += (1 / (f0 + (f1 - f0) * Math.sin(Math.PI * p))) * (0.88 + 0.24 * rnd()); }
+  const x = tao(giay);
+  for (const [f, q, k] of [[340, 9, 1], [810, 12, 0.7], [1370, 14, 0.4], [2300, 10, 0.2]]) cong(x, loc(xung, 'dai', f, q), 0, k);
+  return nhan(x, (s) => Math.sin(Math.PI * Math.min(1, s / giay)) ** 0.6);
+}
+ghi('go_ket', vang(ket(1.1, 26, 58), 0.6), 0.6);
+{
+  const x = tao(2.4);
+  cong(x, ket(1.7, 22, 85));
+  cong(x, nhan(loc(trang(0.4), 'thap', 220), (t) => Math.exp(-t / 0.07)), 1.72, 1.5);
+  ghi('cua', vang(x, 0.8), 0.75);
+}
+{
+  const x = tao(0.5);
+  cong(x, nhan(loc(trang(0.4), 'thap', 260), (t) => Math.exp(-t / 0.06)), 0, 2.2);
+  cong(x, ket(0.3, 40, 90), 0.05, 0.5);
+  ghi('tu', x, 0.7);
+}
+// Nhịp tim
+{
+  const x = tao(0.95);
+  const dap = (k) => tao(0.25).map((_, i) => k * Math.sin(TAU * 48 * i / SR) * Math.exp(-i / SR / 0.05));
+  cong(x, dap(1)); cong(x, dap(0.7), 0.27);
+  ghi('tim', x, 0.9);
+}
+// Kim loại: chìa, xích
+{
+  const x = tao(0.8);
+  for (let i = 0; i < 9; i++) { const f = 2400 + rnd() * 3800, d = 0.03 + rnd() * 0.07; cong(x, tao(0.3).map((_, j) => Math.sin(TAU * f * j / SR) * Math.exp(-j / SR / d)), rnd() * 0.42, 0.3 + 0.7 * rnd()); }
+  ghi('kim_loai', x, 0.5);
+}
+{
+  const x = tao(1.6);
+  for (let i = 0; i < 34; i++) { const f = 900 + rnd() * 2600, d = 0.015 + rnd() * 0.03; cong(x, tao(0.15).map((_, j) => Math.sin(TAU * f * j / SR) * Math.exp(-j / SR / d)), 1.1 * rnd() ** 1.4, 0.3 + 0.7 * rnd()); }
+  cong(x, nhan(loc(trang(0.3), 'thap', 500), (t) => Math.exp(-t / 0.04)), 1.05, 1.5);
+  ghi('xich', x, 0.65);
+}
+// Giấy, quẹt diêm
+{
+  const x = tao(0.5);
+  for (let i = 0; i < 40; i++) cong(x, nhan(loc(trang(0.02), 'cao', 2500), (t) => Math.exp(-t / 0.004)), 0.4 * rnd(), rnd() ** 2);
+  ghi('giay', x, 0.35);
+}
+{
+  const x = nhan(loc(trang(1.1), 'dai', (t) => 5200 - 3600 * Math.min(1, t), 0.9), (t) => (t < 0.18 ? 0.35 + 0.3 * rnd() : Math.exp(-(t - 0.18) / 0.22)));
+  ghi('quet_diem', x, 0.5);
+}
+// Bồ hóng rơi trong ống khói
+{
+  const x = tao(1.8);
+  for (let i = 0; i < 120; i++) { const t = 1.3 * rnd() ** 1.6; cong(x, nhan(loc(trang(0.05), 'dai', 300 + rnd() * 1400, 1), (s) => Math.exp(-s / 0.012)), t, rnd() * Math.exp(-t)); }
+  cong(x, nhan(loc(trang(0.4), 'thap', 180), (t) => Math.exp(-t / 0.09)), 0.1, 2);
+  ghi('bo_hong', vang(x, 0.8), 0.7);
+}
+// Tiếng hù: cụm dây rít trượt lên, trống trầm, chuông vỡ
+{
+  const x = tao(2.6);
+  for (let k = 0; k < 9; k++) {
+    const f = 330 * 2 ** ((k * 1.13) / 12 + (k % 3)), r = 5 + rnd() * 3;
+    let p = rnd() * TAU;
+    for (let i = 0; i < x.length; i++) {
+      const t = i / SR;
+      p += TAU * f * (1 + 0.06 * Math.min(1, t * 2.5) + 0.012 * Math.sin(TAU * r * t)) / SR;
+      x[i] += (((p / Math.PI) % 2) - 1) * 0.16 * Math.min(1, t / 0.012) * Math.exp(-t / 0.75);
+    }
+  }
+  const y = loc(x, 'thap', 4200);
+  cong(y, tao(0.9).map((_, i) => { const t = i / SR; return Math.sin(TAU * (70 * t - 22 * t * t)) * Math.exp(-t / 0.22); }), 0, 1.6);
+  cong(y, nhan(loc(trang(0.5), 'dai', 1800, 0.8), (t) => Math.exp(-t / 0.05)), 0, 1.4);
+  ghi('hu', vang(y, 1.2, 0.2), 0.92);
+}
+// Bị bắt: vải trùm kín đầu
+{
+  const x = nhan(loc(trang(1.6), 'thap', (t) => 1600 - 1300 * Math.min(1, t)), (t) => Math.min(1, t / 0.05) * Math.exp(-t / 0.5));
+  cong(x, tao(0.6).map((_, i) => Math.sin(TAU * 50 * i / SR) * Math.exp(-i / SR / 0.15)), 0.08, 1.2);
+  ghi('bi_bat', x, 0.9);
+}
+// Tiếng trầm căng dần
+{
+  const g = 13, x = tao(g);
+  for (const [f, k] of [[41, 1], [43.3, 0.8], [61.7, 0.4], [82.9, 0.25]]) for (let i = 0; i < x.length; i++) x[i] += k * Math.sin(TAU * f * i / SR) * (0.7 + 0.3 * Math.sin(TAU * i / SR / 6 + f));
+  cong(x, loc(trang(g), 'dai', 130, 3), 0, 0.5);
+  ghi('nen_cang', lap(x, 1), 0.6);
+}

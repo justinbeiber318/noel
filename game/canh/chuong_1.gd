@@ -1,0 +1,358 @@
+class_name Chuong1
+extends Node3D
+## Chương 1 bản khối thô (mốc 1.1): đèn và dầu -> chìa trong lán tối -> trốn lão -> vào nhà -> mảnh Danh Sách.
+
+signal da_xong
+
+const SO_TRUC := """Đêm 23. Mất điện từ chiều.
+
+Chìa nhà chính tôi treo trong lán củi sau nhà. Trong lán tối như hũ nút, có đèn hẵng ra.
+
+Đèn bão để ngoài hiên, cạn dầu. Chai dầu tôi giấu cạnh gốc cây chẻ củi ngoài sân, không dám để gần bếp. Ở đây ai cũng còn nhớ vụ cháy.
+
+Nghe chuông thì đừng chạy. Tắt đèn, chui vào tủ, đợi nó nhỏ dần.
+Chuông đang rõ mà tắt hẳn thì đừng thở.
+
+– Long"""
+const THE_QUA := "Hộp quà gói giấy nâu, buộc dây gai.\n\nThẻ ghi đúng một chữ:\n\n        VY\n\nMực còn ướt."
+const DANH_SACH := """…chúng tôi ký tên dưới đây, cam kết không nói với ai về chuyện ở kho đêm 24.
+
+1.  Đinh Văn Thọ        (bị gạch bằng mực đỏ)
+2.  (cháy mất)
+3.  (cháy mất)
+
+Mép giấy còn ấm."""
+
+const BAT_DAU := Vector3(0.6, 0.1, 13.4)
+const TUYEN: Array[Vector3] = [Vector3(4.6, 0, 9.5), Vector3(0.4, 0, 11.0), Vector3(-4.0, 0, 9.6), Vector3(-4.2, 0, 6.4), Vector3(-7.0, 0, 3.0),
+	Vector3(-7.0, 0, -4.0), Vector3(-2.4, 0, -6.6), Vector3(3.0, 0, -6.2), Vector3(7.0, 0, -4.0), Vector3(7.0, 0, 3.0)]
+const BONG_CHO := Vector3(7.2, 0, 1.4)
+const CUA_SO := Vector3(-2.45, -0.06, 2.98)
+const LO_SUOI := Vector3(2.3, 0.78, -0.25)
+
+@export var giay_goi_y: float = 80.0
+@export var tam_nghe_tim: float = 10.0
+@export var goc_cua_mo: float = 88.0
+
+var _kho_goi_y: float = 0.0
+var _cho_dien := false
+var _bep_goc: Vector3
+var _nen := AudioStreamPlayer.new()
+var _gio_loa := AudioStreamPlayer.new()
+var _tim := AudioStreamPlayer.new()
+var _lua := AudioStreamPlayer3D.new()
+
+@onready var nguoi: NguoiChoi = $NguoiChoi
+@onready var lao: LaoKhang = $LaoKhangSong
+@onready var nao: NaoAI = $LaoKhangSong/NaoAI
+@onready var gd: GiaoDien = $GiaoDien
+@onready var _duong: NavigationRegion3D = $DuongDi
+@onready var _cua_trai: Node3D = $GocHien/Nha.find_child("canh_cua_trai")
+@onready var _cua_phai: Node3D = $GocHien/Nha.find_child("canh_cua_phai")
+@onready var _chan_cua: CollisionShape3D = $ChanCua/Hinh
+@onready var _bep: DenChapChon = $GocHien/AnhBep
+@onready var _anh_mat: OmniLight3D = $AnhMat
+@onready var _vat: Dictionary[StringName, VatTuongTac] = {}
+
+
+func _ready() -> void:
+	$GocHien/LaoKhang.visible = false
+	_bep_goc = _bep.position
+	for vat: VatTuongTac in $DoVat.get_children():
+		_vat[vat.ma] = vat
+		vat.da_dung.connect(_dung_vat)
+	nguoi.nham_vao.connect(gd.nham)
+	nguoi.dang_giu.connect(gd.giu)
+	lao.da_bat.connect(_bi_bat)
+	nao.tuyen = PackedVector3Array(TUYEN)
+	gd.tiep_tuc.connect(gd.dong_bang)
+	gd.bat_dau_moi.connect(choi_moi)
+	$VaoNha.body_entered.connect(_vao_nha)
+	_dung_loa()
+	_duong.bake_navigation_mesh(false)
+	nguoi.mat.make_current()
+	choi_moi()
+	gd.mo_bang("ĐÊM 24", "Trò chơi có cảnh rùng rợn, âm thanh lớn bất ngờ và ánh lửa chập chờn. Nên đeo tai nghe.\nĐây là bản thử mốc 1.1, chơi khoảng 5 phút.", "Bắt đầu", false)
+
+
+func _dung_loa() -> void:
+	for cap: Array in [[_nen, "nen_cang"], [_gio_loa, "gio"], [_tim, "tim"]]:
+		var loa: AudioStreamPlayer = cap[0]
+		loa.stream = AmThanh.lay_lap(cap[1])
+		loa.volume_db = -60.0
+		add_child(loa)
+		loa.play()
+	_lua.stream = AmThanh.lay_lap("lua")
+	_lua.unit_size = 1.6
+	_lua.max_distance = 12.0
+	add_child(_lua)
+	_lua.position = LO_SUOI
+	_lua.play()
+
+
+func choi_moi() -> void:
+	TienTrinh.lam_moi(Transform3D(Basis.IDENTITY, BAT_DAU))
+	_khoi_phuc()
+	gd.dong_bang()
+	gd.noi("Khu nghỉ Thông Già. Quản lý gọi mình lên gấp, mà chẳng thấy ai.", 6.0)
+
+
+## Đưa cả cảnh về đúng trạng thái của điểm lưu.
+func _khoi_phuc() -> void:
+	nguoi.dat_cho(TienTrinh.tai_lai())
+	nguoi.khoa = false
+	_cho_dien = false
+	var co_den := TienTrinh.roi(&"den") and TienTrinh.roi(&"dau")
+	nguoi.co_den = co_den
+	nguoi.dat_den(co_den)
+	_vat[&"den"].hien(not TienTrinh.roi(&"den"))
+	_vat[&"dau"].hien(not TienTrinh.roi(&"dau"))
+	_vat[&"chia"].hien(not TienTrinh.roi(&"chia"))
+	_vat[&"xich"].hien(not TienTrinh.roi(&"cua"))
+	_vat[&"danh_sach"].cho_dung(TienTrinh.roi(&"cua"))
+	_chan_cua.set_deferred(&"disabled", false)
+	_cua_trai.rotation.y = 0.0
+	_cua_phai.rotation.y = deg_to_rad(-24)
+	_bep.position = _bep_goc
+	_bep.muc = 1.0
+	_anh_mat.light_energy = 0.0
+	if TienTrinh.roi(&"chia"):
+		lao.xuat_hien(true, TUYEN[0], PI)
+		nao.bat_dau(1)
+	else:
+		lao.dung_yen(BONG_CHO, 0.35)
+	gd.man_den(0.0, 1.6)
+	gd.viec(_viec_can_lam())
+	_kho_goi_y = 0.0
+
+
+func _process(delta: float) -> void:
+	gd.suc(nguoi.suc / nguoi.suc_toi_da)
+	gd.trong_tu(nguoi.dang_tron())
+	var trong_nha := nguoi.global_position.z < 2.3 and nguoi.global_position.z > -2.5 and absf(nguoi.global_position.x) < 4.2
+	_am_luong(_gio_loa, -60.0 if _cho_dien else (-26.0 if trong_nha else -13.0), delta)
+	var gan := lao.global_position.distance_to(nguoi.global_position) if lao.hoat_dong else INF
+	_am_luong(_tim, lerpf(-4.0, -40.0, clampf(gan / tam_nghe_tim, 0.0, 1.0)) if gan < tam_nghe_tim else -60.0, delta)
+	var cang := lao.hoat_dong and nao.trang_thai == NaoAI.TrangThai.DUOI
+	_am_luong(_nen, -8.0 if cang else (-24.0 if lao.hoat_dong else -60.0), delta)
+	if not lao.hoat_dong and lao.visible and not _cho_dien:
+		_xoa_bong()
+	_kho_goi_y += delta
+	if _kho_goi_y > giay_goi_y and not lao.hoat_dong and not TienTrinh.roi(&"cua"):
+		_kho_goi_y = 0.0
+		gd.noi(_goi_y(), 5.0)
+
+
+func _am_luong(loa: AudioStreamPlayer, db: float, delta: float) -> void:
+	loa.volume_db = move_toward(loa.volume_db, db, delta * 24.0)
+
+
+## Bóng lão đứng ở góc nhà lúc đầu: lại gần hoặc quay đi thì biến mất.
+func _xoa_bong() -> void:
+	var toi := lao.global_position + Vector3.UP * 1.2 - nguoi.mat.global_position
+	var dang_nhin := -nguoi.mat.global_basis.z.dot(toi.normalized()) > 0.45
+	if toi.length() < 6.5 or (not dang_nhin and (toi.length() < 10.0 or TienTrinh.roi(&"den") or TienTrinh.roi(&"dau"))):
+		lao.xuat_hien(false)
+
+
+# ---------- Mạch chơi ----------
+func _viec_can_lam() -> String:
+	if TienTrinh.roi(&"cua"):
+		return "Xem trong nhà có gì"
+	if TienTrinh.roi(&"chia"):
+		return "Quay lại mở cửa nhà chính. Đừng để bị thấy"
+	if TienTrinh.roi(&"den") and TienTrinh.roi(&"dau"):
+		return "Tìm chìa khóa trong lán củi sau nhà" if TienTrinh.roi(&"so") else "Tìm cách mở cửa nhà chính"
+	if TienTrinh.roi(&"so"):
+		return "Tìm đèn bão và chai dầu"
+	return "Vào nhà chính"
+
+
+func _goi_y() -> String:
+	if nguoi.co_den:
+		return "Lán củi ở ngay sau nhà. Đi vòng bên hông là tới."
+	if TienTrinh.roi(&"den"):
+		return "Đèn có rồi, còn thiếu dầu. Gốc cây chẻ củi ở góc sân kia."
+	if TienTrinh.roi(&"dau"):
+		return "Có dầu rồi. Ngoài hiên hình như có cái đèn bão."
+	return "Trên cái ghế ngoài hiên có quyển sổ thì phải."
+
+
+func _tien(ten: StringName) -> void:
+	TienTrinh.dat(ten)
+	_kho_goi_y = 0.0
+	gd.viec(_viec_can_lam())
+
+
+func _dung_vat(vat: VatTuongTac, _nguoi: NguoiChoi) -> void:
+	match vat.ma:
+		&"so":
+			AmThanh.phat(self, "giay", -10.0)
+			gd.doc("Sổ trực", SO_TRUC)
+			_tien(&"so")
+		&"qua":
+			AmThanh.phat(self, "giay", -10.0)
+			gd.doc("Hộp quà", THE_QUA)
+		&"den":
+			vat.hien(false)
+			AmThanh.phat(self, "kim_loai", -14.0)
+			_tien(&"den")
+			_thu_cham_den("Đèn bão. Lắc lên không nghe tiếng dầu.")
+		&"dau":
+			vat.hien(false)
+			AmThanh.phat(self, "tu", -14.0)
+			_tien(&"dau")
+			_thu_cham_den("Chai dầu hỏa, còn nửa.")
+		&"chia":
+			_lay_chia(vat)
+		&"xich":
+			_mo_xich(vat)
+		&"lo":
+			gd.noi("Than còn đỏ. Có người vừa đốt lò này.", 4.5)
+		&"danh_sach":
+			_doc_danh_sach(vat)
+
+
+func _thu_cham_den(neu_thieu: String) -> void:
+	if not (TienTrinh.roi(&"den") and TienTrinh.roi(&"dau")):
+		gd.noi(neu_thieu)
+		return
+	nguoi.co_den = true
+	nguoi.dat_den(true)
+	AmThanh.phat(self, "quet_diem", -8.0)
+	gd.noi("Sáng rồi. [F] để tắt hoặc bật.", 5.0)
+	TienTrinh.luu(nguoi.global_transform)
+
+
+func _lay_chia(vat: VatTuongTac) -> void:
+	if not nguoi.den_sang:
+		gd.noi("Tối quá, sờ soạng chẳng thấy gì. Phải có đèn." if not nguoi.co_den else "Tối quá. Bật đèn lên đã.")
+		return
+	vat.hien(false)
+	AmThanh.phat(self, "kim_loai", -6.0)
+	_tien(&"chia")
+	TienTrinh.luu(nguoi.global_transform)
+	lao.xuat_hien(true, TUYEN[0], PI)
+	nao.bat_dau(1)
+	AmThanh.phat_tai(self, "chuong_1", TUYEN[0] + Vector3.UP, 8.0, 9.0)
+	gd.noi("Tiếng chuông… ngoài sân trước, đang tới đây. Trong lán có cái tủ.", 6.0)
+
+
+func _mo_xich(vat: VatTuongTac) -> void:
+	if not TienTrinh.roi(&"chia"):
+		gd.noi("Xích khóa chặt. Bên trong có ánh lửa…")
+		AmThanh.phat_tai(self, "xich", vat.global_position, -10.0)
+		return
+	_tien(&"cua")
+	vat.hien(false)
+	AmThanh.phat_tai(self, "xich", vat.global_position, 0.0)
+	AmThanh.phat_tai(self, "cua", vat.global_position, 0.0)
+	nguoi.bao_tieng(14.0)
+	_xoay_cua(goc_cua_mo, 1.1)
+	_chan_cua.set_deferred(&"disabled", true)
+	_vat[&"danh_sach"].cho_dung(true)
+
+
+func _xoay_cua(goc: float, giay: float) -> void:
+	var t := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+	t.tween_property(_cua_trai, "rotation:y", deg_to_rad(goc), giay)
+	t.tween_property(_cua_phai, "rotation:y", deg_to_rad(-goc), giay)
+
+
+func _vao_nha(than: Node3D) -> void:
+	if than != nguoi or not TienTrinh.roi(&"cua") or TienTrinh.roi(&"trong_nha"):
+		return
+	TienTrinh.dat(&"trong_nha")
+	lao.xuat_hien(false)
+	_chan_cua.set_deferred(&"disabled", false)
+	_xoay_cua(0.0, 0.45)
+	AmThanh.phat_tai(self, "tu", _vat[&"xich"].global_position, 4.0)
+	create_tween().tween_property(_bep, "position", LO_SUOI, 1.5)
+	gd.noi("Cài then lại. Tiếng chuông xa dần…", 5.0)
+	AmThanh.phat_tai(self, "chuong_2", Vector3(0, 1, 9), 0.0, 4.0)
+	TienTrinh.luu(nguoi.global_transform)
+
+
+func _bi_bat(_ai: NguoiChoi) -> void:
+	if nguoi.khoa:
+		return
+	nguoi.khoa = true
+	TienTrinh.so_lan_bi_bat += 1
+	_quay_mat_ve(lao.diem_mat(), 0.18)
+	AmThanh.phat(self, "bi_bat", linear_to_db(maxf(0.001, CaiDat.am_luong_hu)))
+	await get_tree().create_timer(0.55, false).timeout
+	await gd.man_den(1.0, 0.35)
+	gd.noi("Mùi vải cháy. Tiếng chuông sát bên tai.", 3.0)
+	lao.xuat_hien(false)
+	await get_tree().create_timer(2.6, false).timeout
+	_khoi_phuc()
+
+
+func _quay_mat_ve(diem: Vector3, giay: float) -> void:
+	var toi := diem - nguoi.mat.global_position
+	var y := nguoi.rotation.y + angle_difference(nguoi.rotation.y, atan2(-toi.x, -toi.z))
+	var t := create_tween().set_parallel()
+	t.tween_property(nguoi, "rotation:y", y, giay)
+	t.tween_property(nguoi.dau, "rotation:x", atan2(toi.y, Vector2(toi.x, toi.z).length()), giay)
+
+
+# ---------- Cảnh dàn sẵn cuối ----------
+func _doc_danh_sach(vat: VatTuongTac) -> void:
+	vat.hien(false)
+	AmThanh.phat(self, "giay", -8.0)
+	gd.doc("Mảnh giấy cháy dở", DANH_SACH)
+	_cho_dien = true
+	await gd.dong_giay
+	gd.noi("Đinh Văn Thọ… là tên ông ngoại mình.", 4.0)
+	# Gây căng: lửa tàn dần, gió tắt, im hẳn
+	create_tween().tween_property(_bep, "muc", 0.12, 3.5)
+	create_tween().tween_property(_lua, "volume_db", -40.0, 3.0)
+	if nguoi.den_sang:
+		nguoi.dat_den(false)
+	nguoi.co_den = false
+	await get_tree().create_timer(5.0, false).timeout
+	AmThanh.phat_tai(self, "go_ket", CUA_SO + Vector3.UP * 1.6, 2.0, 5.0)
+	lao.dung_yen(CUA_SO, PI)
+	await _cho_nhin_cua_so(7.0)
+	_hu_cua_so()
+
+
+## Đợi người chơi quay ra cửa sổ; quá lâu thì rung chuông gọi rồi đợi tiếp.
+func _cho_nhin_cua_so(giay: float) -> void:
+	var cho: float = 0.0
+	while true:
+		var toi := (CUA_SO + Vector3.UP * 1.8 - nguoi.mat.global_position).normalized()
+		if -nguoi.mat.global_basis.z.dot(toi) > 0.86:
+			return
+		await get_tree().physics_frame
+		cho += get_physics_process_delta_time()
+		if cho > giay:
+			cho = 0.0
+			AmThanh.phat_tai(self, "chuong_3", CUA_SO + Vector3.UP * 1.2, 2.0, 5.0)
+
+
+func _hu_cua_so() -> void:
+	nguoi.khoa = true
+	_quay_mat_ve(CUA_SO + Vector3.UP * 1.84, 0.12)
+	AmThanh.phat(self, "hu", linear_to_db(maxf(0.001, CaiDat.am_luong_hu)))
+	create_tween().tween_property(_anh_mat, "light_energy", 0.75, 0.5 if CaiDat.giam_nhap_nhay else 0.06)
+	create_tween().tween_property(lao, "position:z", CUA_SO.z - 0.12, 0.1)
+	await get_tree().create_timer(1.5, false).timeout
+	await gd.man_den(1.0, 0.1)
+	lao.xuat_hien(false)
+	_anh_mat.light_energy = 0.0
+	await get_tree().create_timer(1.6, false).timeout
+	AmThanh.phat_tai(self, "bo_hong", LO_SUOI + Vector3.UP, 4.0, 5.0)
+	_bep.muc = 0.35
+	await gd.man_den(0.0, 1.2)
+	gd.noi("Cửa sổ trống trơn. Có gì đó vừa rơi trong ống khói.", 5.0)
+	nguoi.khoa = false
+	await get_tree().create_timer(6.0, false).timeout
+	await gd.man_den(1.0, 1.5)
+	TienTrinh.dat(&"xong")
+	da_xong.emit()
+	gd.mo_bang("Hết bản thử 1.1", "Bị bắt %d lần." % TienTrinh.so_lan_bi_bat, "Chơi lại từ đầu", false)
+	await gd.tiep_tuc
+	_bep.muc = 1.0
+	_lua.volume_db = 0.0
+	choi_moi()

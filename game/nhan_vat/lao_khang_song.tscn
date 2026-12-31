@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://nhan_vat/lao_khang.tscn" id="hinh"]
+[ext_resource type="Script" path="res://nhan_vat/lao_khang.gd" id="than"]
+[ext_resource type="Script" path="res://nhan_vat/nao_ai.gd" id="nao"]
+
+[sub_resource type="CapsuleShape3D" id="vc"]
+radius = 0.36
+height = 2.0
+
+[node name="LaoKhangSong" type="CharacterBody3D"]
+collision_layer = 8
+collision_mask = 1
+floor_snap_length = 0.3
+script = ExtResource("than")
+
+[node name="Hinh" parent="." instance=ExtResource("hinh")]
+
+[node name="VaCham" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.0, 0)
+shape = SubResource("vc")
+
+[node name="Duong" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.5
+target_desired_distance = 0.4
+
+[node name="KeoBao" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 0.4, 0)
+volume_db = -6.0
+unit_size = 2.5
+max_distance = 22.0
+
+[node name="NaoAI" type="Node" parent="."]
+script = ExtResource("nao")

@@ -2,6 +2,10 @@ class_name GanVatLieu
 extends Node3D
 ## Thay vật liệu trong GLB bằng vật liệu của game, khớp theo tên đặt trong Blender.
 
+const THU_MUC := "res://vat_lieu/%s.tres"
+
+## Tự lấy res://vat_lieu/<tên>.tres khi bảng dưới không có.
+@export var tu_tim: bool = false
 ## Tên vật liệu trong Blender -> vật liệu dùng trong game.
 @export var bang_vat_lieu: Dictionary[String, Material] = {}
 ## Các mesh không đổ bóng, ví dụ kính để đèn trong nhà lọt ra.
@@ -15,7 +19,7 @@ func _ready() -> void:
 		luoi.layers = lop_hien_thi
 		if luoi.name in khong_do_bong:
 			luoi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		if bang_vat_lieu.is_empty():
+		if bang_vat_lieu.is_empty() and not tu_tim:
 			continue
 		for i in luoi.mesh.get_surface_count():
 			var goc := luoi.mesh.surface_get_material(i)
@@ -23,5 +27,7 @@ func _ready() -> void:
 				continue
 			if bang_vat_lieu.has(goc.resource_name):
 				luoi.set_surface_override_material(i, bang_vat_lieu[goc.resource_name])
+			elif tu_tim and ResourceLoader.exists(THU_MUC % goc.resource_name):
+				luoi.set_surface_override_material(i, load(THU_MUC % goc.resource_name) as Material)
 			else:
 				push_warning("Chưa có vật liệu cho '%s' (%s)" % [goc.resource_name, luoi.name])

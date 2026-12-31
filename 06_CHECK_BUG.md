@@ -15,9 +15,15 @@ godot --headless --path game --quit-after 600
 ```
 Đọc **toàn bộ chữ in ra** và tìm `ERROR`, `SCRIPT ERROR`, `WARNING`. Đừng chỉ dựa vào việc lệnh chạy xong. Chế độ `--headless` không kiểm tra được hình ảnh.
 
+Cho bot chơi chương 1 bằng ý định, đi lại và va chạm như người thật (kịch bản: `thang`, `bi_bat`, `thu_tu`, `tuan_tra`, `trong_nha`, `phim`; chạy song song được). Dòng `HONG` là lỗi:
+```bash
+godot --headless --fixed-fps 60 --path game -s res://kiem_tra/bot_choi.gd -- thang
+```
+Bỏ `--headless` và thêm đường dẫn thư mục ở cuối thì bot chụp ảnh từng đoạn. Bot không thay được người: nó không biết sợ, cũng không biết bí.
+
 Chụp ảnh mọi camera trong nhóm `goc_chup` (thư mục phải có sẵn):
 ```bash
-godot --path game -- --chup="<đường dẫn đầy đủ tới thư mục>"
+godot --path game res://canh/goc_hien.tscn -- --chup="<đường dẫn đầy đủ tới thư mục>"
 ```
 
 Xem va chạm và đường đi:

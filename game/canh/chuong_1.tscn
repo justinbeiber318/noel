@@ -1,0 +1,235 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://canh/goc_hien.tscn" id="goc"]
+[ext_resource type="Script" path="res://canh/chuong_1.gd" id="s"]
+[ext_resource type="PackedScene" path="res://nhan_vat/nguoi_choi.tscn" id="nguoi"]
+[ext_resource type="PackedScene" path="res://nhan_vat/lao_khang_song.tscn" id="lao"]
+[ext_resource type="Script" path="res://giao_dien/giao_dien.gd" id="gd"]
+[ext_resource type="Script" path="res://vat_the/vat_tuong_tac.gd" id="vtt"]
+[ext_resource type="Script" path="res://vat_the/gan_vat_lieu.gd" id="gan"]
+[ext_resource type="PackedScene" path="res://vat_the/tu_go.tscn" id="tu"]
+[ext_resource type="PackedScene" path="res://models/tai_ve/poly_haven/Lantern_01/Lantern_01_2k.gltf" id="den"]
+[ext_resource type="PackedScene" path="res://models/tu_dung/khu_choi.glb" id="khu_choi"]
+[ext_resource type="PackedScene" path="res://models/tu_dung/va_cham.glb" id="va_cham"]
+[ext_resource type="PackedScene" path="res://models/tu_dung/chai_dau.glb" id="chai_dau"]
+[ext_resource type="PackedScene" path="res://models/tu_dung/chia_khoa.glb" id="chia_khoa"]
+[ext_resource type="PackedScene" path="res://models/tu_dung/to_giay.glb" id="to_giay"]
+[ext_resource type="PackedScene" path="res://models/tu_dung/so_truc.glb" id="so_truc"]
+[ext_resource type="PackedScene" path="res://models/tu_dung/xich_khoa.glb" id="xich_khoa"]
+
+[sub_resource type="NavigationMesh" id="luoi_duong"]
+geometry_parsed_geometry_type = 1
+geometry_source_geometry_mode = 1
+geometry_source_group_name = &"nguon_duong_di"
+cell_size = 0.15
+cell_height = 0.1
+agent_height = 2.1
+agent_radius = 0.45
+agent_max_climb = 0.2
+agent_max_slope = 40.0
+
+[sub_resource type="BoxShape3D" id="h_cua"]
+size = Vector3(1.3, 2.4, 0.12)
+
+[sub_resource type="BoxShape3D" id="h_vao"]
+size = Vector3(2.4, 2, 0.5)
+
+[sub_resource type="BoxShape3D" id="h_SoTruc"]
+size = Vector3(0.36, 0.3, 0.36)
+
+[sub_resource type="BoxShape3D" id="h_HopQua"]
+size = Vector3(0.42, 0.36, 0.36)
+
+[sub_resource type="BoxShape3D" id="h_DenBaoCu"]
+size = Vector3(0.34, 0.42, 0.34)
+
+[sub_resource type="BoxShape3D" id="h_ChaiDau"]
+size = Vector3(0.3, 0.42, 0.3)
+
+[sub_resource type="BoxShape3D" id="h_ChiaKhoa"]
+size = Vector3(0.3, 0.42, 0.2)
+
+[sub_resource type="BoxShape3D" id="h_XichKhoa"]
+size = Vector3(0.6, 0.5, 0.24)
+
+[sub_resource type="BoxShape3D" id="h_LoSuoi"]
+size = Vector3(1.1, 0.9, 0.5)
+
+[sub_resource type="BoxShape3D" id="h_DanhSach"]
+size = Vector3(0.45, 0.3, 0.4)
+
+[node name="Chuong1" type="Node3D"]
+script = ExtResource("s")
+
+[node name="GocHien" parent="." instance=ExtResource("goc")]
+
+[node name="KhuChoi" parent="." instance=ExtResource("khu_choi")]
+script = ExtResource("gan")
+tu_tim = true
+
+[node name="VaCham" parent="." groups=["nguon_duong_di"] instance=ExtResource("va_cham")]
+
+[node name="DuongDi" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("luoi_duong")
+
+[node name="ChanCua" type="StaticBody3D" parent="." groups=["nguon_duong_di"]]
+position = Vector3(0, 1.5, 2.42)
+
+[node name="Hinh" type="CollisionShape3D" parent="ChanCua"]
+shape = SubResource("h_cua")
+
+[node name="VaoNha" type="Area3D" parent="."]
+position = Vector3(0, 1.4, 1.35)
+collision_layer = 0
+collision_mask = 2
+
+[node name="Hinh" type="CollisionShape3D" parent="VaoNha"]
+shape = SubResource("h_vao")
+
+[node name="DoVat" type="Node3D" parent="."]
+
+[node name="SoTruc" type="Area3D" parent="DoVat"]
+position = Vector3(-1.55, 0.568, 3.35)
+rotation_degrees = Vector3(0, 25, 0)
+script = ExtResource("vtt")
+ma = &"so"
+loi_nhac = "Đọc sổ trực"
+giu_giay = 0.0
+
+[node name="Hinh" parent="DoVat/SoTruc" instance=ExtResource("so_truc")]
+script = ExtResource("gan")
+tu_tim = true
+
+[node name="Vung" type="CollisionShape3D" parent="DoVat/SoTruc"]
+position = Vector3(0, 0.05, 0)
+shape = SubResource("h_SoTruc")
+
+[node name="HopQua" type="Area3D" parent="DoVat"]
+position = Vector3(0.33, 0.38, 3.02)
+rotation_degrees = Vector3(0, -17, 0)
+script = ExtResource("vtt")
+ma = &"qua"
+loi_nhac = "Xem hộp quà"
+giu_giay = 0.0
+
+[node name="Vung" type="CollisionShape3D" parent="DoVat/HopQua"]
+position = Vector3(0, 0.16, 0)
+shape = SubResource("h_HopQua")
+
+[node name="DenBaoCu" type="Area3D" parent="DoVat"]
+position = Vector3(-1, 0.385, 3)
+rotation_degrees = Vector3(0, 30, 0)
+script = ExtResource("vtt")
+ma = &"den"
+loi_nhac = "Lấy đèn bão"
+giu_giay = 0.0
+
+[node name="Hinh" parent="DoVat/DenBaoCu" instance=ExtResource("den")]
+script = ExtResource("gan")
+
+[node name="Vung" type="CollisionShape3D" parent="DoVat/DenBaoCu"]
+position = Vector3(0, 0.17, 0)
+shape = SubResource("h_DenBaoCu")
+
+[node name="ChaiDau" type="Area3D" parent="DoVat"]
+position = Vector3(2.55, 0.015, 7.5)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("vtt")
+ma = &"dau"
+loi_nhac = "Lấy chai dầu"
+giu_giay = 0.0
+
+[node name="Hinh" parent="DoVat/ChaiDau" instance=ExtResource("chai_dau")]
+script = ExtResource("gan")
+tu_tim = true
+
+[node name="Vung" type="CollisionShape3D" parent="DoVat/ChaiDau"]
+position = Vector3(0, 0.16, 0)
+shape = SubResource("h_ChaiDau")
+
+[node name="ChiaKhoa" type="Area3D" parent="DoVat"]
+position = Vector3(-5.05, 1.46, -9.62)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("vtt")
+ma = &"chia"
+loi_nhac = "Lấy chìa khóa"
+giu_giay = 0.0
+
+[node name="Hinh" parent="DoVat/ChiaKhoa" instance=ExtResource("chia_khoa")]
+script = ExtResource("gan")
+tu_tim = true
+
+[node name="Vung" type="CollisionShape3D" parent="DoVat/ChiaKhoa"]
+position = Vector3(0, -0.06, 0.05)
+shape = SubResource("h_ChiaKhoa")
+
+[node name="XichKhoa" type="Area3D" parent="DoVat"]
+position = Vector3(0, 1.33, 2.52)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("vtt")
+ma = &"xich"
+loi_nhac = "Mở xích"
+giu_giay = 2.0
+
+[node name="Hinh" parent="DoVat/XichKhoa" instance=ExtResource("xich_khoa")]
+script = ExtResource("gan")
+tu_tim = true
+
+[node name="Vung" type="CollisionShape3D" parent="DoVat/XichKhoa"]
+position = Vector3(0, 0, 0.04)
+shape = SubResource("h_XichKhoa")
+
+[node name="LoSuoi" type="Area3D" parent="DoVat"]
+position = Vector3(2.3, 0.9, -0.38)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("vtt")
+ma = &"lo"
+loi_nhac = "Xem lò sưởi"
+giu_giay = 0.0
+
+[node name="Vung" type="CollisionShape3D" parent="DoVat/LoSuoi"]
+position = Vector3(0, 0, 0)
+shape = SubResource("h_LoSuoi")
+
+[node name="DanhSach" type="Area3D" parent="DoVat"]
+position = Vector3(-2.2, 1.165, 0.86)
+rotation_degrees = Vector3(0, 14, 0)
+script = ExtResource("vtt")
+ma = &"danh_sach"
+loi_nhac = "Nhặt mảnh giấy"
+giu_giay = 0.0
+
+[node name="Hinh" parent="DoVat/DanhSach" instance=ExtResource("to_giay")]
+script = ExtResource("gan")
+tu_tim = true
+
+[node name="Vung" type="CollisionShape3D" parent="DoVat/DanhSach"]
+position = Vector3(0, 0.05, 0)
+shape = SubResource("h_DanhSach")
+
+[node name="TuLan" parent="." instance=ExtResource("tu")]
+position = Vector3(-5.93, 0.02, -9.25)
+
+[node name="TuSauNha" parent="." instance=ExtResource("tu")]
+position = Vector3(2.7, 0.02, -3.05)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="TuSan" parent="." instance=ExtResource("tu")]
+position = Vector3(-5.32, 0.0, 9.0)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="AnhMat" type="OmniLight3D" parent="."]
+position = Vector3(-2.3, 1.22, 2.2)
+light_color = Color(1, 0.62, 0.35, 1)
+light_energy = 0.0
+light_volumetric_fog_energy = 0.0
+omni_range = 1.7
+shadow_enabled = true
+
+[node name="LaoKhangSong" parent="." instance=ExtResource("lao")]
+
+[node name="NguoiChoi" parent="." instance=ExtResource("nguoi")]
+position = Vector3(0.6, 0.1, 13.4)
+
+[node name="GiaoDien" type="CanvasLayer" parent="."]
+script = ExtResource("gd")

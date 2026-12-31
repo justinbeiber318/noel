@@ -1,0 +1,255 @@
+class_name GiaoDien
+extends CanvasLayer
+## Lời nhắc, phụ đề, việc cần làm, trang giấy, bảng chọn. Chỉ hiển thị, không quyết định kết quả.
+
+signal bat_dau_moi
+signal tiep_tuc
+signal dong_giay
+
+const MAU_CHU := Color(0.88, 0.86, 0.8)
+const MAU_MUC := Color(0.16, 0.12, 0.09)
+
+var dang_doc := false
+
+var _nhac := _nhan(24)
+var _phu_de := _nhan(26)
+var _viec := _nhan(22)
+var _tam := ColorRect.new()
+var _vong_giu := ProgressBar.new()
+var _thanh_suc := ProgressBar.new()
+var _man := ColorRect.new()
+var _giay := PanelContainer.new()
+var _tieu_de := Label.new()
+var _noi_dung := Label.new()
+var _bang := ColorRect.new()
+var _ten_bang := _nhan(64)
+var _chu_bang := _nhan(22)
+var _nut := Button.new()
+var _nut_lai := Button.new()
+var _gio_phu_de: float = 0.0
+var _gio_viec: float = 0.0
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_dung_man_choi()
+	_dung_giay()
+	_dung_bang()
+
+
+func _process(delta: float) -> void:
+	if get_tree().paused:
+		return
+	_gio_phu_de -= delta
+	_gio_viec -= delta
+	_phu_de.modulate.a = clampf(_gio_phu_de * 2.0, 0.0, 1.0)
+	_viec.modulate.a = clampf(_gio_viec, 0.0, 1.0)
+
+
+func _unhandled_input(su_kien: InputEvent) -> void:
+	if dang_doc and (su_kien.is_action_pressed(&"dung") or su_kien.is_action_pressed(&"ui_cancel")):
+		get_viewport().set_input_as_handled()
+		_dong_giay()
+	elif su_kien.is_action_pressed(&"ui_cancel") and not _bang.visible:
+		get_viewport().set_input_as_handled()
+		mo_bang("Tạm dừng", "", "Chơi tiếp", true)
+
+
+# ---------- Gọi từ cảnh ----------
+func noi(cau: String, giay: float = 4.0) -> void:
+	_phu_de.text = cau
+	_gio_phu_de = giay
+
+
+func viec(cau: String) -> void:
+	_viec.text = cau
+	_gio_viec = 9.0
+
+
+func nham(vat: VatTuongTac) -> void:
+	_nhac.text = "" if vat == null else ("[Giữ E]  " if vat.giu_giay > 0.0 else "[E]  ") + vat.loi_nhac
+
+
+func giu(ti_le: float) -> void:
+	_vong_giu.visible = ti_le > 0.0
+	_vong_giu.value = ti_le
+
+
+func suc(ti_le: float) -> void:
+	_thanh_suc.value = ti_le
+	_thanh_suc.modulate.a = lerpf(_thanh_suc.modulate.a, 0.0 if ti_le > 0.99 else 0.7, 0.1)
+
+
+func trong_tu(co: bool) -> void:
+	if co:
+		_nhac.text = "[E]  Ra khỏi tủ"
+
+
+func doc(tieu_de: String, noi_dung: String) -> void:
+	_tieu_de.text = tieu_de
+	_noi_dung.text = noi_dung
+	_giay.visible = true
+	dang_doc = true
+	get_tree().paused = true
+
+
+## Kéo màn đen tới độ mờ cho trước, trả về khi xong.
+func man_den(do_mo: float, giay: float) -> void:
+	var t := create_tween()
+	t.tween_property(_man, "color:a", do_mo, giay)
+	await t.finished
+
+
+func mo_bang(ten: String, chu: String, nut: String, co_choi_lai: bool) -> void:
+	_ten_bang.text = ten
+	_chu_bang.text = chu
+	_chu_bang.visible = not chu.is_empty()
+	_nut.text = nut
+	_nut_lai.visible = co_choi_lai
+	_bang.visible = true
+	get_tree().paused = true
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_nut.grab_focus()
+
+
+func dong_bang() -> void:
+	_bang.visible = false
+	get_tree().paused = dang_doc
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+# ---------- Dựng ----------
+func _dong_giay() -> void:
+	_giay.visible = false
+	dang_doc = false
+	get_tree().paused = false
+	dong_giay.emit()
+
+
+static func _nhan(co: int) -> Label:
+	var l := Label.new()
+	l.add_theme_font_size_override(&"font_size", co)
+	l.add_theme_color_override(&"font_color", MAU_CHU)
+	l.add_theme_color_override(&"font_shadow_color", Color(0, 0, 0, 0.9))
+	l.add_theme_constant_override(&"shadow_outline_size", 6)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return l
+
+
+func _dat(c: Control, trai: float, tren: float, phai: float, duoi: float) -> void:
+	add_child(c)
+	c.anchor_left = trai
+	c.anchor_top = tren
+	c.anchor_right = phai
+	c.anchor_bottom = duoi
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+
+func _dung_man_choi() -> void:
+	_man.color = Color(0, 0, 0, 1)
+	_dat(_man, 0, 0, 1, 1)
+	_tam.color = Color(1, 1, 1, 0.45)
+	_dat(_tam, 0.5, 0.5, 0.5, 0.5)
+	_tam.offset_left = -2
+	_tam.offset_top = -2
+	_tam.offset_right = 2
+	_tam.offset_bottom = 2
+	_dat(_nhac, 0.2, 0.56, 0.8, 0.61)
+	_phu_de.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_dat(_phu_de, 0.2, 0.8, 0.8, 0.92)
+	_viec.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_dat(_viec, 0.03, 0.04, 0.6, 0.1)
+	for thanh: ProgressBar in [_vong_giu, _thanh_suc]:
+		thanh.max_value = 1.0
+		thanh.step = 0.001
+		thanh.show_percentage = false
+		var day := StyleBoxFlat.new()
+		day.bg_color = Color(MAU_CHU, 0.8)
+		var nen := StyleBoxFlat.new()
+		nen.bg_color = Color(0, 0, 0, 0.45)
+		thanh.add_theme_stylebox_override(&"fill", day)
+		thanh.add_theme_stylebox_override(&"background", nen)
+	_dat(_vong_giu, 0.44, 0.625, 0.56, 0.63)
+	_vong_giu.visible = false
+	_dat(_thanh_suc, 0.44, 0.96, 0.56, 0.964)
+
+
+func _dung_giay() -> void:
+	var nen := StyleBoxFlat.new()
+	nen.bg_color = Color(0.74, 0.67, 0.52)
+	nen.set_content_margin_all(48)
+	nen.shadow_color = Color(0, 0, 0, 0.7)
+	nen.shadow_size = 40
+	_giay.add_theme_stylebox_override(&"panel", nen)
+	_dat(_giay, 0.31, 0.12, 0.69, 0.88)
+	var cot := VBoxContainer.new()
+	cot.add_theme_constant_override(&"separation", 22)
+	_giay.add_child(cot)
+	for l: Label in [_tieu_de, _noi_dung]:
+		l.add_theme_color_override(&"font_color", MAU_MUC)
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		cot.add_child(l)
+	_tieu_de.add_theme_font_size_override(&"font_size", 32)
+	_noi_dung.add_theme_font_size_override(&"font_size", 24)
+	_noi_dung.add_theme_constant_override(&"line_spacing", 8)
+	_noi_dung.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var gap := Label.new()
+	gap.text = "[E]  Gấp lại"
+	gap.add_theme_color_override(&"font_color", Color(MAU_MUC, 0.6))
+	gap.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	cot.add_child(gap)
+	_giay.visible = false
+
+
+func _dung_bang() -> void:
+	_bang.color = Color(0.01, 0.015, 0.025, 0.86)
+	_dat(_bang, 0, 0, 1, 1)
+	_bang.mouse_filter = Control.MOUSE_FILTER_STOP
+	var cot := VBoxContainer.new()
+	cot.add_theme_constant_override(&"separation", 18)
+	cot.alignment = BoxContainer.ALIGNMENT_CENTER
+	_bang.add_child(cot)
+	cot.anchor_left = 0.3
+	cot.anchor_right = 0.7
+	cot.anchor_bottom = 1.0
+	cot.add_child(_ten_bang)
+	_chu_bang.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	cot.add_child(_chu_bang)
+	for nut: Button in [_nut, _nut_lai]:
+		nut.add_theme_font_size_override(&"font_size", 28)
+		cot.add_child(nut)
+	_nut_lai.text = "Chơi lại từ đầu"
+	_nut.pressed.connect(func() -> void: tiep_tuc.emit())
+	_nut_lai.pressed.connect(func() -> void: bat_dau_moi.emit())
+	_thanh_keo(cot, "Độ nhạy chuột", 0.0006, 0.006, CaiDat.do_nhay_chuot, func(v: float) -> void: CaiDat.do_nhay_chuot = v)
+	_thanh_keo(cot, "Âm lượng tiếng hù", 0.0, 1.0, CaiDat.am_luong_hu, func(v: float) -> void: CaiDat.am_luong_hu = v)
+	var nhay := CheckBox.new()
+	nhay.text = "Giảm nhấp nháy"
+	nhay.add_theme_font_size_override(&"font_size", 22)
+	nhay.toggled.connect(func(co: bool) -> void: CaiDat.giam_nhap_nhay = co)
+	cot.add_child(nhay)
+	var phim := _nhan(20)
+	phim.text = "WASD đi   ·   Chuột nhìn   ·   Shift chạy   ·   Ctrl/C cúi\nE dùng, nhặt, đọc   ·   F bật tắt đèn   ·   Esc tạm dừng"
+	phim.modulate.a = 0.7
+	cot.add_child(phim)
+	_bang.visible = false
+
+
+func _thanh_keo(cot: VBoxContainer, ten: String, nho: float, lon: float, dang: float, dat: Callable) -> void:
+	var hang := HBoxContainer.new()
+	var chu := _nhan(22)
+	chu.text = ten
+	chu.custom_minimum_size.x = 260
+	chu.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	hang.add_child(chu)
+	var keo := HSlider.new()
+	keo.min_value = nho
+	keo.max_value = lon
+	keo.step = (lon - nho) / 50.0
+	keo.value = dang
+	keo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	keo.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	keo.value_changed.connect(dat)
+	hang.add_child(keo)
+	cot.add_child(hang)

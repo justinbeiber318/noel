@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://models/tu_dung/tu_go.glb" id="tu"]
+[ext_resource type="Script" path="res://vat_the/cho_tron.gd" id="s"]
+[ext_resource type="Script" path="res://vat_the/gan_vat_lieu.gd" id="gan"]
+
+[sub_resource type="BoxShape3D" id="than"]
+size = Vector3(1, 1.95, 0.78)
+
+[sub_resource type="BoxShape3D" id="mat"]
+size = Vector3(0.9, 1.7, 0.16)
+
+[node name="TuGo" type="Area3D"]
+script = ExtResource("s")
+ma = &"tu"
+loi_nhac = "Trốn vào tủ"
+
+[node name="Hinh" parent="." instance=ExtResource("tu")]
+script = ExtResource("gan")
+tu_tim = true
+
+[node name="Vung" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.98, 0.42)
+shape = SubResource("mat")
+
+[node name="Than" type="StaticBody3D" parent="." groups=["nguon_duong_di"]]
+
+[node name="Hinh" type="CollisionShape3D" parent="Than"]
+position = Vector3(0, 0.98, 0)
+shape = SubResource("than")

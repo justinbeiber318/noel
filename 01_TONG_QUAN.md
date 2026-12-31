@@ -184,8 +184,8 @@ dem-24/
 ```
 
 ## Đang ở đâu
-- **Giai đoạn 1, mốc 1.0**, chờ duyệt. Cảnh `game/canh/goc_hien.tscn` đã có góc hiên và Lão Khang tả thực. Ảnh: `anh_chup/goc_hien/`, `anh_chup/lao_khang/`. Cảnh `san_tuyet.tscn` là bản nháp low-poly cũ
-- **Việc tiếp theo:** duyệt ảnh mốc 1.0; đạt thì sang mốc 1.1 (đi lại góc nhìn thứ nhất, va chạm, nhặt đồ, 1 câu đố, 1 đoạn trốn, 1 jumpscare)
+- **Giai đoạn 1, mốc 1.1**, chờ người chơi thử. Cảnh `game/canh/chuong_1.tscn` chơi được từ đầu tới hết: đọc sổ → đèn và dầu → chìa trong lán → trốn lão → mở xích → mảnh Danh Sách → jumpscare. Mốc 1.0 đã qua
+- **Việc tiếp theo:** chơi thử, chỉnh độ khó và độ sợ; đạt thì sang mốc 1.2 (xương và hoạt ảnh Lão Khang, âm thanh thật, lưu ra file)
 - **Cập nhật:** 31/12/2026
 
 | Ngày | Đã xong | Còn dở, lưu ý |
@@ -195,3 +195,4 @@ dem-24/
 | 31/12/2026 | Chốt tả thực, máy yếu nhất GTX 1660. Dựng góc hiên, đổi từ nhà gỗ tròn sang nhà trình tường vùng cao; bản nhà gỗ tròn còn trong lịch sử Git | Chưa có va chạm, chưa đi lại được. Rừng nền là ảnh thẻ, không lại gần được. Chưa đo trên GTX 1660 |
 | 31/12/2026 | Chốt làm chế độ cốt truyện trước (khám phá, giải đố, jumpscare), co-op để sau | Nhân vật chính, 5 chương, luật jumpscare mới là mặc định, chưa duyệt |
 | 31/12/2026 | Dựng Lão Khang tả thực, đặt cạnh hiên nhà | Tượng đứng yên, chưa có xương và hoạt ảnh. Khoảng 364.000 tam giác, chưa đo trên GTX 1660 |
+| 31/12/2026 | Mốc 1.1: đi lại, đèn, đọc, nhặt, câu đố đèn dầu và chìa, AI Lão Khang, tủ trốn, điểm lưu, jumpscare cửa sổ, bảng cảnh báo và tùy chọn, bot chơi thử | Lão chưa có xương, đi bằng cách lắc người. Âm thanh tổng hợp tạm. Điểm lưu chỉ trong bộ nhớ. Họ "Đinh" của Vy và lời trong sổ trực là mặc định |
