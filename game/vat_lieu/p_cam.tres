@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://models/tai_ve/poly_haven/textures/clay_plaster/clay_plaster_nor_gl_2k.jpg" id="n"]
+
+[resource]
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+normal_enabled = true
+normal_scale = 0.8
+normal_texture = ExtResource("n")
+roughness = 0.45
+metallic = 0.0

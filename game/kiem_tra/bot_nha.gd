@@ -73,6 +73,7 @@ func _chay() -> void:
 		return
 	var ban_do := nguoi.get_world_3d().navigation_map
 	var tu := Vector3(0, 0, -0.6)
+	c.kich.dat_cua_truoc(true)
 	for ten: String in DIEM:
 		var duong := NavigationServer3D.map_get_path(ban_do, tu, DIEM[ten], true)
 		_kt(not duong.is_empty() and duong[-1].distance_to(DIEM[ten]) < 0.6, "duong toi " + ten)

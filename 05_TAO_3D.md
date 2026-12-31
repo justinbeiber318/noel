@@ -127,6 +127,68 @@ Ghi cả mẫu CC0, để sau này chứng minh được.
 | `tai_ve/poly_haven/textures/caban` | Áo choàng, mũ Lão Khang (đổi màu trong shader) | Poly Haven | https://polyhaven.com/a/caban | CC0 | 31/12/2026 | Không sửa file gốc |
 | `tai_ve/poly_haven/textures/hessian_230` | Bao tải, dây buộc | Poly Haven | https://polyhaven.com/a/hessian_230 | CC0 | 31/12/2026 | Không sửa file gốc |
 | `tai_ve/poly_haven/textures/brown_leather` | Găng, ủng, thắt lưng | Poly Haven | https://polyhaven.com/a/brown_leather | CC0 | 31/12/2026 | Không sửa file gốc |
+| `tai_ve/poly_haven/Camera_01` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/Camera_01 | CC0 | 31/12/2026 | Lưới ở `blender/nguon/Camera_01`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/alarm_clock_01` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/alarm_clock_01 | CC0 | 31/12/2026 | Lưới ở `blender/nguon/alarm_clock_01`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/all_purpose_cleaner` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/all_purpose_cleaner | CC0 | 31/12/2026 | Lưới ở `blender/nguon/all_purpose_cleaner`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/binder_notebook` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/binder_notebook | CC0 | 31/12/2026 | Lưới ở `blender/nguon/binder_notebook`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/bleach_bottle` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/bleach_bottle | CC0 | 31/12/2026 | Lưới ở `blender/nguon/bleach_bottle`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/brass_pan_01` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/brass_pan_01 | CC0 | 31/12/2026 | Lưới ở `blender/nguon/brass_pan_01`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/cardboard_box_01` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/cardboard_box_01 | CC0 | 31/12/2026 | Lưới ở `blender/nguon/cardboard_box_01`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/ceramic_vase_01` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/ceramic_vase_01 | CC0 | 31/12/2026 | Lưới ở `blender/nguon/ceramic_vase_01`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/desk_lamp_arm_01` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/desk_lamp_arm_01 | CC0 | 31/12/2026 | Lưới ở `blender/nguon/desk_lamp_arm_01`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/digital_wrist_watch` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/digital_wrist_watch | CC0 | 31/12/2026 | Lưới ở `blender/nguon/digital_wrist_watch`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/drawer_cabinet` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/drawer_cabinet | CC0 | 31/12/2026 | Lưới ở `blender/nguon/drawer_cabinet`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/dustpan` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/dustpan | CC0 | 31/12/2026 | Lưới ở `blender/nguon/dustpan`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/exterior_aircon_unit` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/exterior_aircon_unit | CC0 | 31/12/2026 | Lưới ở `blender/nguon/exterior_aircon_unit`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/fish_knife` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/fish_knife | CC0 | 31/12/2026 | Lưới ở `blender/nguon/fish_knife`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/lemon` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/lemon | CC0 | 31/12/2026 | Lưới ở `blender/nguon/lemon`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/lightbulb_01` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/lightbulb_01 | CC0 | 31/12/2026 | Lưới ở `blender/nguon/lightbulb_01`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/metal_trash_can` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/metal_trash_can | CC0 | 31/12/2026 | Lưới ở `blender/nguon/metal_trash_can`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/modified_thermos` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/modified_thermos | CC0 | 31/12/2026 | Lưới ở `blender/nguon/modified_thermos`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/modular_electric_cables` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/modular_electric_cables | CC0 | 31/12/2026 | Lưới ở `blender/nguon/modular_electric_cables`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/mounted_fluorescent_lights` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/mounted_fluorescent_lights | CC0 | 31/12/2026 | Lưới ở `blender/nguon/mounted_fluorescent_lights`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/office_notepads` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/office_notepads | CC0 | 31/12/2026 | Lưới ở `blender/nguon/office_notepads`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/old_bed_frame` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/old_bed_frame | CC0 | 31/12/2026 | Lưới ở `blender/nguon/old_bed_frame`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/painted_wooden_stool` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/painted_wooden_stool | CC0 | 31/12/2026 | Lưới ở `blender/nguon/painted_wooden_stool`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/plastic_bottle_gallon` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/plastic_bottle_gallon | CC0 | 31/12/2026 | Lưới ở `blender/nguon/plastic_bottle_gallon`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/plastic_broom` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/plastic_broom | CC0 | 31/12/2026 | Lưới ở `blender/nguon/plastic_broom`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/plastic_container` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/plastic_container | CC0 | 31/12/2026 | Lưới ở `blender/nguon/plastic_container`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/plastic_crate_02` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/plastic_crate_02 | CC0 | 31/12/2026 | Lưới ở `blender/nguon/plastic_crate_02`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/plastic_crate_03` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/plastic_crate_03 | CC0 | 31/12/2026 | Lưới ở `blender/nguon/plastic_crate_03`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/plastic_monobloc_chair_01` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/plastic_monobloc_chair_01 | CC0 | 31/12/2026 | Lưới ở `blender/nguon/plastic_monobloc_chair_01`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/pot_enamel_01` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/pot_enamel_01 | CC0 | 31/12/2026 | Lưới ở `blender/nguon/pot_enamel_01`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/potted_plant_02` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/potted_plant_02 | CC0 | 31/12/2026 | Lưới ở `blender/nguon/potted_plant_02`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/potted_plant_04` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/potted_plant_04 | CC0 | 31/12/2026 | Lưới ở `blender/nguon/potted_plant_04`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/power_box_01` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/power_box_01 | CC0 | 31/12/2026 | Lưới ở `blender/nguon/power_box_01`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/propane_tank` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/propane_tank | CC0 | 31/12/2026 | Lưới ở `blender/nguon/propane_tank`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/rollershutter_door` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/rollershutter_door | CC0 | 31/12/2026 | Lưới ở `blender/nguon/rollershutter_door`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/rubber_boots` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/rubber_boots | CC0 | 31/12/2026 | Lưới ở `blender/nguon/rubber_boots`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/stationery_supplies` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/stationery_supplies | CC0 | 31/12/2026 | Lưới ở `blender/nguon/stationery_supplies`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/trashbag` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/trashbag | CC0 | 31/12/2026 | Lưới ở `blender/nguon/trashbag`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/vintage_electric_kettle` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/vintage_electric_kettle | CC0 | 31/12/2026 | Lưới ở `blender/nguon/vintage_electric_kettle`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/vintage_suitcase` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/vintage_suitcase | CC0 | 31/12/2026 | Lưới ở `blender/nguon/vintage_suitcase`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/wall_clock` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/wall_clock | CC0 | 31/12/2026 | Lưới ở `blender/nguon/wall_clock`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/wooden_cutting_board` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/wooden_cutting_board | CC0 | 31/12/2026 | Lưới ở `blender/nguon/wooden_cutting_board`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/wooden_spoon` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/wooden_spoon | CC0 | 31/12/2026 | Lưới ở `blender/nguon/wooden_spoon`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/wooden_table_02` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/wooden_table_02 | CC0 | 31/12/2026 | Lưới ở `blender/nguon/wooden_table_02`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/yellow_onion` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/yellow_onion | CC0 | 31/12/2026 | Lưới ở `blender/nguon/yellow_onion`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/textures/blue_plaster_weathered` | Bề mặt trong phòng trọ | Poly Haven | https://polyhaven.com/a/blue_plaster_weathered | CC0 | 31/12/2026 | Không sửa file gốc |
+| `tai_ve/poly_haven/textures/concrete_floor_worn_001` | Bề mặt trong phòng trọ | Poly Haven | https://polyhaven.com/a/concrete_floor_worn_001 | CC0 | 31/12/2026 | Không sửa file gốc |
+| `tai_ve/poly_haven/textures/cotton_jersey` | Bề mặt trong phòng trọ | Poly Haven | https://polyhaven.com/a/cotton_jersey | CC0 | 31/12/2026 | Không sửa file gốc |
+| `tai_ve/poly_haven/textures/denim_fabric` | Bề mặt trong phòng trọ | Poly Haven | https://polyhaven.com/a/denim_fabric | CC0 | 31/12/2026 | Không sửa file gốc |
+| `tai_ve/poly_haven/textures/fabric_pattern_05` | Bề mặt trong phòng trọ | Poly Haven | https://polyhaven.com/a/fabric_pattern_05 | CC0 | 31/12/2026 | Không sửa file gốc |
+| `tai_ve/poly_haven/textures/fabric_pattern_07` | Bề mặt trong phòng trọ | Poly Haven | https://polyhaven.com/a/fabric_pattern_07 | CC0 | 31/12/2026 | Không sửa file gốc |
+| `tai_ve/poly_haven/textures/green_metal_rust` | Bề mặt trong phòng trọ | Poly Haven | https://polyhaven.com/a/green_metal_rust | CC0 | 31/12/2026 | Không sửa file gốc |
+| `tai_ve/poly_haven/textures/knitted_fleece` | Bề mặt trong phòng trọ | Poly Haven | https://polyhaven.com/a/knitted_fleece | CC0 | 31/12/2026 | Không sửa file gốc |
+| `tai_ve/poly_haven/textures/lacquered_cherry_wood` | Bề mặt trong phòng trọ | Poly Haven | https://polyhaven.com/a/lacquered_cherry_wood | CC0 | 31/12/2026 | Không sửa file gốc |
+| `tai_ve/poly_haven/textures/long_white_tiles` | Bề mặt trong phòng trọ | Poly Haven | https://polyhaven.com/a/long_white_tiles | CC0 | 31/12/2026 | Không sửa file gốc |
+| `tai_ve/poly_haven/textures/painted_plaster_wall` | Bề mặt trong phòng trọ | Poly Haven | https://polyhaven.com/a/painted_plaster_wall | CC0 | 31/12/2026 | Không sửa file gốc |
+| `tai_ve/poly_haven/textures/plywood` | Bề mặt trong phòng trọ | Poly Haven | https://polyhaven.com/a/plywood | CC0 | 31/12/2026 | Không sửa file gốc |
+| `tai_ve/poly_haven/textures/rough_linen` | Bề mặt trong phòng trọ | Poly Haven | https://polyhaven.com/a/rough_linen | CC0 | 31/12/2026 | Không sửa file gốc |
+| `tai_ve/poly_haven/textures/terry_cloth` | Bề mặt trong phòng trọ | Poly Haven | https://polyhaven.com/a/terry_cloth | CC0 | 31/12/2026 | Không sửa file gốc |
+| `tai_ve/poly_haven/textures/wood_table_worn` | Bề mặt trong phòng trọ | Poly Haven | https://polyhaven.com/a/wood_table_worn | CC0 | 31/12/2026 | Không sửa file gốc |
+| `tai_ve/poly_haven/textures/worn_corrugated_iron` | Bề mặt trong phòng trọ | Poly Haven | https://polyhaven.com/a/worn_corrugated_iron | CC0 | 31/12/2026 | Không sửa file gốc |
+| `tai_ve/poly_haven/textures/worn_mossy_plasterwall` | Bề mặt trong phòng trọ | Poly Haven | https://polyhaven.com/a/worn_mossy_plasterwall | CC0 | 31/12/2026 | Không sửa file gốc |
 | (không lưu trong dự án) | Nguồn render `the_thong.png` | Poly Haven | https://polyhaven.com/a/fir_sapling | CC0 | 31/12/2026 | Render thành ảnh thẻ có tuyết |
 | `cong_cu/nguon/sleigh_bells.wav` | Lục lạc của Lão Khang | The Midnite Wolf | https://commons.wikimedia.org/wiki/File:Sleigh_bells.wav | CC0 | 31/12/2026 | Cắt, hạ giọng, thêm vang; file gốc giữ nguyên |
 | `game/giao_dien/font/PatrickHand-Regular.ttf` | Chữ viết tay trong sổ | Patrick Wagesreiter | https://github.com/google/fonts/tree/main/ofl/patrickhand | SIL OFL 1.1 (kèm `OFL_PatrickHand.txt`) | 31/12/2026 | Không sửa |

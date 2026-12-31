@@ -22,7 +22,6 @@ c0_20_ha,Khăn mẹ đan dở. Mẹ bảo ra viện sẽ đan nốt.,Mom's scarf
 c0_21_ha,Mì tối qua. Chưa kịp ăn đã nguội.,Last night's noodles. Went cold before I got to them.
 c0_22_ha,Phải mang máy ảnh theo đã.,I need my camera first.
 c1_01_ha,"Ma. Được, miễn là có lượt đọc.","A ghost. Fine, as long as it gets views."
-c1_02_ha,Chụp vài tấm rồi về.,"A few photos, then I'm gone."
 c1_03_ha,Mùi khói. Hai mươi năm rồi mà…,Smoke. After twenty years…
 c1_04_ha,Chuông?,A bell?
 c1_05_ha,Lúc nãy… làm gì có ai.,There was… no one there.
@@ -42,6 +41,9 @@ c1_18_ha,Nó… không vào đây.,It… won't come in here.
 c1_19_ha,Khoan. Tranh… đang tự vẽ.,Wait. The drawings… are drawing themselves.
 c1_20_ha,Ông già Noel… nhét bọn trẻ vào bao.,Santa… stuffing the children into his sack.
 c1_21_ha,Ơ… đèn pin?,Huh… my flashlight?
+c1_22_ha,Ơ… cửa tự mở?,Huh… did that door just open?
+c1_23_ha,Gió à? …Chụp vài tấm rồi về.,"The wind? …A few photos, then I'm gone."
+c1_24_ha,Khóa rồi. Chụp cái hòm thư trước đã.,Locked. I'll get a shot of the mailbox first.
 c2_01_ha,Hải. Thám tử tư.,Hải. Private detective.
 c2_02_ha,Có người tìm tới đây trước mình.,Someone came here before me.
 c2_03_ha,Sếp nói dối.,My boss lied.
@@ -254,3 +256,4 @@ d_ron_ren,Nó nghe được tiếng chân. Giữ [Alt] để đi rón rén,It ca
 d_mo_cua,Mở cửa,Open the door
 d_het,Hết bản demo,End of demo
 d_het_chu,Cảm ơn bạn đã chơi thử. Đêm 24 mới chỉ bắt đầu.,Thanks for playing. The night of the 24th has only just begun.
+d_chup_thu,"Chụp hòm thư bên lối vào: giữ [Chuột phải], bấm [Chuột trái]","Photograph the mailbox by the path: hold [Right mouse], press [Left mouse]"

@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://models/tai_ve/poly_haven/textures/plywood/plywood_diff_1k.jpg" id="d"]
+[ext_resource type="Texture2D" path="res://models/tai_ve/poly_haven/textures/plywood/plywood_nor_gl_1k.jpg" id="n"]
+[ext_resource type="Texture2D" path="res://models/tai_ve/poly_haven/textures/plywood/plywood_arm_1k.jpg" id="arm"]
+
+[resource]
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_texture = ExtResource("d")
+normal_enabled = true
+normal_scale = 1.0
+normal_texture = ExtResource("n")
+roughness = 1.0
+metallic = 0.0
+roughness_texture = ExtResource("arm")
+roughness_texture_channel = 1
+ao_enabled = true
+ao_texture = ExtResource("arm")

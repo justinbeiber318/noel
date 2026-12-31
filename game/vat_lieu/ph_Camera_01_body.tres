@@ -1,0 +1,21 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://models/tai_ve/poly_haven/Camera_01/Camera_01_body_diff_2k.jpg" id="d"]
+[ext_resource type="Texture2D" path="res://models/tai_ve/poly_haven/Camera_01/Camera_01_body_nor_gl_2k.jpg" id="n"]
+[ext_resource type="Texture2D" path="res://models/tai_ve/poly_haven/Camera_01/Camera_01_body_arm_2k.jpg" id="arm"]
+
+[resource]
+albedo_color = Color(1, 1, 1, 1)
+roughness = 1.0
+metallic = 1.0
+cull_mode = 2
+albedo_texture = ExtResource("d")
+normal_enabled = true
+normal_texture = ExtResource("n")
+roughness_texture = ExtResource("arm")
+roughness_texture_channel = 1
+ao_enabled = true
+ao_texture = ExtResource("arm")
+ao_texture_channel = 0
+metallic_texture = ExtResource("arm")
+metallic_texture_channel = 2

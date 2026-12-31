@@ -205,7 +205,7 @@ Trời tối dần, sương xuống, đường đèo. Radio nhắc vụ cháy n�
 - Bản đồ nhỏ, đi từ đầu này tới đầu kia dưới 1 phút, để thời gian dành cho sợ và chơi, không phải đi bộ.
 
 ### Chương 1 – Căn nhà không cháy
-1. **Vào nhà.** Đồ đạc còn nguyên, bụi dày, cây thông khô, lịch dừng ở tháng 12 năm năm trước. Tên trên hòm thư: Lâm. Quanh cầu thang, ống khói và trên các khung cửa có vết cháy sém **thấm qua lớp vôi mới**, sơn lại bao nhiêu lần vẫn hiện **(mặc định)**.
+1. **Vào nhà.** Cửa khóa. Cô chụp hòm thư ngoài sân làm tấm đầu tiên; hạ máy xuống thì cửa **tự mở**. Vừa bước vào, cửa **sập lại** sau lưng (chốt 31/12/2026). Đồ đạc còn nguyên, bụi dày, cây thông khô, lịch dừng ở tháng 12 năm năm trước. Tên trên hòm thư: Lâm. Quanh cầu thang, ống khói và trên các khung cửa có vết cháy sém **thấm qua lớp vôi mới**, sơn lại bao nhiêu lần vẫn hiện **(mặc định)**.
 2. **Ống kính.** Cô giơ máy chụp cầu thang. Trong khung ngắm là **trại trẻ cháy đen**. Hạ máy xuống, lại là căn nhà bình thường.
 3. **Chồng ảnh** *(mini game 1)*. Thấy dấu tay than trên cầu thang đá *(bằng chứng 1)*. Cô ghi: "Ngã khi bỏ chạy."
 4. **Hai tiếng chuông.** Xa, rồi gần, rồi im bặt. Chụp flash: ông già Noel đứng cuối hành lang. Nhìn lại, không có ai.

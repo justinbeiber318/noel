@@ -1,5 +1,5 @@
 """Tầng trệt nhà ông Lâm: sảnh, hành lang, phòng khách, phòng ăn, phòng trẻ em. Xuất 5 file:
-nha_chung (đồ đá còn lại từ trại cũ), nha_lanh (nhà bây giờ), nha_chay (trại cháy, chỉ thấy qua ống kính), nha_va_cham, nha_cua_tre (cánh cửa phòng trẻ em).
+nha_chung (đồ đá còn lại từ trại cũ), nha_lanh (nhà bây giờ), nha_chay (trại cháy, chỉ thấy qua ống kính), nha_va_cham, nha_cua_tre, nha_cua_truoc (hai cánh cửa xoay được).
 Mặt ngoài nhà và sân: dung_ngoai_nha.py.
 Cửa trước ở gốc toạ độ, nhà lùi về +Y (trong Godot là -Z). Đơn vị mét.
 blender --background --factory-startup --python blender/dung_nha_ong_lam.py
@@ -248,7 +248,8 @@ def canh_cua(l, tam, rong, cao, h, n, goc=0.0, sac=(.46, .34, .25)):
         l.tron_xoay(V(tam) + h * (rong - .08) + n * .07 * m + V((0, 0, .98)), [(.012, -.05), (.02, -.02), (.02, .02), (.012, .05)], "dong", (.6, .5, .35, 0))
 
 
-canh_cua(lanh, (-.66, .02, 0), 1.34, 2.16, (1, 0, 0), (0, 1, 0), 1.5)         # cửa trước mở vào trong
+cua_truoc = Luoi("canh_cua_truoc")  # gốc ở bản lề, cánh nằm dọc +X, mở vào trong
+canh_cua(cua_truoc, (0, 0, 0), 1.34, 2.16, (1, 0, 0), (0, 1, 0))
 canh_cua(lanh, (1.15, 6.09, 3.22), .95, 2.05, (1, 0, 0), (0, -1, 0))          # đầu cầu thang, đóng
 # Chỗ nghỉ đầu thang
 lanh.van((1.6, 6.1, 3.2), 1.3, .3, .06, (1, 0, 0), (0, 0, 1), "go_van", GO)
@@ -592,7 +593,7 @@ for i, p in enumerate(chay.dinh):
         chay.mau[i] = (*chay.mau[i][:3], max(.55, min(1, .92 + .3 * nhieu(p, 1.4, 3))))
 chay.vl = [{"go_than": "go_than_do", "go_van": "go_than_do", "da": "tuong_chay"}.get(v, v) for v in chay.vl]
 # Nhà bây giờ: gỗ, sàn, đá thang chỉ sém ở gần nguồn lửa cũ
-for l, bat in ((lanh, 1.0), (chung, .27), (cua_tre, 0.0)):
+for l, bat in ((lanh, 1.0), (chung, .27), (cua_tre, 0.0), (cua_truoc, .5)):
     ten = {i: v for i, v in enumerate(l.vl)}
     dung = {}
     for o, v in zip(l.mat, l.chi_so):
@@ -607,6 +608,7 @@ xuat("nha_chung", [chung.tao(50)])
 xuat("nha_lanh", [lanh.tao(), kinh.tao()])
 xuat("nha_chay", [chay.tao(45)])
 xuat("nha_cua_tre", [cua_tre.tao()])
+xuat("nha_cua_truoc", [cua_truoc.tao()])
 
 # ==================== Va chạm ====================
 vc = []
@@ -660,5 +662,4 @@ hop(1.82, 3.62, 11.22, 12.1, 0, .6)
 hop(1.82, 3.62, 8.3, 9.2, 0, .6)
 hop(.33, 1.17, 11.62, 12.1, 0, .6)
 hop(.24, 1.2, 8.4, 8.94, 0, .52)
-hop(-.7, -.53, .06, 1.38, 0, 2.2)  # cánh cửa trước đang mở
 xuat("nha_va_cham", vc)

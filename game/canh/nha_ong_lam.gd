@@ -50,8 +50,10 @@ func _ready() -> void:
 	$Trang.light_volumetric_fog_energy = 0.5
 	_cam_den_pin()
 	_nhin_qua_ong_kinh(false)
+	kich.dat_cua_truoc(true)
 	NavigationServer3D.map_set_cell_size(get_world_3d().navigation_map, $DuongDi.navigation_mesh.cell_size)
-	$DuongDi.bake_navigation_mesh(false)
+	$DuongDi.bake_navigation_mesh(false)  # cửa trước đang ở thế mở
+	kich.dat_cua_truoc(false)
 	nguoi.mat.make_current()
 	gd.tiep_tuc.connect(_tiep_tuc)
 	gd.bat_dau_moi.connect(func() -> void:
@@ -139,6 +141,7 @@ func _nhin_qua_ong_kinh(co: bool) -> void:
 	_qua_ong_kinh = co
 	_lanh.visible = not co
 	$CuaTre/Hinh.visible = not co
+	$CuaTruoc/Hinh.visible = not co
 	for v: Node3D in _vo_nha:
 		v.visible = not co
 	_chay.visible = co

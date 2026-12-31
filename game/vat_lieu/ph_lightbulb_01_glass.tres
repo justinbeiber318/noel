@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://models/tai_ve/poly_haven/lightbulb_01/lightbulb_01_diff_1k.jpg" id="d"]
+[ext_resource type="Texture2D" path="res://models/tai_ve/poly_haven/lightbulb_01/lightbulb_01_nor_gl_1k.jpg" id="n"]
+
+[resource]
+albedo_color = Color(1, 1, 1, 0.18)
+roughness = 0.05
+metallic = 0.0
+transparency = 1
+cull_mode = 2
+albedo_texture = ExtResource("d")
+normal_enabled = true
+normal_texture = ExtResource("n")

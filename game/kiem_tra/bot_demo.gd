@@ -139,8 +139,37 @@ func _dau() -> void:
 	_kt(_nguoi.global_position.z > 6.5, "bat dau o trong cong")
 	await _cho(1.2)
 	await _anh("a_cong")
-	_kt(await _di(Vector3(-0.4, 0, -1.4), 14), "di bo tu cong vao nha")
-	_kt(_c.kich.doan == KichBanDemo.Doan.CHONG_ANH and _c.trong_nha, "vao nha thi sang doan chong anh")
+	var k := _c.kich
+	await _di(Vector3(0.1, 0, 1.0), 12)
+	_nhin(Vector3(0, 1.1, 0))
+	await _cho(0.2)
+	_tay.y.dung = true
+	await _cho(0.2)
+	_kt(_c.gd._phu_de.text == tr("c1_24_ha") and not k._cua_truoc_mo, "chua chup hom thu thi cua khoa")
+	_tay.y.huong = Vector2(0, 1)
+	await _cho(1.5)
+	_tay.y.huong = Vector2.ZERO
+	_kt(_nguoi.global_position.z > 0.1, "cua dong thi khong vao duoc")
+	await _di(Vector3(0.6, 0, 7.6), 12)
+	_nhin(Vector3(1.25, 1.24, 6.1))
+	await _anh("a_hom_thu")
+	_tay.y.giu_may = true
+	await _cho(0.6)
+	await _anh("a_ngam_thu")
+	_tay.y.chup = true
+	await _cho(0.4)
+	_tay.y.giu_may = false
+	_nhin(Vector3(0, 1.2, 0))
+	await _cho(2.6)
+	await _anh("a_cua_he")
+	_kt(await _doi(func() -> bool: return k._cua_truoc_mo, 8), "chup hom thu xong thi cua tu mo")
+	await _anh("a_cua_mo")
+	_kt(SoTay.bang_chung.is_empty(), "anh hom thu khong tinh la bang chung")
+	_kt(await _di(Vector3(0.4, 0, -2.2), 14), "di bo tu cong vao nha")
+	_kt(await _toi_doan(KichBanDemo.Doan.CHONG_ANH, 2) and _c.trong_nha and is_zero_approx(k._cua_truoc.rotation.y), "vao nha thi cua sap lai")
+	_nhin(Vector3(0, 1.2, 0))
+	await _cho(0.8)
+	await _anh("a_cua_sap")
 	await _chong_anh()
 	_kt(await _toi_doan(KichBanDemo.Doan.CHUONG, 4), "ha may thi toi doan chuong")
 	_kt(FileAccess.file_exists(TienTrinh.tep) and TienTrinh.roi(&"d_chong"), "da luu sau bang chung 1")
@@ -340,9 +369,10 @@ func _chong_anh() -> void:
 	await _cho(0.6)
 	_kt(ch.dang_lam and not _c.get_node(^"TraiChay").visible, "gan cau thang gio may thi vao tro, van thay nha bay gio")
 	await _anh("1_lech")
+	var pin := SoTay.pin
 	_tay.y.chup = true
 	await _cho(0.2)
-	_kt(not SoTay.co(&"bc01") and ch._so_sai == 1 and SoTay.pin > 0.99, "chup khi chua khop: khong an, khong mat pin")
+	_kt(not SoTay.co(&"bc01") and ch._so_sai == 1 and is_equal_approx(SoTay.pin, pin), "chup khi chua khop: khong an, khong mat pin")
 	# Chỉ làm theo mũi tên và vòng tròn trên màn hình, không đọc đáp án
 	var kh := _c.gd.khung
 	_kt(kh.mui_ten != Vector2.ZERO and kh.vong == Vector2.INF, "vao tro la co mui ten ngay")

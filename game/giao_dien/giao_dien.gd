@@ -165,13 +165,13 @@ func gan_may(may: MayAnh) -> void:
 	may.het_pin.connect(khung.bao.bind("bao_can_pin"))
 
 
-func _da_chup(kq: BangChung.KetQua, _ma: StringName, tam: Image) -> void:
+func _da_chup(kq: BangChung.KetQua, ma: StringName, tam: Image) -> void:
 	show()
 	khung.chop()
 	khung.xem_tam(tam, 2.0)
 	var khoa: String = {BangChung.KetQua.DUOC: "bao_bang_chung", BangChung.KetQua.MO: "bao_mo", BangChung.KetQua.XA: "bao_xa",
 		BangChung.KetQua.CHE: "bao_bi_che", BangChung.KetQua.CO_ROI: "bao_co_roi"}.get(kq, "")
-	if khoa != "":
+	if khoa != "" and (kq != BangChung.KetQua.DUOC or SoTay.co(ma)):
 		khung.bao(khoa)
 	elif SoTay.pin < 0.26 and SoTay.pin_du == 0:
 		khung.bao("bao_het_pin")

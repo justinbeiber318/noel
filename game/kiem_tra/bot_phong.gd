@@ -18,6 +18,8 @@ const GOC: Array[Array] = [
 	["3_ban", Vector3(1.7, 1.55, -1.7), Vector3(2.35, 0.8, -0.3)], ["4_tuong_trai", Vector3(2.0, 1.5, -2.2), Vector3(0, 1.2, -2.3)],
 	["5_bep", Vector3(1.6, 1.6, -3.0), Vector3(1.2, 1.0, -5.6)], ["6_tran", Vector3(2.86, 0.68, -4.02), Vector3(2.7, 3.2, -3.4)],
 	["7_giuong_khen", Vector3(1.0, 1.55, -2.4), Vector3(3.2, 0.9, -3.4)], ["8_tu_lanh", Vector3(1.5, 1.45, -3.2), Vector3(0.4, 1.05, -3.2)],
+	["91_mat_ban", Vector3(2.1, 1.25, -1.0), Vector3(2.45, 0.76, -0.3)], ["92_ban_tho", Vector3(1.0, 1.75, -1.75), Vector3(0.1, 1.75, -1.62)],
+	["93_can_giuong", Vector3(1.75, 1.2, -3.1), Vector3(2.9, 0.5, -3.6)], ["94_can_bep", Vector3(1.0, 1.3, -4.5), Vector3(1.0, 0.85, -5.4)],
 ]
 
 var _loi := 0
@@ -115,6 +117,8 @@ func _dung(nguoi: NguoiChoi, vat: VatTuongTac) -> bool:
 
 func _chay() -> void:
 	CaiDat.tep = "user://bot_phong.cfg"
+	TienTrinh.tep = "user://bot_phong.json"  # không đụng bản lưu của người chơi
+	TienTrinh.xoa_tep()
 	Input.use_accumulated_input = false
 	var c: PhongTro = (load("res://canh/phong_tro.tscn") as PackedScene).instantiate()
 	root.add_child(c)

@@ -23,7 +23,7 @@
 | **Giám đốc** | Nam, khoảng 60, giọng Bắc | Lịch sự, đều đều. Càng nhẹ càng đáng sợ | 3 |
 | **Bọn trẻ** | Trẻ em hoặc người lớn giả giọng | Hồn nhiên, vui | 2 |
 
-Tổng: **86 câu**. Hai vai nên thu người thật trước nhất: Mẹ và Hạ An.
+Tổng: **88 câu**. Hai vai nên thu người thật trước nhất: Mẹ và Hạ An.
 
 ## 3. Toàn bộ lời thoại
 Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`.
@@ -58,7 +58,6 @@ Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`
 | Mã | Ai | Lời | Cảm xúc | Cách đọc |
 |---|---|---|---|---|
 | `c1_01_ha` | Hạ An | Ma. Được, miễn là có lượt đọc. | Mỉa mai | Lúc đứng trước cổng |
-| `c1_02_ha` | Hạ An | Chụp vài tấm rồi về. | Tự trấn an | Nhẹ, nhanh |
 | `c1_03_ha` | Hạ An | Mùi khói. Hai mươi năm rồi mà… | Rợn | Bỏ lửng |
 | `c1_04_ha` | Hạ An | Chuông? | Giật mình | Nín thở sau đó |
 | `c1_05_ha` | Hạ An | Lúc nãy… làm gì có ai. | Hoảng, thì thầm | Khi xem lại ảnh |
@@ -78,6 +77,9 @@ Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`
 | `c1_19_ha` | Hạ An | Khoan. Tranh… đang tự vẽ. | Sững sờ | Tranh đang tự hiện trên tường |
 | `c1_20_ha` | Hạ An | Ông già Noel… nhét bọn trẻ vào bao. | Kinh hãi | Nhìn bức cuối, nói rất khẽ |
 | `c1_21_ha` | Hạ An | Ơ… đèn pin? | Hoảng nhẹ | Đèn pin vừa tắt |
+| `c1_22_ha` | Hạ An | Ơ… cửa tự mở? | Ngơ ngác | Vừa chụp hòm thư xong, nói khẽ |
+| `c1_23_ha` | Hạ An | Gió à? …Chụp vài tấm rồi về. | Giật mình, rồi tự trấn an | Cửa vừa sập sau lưng |
+| `c1_24_ha` | Hạ An | Khóa rồi. Chụp cái hòm thư trước đã. | Bình thường | Thử mở cửa khi chưa chụp hòm thư |
 
 ### Chương 2
 | Mã | Ai | Lời | Cảm xúc | Cách đọc |

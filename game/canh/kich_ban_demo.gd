@@ -1,6 +1,6 @@
 class_name KichBanDemo
 extends Node
-## Mạch truyện của bản demo, theo 10_TIEN_DO_VA_DEMO mục 2: cổng, chồng ảnh, hai tiếng chuông, trốn tủ, bị bắt sắp đặt,
+## Mạch truyện của bản demo, theo 10_TIEN_DO_VA_DEMO mục 2: chụp hòm thư thì cửa tự mở, vào thì sập lại, chồng ảnh, hai tiếng chuông, trốn tủ, bị bắt sắp đặt,
 ## săn thật, phòng trẻ em, màn kết. Mỗi lúc đúng một đoạn, đổi qua _sang().
 
 signal sang_doan(moi: Doan)
@@ -16,6 +16,10 @@ const DUNG_MOC: Array[float] = [1.5, 0.0, 0.0, 1.5, 0.0, 5.0, 0.0, 1.0, 0.0]
 ## Chỗ lão có thể đứng trong tấm ảnh, ưu tiên cuối hành lang.
 const CHO_BONG: Array[Vector3] = [Vector3(-1.0, 0, -8.6), Vector3(-1.0, 0, -7.4), Vector3(-1.0, 0, -11.0)]
 
+@export_group("Cửa trước")
+@export var goc_mo_cua: float = 1.5
+@export var giay_mo_cua_truoc: float = 3.2
+@export var giay_sap_cua: float = 0.17
 @export_group("Chuông và tấm ảnh")
 @export var giay_im: float = 2.6
 ## Mãi không chụp flash thì ngần này giây tự qua đoạn sau.
@@ -35,6 +39,7 @@ var _co_bong := false
 var _gio: float = 0.0
 var _dang_bat := false
 var _im := false
+var _cua_truoc_mo := false
 var _buoc_tron: int = 0
 var _tu_ghe: ChoTron
 var _luc_lac_luc: int = -5000
@@ -51,6 +56,9 @@ var _tim := AudioStreamPlayer.new()
 @onready var tranh: TranhNa = $"../NhaBayGio/TranhNa"
 @onready var _cua: Node3D = $"../CuaTre"
 @onready var _vat_cua: VatTuongTac = $"../MoCuaTre"
+@onready var _cua_truoc: Node3D = $"../CuaTruoc"
+@onready var _vat_cua_truoc: VatTuongTac = $"../MoCuaTruoc"
+@onready var _chup_thu: BangChung = $"../ChupThu"
 @onready var _anh_mat: OmniLight3D = $"../AnhMat"
 @onready var _den_xe: SpotLight3D = $"../DenXe"
 
@@ -69,6 +77,8 @@ func _ready() -> void:
 	nao.doi_trang_thai.connect(_lao_doi_trang_thai)
 	lao.da_bat.connect(func(_n: NguoiChoi) -> void: _bi_bat())
 	_vat_cua.da_dung.connect(func(_v: VatTuongTac, _n: NguoiChoi) -> void: _dung_cua())
+	_vat_cua_truoc.loi_nhac = tr("d_mo_cua")
+	_vat_cua_truoc.da_dung.connect(func(_v: VatTuongTac, _n: NguoiChoi) -> void: _thu_cua_truoc())
 	_dat_cua_tre(false)
 
 
@@ -121,10 +131,68 @@ func _mo_dau() -> void:
 		await gd.thoai("c0_15_ha")
 		await gd.dong_chu("ui_ten_game", 2.2, 92)
 	_tha()
-	gd.viec(tr("d_vao_nha"))
+	gd.viec(tr("d_chup_thu"), true)
 	await _cho(1.0)
 	if nha.co_mo_dau:
 		await gd.thoai("c1_01_ha")
+
+
+# ---------- Cửa trước ----------
+## Đặt cửa ngay, không có tiếng.
+func dat_cua_truoc(mo: bool) -> void:
+	_cua_truoc_mo = mo
+	_cua_truoc.rotation.y = goc_mo_cua if mo else 0.0
+	_vat_cua_truoc.cho_dung(not mo)
+
+
+func _thu_cua_truoc() -> void:
+	AmThanh.phat_tai(nha, "xich", _vat_cua_truoc.global_position, -16.0)
+	gd.thoai("c1_24_ha" if doan == Doan.CONG else "c1_17_ha")
+
+
+## Chụp xong hòm thư thì cửa tự hé, rồi mở hẳn.
+func _cua_tu_mo() -> void:
+	_chup_thu.remove_from_group(BangChung.NHOM)
+	gd.viec("")
+	# Đợi hạ máy, để người chơi thấy cửa mở
+	var het := Time.get_ticks_msec() + 7000
+	while nguoi.may.dang_giu and Time.get_ticks_msec() < het:
+		await get_tree().physics_frame
+	await _cho(0.9)
+	_vat_cua_truoc.cho_dung(false)
+	AmThanh.phat_tai(nha, "cua", _vat_cua_truoc.global_position, 6.0, 9.0)
+	var t := create_tween().set_trans(Tween.TRANS_SINE)
+	t.tween_property(_cua_truoc, "rotation:y", goc_mo_cua * 0.16, giay_mo_cua_truoc * 0.3)
+	t.tween_interval(0.5)
+	t.tween_property(_cua_truoc, "rotation:y", goc_mo_cua, giay_mo_cua_truoc * 0.7)
+	await _cho(1.2)
+	gd.thoai("c1_22_ha")
+	await t.finished
+	_cua_truoc_mo = true
+	gd.viec(tr("d_vao_nha"), true)
+
+
+## Người chơi đã vào hẳn, ra khỏi tầm quét của cánh cửa.
+func _qua_cua() -> bool:
+	var toi := (nguoi.global_position - _cua_truoc.global_position) * Vector3(1, 0, 1)
+	return nha.trong_nha and nguoi.global_position.z < -0.6 and toi.length() > 1.75
+
+
+func _sap_cua_truoc() -> void:
+	_cua_truoc_mo = false
+	gd.viec("")
+	var t := create_tween()
+	t.tween_property(_cua_truoc, "rotation:y", 0.0, giay_sap_cua).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	await t.finished
+	AmThanh.phat_tai(nha, "cua_sap", _vat_cua_truoc.global_position, 6.0, 8.0)
+	nguoi.rung(0.35, 0.4)
+	_vat_cua_truoc.cho_dung(true)
+	_sang(Doan.CHONG_ANH)
+	await _cho(0.9)
+	if nha.co_mo_dau:
+		await gd.thoai("c1_23_ha")
+	if doan == Doan.CHONG_ANH:
+		gd.viec(tr("ca_viec"), true)
 
 
 func _process(delta: float) -> void:
@@ -144,11 +212,8 @@ func _physics_process(delta: float) -> void:
 	_gio += delta
 	match doan:
 		Doan.CONG:
-			if nha.trong_nha and not nguoi.khoa:
-				_sang(Doan.CHONG_ANH)
-				if nha.co_mo_dau:
-					gd.thoai("c1_02_ha")
-				gd.viec(tr("ca_viec"), true)
+			if _cua_truoc_mo and not nguoi.khoa and _qua_cua():
+				_sap_cua_truoc()
 		Doan.CHUONG:
 			if _cho_bong and _gio > giay_cho_chup and not nguoi.may._dang_chup:
 				_cho_bong = false
@@ -168,6 +233,8 @@ func _physics_process(delta: float) -> void:
 func _da_chup(kq: BangChung.KetQua, ma: StringName, tam: Image) -> void:
 	if _co_bong:
 		_xong_tam_bong(tam)
+	elif doan == Doan.CONG and kq == BangChung.KetQua.DUOC and ma == _chup_thu.ma:
+		_cua_tu_mo()
 	elif doan <= Doan.CHONG_ANH and kq == BangChung.KetQua.DUOC and ma == &"bc01":
 		gd.khung.chi_dan("")
 		gd.viec("")
@@ -406,6 +473,7 @@ func _tinh_day(lan_dau: bool) -> void:
 	_buoc_tron = 0
 	lao.xuat_hien(false)
 	_dat_cua_tre(false)
+	dat_cua_truoc(true)
 	_vat_cua.cho_dung(true)
 	_vat_cua.giu_giay = giay_mo_cua
 	tranh.dat(0.0)
