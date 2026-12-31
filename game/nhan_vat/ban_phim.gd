@@ -4,7 +4,7 @@ extends Node
 
 const PHIM: Dictionary[StringName, Array] = {
 	&"tien": [KEY_W, KEY_UP], &"lui": [KEY_S, KEY_DOWN], &"trai": [KEY_A, KEY_LEFT], &"phai": [KEY_D, KEY_RIGHT],
-	&"chay": [KEY_SHIFT], &"cui": [KEY_CTRL, KEY_C], &"dung": [KEY_E], &"den": [KEY_F],
+	&"chay": [KEY_SHIFT], &"cui": [KEY_CTRL, KEY_C], &"ron_ren": [KEY_ALT], &"dung": [KEY_E], &"den": [KEY_F],
 }
 
 var _chuot := Vector2.ZERO
@@ -36,6 +36,7 @@ func cap_nhat(y: YDinh) -> void:
 	y.huong = Input.get_vector(&"trai", &"phai", &"lui", &"tien")
 	y.nhin = Vector2(_chuot.x, -_chuot.y) * CaiDat.do_nhay_chuot
 	y.chay = Input.is_action_pressed(&"chay")
+	y.ron_ren = Input.is_action_pressed(&"ron_ren")
 	y.cui = Input.is_action_pressed(&"cui")
 	y.dung = _vua_dung
 	y.giu_dung = Input.is_action_pressed(&"dung")

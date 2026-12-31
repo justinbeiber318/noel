@@ -11,14 +11,15 @@ const NHOM := &"nguoi_choi"
 @export_group("Di chuyển")
 @export var toc_di: float = 2.1
 @export var toc_chay: float = 4.1
-@export var toc_cui: float = 1.1
+@export var toc_ron_ren: float = 1.15
+@export var toc_cui: float = 0.95
 @export var gia_toc: float = 9.0
 @export var suc_toi_da: float = 6.0
 @export var toc_hoi_suc: float = 0.9
 @export_group("Tiếng động (mét nghe được)")
-@export var tieng_di: float = 5.0
-@export var tieng_chay: float = 12.0
-@export var tieng_cui: float = 1.2
+## Rón rén và đi khi cúi thì không có tiếng.
+@export var tieng_di: float = 9.0
+@export var tieng_chay: float = 17.0
 @export_group("Dáng")
 @export var mat_dung: float = 1.6
 @export var mat_cui: float = 0.95
@@ -164,7 +165,7 @@ func _nhin() -> void:
 
 func _di(delta: float) -> void:
 	var dang_di := y_dinh.huong.length() > 0.1
-	var chay := y_dinh.chay and dang_di and y_dinh.huong.y > 0.0 and not y_dinh.cui and not _het_hoi
+	var chay := y_dinh.chay and dang_di and y_dinh.huong.y > 0.0 and not _nhe_chan() and not _het_hoi
 	if chay:
 		suc -= delta
 		_het_hoi = suc <= 0.0
@@ -172,7 +173,7 @@ func _di(delta: float) -> void:
 		suc = minf(suc_toi_da, suc + delta * toc_hoi_suc)
 		if suc > suc_toi_da * 0.35:
 			_het_hoi = false
-	var toc := toc_chay if chay else (toc_cui if y_dinh.cui else toc_di)
+	var toc := toc_chay if chay else (toc_cui if y_dinh.cui else (toc_ron_ren if y_dinh.ron_ren else toc_di))
 	var muon := (basis * Vector3(y_dinh.huong.x, 0, -y_dinh.huong.y)).limit_length(1.0) * toc
 	var ngang := Vector3(velocity.x, 0, velocity.z).lerp(muon, 1.0 - exp(-gia_toc * delta))
 	velocity = Vector3(ngang.x, velocity.y + get_gravity().y * delta, ngang.z)
@@ -190,8 +191,13 @@ func _di(delta: float) -> void:
 func _buoc(chay: bool) -> void:
 	var tren_da := global_position.y > 0.25
 	var ten := "buoc_da_%d" % randi_range(1, 3) if tren_da else "buoc_tuyet_%d" % randi_range(1, 4)
-	AmThanh.phat(self, ten, -24.0 if y_dinh.cui else (-10.0 if chay else -15.0))
-	bao_tieng(tieng_chay if chay else (tieng_cui if y_dinh.cui else tieng_di))
+	AmThanh.phat(self, ten, -30.0 if _nhe_chan() else (-10.0 if chay else -15.0))
+	if not _nhe_chan():
+		bao_tieng(tieng_chay if chay else tieng_di)
+
+
+func _nhe_chan() -> bool:
+	return y_dinh.cui or y_dinh.ron_ren
 
 
 func _dung_mat(delta: float, cao: float, nhun: float = 0.0) -> void:

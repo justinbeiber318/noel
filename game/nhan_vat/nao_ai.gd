@@ -66,6 +66,9 @@ func nghe(cho: Vector3, tam: float) -> void:
 			_doi(TrangThai.KIEM_TRA)
 		TrangThai.TIM:
 			_cho_kiem = cho
+		TrangThai.RINH, TrangThai.DUOI:  # mất dấu mà còn nghe tiếng chân thì bám theo tiếng
+			if _tu_mat_dau > 0.3 and _tu_nghi == null:
+				_lan_cuoi = cho
 
 
 func _physics_process(delta: float) -> void:

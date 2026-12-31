@@ -17,6 +17,8 @@
 [ext_resource type="PackedScene" path="res://models/tu_dung/so_truc.glb" id="so_truc"]
 [ext_resource type="PackedScene" path="res://models/tu_dung/xich_khoa.glb" id="xich_khoa"]
 
+[ext_resource type="Script" path="res://vat_the/anh_loe.gd" id="loe"]
+
 [sub_resource type="NavigationMesh" id="luoi_duong"]
 geometry_parsed_geometry_type = 1
 geometry_source_geometry_mode = 1
@@ -162,6 +164,10 @@ tu_tim = true
 [node name="Vung" type="CollisionShape3D" parent="DoVat/ChiaKhoa"]
 position = Vector3(0, -0.06, 0.05)
 shape = SubResource("h_ChiaKhoa")
+
+[node name="Loe" type="MeshInstance3D" parent="DoVat/ChiaKhoa"]
+position = Vector3(0, -0.06, 0.05)
+script = ExtResource("loe")
 
 [node name="XichKhoa" type="Area3D" parent="DoVat"]
 position = Vector3(0, 1.33, 2.52)

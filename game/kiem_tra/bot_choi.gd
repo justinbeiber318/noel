@@ -3,6 +3,8 @@ extends SceneTree
 ## godot --headless --fixed-fps 60 --path game -s res://kiem_tra/bot_choi.gd -- <kịch bản> [thư mục ảnh]
 ## Kịch bản: thang (chơi tới hết), bi_bat (cho bắt 3 lần rồi chơi tiếp), thu_tu (làm lộn thứ tự), tuan_tra (lão đi 10 phút),
 ## trong_nha (vào thẳng đoạn cuối), phim (gửi phím thật qua bàn phím),
+## tieng_chan (lão nghe thấy đi thường và chạy, không nghe thấy rón rén và cúi),
+## goc_bat (mặt nạ ở giữa màn hình dù bị vồ ở góc nào),
 ## canh_bat (chụp cảnh bị bắt ở sân, trong tủ, sát tường).
 
 class BotDieuKhien:
@@ -20,6 +22,7 @@ var _ngam := Vector3.INF
 var _anh := ""
 var _loi: int = 0
 var _xong := false
+var _ron_ren := false
 
 
 func _init() -> void:
@@ -30,6 +33,7 @@ func dien(y: YDinh) -> void:
 	y.huong = _y.huong
 	y.chay = _y.chay
 	y.cui = _y.cui
+	y.ron_ren = _y.ron_ren
 	y.dung = _y.dung
 	y.giu_dung = _y.giu_dung
 	y.bat_den = _y.bat_den
@@ -77,6 +81,7 @@ func _di(toi: Vector3, chay := false, sai := 0.35, dung_khi := Callable()) -> bo
 			var lech := absf(angle_difference(_nguoi.rotation.y, atan2(_nguoi.global_position.x - diem.x, _nguoi.global_position.z - diem.z)))
 			_y.huong = Vector2(0, 1) if lech < 0.6 else Vector2.ZERO
 			_y.chay = chay
+			_y.ron_ren = _ron_ren and not chay and _lao.global_position.distance_to(_nguoi.global_position) < 11.0
 			await physics_frame
 			gio += 1.0 / 60.0
 			if gio > 60.0:
@@ -85,6 +90,7 @@ func _di(toi: Vector3, chay := false, sai := 0.35, dung_khi := Callable()) -> bo
 				return false
 	_y.huong = Vector2.ZERO
 	_y.chay = false
+	_y.ron_ren = false
 	return true
 
 
@@ -120,6 +126,8 @@ func _chay() -> void:
 	_nguoi = _c.nguoi
 	_lao = _c.lao
 	_nao = _c.nao
+	if "theo_doi" in ts:
+		_nao.doi_trang_thai.connect(func(m: int) -> void: print("       %6.1fs lão %s ở %s, người %s ẩn=%s" % [Engine.get_physics_frames() / 60.0, NaoAI.TrangThai.keys()[m], _lao.global_position.snappedf(0.1), _nguoi.global_position.snappedf(0.1), _nguoi.dang_tron()]))
 	_c.da_xong.connect(func() -> void: _xong = true)
 	var bdk := BotDieuKhien.new()
 	bdk.bot = self
@@ -143,6 +151,7 @@ func _chay() -> void:
 		"canh_bat": await _canh_bat()
 		"goc_bat": await _goc_bat()
 		"phim": await _phim()
+		"tieng_chan": await _tieng_chan()
 		"trong_nha": await _chi_trong_nha()
 	print("KET QUA %s: %s" % [kich_ban, "ĐẠT" if _loi == 0 else "%d HỎNG" % _loi])
 	quit(1 if _loi else 0)
@@ -173,12 +182,14 @@ func _lay_chia() -> void:
 func _ve_cua() -> void:
 	if _nguoi.den_sang:
 		_y.bat_den = true
+	_ron_ren = true
 	await _tron()
 	for _lan in 8:
 		var den := await _di(Vector3(0, 0.4, 3.3), false, 0.35, func() -> bool: return _lao.global_position.distance_to(_nguoi.global_position) < 8.0)
 		if den:
 			break
 		await _tron()
+	_ron_ren = false
 	await _dung(&"xich", 2.4)
 	_kt(TienTrinh.roi(&"cua"), "giữ E thì mở được xích")
 
@@ -193,7 +204,8 @@ func _tron() -> void:
 			tu = t
 	if tu == null:
 		tu = _c.get_node("TuLan")
-	await _di(tu.vi_tri_ra(), true)
+	# Chỉ chạy khi đã bị đuổi, còn lại rón rén
+	await _di(tu.vi_tri_ra(), _nao.trang_thai == NaoAI.TrangThai.DUOI)
 	if _nguoi.khoa:
 		print("     bị bắt trên đường tới tủ")
 		await _cho(7.0)
@@ -340,6 +352,43 @@ func _goc_bat() -> void:
 	_kt(not _nguoi.khoa and _nguoi.is_physics_processing(), "xong thì đi lại được")
 
 
+## Lão đứng quay lưng ngoài sân, người đi sau lưng ở 6 m theo bốn kiểu.
+func _tieng_chan() -> void:
+	for kieu: Array in [["đi thường", true, 6.0], ["chạy", true, 6.0], ["rón rén", false, 6.0], ["cúi", false, 6.0], ["rón rén sát lưng", false, 2.6], ["giữ cả Alt lẫn Shift", false, 6.0]]:
+		_c.choi_moi()
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		await _cho(0.3)
+		_nao.tuyen = PackedVector3Array()
+		_lao.xuat_hien(true, Vector3(4.0, 0, 9.5), PI / 2)
+		_nao.bat_dau(0)
+		_nao._doi(NaoAI.TrangThai.TUAN_TRA)
+		_nguoi.global_position = Vector3(4.0 - kieu[2], 0.05, 8.0)
+		_nguoi.rotation.y = PI
+		await _cho(0.5)
+		_y.chay = kieu[0] in ["chạy", "giữ cả Alt lẫn Shift"]
+		_y.ron_ren = String(kieu[0]).contains("rón rén") or String(kieu[0]).contains("Alt")
+		_y.cui = kieu[0] == "cúi"
+		_y.huong = Vector2(0, 1)
+		_ngam = Vector3(4.0 - kieu[2], 1.5, 20.0)
+		var nghe := false
+		for _i in 90:
+			await physics_frame
+			nghe = nghe or _nao.trang_thai != NaoAI.TrangThai.TUAN_TRA
+		var da_di := _nguoi.global_position.z - 8.0
+		_y.huong = Vector2.ZERO
+		_y.chay = false
+		_y.ron_ren = false
+		_y.cui = false
+		_kt(nghe == kieu[1] and da_di > 0.8, "%s: đi %.1f m, lão %s" % [kieu[0], da_di, "nghe thấy" if nghe else "không nghe"])
+		if kieu[0] == "đi thường":
+			var dau := _nguoi.global_position
+			var gan := 99.0
+			for _i in 60 * 8:
+				await physics_frame
+				gan = minf(gan, _lao.global_position.distance_to(dau))
+			_kt(gan < 2.5, "nghe thấy thì lão đi tới chỗ có tiếng (còn %.1f m)" % gan)
+
+
 func _bam(ma: Key, giu: float = 0.1) -> void:
 	for nhan: bool in [true, false]:
 		var p := InputEventKey.new()
@@ -374,6 +423,19 @@ func _phim() -> void:
 	await _bam(KEY_F)
 	_kt(_nguoi.den_sang, "F bật đèn")
 	await _bam(KEY_CTRL, 0.5)
+	var p := InputEventKey.new()
+	p.physical_keycode = KEY_ALT
+	p.pressed = true
+	Input.parse_input_event(p)
+	_nguoi.global_position = Vector3(0, 0.05, 8.0)
+	await _cho(0.3)
+	dau = _nguoi.global_position
+	await _bam(KEY_S, 2.0)
+	p = p.duplicate()
+	p.pressed = false
+	Input.parse_input_event(p)
+	var xa_di := dau.distance_to(_nguoi.global_position)
+	_kt(xa_di > 1.2 and xa_di < 2.6, "giữ Alt thì đi chậm (%.1f m trong 2 giây)" % xa_di)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 

@@ -30,7 +30,7 @@ const BONG_CHO := Vector3(7.2, 0, 1.4)
 const CUA_SO := Vector3(-2.45, -0.06, 2.98)
 const LO_SUOI := Vector3(2.3, 0.78, -0.25)
 
-@export var giay_goi_y: float = 80.0
+@export var giay_goi_y: float = 45.0
 @export var tam_nghe_tim: float = 10.0
 @export var goc_cua_mo: float = 88.0
 @export_group("Bị bắt (mét từ mắt tới mặt nạ)")
@@ -39,6 +39,7 @@ const LO_SUOI := Vector3(2.3, 0.78, -0.25)
 
 var _kho_goi_y: float = 0.0
 var _cho_dien := false
+var _da_nhac_chia := false
 var _bep_goc: Vector3
 var _anh_goc: Vector3
 var _ngo: Array[Array] = []
@@ -101,6 +102,7 @@ func _dung_loa() -> void:
 
 func choi_moi() -> void:
 	TienTrinh.lam_moi(Transform3D(Basis.IDENTITY, BAT_DAU))
+	_da_nhac_chia = false
 	_khoi_phuc()
 	gd.dong_bang()
 	gd.noi("Khu nghỉ Thông Già. Quản lý gọi mình lên gấp, mà chẳng thấy ai.", 6.0)
@@ -151,9 +153,18 @@ func _process(delta: float) -> void:
 	if not lao.hoat_dong and lao.visible and not _cho_dien and not nguoi.khoa:
 		_xoa_bong()
 	_kho_goi_y += delta
+	_nhac_thay_chia()
 	if _kho_goi_y > giay_goi_y and not lao.hoat_dong and not TienTrinh.roi(&"cua"):
 		_kho_goi_y = 0.0
 		gd.noi(_goi_y(), 5.0)
+
+
+## Lần đầu mang đèn sáng vào lán thì nhắc nhìn chỗ chìa loé.
+func _nhac_thay_chia() -> void:
+	if _da_nhac_chia or not nguoi.den_sang or TienTrinh.roi(&"chia") or nguoi.global_position.distance_to(_vat[&"chia"].global_position) > 3.0:
+		return
+	_da_nhac_chia = true
+	gd.noi("Có cái gì loé lên trên vách, cạnh cái tủ.", 4.0)
 
 
 func _am_luong(loa: AudioStreamPlayer, db: float, delta: float) -> void:
@@ -182,12 +193,17 @@ func _viec_can_lam() -> String:
 
 
 func _goi_y() -> String:
+	var gan_chia := nguoi.global_position.distance_to(_vat[&"chia"].global_position) < 3.5
+	if nguoi.co_den and gan_chia:
+		return "Chìa treo trên vách trong cùng, bên phải cái tủ." if nguoi.den_sang else "Tối quá. Bật đèn lên đã."
 	if nguoi.co_den:
-		return "Lán củi ở ngay sau nhà. Đi vòng bên hông là tới."
+		return "Lán củi ở phía sau nhà. Đi vòng bên hông trái là thấy."
+	if gan_chia:
+		return "Tối thế này thì tìm chìa kiểu gì. Phải có đèn đã."
 	if TienTrinh.roi(&"den"):
-		return "Đèn có rồi, còn thiếu dầu. Gốc cây chẻ củi ở góc sân kia."
+		return "Đèn có rồi, còn thiếu dầu. Gốc cây chẻ củi ngoài sân, bên phải cổng vào."
 	if TienTrinh.roi(&"dau"):
-		return "Có dầu rồi. Ngoài hiên hình như có cái đèn bão."
+		return "Có dầu rồi. Dưới sàn hiên, gần cửa chính, hình như có cái đèn bão."
 	return "Trên cái ghế ngoài hiên có quyển sổ thì phải."
 
 
@@ -249,6 +265,9 @@ func _lay_chia(vat: VatTuongTac) -> void:
 	nao.bat_dau(1)
 	AmThanh.phat_tai(self, "chuong_1", TUYEN[0] + Vector3.UP, 8.0, 9.0)
 	gd.noi("Tiếng chuông… ngoài sân trước, đang tới đây. Trong lán có cái tủ.", 6.0)
+	await get_tree().create_timer(6.5, false).timeout
+	if lao.hoat_dong and not nguoi.khoa:
+		gd.noi("Nó nghe được tiếng chân. Giữ [Alt] để đi rón rén.", 6.0)
 
 
 func _mo_xich(vat: VatTuongTac) -> void:

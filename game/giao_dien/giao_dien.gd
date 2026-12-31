@@ -258,7 +258,7 @@ func _dung_bang() -> void:
 	nhay.toggled.connect(func(co: bool) -> void: CaiDat.giam_nhap_nhay = co)
 	cot.add_child(nhay)
 	var phim := _nhan(20)
-	phim.text = "WASD đi   ·   Chuột nhìn   ·   Shift chạy   ·   Ctrl/C cúi\nE dùng, nhặt, đọc   ·   F bật tắt đèn   ·   Esc tạm dừng"
+	phim.text = "WASD đi   ·   Chuột nhìn   ·   Shift chạy   ·   Alt đi rón rén   ·   Ctrl/C cúi\nĐi thường và chạy thì có tiếng chân. Rón rén hoặc cúi thì không.\nE dùng, nhặt, đọc   ·   F bật tắt đèn   ·   Esc tạm dừng"
 	phim.modulate.a = 0.7
 	cot.add_child(phim)
 	_bang.visible = false
