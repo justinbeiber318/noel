@@ -141,7 +141,7 @@ func _thuc_day() -> void:
 	gd.nhac(tr("pt_day"))
 	await _doi_bam()
 	gd.nhac("")
-	AmThanh.phat(self, "giay", -16.0)  # tiếng chăn
+	AmThanh.phat(self, "vai", -8.0)  # tiếng chăn
 	# Chống tay ngồi dậy, liếc điện thoại, rồi nhìn sang laptop
 	await _dua_mat(Vector3(2.8, 1.12, -3.72), 0.05, 0.0, PI + 0.05, 1.5)
 	await _dua_mat(Vector3(2.7, 1.14, -3.7), -0.75, 0.04, PI * 2 - 0.9, 0.9)

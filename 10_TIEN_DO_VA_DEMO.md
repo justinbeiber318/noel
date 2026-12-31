@@ -57,7 +57,7 @@ Mục tiêu: người chơi hiểu máy ảnh thấy được quá khứ, bị l
 | D3 **(đã làm, chờ duyệt)** | Mini game Chồng ảnh | Người mới tự hiểu trong 10 giây |
 | D4 **(đã làm, chờ duyệt)** | Chuông, lão cuối hành lang, trốn tủ, bị bắt sắp đặt | Chạy trọn không kẹt |
 | D5 **(đã làm, chờ duyệt)** | Đoạn săn thật, phòng trẻ em, tranh của Na, màn kết demo | Chơi từ đầu tới cuối |
-| D6 **(hình đã dựng, âm thanh chưa)** | Mặt trước nhà, cổng, xe; thay âm thanh tạm | Nghe và nhìn duyệt xong |
+| D6 **(đã làm, chờ nghe duyệt)** | Mặt trước nhà, cổng, xe; thay âm thanh tạm | Nghe và nhìn duyệt xong |
 | D7 | Người ngoài chơi thử, đo GTX 1660, đóng gói bản Windows | 3 người chơi hết, không lỗi Chặn |
 
 ### Sau demo

@@ -8,6 +8,7 @@ signal doi_den(sang: bool)
 signal muon_mo_so
 
 const NHOM := &"nguoi_choi"
+const SO_TIENG_BUOC := 5
 
 @export_group("Di chuyển")
 @export var toc_di: float = 2.1
@@ -35,6 +36,10 @@ var dieu_khien: Node
 var khoa := false
 ## Trong nhà: tiếng chân cứng ở mọi độ cao.
 var san_cung := false
+## Sàn ván: tiếng chân gỗ thay cho tiếng đá.
+var san_go := false
+## Đèn đang cầm là đèn pin: bật tắt nghe tiếng công tắc chứ không quẹt diêm.
+var den_pin := false
 var co_den := false
 ## Chưa cầm máy ảnh thì không giơ lên được.
 var co_may := true
@@ -42,6 +47,7 @@ var den_sang := false
 var tu: ChoTron
 var suc: float
 var _het_hoi := false
+var _buoc_truoc := 0
 var _dang_nham: VatTuongTac
 var _giu: float = 0.0
 var _quang_duong: float = 0.0
@@ -167,7 +173,7 @@ func _physics_process(delta: float) -> void:
 		return
 	if y_dinh.bat_den and co_den:
 		dat_den(not den_sang)
-		AmThanh.phat(self, "quet_diem" if den_sang else "giay", -14.0)
+		AmThanh.phat(self, "cong_tac" if den_pin else ("quet_diem" if den_sang else "giay"), -14.0)
 	_di(delta)
 	_dung_do(delta)
 
@@ -210,7 +216,9 @@ func _di(delta: float) -> void:
 
 func _buoc(chay: bool) -> void:
 	var tren_da := san_cung or global_position.y > 0.25
-	var ten := "buoc_da_%d" % randi_range(1, 3) if tren_da else "buoc_tuyet_%d" % randi_range(1, 4)
+	var loai := "go" if san_go else ("da" if tren_da else "tuyet")
+	_buoc_truoc = (_buoc_truoc + randi_range(1, SO_TIENG_BUOC - 1)) % SO_TIENG_BUOC  # không lặp hai tiếng y hệt liền nhau
+	var ten := "buoc_%s_%d" % [loai, _buoc_truoc + 1]
 	AmThanh.phat(self, ten, -30.0 if _nhe_chan() else (-10.0 if chay else -15.0), 0.08)
 	if not _nhe_chan():
 		bao_tieng(tieng_chay if chay else tieng_di)

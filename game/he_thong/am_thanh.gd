@@ -22,6 +22,9 @@ static func dung_kenh() -> void:
 	var loc := AudioEffectLowPassFilter.new()
 	loc.cutoff_hz = 900.0
 	AudioServer.add_bus_effect(AudioServer.get_bus_index(KENH_TUONG), loc)
+	var chan := AudioEffectHardLimiter.new()  # lúc bị vồ nhiều tiếng chồng nhau, chặn đỉnh cho khỏi vỡ
+	chan.ceiling_db = -0.8
+	AudioServer.add_bus_effect(0, chan)
 	trong_nha(false)
 
 

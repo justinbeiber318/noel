@@ -71,6 +71,7 @@ func _ready() -> void:
 		loa.volume_db = -60.0
 		add_child(loa)
 		loa.play()
+	lao.san_go = true
 	nao.tuyen = PackedVector3Array(TUYEN)
 	nao.dung_moc = PackedFloat32Array(DUNG_MOC)
 	nao.set_physics_process(false)
@@ -558,7 +559,7 @@ func _phong_tre() -> void:
 	await _cho(1.4)
 	# Lão tới tận cửa rồi đứng lại
 	for i in 4:
-		AmThanh.phat_tai(nha, "buoc_lao", Vector3(-1.0, 0.1, -7.4 - i * 0.75), 2.0, 4.0, 0.05, AmThanh.KENH_TUONG)
+		AmThanh.phat_tai(nha, "buoc_lao_go_%d" % (1 + i % 4), Vector3(-1.0, 0.1, -7.4 - i * 0.75), 2.0, 4.0, 0.05, AmThanh.KENH_TUONG)
 		await _cho(0.45 if co_duoi else 0.75)
 	AmThanh.phat_tai(nha, "chuong_2", Vector3(-0.8, 1.3, -9.95), 2.0, 4.0, 0.0, AmThanh.KENH_TUONG)
 	await _cho(2.6)

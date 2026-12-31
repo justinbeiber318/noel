@@ -13,6 +13,8 @@ const MAT_NA := Vector2(1.84, 0.35)
 @export var toc_duoi: float = 4.0
 @export var tam_bat: float = 1.15
 @export var cao_mat: float = 1.8
+## Đi trên sàn ván (nhà ông Lâm) hay trên tuyết.
+@export var san_go := false
 
 enum Nhip { DUNG, RINH, DI, DUOI }
 
@@ -144,7 +146,7 @@ func _tieng_buoc() -> void:
 	var kenh := AmThanh.KENH_TUONG if _bi_tuong_chan() else AmThanh.KENH
 	_keo.bus = kenh
 	_tho.bus = kenh
-	AmThanh.phat_tai(get_parent(), "buoc_lao", global_position, -10.0 if im_lang else -2.0, 3.0, 0.07, kenh)
+	AmThanh.phat_tai(get_parent(), ("buoc_lao_go_%d" if san_go else "buoc_lao_tuyet_%d") % (1 + _so_buoc % 4), global_position, -10.0 if im_lang else -2.0, 3.0, 0.07, kenh)
 	if im_lang:
 		if _so_buoc % 3 == 0:
 			AmThanh.phat_tai(get_parent(), "go_ket", global_position, -7.0, 3.0, 0.1, kenh)

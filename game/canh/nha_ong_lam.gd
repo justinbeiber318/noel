@@ -35,6 +35,7 @@ func _ready() -> void:
 		TienTrinh.lam_moi(Transform3D(Basis.IDENTITY, CHO_BAT_DAU))
 	AmThanh.dung_kenh()
 	AmThanh.trong_nha(false)
+	nguoi.den_pin = true
 	for ten: String in ["bo_rao", "san_dat"]:  # sân của cảnh nhà trình tường, ở đây có sân riêng
 		$VungCao.find_child(ten).visible = false
 	nguoi.nham_vao.connect(gd.nham)
@@ -90,6 +91,7 @@ func _process(delta: float) -> void:
 	if trong != trong_nha:
 		trong_nha = trong
 		nguoi.san_cung = trong
+		nguoi.san_go = trong
 		AmThanh.trong_nha(trong)
 		$Trang.light_volumetric_fog_energy = 2.0 if trong else 0.5  # ngoài sân nhìn về phía trăng dễ trắng bệch
 	var suong := (0.045 if _qua_ong_kinh else 0.012) if trong else 0.034
