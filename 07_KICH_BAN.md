@@ -1,9 +1,10 @@
-# Đêm 24 – Kịch bản giai đoạn 1 (bản final, 31/12/2026)
+# Đêm 24 – Kịch bản giai đoạn 1 (bản 4, đã khóa 31/12/2026)
 
-> **Lộ toàn bộ cốt truyện.** Tên nhân vật chính đã chốt là Hạ An; các tên khác còn tạm. Lời có giọng đọc nằm trong `08_VOICE.md`.
+> **Lộ toàn bộ cốt truyện.** Tên nhân vật chính đã chốt là Hạ An; các tên khác còn tạm. 
+> Bản 4: ba kết thúc (vòng lặp, bịa chuyện, sự thật), sếp Quân hách dịch, mọi mini game đều bắt buộc, thời lượng 60–90 phút.
 
 ## 1. Ý chính
-Người chơi sợ một ông già Noel suốt cả game, rồi nhận ra ông đánh đuổi mình chỉ vì tưởng mình là người của trại.
+Người chơi sợ một ông già Noel suốt cả game, rồi nhận ra ông chưa từng làm hại mình.
 **Quy tắc viết:** mọi thứ đáng sợ phải có nghĩa thứ hai, và nghĩa đó đúng ngay từ đầu. Người chơi lại lần hai phải thấy manh mối luôn ở đó.
 
 ## 2. Nhân vật
@@ -12,12 +13,20 @@ Người chơi sợ một ông già Noel suốt cả game, rồi nhận ra ông 
 | **Hạ An** | Nữ nhà báo, 27 tuổi (tạm), người chơi điều khiển. Bài viết không ai đọc, sắp mất việc. Bố mất sớm, mẹ đang điều trị ung thư, nên **không thể** mất việc. Là trụ cột duy nhất của nhà từ khi còn rất trẻ |
 | **Mẹ Hạ An** | Đang nằm viện. Chỉ xuất hiện qua giọng nói và tin nhắn |
 | **Bố Hạ An** | Mất khi Hạ An còn nhỏ. Có bàn thờ trong nhà |
-| **Sếp Quân** | Tổng biên tập. 20 năm trước nhận tiền của trại, viết bài gọi ông Khang là kẻ sát nhân |
+| **Sếp Quân** | Chủ tòa soạn. Hách dịch, chỉ màng cái lợi. 20 năm trước nhận tiền của trại, viết bài gọi ông Khang là kẻ sát nhân |
 | **Ông Khang** | Người được thuê đóng ông già Noel. Vô tội |
-| **Tí, Na, Bo, Sóc** | Bốn đứa trẻ mất tích |
-| **Hải** | Phóng viên cùng tòa soạn, tới đây năm ngoái rồi mất tích |
-| **Ông Phả** | Thầy mo trong rừng, đã mất. Người yểm bùa căn nhà |
-| **Giám đốc trại** | Kẻ chủ mưu, vẫn còn sống |
+| **Tí, Na, Bo, Sóc** | Bốn đứa trẻ mất tích. 20 năm nay **vẫn đang chơi trốn tìm** (mục 4) |
+| **Ông Lâm** | Mua lại khu đất, xây nhà mới trên nền cũ. Mất tích đêm 24, năm năm trước |
+| **Hải** | Thám tử tư, em gái ông Lâm thuê tìm anh. Mất tích đêm 24 năm ngoái |
+| **Ông Phả** | Thầy mo trong rừng, đã mất. Người chôn bùa xuống **đất** |
+| **Giám đốc trại** | Kẻ chủ mưu. Nay là chủ một quỹ từ thiện có tiếng, tài trợ cho tòa soạn của sếp Quân |
+
+### Sếp Quân: người chỉ biết đếm
+- Xưng "tôi – cô", nhắn cụt lủn, không bao giờ hỏi thăm, không bao giờ xin lỗi.
+- Đo mọi thứ bằng lượt đọc và tiền quảng cáo. Câu cửa miệng: *"Tôi cần lượt đọc. Tôi không cần sự thật."*
+- Trừ lương, cướp công, đem bệnh của mẹ cô ra ép.
+- Không phải quỷ dữ gào thét. Ông ta đáng sợ vì coi mọi chuyện, kể cả bốn đứa trẻ, là **một món hàng**.
+- Cả game chỉ có chữ. **Lần đầu nghe giọng ông ta là cuộc gọi ở cảnh cuối.**
 
 ### Hạ An gánh vác gia đình: cho thấy, không nói ra
 Không ai trong game khen cô mạnh mẽ hay than hộ cô. Người chơi tự nhận ra qua:
@@ -30,39 +39,75 @@ Không ai trong game khen cô mạnh mẽ hay than hộ cô. Người chơi tự
 **Gắn với cú lật:** cả Hạ An và ông Khang đều là người quay lại vì người mình thương. Cô hiểu ông trước tiên không phải nhờ bằng chứng, mà vì cô cũng đang gánh như vậy.
 
 ## 3. Lời đồn và sự thật
-**Lời đồn:** đêm Noel, trại trẻ Ban Mai thuê người đóng ông già Noel tới tặng quà cho 4 đứa trẻ. Ông ta trộm đồ, bị bọn trẻ phát hiện nên đốt nhà, rồi vấp cầu thang chết cháy. Bọn trẻ cháy mất xác.
+**Lời đồn:** đêm Noel, trại trẻ Ban Mai thuê người đóng ông già Noel tới tặng quà cho 4 đứa trẻ. Ông ta trộm đồ, bị bọn trẻ phát hiện nên đốt nhà, rồi vấp cầu thang chết cháy. Bọn trẻ cháy mất xác. Từ đó ai tới ở cũng biến mất.
 
-**Sự thật, theo thứ tự**
-1. Trại là vỏ bọc của đường dây buôn bán nội tạng trẻ em, và sắp bị điều tra.
-2. Giám đốc thuê ông Khang tới đúng đêm 24 để đổ tội, rồi cho đốt nhà xóa dấu vết.
-3. Ông Khang thấy cháy, đổ hết quà ra, giấu bọn trẻ vào bao tải và đưa xuống hầm, chỗ lửa chưa tới.
-4. Hầm có một cửa thoát ở sân sau, sát bìa rừng, nhưng khóa. Chìa treo ở văn phòng tầng trên.
-5. Ông chạy **ngược lên** lấy chìa và gục ở cầu thang. Bốn đứa trẻ chờ dưới hầm, không ai tới.
-6. Người của trại nhét đồ quý vào bao tải để dựng vụ trộm. Lối xuống hầm trong nhà bị lấp, cửa sân sau bị phủ đất, hồ sơ khép lại.
-7. Ông Phả tìm hiểu, biết ông Khang bị oan. Nói ra thì không ai tin, lại bị dọa giết. Ông yểm bùa để giữ hồn ông Khang, chờ một người chịu nghe.
-8. Ông Phả **không biết** bọn trẻ nằm dưới hầm.
+### Dòng thời gian thật
+| Khi nào | Chuyện gì |
+|---|---|
+| **20 năm trước, đêm 24** | Trại là vỏ bọc buôn bán nội tạng trẻ em, sắp bị điều tra. Giám đốc thuê ông Khang để đổ tội rồi cho đốt nhà |
+| | Ông Khang đổ hết quà ra, giấu bọn trẻ vào bao tải, đưa xuống hầm. Để chúng khỏi sợ, ông bảo đây là **trò trốn tìm**: *"Nghe đủ ba tiếng chuông mới được ra."* |
+| | Cửa thoát của hầm ở sân sau bị khóa. Ông chạy **ngược lên** lấy chìa và gục trên cầu thang. Ba tiếng chuông không bao giờ vang lên |
+| | Người của trại nhét đồ quý vào bao tải, lấp lối xuống hầm. Sếp Quân viết bài kết tội ông Khang |
+| **Vài tuần sau** | Ông Phả biết ông Khang bị oan, nói ra không ai tin. Ông chôn bùa ở bốn góc **đất** để giữ hồn ông Khang, chờ người chịu nghe |
+| **6 năm trước** | Ông Lâm mua đất giá rẻ, xây nhà mới. Ông giữ lại **cầu thang đá và ống khói** vì còn chắc. Đào nền thì nhặt được vài món đồ cũ, trong đó có một chiếc chìa khóa |
+| **5 năm trước, đêm 24** | Ông Lâm tìm thấy hồ sơ của trại trong ống khói, đi hỏi khắp nơi, rồi biến mất |
+| **Năm ngoái, đêm 24** | Hải gom đủ bằng chứng, nhờ sếp Quân đăng báo. Quân báo cho giám đốc. Hải biến mất |
+| **Năm nay** | Gia đình ông Lâm đòi điều tra lại. Sếp Quân cần một bài ma thật nổi: vừa bán được quảng cáo, vừa khiến dư luận tin là ma. Ông ta cử Hạ An |
 
-**Vì sao hồn ông Khang chịu ở lại:** vì 4 đứa trẻ. Bùa chỉ giúp ông ở lại được.
+### Vì sao mọi thứ khớp nhau
+| Câu hỏi | Trả lời |
+|---|---|
+| Cháy rồi sao nhà còn nguyên? | Đây là nhà ông Lâm xây lại trên nền cũ |
+| Nhà mới sao ông Khang vẫn ở đó? | Bùa yểm vào đất, không yểm vào nhà |
+| Sao còn dấu vết 20 năm trước? | Cầu thang đá, ống khói và hầm là đồ cũ. Phần đã mất thì chỉ **ống kính máy ảnh** mới thấy |
+| Sao bằng chứng nằm rải rác và bị khóa? | Hải thấy có người rình ngoài cổng nên giấu, cài khóa mà kẻ thô bạo không mở được |
+| Sao người của trại không đốt nhà từ trước? | Cháy lần hai sẽ có điều tra. Lời đồn ma giữ người ta tránh xa, rẻ hơn |
+| Ai làm ông Lâm và Hải biến mất? | Người của trại, chờ ngoài cổng |
+| Ông Phả không biết có hầm? | Không. Ghi chép chỉ có câu: "Đêm nghe tiếng trẻ con cười, chắc ta lẩn thẩn rồi" |
+| Sao sếp chọn Hạ An? | Đang túng, sẽ viết đúng thứ được bảo. Nếu có biến mất cũng ít người hỏi |
+
+### Bi kịch thật của ông Khang
+Ông nghĩ ngoài cổng là an toàn nên bế từng người ra đó. **Ông đã vô tình trao ông Lâm và Hải cho chính kẻ giết mình.** Tới chương 5, khi thấy đèn xe, ông mới hiểu, và lần đầu tiên ông kéo người **vào** thay vì đẩy ra.
 
 ### Luật của bùa
-- Hồn không ra khỏi hàng rào khu nhà. Ông chỉ đưa được người ta tới sát cổng, **phía trong rào**. Chòi ông Phả nằm ngoài rào nên là chỗ an toàn.
-- Đêm 24 nào cũng sống lại đêm cháy.
-- Ông tưởng ai bước vào cũng là người của trại, nên **ra tay thật, có đổ máu**, rồi lôi ra cổng. Ông muốn đuổi đi chứ không giết.
-- Chỉ khi thấy chiếc chìa khóa hầm, ông mới biết mình nhầm người.
-- Ông không nói được, chỉ còn tiếng chuông.
-- Sự thật và tên thật của ông được nói ra trong nhà thì bùa tan. Hầm cũng là một phần của nhà.
+- Hồn không ra khỏi hàng rào khu đất. Chòi ông Phả nằm ngoài rào nên là chỗ an toàn.
+- Đêm 24 nào cũng sống lại đêm cháy. Qua ống kính, căn nhà mới hiện ra thành trại trẻ cũ.
+- Ông Khang tưởng ai bước vào cũng là người của trại. Ông không nói được, chỉ còn tiếng chuông.
+- Bùa chỉ tan khi **sự thật được kể ra cho mọi người biết**. Ông Phả từng nói mà không ai nghe, nên nói trong nhà thôi thì chưa đủ.
 
-## 4. Mọi thứ đều có hai nghĩa
+**Bùa giữ ông Khang, còn trò chơi giữ bọn trẻ.** Ba tiếng chuông giải thoát cho bọn trẻ. Ông Khang thì phải chờ **bài báo của Hạ An**. Lựa chọn cuối game quyết định số phận của ông.
+
+### Luật tiếng chuông
+Cả game chuông luôn vang **hai tiếng rồi ngừng**: "trốn cho kỹ". Không bao giờ có tiếng thứ ba, và không ai nhắc tới điều đó trước chương 4. Ba tiếng chỉ vang khi người chơi tự tay rung ở chương 6, và vọng lại ở cuối kết B.
+
+## 4. Bốn đứa trẻ
+Chúng không biết mình đã chết. Chúng đang trốn, và chờ thua cuộc.
+Mỗi đứa giữ một mảnh ký ức của đêm đó. Muốn có thì phải **chơi với nó**. Mỗi đứa ngoan ngoãn "bị tìm thấy" sẽ đi theo và giúp Hạ An ở chương 5.
+
+| | Tính cách | Lúc đầu đáng sợ | Trò chơi | Cho Hạ An | Giúp ở chương 5 |
+|---|---|---|---|---|---|
+| **Na**, 7 tuổi | Hay vẽ, nói bằng tranh | Tranh tự hiện trên tường: người áo đỏ nhét trẻ con vào bao | Xếp tranh theo thứ tự | Chuyện quà đổ ra sàn | Vẽ mũi tên phát sáng chỉ đường trong khói |
+| **Bo**, 6 tuổi | Nghịch, hay cười | Gõ tường, lấy trộm pin | Trốn tìm bằng tiếng gõ | Hợp đồng của ông Khang | Gõ cửa, ném đồ để đánh lạc hướng |
+| **Tí**, 9 tuổi | Anh cả, không tin người lớn | Khóa cửa, tắt đèn, đuổi cô đi | Ô ăn quan | Luật ba tiếng chuông, chỗ treo chìa | Mở và khóa cửa cho cô |
+| **Sóc**, 4 tuổi | Sợ tối, không nói | Bóng nhỏ đứng cuối giường | Dắt tay đi qua chỗ tối | Đường tới cửa hầm | Nắm tay cô, chỉ hướng có chuông |
+
+- **Tấm chăn** mỗi lần Hạ An bị bắt là của Sóc. Cô chỉ biết khi thấy Sóc kéo lê đúng tấm chăn đó.
+- **Tí và Hạ An giống nhau:** đều phải làm người lớn quá sớm. Tí hỏi cô: *"Chị có mệt không?"* Đó là câu chưa ai trong game từng hỏi cô.
+- **Hiểu lầm lớn nhất:** tranh của Na khiến cô tin ông Khang bắt cóc bọn trẻ. Tới khi xếp đúng thứ tự, cùng bức tranh đó lại là cảnh cứu người.
+- Tuổi bốn đứa là **9-7-6-4**, cũng là mã hòm thư của Hải. Chỉ người thật sự quen bọn trẻ mới mở được.
+- Bọn trẻ không hù cho vui, không có mặt mũi ma quái. Không cho thấy hay tả cái chết của chúng.
+
+## 4b. Mọi thứ đều có hai nghĩa
 | Người chơi thấy | Sự thật |
 |---|---|
-| Chuông rợn người | Báo cho bọn trẻ biết đường mà trốn |
+| Chuông hai tiếng rợn người | Dặn bọn trẻ trốn cho kỹ |
 | Bao tải kéo lê | Thứ ông dùng để đưa bọn trẻ xuống hầm |
-| Bùa dán khắp nơi, dân bảo để nhốt quỷ | Mặt sau ghi lời xin ông ráng đợi |
-| Ông nổi giận khi tới gần hầm | Bốn đứa trẻ ở dưới đó |
-| Bóng nhỏ đứng sau ông trong ảnh | Bốn đứa trẻ, không phải quỷ |
-| Bị vồ, máu me, rồi tỉnh dậy dưới cổng, vệt kéo lê dài trên tuyết. Tưởng lão vờn mồi | Ông tưởng cô là người của trại nên đánh rồi lôi ra cổng để đuổi đi |
-| Hương trên bàn thờ bố tắt rồi bùng cháy | Hạ An tưởng bố can đừng đi. Thật ra bố báo rằng có người đang đợi |
-| Đồ của Hải nằm khắp nhà | Hải để lại dấu đường cho người đến sau |
+| Bùa chôn bốn góc, dân bảo để nhốt quỷ | Xin ông ráng đợi |
+| Ông nổi giận khi tới gần hầm | Bọn trẻ ở dưới đó |
+| Tiếng cười, cửa tự khóa, đồ tự rơi | Bọn trẻ đang chơi, hoặc đang trốn |
+| Bị bắt, tỉnh dậy ngoài cổng, có chăn đắp | Ông tưởng ngoài đó an toàn; Sóc đắp chăn |
+| Hai người từng ở đây đều biến mất | Không ai mất trong nhà. Họ mất **ngoài cổng** |
+| Hương trên bàn thờ bố tắt rồi bùng cháy | Bố báo rằng có người đang đợi |
 
 ## 5. Mở đầu (khoảng 7 phút)
 
@@ -83,30 +128,32 @@ Người chơi tự ngồi dậy và nhìn quanh. Căn phòng kể chuyện thay
 
 > **Mẹ:** An à, mẹ khỏe, con đừng lo. Bác sĩ bảo tháng sau mới tính tiếp. Trời lạnh, đi đâu nhớ quàng khăn. Mà… con có bận thì thôi không phải vào, mẹ đợi được.
 
-*("Mẹ đợi được" cài sớm chữ phấn "Ông bảo đợi ông" và tên kết thật.)*
+*("Mẹ đợi được" cài sớm chữ phấn "Ông bảo đợi ông" và tên kết B.)*
 
 ### Cảnh 2 – Tin nhắn của sếp
 Ứng dụng nhắn tin trên laptop, giao diện hư cấu.
 
-> **Sếp Quân:** Dậy chưa?
-> **Sếp Quân:** Anh vừa xem số tháng này. Em biết bài cao nhất của em được bao nhiêu không?
+> **Sếp Quân:** Dậy chưa? 11 giờ rồi đấy.
+> **Sếp Quân:** Tôi trả lương cho cô để ngủ à?
+> **Sếp Quân:** Bài cao nhất tháng này của cô được bao nhiêu, nói tôi nghe.
 > **Sếp Quân:** 41.
-> **Sếp Quân:** Bốn mươi mốt lượt đọc An ạ. Trong đó chắc 5 lượt là anh.
+> **Sếp Quân:** Tôi đăng ảnh con mèo còn hơn thế.
 >
 > *Người chơi chọn: "Em xin lỗi anh." / "Bài đó em viết kỹ lắm mà." / (Không trả lời)*
 >
-> **Sếp Quân:** Kỹ mà không ai đọc thì cũng như không viết.
-> **Sếp Quân:** Bên trên bảo anh cắt em từ đầu tháng. Anh xin cho em một bài nữa. Một bài thôi.
-> **Sếp Quân:** *[Ảnh: căn nhà cháy đen giữa rừng thông]*
-> **Sếp Quân:** Trại trẻ Ban Mai. Ông già Noel trộm đồ, thiêu chết 4 đứa trẻ. Tối nay tròn 20 năm.
-> **Sếp Quân:** Lên đó ngủ một đêm, chụp vài tấm rợn rợn, viết cho người ta sợ. **Không cần đào sâu.**
-> **Sếp Quân:** Sáng 25 anh phải có bài. Không có thì khỏi lên cơ quan.
-> **Sếp Quân:** Anh biết mẹ em đang nằm viện. Nên anh mới cho em cơ hội này đấy.
+> **Sếp Quân:** Kỹ thì có bán được quảng cáo không?
+> **Sếp Quân:** Tôi cần lượt đọc. Tôi không cần sự thật.
+> **Sếp Quân:** *[Ảnh cũ: trại trẻ cháy đen giữa rừng thông]*
+> **Sếp Quân:** Trại trẻ Ban Mai. Ông già Noel trộm đồ, thiêu chết 4 đứa trẻ. Tối nay tròn 20 năm. Sau đó ai tới ở cũng mất tích.
+> **Sếp Quân:** Lên đó đêm nay. Viết sao cho người ta sợ mà bấm vào. **Không cần đào sâu.**
+> **Sếp Quân:** 8 giờ sáng mai không có bài thì dọn đồ.
+> **Sếp Quân:** À, lương tháng này trừ 30%, không đủ chỉ tiêu.
+> **Sếp Quân:** Tôi biết mẹ cô nằm viện. Liệu mà làm.
 >
-> *Người chơi gõ: "Trước giờ có ai lên đó viết chưa anh?"*
+> *Người chơi gõ: "Có ai từng lên đó tìm hiểu chưa anh?"*
 >
 > *Đang nhập… (dừng) … Đang nhập…*
-> **Sếp Quân:** Chưa.
+> **Sếp Quân:** Chưa. Hỏi lắm thế.
 
 Câu "Chưa" là lời nói dối đầu tiên. Sếp chọn Hạ An **vì** Hạ An đang tuyệt vọng: sẽ viết một bài ma giật gân và chôn sự thật thêm lần nữa.
 
@@ -126,119 +173,227 @@ Chiều, trước khi ra xe. Bàn thờ nhỏ, ảnh bố, đĩa quýt. Người
 Hạ An quàng chiếc khăn của mẹ, cầm máy ảnh, ra xe. Không nhạc, không hù. Nếu người chơi quay lại nhìn bàn thờ, **chỉ một nén hương còn đỏ**.
 
 ### Cảnh 5 – Trên xe
-Trời tối dần, sương xuống, đường đèo. Radio nhắc vụ cháy năm xưa rồi mất sóng. Một bà cụ ven đường nói: *"Bùa dán để nhốt nó đấy. Nghe chuông thì chạy."* Tới cổng, xe chết máy. 22:00. Hiện tên game.
+Trời tối dần, sương xuống, đường đèo. Radio nhắc vụ cháy năm xưa rồi mất sóng. Một bà cụ ven đường nói: *"Bùa dán để nhốt nó đấy. Nghe chuông thì chạy."* Tới cổng, xe chết máy. 22:00.
+
+**Cú móc đầu tiên:** cô giơ điện thoại so với ảnh sếp gửi. Trong ảnh là đống tro. Trước mặt cô là **một căn nhà nguyên vẹn**, trên cửa còn vòng hoa Noel bạc màu. Hiện tên game.
 
 **Thứ tự nhỏ trong nhà:** sau tin nhắn của sếp, Hạ An mở sổ, gạch một khoản, ghi thêm "24/12 – bài Ban Mai". Dòng đó là trang đầu của sổ bằng chứng.
 
 ## 6. Diễn biến
-| Chương | Giờ | Người chơi tin rằng |
-|---|---|---|
-| **1. Bài giật gân** | 22:00 | Ông là quỷ |
-| **2. Người đến trước** | 23:00 | Ông đã giết Hải |
-| **3. Lệch dần** | 00:30 | Có gì đó không đúng |
-| **4. Chiếc chìa khóa** | 02:30 | Ông vô tội |
-| **5. Chạy theo tiếng chuông** | 04:00 | Ông đang cứu mình |
-| **6. Gọi tên** | 05:00 | – |
+**Thời lượng mục tiêu: 60–90 phút**, chơi một mạch là xong. Số phút dưới đây là ước tính, phải đo lại khi chơi thử.
 
-**Mất giờ (mặc định):** đồng hồ chỉ nhảy khi sang chương mới hoặc khi bị bắt. Mỗi lần bị bắt mất 45 phút. Tới 06:00 mà chưa mở được hầm thì ra kết "Trời sáng", sau đó được chơi lại từ đầu chương đang dở với giờ chuẩn của chương. Số phút chỉnh lại sau khi chơi thử.
+| Phần | Giờ trong truyện | Phút chơi | Mini game | Người chơi tin rằng |
+|---|---|---|---|---|
+| **Mở đầu** | 11:07–22:00 | 6–8 | – | – |
+| **1. Căn nhà không cháy** | 22:00 | 8–11 | Chồng ảnh | Nhà có quỷ |
+| **2. Hai người mất tích** | 23:00 | 10–15 | Xếp tranh, ghép báo | Ông Noel bắt trẻ con, giết người |
+| **3. Lệch dần** | 00:30 | 15–22 | Nghe khóa, rửa phim, trốn tìm, cọ than | Có gì đó không đúng |
+| **4. Chiếc chìa khóa** | 02:30 | 12–18 | Dựng lại vụ án, ô ăn quan, dắt Sóc | Ông vô tội |
+| **5. Chạy theo tiếng chuông** | 04:00 | 6–9 | Mở hòm thư | Ông đang cứu mình |
+| **6. Ba tiếng chuông và lựa chọn** | 05:00–08:00 | 5–7 | – | – |
+| **Tổng** | | **62–90** | **11** | |
 
-Từ chương 5, đồng hồ dừng: người chơi không còn thua vì hết giờ.
+- **Giờ trong truyện chạy theo tiến độ**, không theo đồng hồ thật. Đọc chậm, chơi chậm không bị phạt.
+- **Bị bắt:** tỉnh dậy ngoài cổng, mất viên pin đang dùng và **20 phút trong truyện**. Bằng chứng đã có thì giữ nguyên. Lần bị bắt sắp đặt ở chương 1 không tính.
+- **Trời sáng lúc 6:00.** Chơi trơn tru thì mở được hầm lúc 4:00, nên bị bắt tới lần thứ 6 là không kịp, vào kết "Vòng lặp". Sổ tay luôn hiện giờ, và từ lần thứ 4 Hạ An tự nhắc: *"Sắp sáng rồi."*
+- Mở được hầm rồi thì đồng hồ dừng.
+- **Muốn sang chương sau phải lấy đủ bằng chứng của chương này.** Sổ tay luôn cho biết còn thiếu gì.
+- Bản đồ nhỏ, đi từ đầu này tới đầu kia dưới 1 phút, để thời gian dành cho sợ và chơi, không phải đi bộ.
 
-### Chương 1 – Bài giật gân
-1. **Cổng.** Bùa dán kín hai trụ. Một hòm thư gỉ, khóa số bốn chữ số, chưa mở được. Hạ An chụp vài tấm, tự nhủ chỉ cần ảnh rợn.
-2. **Sảnh.** Cầu thang cháy đen, dấu tay than trên tay vịn *(bằng chứng 1)*. Cô ghi: "Ngã khi bỏ chạy."
-3. **Phòng khách.** Quà đổ tung tóe *(bằng chứng 3)*. Cô ghi: "Lục đồ."
-4. **Chuông.** Xa, rồi gần, rồi **im bặt**. Đèn pin chập chờn. Chụp flash: trong ảnh là ông già Noel đứng cuối hành lang. Nhìn lại bằng mắt thường, không có ai.
-5. **Lần đuổi đầu tiên.** Trốn trong tủ quần áo trẻ con. Nhìn qua khe tủ, chỉ thấy đôi ủng và bao tải kéo qua.
-6. **Lần đầu bị bắt hoặc thoát.** Nếu bị bắt: lão dí sát mặt, máu bắn, màn hình tối, tỉnh dậy ngay dưới cổng, máu trên tay, vệt kéo lê trên tuyết. Cô ghi: "Lão kéo mình ra đây. Để làm gì?" **Không để lộ dấu hiệu nào cho thấy ông tốt** trước cuối chương 3.
+### Chương 1 – Căn nhà không cháy
+1. **Vào nhà.** Đồ đạc còn nguyên, bụi dày, cây thông khô, lịch dừng ở tháng 12 năm năm trước. Tên trên hòm thư: Lâm.
+2. **Ống kính.** Cô giơ máy chụp cầu thang. Trong khung ngắm là **trại trẻ cháy đen**. Hạ máy xuống, lại là căn nhà bình thường.
+3. **Chồng ảnh** *(mini game 1)*. Thấy dấu tay than trên cầu thang đá *(bằng chứng 1)*. Cô ghi: "Ngã khi bỏ chạy."
+4. **Hai tiếng chuông.** Xa, rồi gần, rồi im bặt. Chụp flash: ông già Noel đứng cuối hành lang. Nhìn lại, không có ai.
+5. **Trốn trong tủ.** Đôi ủng và bao tải kéo qua khe cửa. Ngay bên cạnh cô, một tiếng trẻ con thì thầm: "Suỵt."
+6. **Bị bắt lần đầu.** Đoạn này sắp đặt sẵn để dạy luật: tỉnh dậy ngoài cổng, có chăn đắp.
 
-### Chương 2 – Người đến trước
-1. **Bếp.** Viên pin dán băng keo vàng, chữ "H", số 1. Cạnh đó là thẻ phóng viên: **Hải, cùng tòa soạn với cô.**
-2. **Tin nhắn.** Chỉ gần cổng mới có sóng. Người chơi chọn hỏi thẳng sếp hoặc giấu đi.
-   > **Sếp Quân:** Có gì lạ không em?
-   > *Hỏi: "Anh Hải lên đây rồi đúng không?" / Giấu: "Chưa có gì anh ạ."*
-   > **Sếp Quân:** Chụp xong thì về sớm đi. Đừng đi lung tung.
+### Chương 2 – Hai người mất tích
+1. **Tìm hiểu ông Lâm.** Nhật ký xây nhà: giữ cầu thang và ống khói cũ, nhặt được chìa khóa "không khớp cửa nào", treo ở phòng làm việc.
+2. **Danh thiếp:** "Hải – Thám tử tư". Pin dán chữ "H". Ghi chú: *"Có xe đậu ngoài cổng từ chiều. Mình không ra được. Giấu hết lại đây."*
+3. **Na** *(mini game 2)*. Tranh hiện trên tường phòng trẻ em. Lần đầu nhìn: người áo đỏ bắt cóc trẻ con. Thấy quà đổ dưới sàn *(bằng chứng 3)*.
+4. **Bài báo bị xé** trong áo khoác của Hải *(mini game 3, bằng chứng 6)*. Thiếu mảnh có tên người viết.
+5. **Có sóng ở cổng.** Sếp nhắn:
+   > **Sếp Quân:** Có gì bán được chưa?
+   > *Hỏi: "Anh biết ai tên Hải không?" / Giấu: "Chưa có gì anh ạ."*
+   > **Sếp Quân:** Chụp vài tấm rồi về mà viết. Đừng có đi lung tung.
 
-   Chọn cách nào thì sếp cũng báo cho người của trại. Nếu hỏi thẳng, họ tới sớm hơn và chương 5 khó hơn.
-3. **Phòng ngủ trẻ.** Bốn chiếc giường, bốn cái tên khắc ở đầu giường. Pin số 2. Áo khoác của Hải rách một bên tay.
-4. **Bài báo cũ** trong túi áo Hải *(bằng chứng 6)*. Tên người viết bị xé mất.
-5. Mọi thứ đều chỉ về một hướng: ông già Noel đã giết Hải.
+   Chọn cách nào sếp cũng báo cho giám đốc. Hỏi thẳng thì họ tới đông hơn ở chương 5.
+6. **Trong túi Hải còn tờ hẹn:** "20 giờ, 24/12, cổng trại. Quân." Sếp nói chưa ai từng lên đây.
 
 ### Chương 3 – Lệch dần
-1. **Văn phòng tầng trên.** Hồ sơ vụ án: ảnh bao tải và đồ mất trộm *(bằng chứng 2)*, hồ sơ "nhận nuôi" *(bằng chứng 4)*, hợp đồng thuê ông già Noel *(bằng chứng 5)*, có họ tên đầy đủ: **Trần Văn Khang**. Trên tường, **một chiếc chìa khóa treo trên móc**. Chưa lấy được vì ông Khang ập tới.
-2. **Trốn ra sân sau, qua lỗ hổng ở hàng rào.** Ông đứng lại sát rào, không bước qua.
-3. **Chòi ông Phả** *(bằng chứng 8)*. Trang cuối: *"Ta nói, không ai nghe. Ta không cứu được ông ấy. Ta chỉ xin ông ấy đợi."*
-4. **Mặt sau lá bùa** *(bằng chứng 7)*: chỉ thấy qua ống kính. *"Xin ông ráng đợi, sẽ có người tới."*
-5. **Sổ tay đổi lời.** Cô lật lại bằng chứng 1, gạch dòng cũ: dấu tay hướng **lên trên**. Nếu bỏ chạy thì ông phải đi xuống. Bằng chứng 2: đồ không ám khói.
-6. Cô tự hỏi: *lửa đang cháy ở trên, ông chạy lên đó làm gì?*
+1. **Két của ông Lâm** *(mini game 4)*: hồ sơ "nhận nuôi" *(bằng chứng 4)*.
+2. **Phòng tắm thành phòng tối** *(mini game 5)*: cuộn phim của Hải, ảnh bao tải và đồ mất trộm *(bằng chứng 2)*.
+3. **Bo** *(mini game 6)*: hợp đồng thuê, có tên thật **Trần Văn Khang** *(bằng chứng 5)*.
+4. **Bị đuổi ra sân sau, chui qua hàng rào.** Ông đứng lại sát rào, không bước qua.
+5. **Chòi ông Phả** *(bằng chứng 8)*. Không có mini game, đây là chỗ thở. Có mảnh báo còn thiếu: người viết là **Quân**. Trang cuối: *"Ta không cứu được ông ấy. Ta chỉ xin ông ấy đợi."*
+6. **Đào bùa** *(mini game 7, bằng chứng 7)*: *"Xin ông ráng đợi, sẽ có người tới."*
 
 ### Chương 4 – Chiếc chìa khóa
-1. **Quay lại văn phòng.** Lấy chiếc chìa. Nhãn chìa ghi "Hầm – cửa sau".
-2. **Dấu chân nhỏ** hiện trên tuyết ở sân sau, chỉ thấy qua ống kính. Lần theo tới một mảng đất phủ tuyết. Pin số 3 và 4 của Hải ở đó: anh đã tìm tới tận đây, chỉ thiếu chìa.
-3. **Dọn đất.** Càng dọn, chuông càng dồn dập. Ông Khang lao tới, nhanh hơn mọi lần.
-4. **Không còn chỗ trốn.** Nút duy nhất hiện ra: **giơ chìa khóa lên.** Bàn tay ông dừng ngay trước mặt cô. Tiếng chuông ngừng hẳn. Lần đầu tiên trong đêm, hoàn toàn im lặng. Ông nhận ra cô không phải người của trại.
-5. **Mở cửa hầm.** Bốn chiếc giày nhỏ xếp ngay ngắn. Bốn hộp quà chưa mở. Chữ phấn trên tường *(bằng chứng 9)*: *"Ông bảo đợi ông."* Không cho thấy thi thể.
-6. **Hiểu ra.** Hạ An lật lại cả cuốn sổ. Các dòng ghi chú cũ tự gạch đi, viết lại. Bóng nhỏ trong ảnh, vệt kéo trên tuyết, tiếng chuông: tất cả đổi nghĩa. Cả những lần bị đánh: ông tưởng cô là người của trại.
+1. **Dựng lại vụ án** *(mini game 8)*. Cô ghép bằng chứng thành ba câu. Đúng cả ba thì các dòng ghi chú cũ tự gạch đi, viết lại. Từ đây cô gọi "lão" thành "ông".
+2. **Tí** *(mini game 9)* chặn cửa phòng làm việc: "Người lớn nói dối." Chơi xong, Tí kể luật ba tiếng chuông và cho cô lấy chìa.
+3. **Mang chìa xuống đúng cầu thang ấy.** Qua ống kính, dấu tay ông Khang dừng ở bậc thứ bảy. Cô bước qua bậc đó.
+4. **Sóc** *(mini game 10)* dắt cô tới sân sau.
+5. **Dọn đất.** Chuông dồn dập, vẫn từng cặp hai tiếng. Ông Khang lao tới.
+6. **Giơ chìa khóa lên.** Bàn tay ông dừng ngay trước mặt cô. Im lặng hoàn toàn.
+7. **Mở cửa hầm.** Bốn chiếc giày xếp ngay ngắn, bốn hộp quà chưa mở, chữ phấn *(bằng chứng 9)*: *"Ông bảo đợi ông. Nghe ba tiếng chuông mới được ra."*
 
 ### Chương 5 – Chạy theo tiếng chuông
-1. **Đèn xe ngoài cổng.** Giám đốc trại và hai người nữa, mang theo xăng.
-2. **Bốn số trên pin của Hải** là mã hòm thư ở cổng. Ông Khang rung chuông ở phía kia căn nhà để kéo họ đi, cô lẻn ra.
-3. **Thẻ nhớ của Hải** *(bằng chứng 10)*. Đoạn phim: ông Khang đặt Hải xuống ngay dưới cổng, tay rướm máu nhưng còn sống, rồi quay vào. Hải thở phào. Đèn xe chiếu tới. Hải thì thầm chỗ cái hầm rồi tắt máy. Hết phim; việc giấu thẻ vào hòm thư thì người chơi tự hiểu.
-4. **Bị phát hiện.** Cô chạy ngược vào nhà. Họ châm lửa.
-5. **Khói dày, đèn pin vô dụng.** Chỉ còn tiếng chuông. Nghe đúng hướng thì sống. Cả game cô chạy trốn tiếng này, giờ cô chạy theo nó.
-6. **Cầu thang.** Dầm sập, ông Khang chống đỡ cho cô chui qua. Đúng chỗ ông gục 20 năm trước.
-7. Xuống hầm bằng lối trong nhà, chỗ lấp đã sụp vì lửa. Cửa sau đang mở.
+1. **Đèn xe ngoài cổng.** Ông Khang đang định đưa cô ra như mọi lần thì khựng lại, nhìn đèn xe, rồi **kéo cô vào trong**.
+2. **Hòm thư** *(mini game 11)*: thẻ nhớ của Hải *(bằng chứng 10)*. Đoạn phim: Hải van *"Đừng, ông ơi, ngoài đó có người!"* Ông Khang vẫn dịu dàng đặt anh xuống, rồi quay vào. Đèn xe chiếu tới. Hết phim.
+3. **Bị phát hiện.** Cô chạy ngược vào nhà. Họ châm lửa. Đêm 20 năm trước lặp lại.
+4. **Bốn đứa trẻ cùng giúp:** Tí khóa cửa chặn người, Bo gõ tường đánh lạc hướng, Na vẽ đường trong khói, Sóc nắm tay cô.
+5. **Khói dày, đèn pin vô dụng.** Chỉ còn tiếng chuông. Cả game cô chạy trốn tiếng này, giờ cô chạy theo nó.
+6. **Cầu thang.** Dầm sập, ông Khang chống đỡ cho cô chui qua, đúng bậc ông gục năm xưa.
+7. Sàn sập lộ lối cũ xuống hầm. Cửa sau đã mở sẵn vì **chính cô mở nó** ở chương 4.
 
-### Chương 6 – Gọi tên
-1. Hạ An bước qua cửa hầm. Ông Khang dừng ở ngưỡng, không đi tiếp. Bốn bóng nhỏ đứng sau lưng ông.
-2. **Cô quay lại.** Người chơi mở sổ và đọc to từng bằng chứng, mỗi cái một câu, rồi gọi tên ông. Câu cuối: *"Ông không giết ai cả."*
-3. Bùa cháy từng lá, lửa vàng ấm chứ không đỏ. Mặt nạ rơi. Một ông già bình thường, mắt ướt.
-4. Bọn trẻ chạy tới nắm tay ông. Đứa nhỏ nhất vẫy tay với cô.
-5. Tiếng chuông xa dần. Trời sáng. Dân làng và xe cứu hỏa đang lên dốc: bà cụ ven đường thấy lửa đã gọi người. Người của trại không kịp chạy.
-6. Trong túi áo cô có một gói quà nhỏ. Bên trong là chiếc chuông.
+### Chương 6 – Ba tiếng chuông
+1. Cô ra tới cửa hầm. Ông Khang dừng ở ngưỡng. Bọn trẻ không chịu bước: chưa hết trò chơi.
+2. **Cô quay lại.** Mở sổ, đọc to từng bằng chứng, mỗi cái một câu. Câu cuối là tên ông.
+3. Mặt nạ rơi. Một ông già bình thường, mắt ướt. Lần đầu có người gọi đúng tên mình. Ông đặt chiếc chuông vào tay cô.
+4. **Người chơi tự rung chuông.** Một tiếng. Hai tiếng. Màn hình lặng đi. **Ba tiếng.**
+5. Sóc ló đầu ra trước, rồi Bo, Na. Tí ra sau cùng, đếm đủ các em rồi mới khóc. Chúng chạy tới ôm ông.
+6. Bọn trẻ đi trước, vào vùng sáng. Ông bước theo thì bị giữ lại: **bùa vẫn còn**. Sự thật mới chỉ có một người biết. Ông nhìn cô, gật đầu, như muốn nói: *cứ thong thả, ông đợi được*.
+7. Trời sáng. Căn nhà sập. Dân làng kéo lên, người của trại đã rút êm. **Mọi dấu vết đã thành tro, chỉ còn mười tấm ảnh trong máy của Hạ An.**
 
-**Thiếu bằng chứng bắt buộc:** cô không đọc hết được, bùa không tan. Ông vẫn đưa cô ra rồi quay vào trong lửa.
+## 7. Bằng chứng
+**Cả 10 bằng chứng đều bắt buộc**, lấy theo mạch truyện.
 
-## 7. Bằng chứng cần chụp
-| # | Bằng chứng | Ở đâu | Lúc đầu tưởng | Thật ra |
+| # | Bằng chứng | Lấy bằng | Lúc đầu tưởng | Thật ra |
 |---|---|---|---|---|
-| **1** | Dấu tay than ở cầu thang | Sảnh | Ngã khi bỏ chạy | Hướng **lên** trên |
-| 2 | Ảnh bao tải và đồ mất trộm | Văn phòng | Ông là kẻ trộm | Đồ không ám khói |
-| 3 | Quà đổ dưới sàn | Phòng khách | Ông lục đồ | Đổ ra để giấu bọn trẻ vào bao |
-| **4** | Hồ sơ "nhận nuôi" | Văn phòng | Giấy tờ bình thường | Chỉ có nhóm máu, cân nặng, giá tiền |
-| **5** | Hợp đồng thuê ông già Noel | Văn phòng | Bằng chứng ông có mặt | Tên thật của ông; trại chỉ đích danh đêm 24 |
-| 6 | Bài báo cũ | Áo khoác của Hải | Lời kết tội | Người viết là sếp Quân |
-| 7 | Mặt sau lá bùa | Quanh nhà | Nhốt quỷ | Xin ông ráng đợi |
-| 8 | Ghi chép của ông Phả | Chòi ngoài rào | Lời kẻ điên | Ông Khang bị oan |
-| **9** | Chữ phấn trên tường | Hầm | – | Bọn trẻ đã đợi ở đây |
-| **10** | Phim cuối của Hải | Hòm thư ở cổng | – | Ông Khang đưa Hải ra an toàn |
+| 1 | Dấu tay trên cầu thang đá | Chồng ảnh | Ngã khi bỏ chạy | Hướng **lên** trên |
+| 2 | Ảnh bao tải, đồ mất trộm | Rửa phim | Ông là kẻ trộm | Đồ không ám khói |
+| 3 | Quà đổ dưới sàn | Xếp tranh của Na | Ông lục đồ | Đổ ra để giấu bọn trẻ |
+| 4 | Hồ sơ "nhận nuôi" | Nghe khóa két | Giấy tờ bình thường | Chỉ có nhóm máu, cân nặng, giá tiền |
+| 5 | Hợp đồng thuê | Trốn tìm với Bo | Bằng chứng ông có mặt | Tên thật; trại chỉ đích danh đêm 24 |
+| 6 | Bài báo bị xé | Ghép báo | Lời kết tội | Người viết là sếp Quân |
+| 7 | Bùa chôn dưới đất | Cọ than | Nhốt quỷ | Xin ông ráng đợi |
+| 8 | Ghi chép ông Phả | Đọc ở chòi | Lời kẻ điên | Ông Khang bị oan |
+| 9 | Chữ phấn dưới hầm | Dắt Sóc, mở hầm | – | Bọn trẻ vẫn đang đợi |
+| 10 | Phim cuối của Hải | Mở hòm thư | – | Hải còn sống khi rời tay ông Khang |
 
-Số **in đậm** (1, 4, 5, 9, 10) bắt buộc cho kết thật. Mảnh tên bị xé ở bằng chứng 6 nằm trong chòi ông Phả.
+## 8. Mini game
+**Luật chung**
+- **Trò nào cũng bắt buộc**, không bỏ qua được. Tổng cộng khoảng 20–25 phút.
+- Mỗi trò 1–3 phút, luật hiểu trong 10 giây, và **kể thêm một mẩu truyện**.
+- Trò của Hải và ông Lâm: ông Khang vẫn đi tuần, người chơi buông tay bất cứ lúc nào. Làm sai thì gây tiếng động.
+- Trò của bọn trẻ: ông Khang **không bao giờ** bắt lúc đang chơi với chúng. Người chơi tinh ý sẽ thấy lạ.
+- Vì bắt buộc nên phải vượt được: sai 3 lần thì gợi ý, sai 5 lần thì trò tự dễ đi. Không ai bị kẹt.
 
-## 8. Hải, phóng viên mất tích
-- Tới đây đêm 24 năm ngoái, tìm được tới cửa hầm nhưng thiếu chìa.
-- Sợ có người không cho mang chứng cứ ra, anh giấu pin dọc đường. **Chỗ nào có pin dán chữ "H", gần đó có manh mối.** Ngoài 4 viên có số, còn các viên không số để dùng.
-- Ông Khang có đánh Hải vì tưởng là người của trại, nhưng không giết. Người của trại đón anh ngoài cổng vì sếp Quân báo tin. Game chỉ gợi, không cho thấy.
+| # | Trò | Cách chơi | Điều căng hoặc hay |
+|---|---|---|---|
+| 1 | **Chồng ảnh** | Đứng đúng chỗ, xoay và phóng cho cảnh cũ trong ống kính khớp với cầu thang thật | Dạy cơ chế chính: máy ảnh thấy quá khứ |
+| 2 | **Xếp tranh của Na** | 6 bức vẽ, xếp theo thứ tự thời gian | Xếp sai ra chuyện bắt cóc, xếp đúng ra chuyện cứu người |
+| 3 | **Ghép báo** | Xoay, ghép các mảnh giấy | Thiếu đúng mảnh tên người viết |
+| 4 | **Nghe khóa két** | Vặn núm, nghe tiếng "tách" khác thường. Có hình rung cho người không nghe được | Phải im lặng để nghe, mà lúc đó cũng nghe thấy chuông |
+| 5 | **Rửa phim** | Nối cầu dao, rồi nhúng ảnh qua ba khay đúng thời gian | Đèn đỏ: không phân biệt được áo của ông Khang |
+| 6 | **Trốn tìm với Bo** | Úp mặt đếm tới 10, rồi lần theo tiếng gõ: càng dồn càng gần | Phải nhắm mắt trong căn nhà có người săn mình |
+| 7 | **Cọ than** | Đào bùa, phủ giấy, cọ than để chữ nổi lên | Chữ hiện dần, đọc xong thì đổi nghĩa |
+| 8 | **Dựng lại vụ án** | Kéo bằng chứng vào ba câu: Ông Khang chạy ___ vì ___ / Đồ mất trộm do ___ bỏ vào / Người mất tích biến mất ở ___ | Người chơi tự suy ra, game không nói hộ |
+| 9 | **Ô ăn quan với Tí** | Ván rút gọn, thắng hoặc thua đều qua. Tí chỉ xem cô **có ăn gian không**; ăn gian thì Tí bắt chơi lại | Cờ cho phép ăn gian. Chơi thật thà thì Tí tin |
+| 10 | **Dắt Sóc** | Giữ tay Sóc, soi đèn cho nó đi. Tắt đèn là nó dừng | Pin cạn dần, phải chọn đường ngắn |
+| 11 | **Mở hòm thư** | Lẻn ra cổng, nhập tuổi bốn đứa trẻ: 9-7-6-4 | Người của trại đi tuần ngay bên cạnh |
+
+**Thứ tự làm** (cả 11 trò đều có trong bản hoàn chỉnh)
+1. Đợt đầu: 1, 6. Đủ để thử xem cơ chế máy ảnh và trốn tìm có sợ, có vui không.
+2. Đợt hai: 2, 8, 9, 10.
+3. Đợt ba: 3, 4, 5, 7, 11.
+
+**Hải để lại gì:** pin, ghi chú, két đã đổi mã, cuộn phim, mã hòm thư. **Bọn trẻ giữ gì:** tranh, hợp đồng, luật chuông, đường tới hầm. Không ai trong hai bên biết đủ, chỉ Hạ An ghép được.
 
 ## 9. Ba kết thúc
-Sáng 25, nhà Hạ An. Laptop mở hai bản nháp. Sếp nhắn: *"Bài đâu? Nghĩ tới mẹ em đi."*
-
-| Kết | Điều kiện | Diễn biến |
+| Kết | Khi nào | Ai gánh |
 |---|---|---|
-| **Trời sáng** | Tới 06:00 mà chưa mở được hầm | Hạ An về tay trắng. Năm sau, sếp Quân nhắn cho một phóng viên khác: "Dậy chưa?" |
-| **Triệu lượt đọc** | Chọn đăng bài ma, hoặc thiếu bằng chứng bắt buộc | Bài nổi tiếng, giữ được việc, đủ viện phí. Mẹ hỏi: "Chuyện con viết có thật không?" Cô không trả lời. Đâu đó, tiếng chuông |
-| **Đợi được rồi** (kết thật) | Đủ bằng chứng bắt buộc và chọn đăng sự thật | Cô tự đăng bài, tố cả sếp mình, và mất việc |
+| **Vòng lặp** | Không mở được hầm trước khi trời sáng, hoặc tự bỏ về | Hạ An |
+| **Triệu lượt đọc** | Viết bịa theo ý sếp | Ông Khang |
+| **Đợi được rồi** | Viết sự thật | Hạ An chọn gánh, và được sống thật |
 
-Game không chê người chơi chọn bài ma.
+### Kết C – Vòng lặp
+**Nói gọn:** Hạ An không kịp tìm ra sự thật nên bị người của trại bắt đi, đúng như ông Lâm và Hải. Năm sau, sếp Quân lại lừa một phóng viên khác lên căn nhà đó. Chừng nào chưa ai mở được hầm, mỗi đêm 24 lại có thêm một người biến mất.
 
-**Sau kết thật**
-1. Bệnh viện. Hạ An thôi nói "con ổn", lần đầu kể thật là mình mất việc. Mẹ nắm tay cô.
-2. Cô đọc bài cho mẹ nghe. Mẹ nói: *"Thế là có người đợi được rồi."* Mẹ không khỏi bệnh một cách thần kỳ.
-3. Về nhà, cô thắp hương cho bố. Ba nén cùng cháy đều.
-4. Laptop: lượt đọc dừng ở **41**, rồi từ từ nhảy tiếp.
-5. Màn hình tối. Một tiếng chuông, lần này nghe ấm.
+1. **Hết đêm.** Trời hửng sáng, cửa hầm vẫn đóng. Ông Khang bế cô ra cổng, đặt xuống thật nhẹ. Ông tưởng ngoài đó an toàn. Sóc đắp chăn cho cô.
+2. **Bị bắt đi.** Cô mở mắt, thấy đèn xe. Giám đốc trại bước xuống, nói vào điện thoại: *"Xong rồi anh Quân."* Màn hình tối. Không cho thấy gì thêm.
+3. **Mẹ đi tìm.** Điện thoại của cô rung trong tuyết, tin thoại của mẹ: *"An à… hôm nay con có về không? Mẹ đợi được."* Rồi ba tờ giấy tìm người dán cạnh nhau trên cột điện, tờ sau mới hơn tờ trước:
+   - **Lâm** – mất tích đêm 24/12
+   - **Hải** – mất tích đêm 24/12
+   - **Hạ An** – mất tích đêm 24/12
+4. **Một năm sau.** 11:07 trưa, một phóng viên trẻ tên **Duy** thức dậy vì điện thoại rung. Cảnh quay giống hệt cảnh đầu game.
+   > **Sếp Quân:** Dậy chưa? 11 giờ rồi đấy.
+   > **Sếp Quân:** Có vụ này cho cậu. Trại trẻ Ban Mai. Lên đó đêm nay.
+   > **Duy:** Có ai từng lên đó tìm hiểu chưa anh?
+   > **Sếp Quân:** Chưa. Hỏi lắm thế.
+5. **Đêm 24, lại căn nhà đó.** Duy soi đèn pin, thấy chiếc khăn len và cuốn sổ của Hạ An. Trang cuối là chữ cô: *"Tôi là Hạ An. Tôi không kịp. Ai đọc được dòng này thì tìm cái hầm ở sân sau."*
+6. Hai tiếng chuông. Duy quay phắt lại. Màn hình tắt, hiện chữ: **"Người thứ tư."**
+
+**Bỏ ngỏ:** Duy có làm được điều Hạ An chưa kịp làm không?
+
+- **Tự bỏ về:** từ chương 2, người chơi có thể đi ngược ra đường. Cô đi được một đoạn thì đèn xe bật lên trước mặt.
+- **Sau kết này:** chơi tiếp từ đầu chương 3 với đồng hồ được trả lại, không phải chơi lại cả game. Coi như đêm đó có một kết cục khác.
+
+### Khi mở được hầm: lựa chọn cuối
+**7:40 sáng, hành lang bệnh viện**
+Hạ An ngồi trước cửa phòng mẹ, áo còn ám khói, laptop trên đùi. Tờ báo viện phí đặt cạnh. Điện thoại reo. **Lần đầu nghe giọng sếp Quân.**
+
+> **Sếp Quân:** Tôi xem tin rồi. Nhà cháy sạch. Thế thì càng hay.
+> **Sếp Quân:** Viết thế này. Ông già Noel hiện về, thú nhận đã giết bốn đứa trẻ. Cô tận mắt thấy.
+> **Hạ An:** Ông ấy không giết ai cả. Tôi có bằng chứng.
+> **Sếp Quân:** *(cười)* Bằng chứng thì được mấy lượt đọc?
+> **Sếp Quân:** Viết theo ý tôi, cô lên trưởng ban, viện phí của mẹ cô tòa soạn lo. Không thì từ mai khỏi đi làm.
+> **Sếp Quân:** Người chết thì có kiện ai bao giờ. Tám giờ.
+
+Điện thoại tắt. Qua ô kính, mẹ đang ngủ. Laptop mở hai bản nháp trống:
+
+| Bản nháp trái | Bản nháp phải |
+|---|---|
+| **"Tôi đã gặp ông già Noel sát nhân"** | **"Người đàn ông tên Trần Văn Khang"** |
+
+Không đếm ngược, không gợi ý, không nhạc. Game không nói chọn nào là đúng.
+
+### Kết A – Triệu lượt đọc
+**Phần được, đến ngay**
+1. **Người chơi phải tự tay xóa từng tấm trong mười tấm ảnh.** Tấm cuối là bọn trẻ đứng cạnh ông Khang.
+2. Lượt đọc nhảy vùn vụt. Bàn mới, biển tên "Trưởng ban". Mẹ được chuyển sang phòng tốt.
+3. > **Mẹ:** Chuyện con viết có thật không?
+
+   Cô không trả lời.
+
+**Cái giá, đến từng cái một**
+1. **Bố.** Cô về thắp hương. Châm bao nhiêu lần cũng không cháy. Người chơi châm tới khi tự bỏ cuộc.
+2. **Bọn trẻ khác.** Nhờ bài của cô, không ai nghi ngờ trại nữa. Tivi đưa tin quỹ từ thiện khánh thành **"Mái ấm Ban Mai" mới**. Giám đốc cắt băng, sau lưng ông ta là bốn đứa trẻ khác. Trên tường treo bài báo của cô, đóng khung.
+3. **Mẹ.** Cô vào viện. Giường trống, chăn gấp gọn. Trên gối là cuốn sổ tay của cô, mở đúng trang bằng chứng cô quên hủy, và chiếc khăn len đã đan xong. Một tin thoại:
+   > **Mẹ:** Mẹ đọc sổ của con rồi. Tiền này mẹ không dùng được.
+   > **Mẹ:** Mẹ về trước. Lần này… mẹ không đợi được nữa, An ạ.
+4. **Ông Khang.** Đống tro trong tuyết. Ông ngồi trên bậc thang đá, một mình. Hai tiếng chuông.
+5. **Chính cô.** Một năm sau, văn phòng của sếp Quân, giờ là của cô. Cô nhắn cho một phóng viên trẻ: *"Dậy chưa?"* Người đó hỏi: *"Có ai từng lên đó tìm hiểu chưa chị?"* *Đang nhập…* Đâu đó trong phòng, hai tiếng chuông. Màn hình tắt.
+
+**Bỏ ngỏ:** mẹ đang ở đâu? Cô sẽ trả lời thế nào?
+
+**Vì sao đau:** cô nói dối để giữ mẹ, và mất mẹ vì lời nói dối đó. Câu "mẹ đợi được" theo suốt cả game chỉ bị lật lại đúng một lần, ở đây. Game không cho thấy mẹ mất, chỉ cho thấy mẹ đã đi.
+
+### Kết B – Đợi được rồi
+1. **Người chơi gắn từng tấm ảnh vào bài**, mỗi tấm hiện một dòng cô viết. Cô đăng ở trang cá nhân, nêu cả tên sếp Quân.
+2. Tin nhắn cuối của sếp: *"Cô xong rồi."* Cô mất việc. Tờ viện phí vẫn nằm đó.
+3. Cô thôi nói "con ổn", lần đầu kể thật với mẹ. Mẹ nắm tay cô: *"Thế là có người đợi được rồi."*
+4. Trên đống tro, bốn lá bùa cháy, lửa vàng ấm. Ông Khang đứng dậy. Bọn trẻ **đã đợi ông ở cổng** từ sáng. Sóc chìa tay ra.
+5. Về nhà, cô thắp hương cho bố. Ba nén cùng cháy đều.
+6. Lượt đọc dừng ở **41**. Rồi 42. Một tin nhắn lạ: *"Tôi là em gái anh Lâm. Tôi tin chị."*
+7. Ngoài cửa sổ, một chiếc xe đậu bên kia đường, **đèn pha bật sáng**. Màn hình tắt. Ba tiếng chuông.
+
+**Bỏ ngỏ:** ai trong xe? Mẹ có đủ tiền chữa không? Sự thật đi được bao xa?
+
+### Vì sao kết nào cũng đau
+| | Được | Mất |
+|---|---|---|
+| **C** | Không gì cả | Hạ An. Mẹ đợi mãi, và mọi chuyện lặp lại |
+| **A** | Công việc, danh tiếng, tiền | Mẹ, sự tha thứ của bố, bốn đứa trẻ khác, ông Khang, và cuối cùng là chính mình |
+| **B** | Ông Khang được minh oan, cô sống thật | Công việc, tiền, có thể cả sự an toàn |
+
+Ở kết A và B, bọn trẻ đều được giải thoát, vì đó là việc người chơi đã tự tay làm. Lựa chọn cuối chỉ quyết định ông Khang và chính Hạ An.
+
+**Câu "Dậy chưa?" nối cả ba kết:** kết C sếp Quân nhắn cho người mới, kết A chính Hạ An là người nhắn, kết B không còn ai nhắn câu đó nữa.
 
 ## 10. Còn để ngỏ
 - Tên các nhân vật phụ, tên trại
 - Bố Hạ An mất vì sao. Nên giữ là chuyện riêng, không gắn với vụ cháy, để khỏi thành trùng hợp quá đà
+- Có cho thấy số phận ông Lâm và Hải không. Hiện chỉ gợi
 - Câu chuyện riêng cho giai đoạn 2 và 3
