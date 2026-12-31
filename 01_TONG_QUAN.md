@@ -184,8 +184,8 @@ dem-24/
 ```
 
 ## Đang ở đâu
-- **Giai đoạn 1, mốc 1.0**, chưa đạt. Góc hiên nhà trình tường `game/canh/goc_hien.tscn` đã dựng, chờ duyệt ảnh trong `anh_chup/goc_hien/`. Cảnh `san_tuyet.tscn` là bản nháp low-poly cũ
-- **Việc tiếp theo:** duyệt góc hiên; sau đó làm Lão Khang tả thực, rồi ghép lại cảnh mốc 1.0
+- **Giai đoạn 1, mốc 1.0**, chờ duyệt. Cảnh `game/canh/goc_hien.tscn` đã có góc hiên và Lão Khang tả thực. Ảnh: `anh_chup/goc_hien/`, `anh_chup/lao_khang/`. Cảnh `san_tuyet.tscn` là bản nháp low-poly cũ
+- **Việc tiếp theo:** duyệt ảnh mốc 1.0; đạt thì sang mốc 1.1 (đi lại góc nhìn thứ nhất, va chạm, nhặt đồ, 1 câu đố, 1 đoạn trốn, 1 jumpscare)
 - **Cập nhật:** 31/12/2026
 
 | Ngày | Đã xong | Còn dở, lưu ý |
@@ -194,3 +194,4 @@ dem-24/
 | 31/12/2026 | Dựng nháp low-poly mốc 1.0: sân tuyết, nhà gỗ, Lão Khang, rừng thông, sương, tuyết rơi | Lão là tượng tự dựng, chưa có xương; mốc cần cử động thì chuyển sang thân Quaternius. Chưa có va chạm, chưa đi lại được. Mới đo tốc độ trên RTX 3060 Laptop |
 | 31/12/2026 | Chốt tả thực, máy yếu nhất GTX 1660. Dựng góc hiên, đổi từ nhà gỗ tròn sang nhà trình tường vùng cao; bản nhà gỗ tròn còn trong lịch sử Git | Chưa có va chạm, chưa đi lại được. Rừng nền là ảnh thẻ, không lại gần được. Chưa đo trên GTX 1660 |
 | 31/12/2026 | Chốt làm chế độ cốt truyện trước (khám phá, giải đố, jumpscare), co-op để sau | Nhân vật chính, 5 chương, luật jumpscare mới là mặc định, chưa duyệt |
+| 31/12/2026 | Dựng Lão Khang tả thực, đặt cạnh hiên nhà | Tượng đứng yên, chưa có xương và hoạt ảnh. Khoảng 364.000 tam giác, chưa đo trên GTX 1660 |

@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://models/tai_ve/poly_haven/wooden_axe_02/wooden_axe_02_2k.gltf" id="riu"]
 [ext_resource type="PackedScene" path="res://models/tai_ve/poly_haven/wooden_bucket_01/wooden_bucket_01_2k.gltf" id="xo"]
 [ext_resource type="PackedScene" path="res://models/tai_ve/poly_haven/tree_stump_01/tree_stump_01_2k.gltf" id="goc"]
+[ext_resource type="PackedScene" path="res://nhan_vat/lao_khang.tscn" id="lao"]
 [ext_resource type="Script" path="res://vat_the/gan_vat_lieu.gd" id="s_gan"]
 [ext_resource type="Script" path="res://vat_the/den_chap_chon.gd" id="s_den"]
 [ext_resource type="Script" path="res://he_thong/chup_anh.gd" id="s_chup"]
@@ -379,6 +380,28 @@ line_spacing = 2.0
 position = Vector3(0.15, 1.75, 4.55)
 rotation_degrees = Vector3(-24, 4, 0)
 fov = 58.0
+near = 0.03
+
+[node name="LaoKhang" parent="." instance=ExtResource("lao")]
+position = Vector3(-2.7, 0, 5.7)
+rotation_degrees = Vector3(0, 28, 0)
+
+[node name="GocLaoToanThan" type="Camera3D" parent="." groups=["goc_chup"]]
+position = Vector3(-0.95, 1.5, 8.6)
+rotation_degrees = Vector3(-6.68, 31.83, 0)
+fov = 46
+near = 0.03
+
+[node name="GocLaoMat" type="Camera3D" parent="." groups=["goc_chup"]]
+position = Vector3(-2.05, 1.72, 6.95)
+rotation_degrees = Vector3(3.87, 32.21, 0)
+fov = 34
+near = 0.03
+
+[node name="GocLaoLung" type="Camera3D" parent="." groups=["goc_chup"]]
+position = Vector3(-4.9, 1.9, 3.6)
+rotation_degrees = Vector3(-14.01, -134.33, 0)
+fov = 46
 near = 0.03
 
 [node name="ChupAnh" type="Node" parent="."]

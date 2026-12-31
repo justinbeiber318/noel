@@ -66,6 +66,12 @@ Mỗi bước render 3 góc: trước, bên, chéo trên. **Phải nhìn ảnh**
 - Thân và xương lấy từ Quaternius; phần nhìn thấy (áo, mũ, mặt nạ, bao tải, chuông) tự dựng.
 - Bốn vật riêng: thân (kèm áo, mũ), mặt nạ, bao tải, chuông. Mặt nạ và chuông gắn vào xương đầu, xương hông.
 
+### Lão Khang tả thực
+- Script: `blender/dung_lao_khang_ta_thuc.py`, công cụ vải ở `blender/vai_mo_phong.py`. Ra `lao_khang.glb`, dùng qua cảnh `game/nhan_vat/lao_khang.tscn`.
+- Áo, mũ, bao tải là vải **mô phỏng** phủ lên người mẫu. Kết quả được nhớ ở `blender/.nho_vai/`; xoá thư mục này thì lần dựng sau chạy lại từ đầu, lâu hơn.
+- Vết cháy, bẩn, tuyết nằm ở màu đỉnh và shader `vai_cu`: R = cháy, G = bẩn, A = hứng tuyết.
+- Đang là tượng đứng yên, **chưa có xương**. Thân Quaternius chưa dùng tới.
+
 ### Xuất sang Godot
 ```python
 from pathlib import Path
@@ -111,6 +117,9 @@ Ghi cả mẫu CC0, để sau này chứng minh được.
 | `tai_ve/poly_haven/textures/brown_mud_dry` | Đất sân, ruộng | Poly Haven | https://polyhaven.com/a/brown_mud_dry | CC0 | 31/12/2026 | Không sửa file gốc |
 | `tai_ve/poly_haven/wicker_basket_02` | Gùi tre | Poly Haven | https://polyhaven.com/a/wicker_basket_02 | CC0 | 31/12/2026 | Không sửa file gốc |
 | `tai_ve/poly_haven/wooden_stool_02` | Ghế gỗ | Poly Haven | https://polyhaven.com/a/wooden_stool_02 | CC0 | 31/12/2026 | Không sửa file gốc |
+| `tai_ve/poly_haven/textures/caban` | Áo choàng, mũ Lão Khang (đổi màu trong shader) | Poly Haven | https://polyhaven.com/a/caban | CC0 | 31/12/2026 | Không sửa file gốc |
+| `tai_ve/poly_haven/textures/hessian_230` | Bao tải, dây buộc | Poly Haven | https://polyhaven.com/a/hessian_230 | CC0 | 31/12/2026 | Không sửa file gốc |
+| `tai_ve/poly_haven/textures/brown_leather` | Găng, ủng, thắt lưng | Poly Haven | https://polyhaven.com/a/brown_leather | CC0 | 31/12/2026 | Không sửa file gốc |
 | (không lưu trong dự án) | Nguồn render `the_thong.png` | Poly Haven | https://polyhaven.com/a/fir_sapling | CC0 | 31/12/2026 | Render thành ảnh thẻ có tuyết |
 
 Bản lưu giấy phép Poly Haven: `blender/giay_phep/poly_haven_license.txt`. Danh mục được tra qua API của Poly Haven, API này yêu cầu ghi rõ nguồn là Poly Haven.

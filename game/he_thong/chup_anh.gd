@@ -1,26 +1,32 @@
 class_name ChupAnh
 extends Node
 ## Chụp mọi Camera3D trong nhóm "goc_chup" rồi thoát, để so ảnh cùng góc giữa các vòng.
-## Cách gọi: godot --path game -- --chup=<thư mục>
+## Cách gọi: godot --path game -- [--goc=<chữ có trong tên góc>] --chup=<thư mục>
 
 const TIEN_TO := "--chup="
+const TIEN_TO_GOC := "--goc="
 
 ## Số khung hình chờ sương và tuyết ổn định trước mỗi ảnh.
 @export var khung_cho: int = 90
 
 
 func _ready() -> void:
+	var loc := ""
 	for tham_so in OS.get_cmdline_user_args():
-		if tham_so.begins_with(TIEN_TO):
-			_chup_tat_ca(tham_so.trim_prefix(TIEN_TO))
+		if tham_so.begins_with(TIEN_TO_GOC):
+			loc = tham_so.trim_prefix(TIEN_TO_GOC)
+		elif tham_so.begins_with(TIEN_TO):
+			_chup_tat_ca(tham_so.trim_prefix(TIEN_TO), loc)
 			return
 
 
-func _chup_tat_ca(thu_muc: String) -> void:
+func _chup_tat_ca(thu_muc: String, loc: String) -> void:
 	var ma_thoat := 0
 	var khung := get_viewport().get_viewport_rid()
 	RenderingServer.viewport_set_measure_render_time(khung, true)
 	for goc: Camera3D in get_tree().get_nodes_in_group("goc_chup"):
+		if not loc.is_empty() and not String(goc.name).contains(loc):
+			continue
 		goc.make_current()
 		for _i in khung_cho:
 			await get_tree().process_frame

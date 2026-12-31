@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://models/tu_dung/lao_khang.glb" id="lao"]
+[ext_resource type="Script" path="res://vat_the/gan_vat_lieu.gd" id="s_gan"]
+[ext_resource type="Material" path="res://vat_lieu/vai_ao.tres" id="m_vai_ao"]
+[ext_resource type="Material" path="res://vat_lieu/vai_bao.tres" id="m_vai_bao"]
+[ext_resource type="Material" path="res://vat_lieu/vai_day.tres" id="m_vai_day"]
+[ext_resource type="Material" path="res://vat_lieu/da_thuoc.tres" id="m_da_thuoc"]
+[ext_resource type="Material" path="res://vat_lieu/go_mat_na.tres" id="m_go_mat_na"]
+[ext_resource type="Material" path="res://vat_lieu/long_ban.tres" id="m_long_ban"]
+[ext_resource type="Material" path="res://vat_lieu/den_ham.tres" id="m_den_ham"]
+[ext_resource type="Material" path="res://vat_lieu/dong.tres" id="m_dong"]
+[ext_resource type="Material" path="res://vat_lieu/sat.tres" id="m_sat"]
+
+[node name="LaoKhang" type="Node3D"]
+
+[node name="HinhDang" parent="." instance=ExtResource("lao")]
+script = ExtResource("s_gan")
+bang_vat_lieu = Dictionary[String, Material]({
+"vai_ao": ExtResource("m_vai_ao"),
+"vai_bao": ExtResource("m_vai_bao"),
+"vai_day": ExtResource("m_vai_day"),
+"da_thuoc": ExtResource("m_da_thuoc"),
+"go_mat_na": ExtResource("m_go_mat_na"),
+"long_ban": ExtResource("m_long_ban"),
+"den_ham": ExtResource("m_den_ham"),
+"dong": ExtResource("m_dong"),
+"sat": ExtResource("m_sat")
+})

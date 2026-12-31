@@ -8,6 +8,7 @@ uniform sampler2D nhieu : hint_default_black, filter_linear_mipmap, repeat_enabl
 uniform float do_noi : hint_range(0.0, 3.0) = 1.2;
 uniform float nham_them : hint_range(-0.5, 0.5) = 0.0;
 uniform float muc_tuyet : hint_range(0.0, 1.5) = 1.0;
+uniform float sang : hint_range(0.0, 6.0) = 1.0;
 uniform vec3 mau_tuyet : source_color = vec3(0.86, 0.89, 0.93);
 
 varying vec3 vi_tri;
@@ -19,7 +20,7 @@ void vertex() {
 }
 
 void fragment() {
-	vec3 mau = texture(anh_mau, UV).rgb * COLOR.rgb;
+	vec3 mau = texture(anh_mau, UV).rgb * COLOR.rgb * sang;
 	vec3 arm = texture(anh_arm, UV).rgb;
 	vec3 pt = texture(anh_phap_tuyen, UV).rgb;
 	float n = texture(nhieu, vi_tri.xz * 1.7 + vi_tri.y * 0.6).r * 0.65 + texture(nhieu, vi_tri.xz * 7.0).r * 0.35;

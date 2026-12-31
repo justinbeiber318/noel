@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://vat_lieu/vai_cu.gdshader" id="s"]
+[ext_resource type="Texture2D" path="res://models/tai_ve/poly_haven/textures/caban/caban_diff_2k.jpg" id="d"]
+[ext_resource type="Texture2D" path="res://models/tai_ve/poly_haven/textures/caban/caban_nor_gl_2k.jpg" id="n"]
+[ext_resource type="Texture2D" path="res://models/tai_ve/poly_haven/textures/caban/caban_arm_2k.jpg" id="a"]
+[ext_resource type="Texture2D" path="res://vat_lieu/nhieu.tres" id="z"]
+
+[resource]
+shader = ExtResource("s")
+shader_parameter/anh_mau = ExtResource("d")
+shader_parameter/anh_phap_tuyen = ExtResource("n")
+shader_parameter/anh_arm = ExtResource("a")
+shader_parameter/nhieu = ExtResource("z")
+shader_parameter/nhuom = Color(0.36, 0.045, 0.036, 1)
+shader_parameter/sang_goc = 0.24
+shader_parameter/do_noi = 1.5
