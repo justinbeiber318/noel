@@ -59,7 +59,7 @@ Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`
 | Mã | Ai | Lời | Cảm xúc | Cách đọc |
 |---|---|---|---|---|
 | `c2_01_ha` | Hạ An | Thẻ của tòa soạn mình. | Sững | Chậm từng chữ |
-| `c2_02_ha` | Hạ An | Anh Hải. Anh ấy bảo nghỉ việc cơ mà. | Lạnh người | Hạ giọng dần |
+| `c2_02_ha` | Hạ An | Anh Hải. Sếp bảo anh ấy nghỉ việc rồi cơ mà. | Lạnh người | Hạ giọng dần |
 | `c2_03_ha` | Hạ An | Sếp nói dối. | Tức, nén | Phẳng, không cao giọng |
 | `c2_04_ha` | Hạ An | Tí. Na. Bo. Sóc. | Chùng xuống | Đọc tên khắc ở đầu giường, nghỉ giữa mỗi tên |
 | `c2_05_ha` | Hạ An | Lão giết anh ấy rồi. | Sợ và tin chắc | Câu này sẽ bị lật lại sau |
@@ -69,7 +69,7 @@ Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`
 |---|---|---|---|---|
 | `c3_01_ha` | Hạ An | Nhóm máu… cân nặng… giá tiền? | Không tin nổi | Chữ cuối gần như mất tiếng |
 | `c3_02_ha` | Hạ An | Đây không phải hồ sơ nhận nuôi. | Ghê sợ | Rất khẽ |
-| `c3_03_ha` | Hạ An | Ông ta… không qua được hàng rào. | Nhận ra | Còn thở dốc |
+| `c3_03_ha` | Hạ An | Lão… không qua được hàng rào. | Nhận ra | Còn thở dốc |
 | `c3_04_ha` | Hạ An | Ta chỉ xin ông ấy đợi. | Đọc chậm | Đọc ghi chép ông Phả, giọng mềm đi |
 | `c3_05_ha` | Hạ An | Dấu tay hướng lên trên. | Bừng tỉnh | Giọng nghề nghiệp trở lại |
 | `c3_06_ha` | Hạ An | Lửa ở trên. Ông chạy lên làm gì? | Day dứt | Lần đầu gọi là "ông", không phải "lão" |
@@ -82,7 +82,7 @@ Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`
 | `c4_03_ha` | Hạ An | Khoan! Cháu có chìa khóa đây! | Hét, liều | Câu to nhất của cô trong cả game |
 | `c4_04_ha` | Hạ An | Ông ơi, cháu lấy được chìa rồi. | Vỡ ra | Run, nói như dỗ dành |
 | `c4_05_ha` | Hạ An | Ông bảo đợi ông. | Nghẹn | Đọc chữ phấn; ngắt sau "đợi" |
-| `c4_06_ha` | Hạ An | Ông chưa làm đau mình lần nào. | Hiểu ra | Gần như không thành tiếng |
+| `c4_06_ha` | Hạ An | Ông tưởng mình là người của trại. | Hiểu ra | Gần như không thành tiếng |
 
 ### Chương 5
 | Mã | Ai | Lời | Cảm xúc | Cách đọc |
@@ -92,7 +92,7 @@ Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`
 | `c5_03_hai` | Hải | Ông ấy… thả mình ra. Ông ấy chỉ thả mình ra thôi. | Bàng hoàng, mừng | Thở dốc, tự quay phim |
 | `c5_04_hai` | Hải | Có xe tới. May quá. Anh ơi! Ở đây! | Mừng rỡ | Gọi to, chưa biết gì |
 | `c5_05_hai` | Hải | Khoan… sao anh lại biết tên tôi? | Lạnh dần | Lùi lại, máy rung |
-| `c5_06_hai` | Hải | Ai tìm được cái này… cửa sau. Có cái hầm. | Gấp, thì thầm | Tiếng nắp hòm thư; phim tắt |
+| `c5_06_hai` | Hải | Ai tìm được cái này… cửa sau. Có cái hầm. | Gấp, thì thầm | Phim tắt ngay sau chữ "hầm" |
 | `c5_07_ha` | Hạ An | Chuông. Đi theo tiếng chuông. | Quyết tâm | Ho vì khói |
 
 ### Chương 6

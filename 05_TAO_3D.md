@@ -5,7 +5,7 @@
 |---|---|
 | Áo, mũ, mặt nạ gỗ, bao tải, chuông của Lão Khang | Cây thông, tuyết, hàng rào |
 | Kho cháy, lò sưởi chính | Bàn ghế, đồ bếp, hộp quà |
-| Danh Sách, bảng hiệu Thông Già | Thân người, bộ xương, hoạt ảnh (cả Lão Khang) |
+| Đạo cụ bằng chứng, bảng hiệu trại Ban Mai | Thân người, bộ xương, hoạt ảnh (cả Lão Khang) |
 | Nhà chính (theo bản đồ) | Texture gỗ, tuyết, bầu trời |
 
 Quy tắc: thứ người chơi **nhớ** thì tự dựng, thứ lấp đầy cảnh thì tải về.

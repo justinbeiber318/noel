@@ -52,7 +52,7 @@
 3. Cây và vật lặp lại dùng `MultiMeshInstance3D`.
 
 ## 6. Nội dung
-1. Nạn nhân đều là người lớn. Không có trẻ em bị hại.
+1. Truyện có bốn đứa trẻ đã mất, nhưng **chỉ gợi, không bao giờ cho thấy**: không thi thể, không cảnh trẻ em bị hại hay đau đớn. Lão Khang không làm hại trẻ em.
 2. Bạo lực gợi là chính: cắt cảnh, bóng, âm thanh. Máu bắn lên màn hình khi bị bắt thì được. Không tả chi tiết vết thương.
 3. Có cảnh báo nội dung và ánh sáng nhấp nháy khi mở game; có tùy chọn giảm nhấp nháy.
 

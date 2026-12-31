@@ -3,7 +3,7 @@
 > Tên tạm. Mục ghi **(mặc định)** là Claude chọn tạm vì chưa chốt; đổi ở đây trước rồi mới đổi code.
 
 ## Một câu
-Đêm 24, một người bị gọi lên khu nghỉ dưỡng bỏ hoang trên núi. Vừa trốn một ông già Noel, vừa khám phá và giải đố để tìm ra vì sao tên mình nằm trong Danh Sách.
+Đêm 24, một nữ nhà báo sắp mất việc lên trại trẻ bỏ hoang trên núi viết bài ma. Vừa trốn một ông già Noel, vừa chụp lại bằng chứng, rồi nhận ra ông không phải kẻ sát nhân.
 
 ## Đã chốt và còn chờ
 | Mục | Hiện tại |
@@ -18,27 +18,30 @@
 | Nền tảng | Windows **(mặc định)** |
 
 ## Cốt truyện
-- **Bối cảnh:** khu nghỉ dưỡng Thông Già, vùng cao phía Bắc Việt Nam, kiểu Sa Pa, Cao Bằng. Sương dày, băng tuyết, đường sạt lở, mất điện.
-- **Quá khứ:** 20 năm trước, ông Khang đóng Noel phát quà. Đêm 24, chủ khu nghỉ khóa cửa kho để giấu một vụ cháy, ông chết bên trong. Năm người ký giấy im lặng; năm chữ ký thành **Danh Sách**.
-- **Hiện tại:** đêm 24 nào lò sưởi chính được đốt, ông trở lại gạch tên người trong Danh Sách và con cháu họ.
-- **Cú lật:** cả bốn nhân vật là con cháu người đã ký. Quản lý là người thứ năm, gọi họ tới để chết thay mình.
+**Đã chốt 31/12/2026: theo `07_KICH_BAN.md`**, thay hẳn truyện cũ (Vy, khu nghỉ Thông Già, Danh Sách). Lời thoại ở `08_VOICE.md`, chữ trong game ở `09_CHU_VIET_ANH.csv`.
+- **Bối cảnh:** trại trẻ Ban Mai bỏ hoang, vùng cao phía Bắc Việt Nam, kiểu Sa Pa, Cao Bằng. Sương dày, tuyết, xe chết máy trước cổng.
+- **Quá khứ:** 20 năm trước, trại bị cháy, bốn đứa trẻ mất tích. Ông Khang, người đóng ông già Noel, bị đổ tội.
+- **Hiện tại:** đêm 24 nào hồn ông cũng sống lại đêm cháy. Ông tưởng ai bước vào cũng là người của trại nên đánh đuổi.
+- **Cú lật:** ông chết vì quay lại lấy chìa khóa cứu bọn trẻ.
 
 ## Chế độ cốt truyện (đang làm)
 Mục ghi **(mặc định)** là Claude đề xuất, chờ duyệt.
 
 **Vòng chơi:** khám phá một khu → gặp chỗ bị chặn → tìm manh mối và đồ → giải đố → mở khu mới, biết thêm một phần sự thật → Lão Khang xuất hiện, trốn hoặc chạy.
 
-**Nhân vật chính (mặc định):** Vy, lễ tân. Ba người còn lại xuất hiện trong truyện, chưa chơi được.
+**Nhân vật chính:** Hạ An, nhà báo. Dùng máy ảnh để tìm và chụp bằng chứng, sổ tay để ghi, đèn pin để soi.
 
-| Chương (mặc định) | Khu | Câu đố chính | Biết thêm |
+| Chương | Khu | Việc chính | Biết thêm |
 |---|---|---|---|
-| 1. Đêm 24 | Sân, nhà nghỉ trình tường | Tìm dầu thắp đèn, mở cửa nhà chính | Lò sưởi vừa có người đốt; hộp quà ghi tên mình |
-| 2. Mất điện | Nhà chính, bếp, trạm phát điện | Sửa cầu dao, bật máy phát | Bốn người đều bị gọi tới, không phải tình cờ |
-| 3. Kho cháy | Rừng thông, kho cháy | Ghép dấu vết đêm cháy, mở cửa kho | Ông Khang bị khóa bên trong |
-| 4. Danh Sách | Các nhà nghỉ còn lại, hồ băng | Tìm và ghép 5 mảnh Danh Sách | Quản lý là chữ ký thứ năm |
-| 5. Gạch tên | Nhà chính, kho cháy | Chọn cách kết thúc | Hai kết: bỏ chạy, hoặc đốt Danh Sách |
+| Mở đầu | Nhà Hạ An, trên xe | Học dùng máy ảnh, thắp hương | Vì sao cô không thể bỏ bài này |
+| 1. Bài giật gân | Cổng, sảnh, phòng khách | Chụp ảnh, trốn lần đầu | Ông là quỷ |
+| 2. Người đến trước | Bếp, phòng ngủ trẻ | Tìm pin và đồ của Hải | Ông đã giết Hải |
+| 3. Lệch dần | Văn phòng tầng trên, sân sau, chòi ông Phả | Đọc hồ sơ, xem mặt sau lá bùa | Có gì đó không đúng |
+| 4. Chiếc chìa khóa | Văn phòng, sân sau, hầm | Lấy chìa, tìm cửa hầm, giơ chìa | Ông vô tội |
+| 5. Chạy theo tiếng chuông | Cổng, cả căn nhà lúc cháy | Mở hòm thư, chạy theo tiếng chuông | Ông đang cứu mình |
+| 6. Gọi tên | Hầm | Đọc bằng chứng, gọi tên ông | Ba kết thúc |
 
-**Câu đố (mặc định):** gắn với đồ vật và chuyện đêm cháy, không phải khóa mã vô cớ. Manh mối luôn nằm trong khu đang tới được. Đứng lâu không giải được thì có gợi ý nhẹ.
+**Câu đố (mặc định):** gắn với đồ vật và chuyện đêm cháy, không phải khóa mã vô cớ (mã hòm thư lấy từ pin của Hải). Manh mối luôn nằm trong khu đang tới được. Đứng lâu không giải được thì có gợi ý nhẹ.
 
 **Jumpscare (mặc định):**
 - Đặt sẵn theo kịch bản, khoảng 1–2 lần mỗi chương, không lặp lại một kiểu.
@@ -50,18 +53,18 @@ Mục ghi **(mặc định)** là Claude đề xuất, chờ duyệt.
 
 **Thấy là đuổi (đã chốt 31/12/2026):** lão thấy người ở bất cứ khoảng cách nào trong tầm nhìn thì chạy hết tốc độ ngay (4,0 m/s; người chạy 4,7 m/s nhưng có hạn hơi), không đi bộ lại gần, không rình. Chui vào tủ khi lão còn trong 4 m và vừa nhìn thấy thì bị lôi ra. Chỉnh ở `nao_ai.gd` và `lao_khang.gd`.
 
-**Bị bắt (đã chốt 31/12/2026):** Lão Khang vồ tới dí mặt nạ sát mắt, máu bắn lên màn hình, camera rung, tối đen, rồi mới quay lại điểm lưu gần nhất. Cảnh vồ dài khoảng 1,2 giây; độ rung và âm lượng tiếng hù chỉnh được trong tùy chọn. Tự lưu khi giải xong câu đố hoặc vào khu mới.
+**Bị bắt (đã chốt 31/12/2026):** Lão Khang vồ tới dí mặt nạ sát mắt, máu bắn lên màn hình, camera rung, tối đen, rồi tỉnh dậy dưới cổng có chăn đắp, giữ nguyên đồ và bằng chứng **(mặc định)**. **Có máu là đúng truyện:** lão tưởng An là người của trại nên ra tay thật. Cảnh vồ dài khoảng 1,2 giây; độ rung và âm lượng tiếng hù chỉnh được trong tùy chọn. Tự lưu khi giải xong câu đố hoặc vào khu mới.
 
 ## Lão Khang
-Áo đỏ cháy sém, mặt nạ Noel bằng gỗ nứt, kéo bao tải. Không nói, chỉ có tiếng chuông.
+Áo đỏ cháy sém, mặt nạ Noel bằng gỗ nứt, kéo bao tải. Không nói, chỉ có tiếng chuông. Trong cốt truyện chỉ dùng chuông, đuổi và bắt; lão vô tội nên **không đặt bẫy**. Các kỹ năng ghi "Co-op" để sau.
 
 | Kỹ năng | Hoạt động | Cách đối phó |
 |---|---|---|
 | Chuông | Càng gần càng rõ | Nhỏ dần: lão đi xa. Dồn dập: lão đang chạy. Đang rõ mà tắt đột ngột: lão đang đứng lại nghe ngóng |
-| Ống khói | Đi tắt giữa các lò sưởi | Đốt lửa để chặn, tốn củi |
-| Danh Sách | Co-op: đuổi dai một mục tiêu. Cốt truyện: mỗi mảnh Danh Sách người chơi nhặt làm lão tìm lâu hơn | Trốn, cắt tầm nhìn |
-| Hộp quà | Đặt quà giả làm bẫy | Quà giả có tiếng tích tắc |
-| Bao tải | Bắt người vác về kho cháy | Có thời gian ngắn để thoát |
+| Ống khói (Co-op) | Đi tắt giữa các lò sưởi | Đốt lửa để chặn, tốn củi |
+| Danh Sách (Co-op) | Đuổi dai một mục tiêu | Trốn, cắt tầm nhìn |
+| Hộp quà (Co-op) | Đặt quà giả làm bẫy | Quà giả có tiếng tích tắc |
+| Bao tải (Co-op) | Bắt người vác về kho cháy | Có thời gian ngắn để thoát |
 
 **Trạng thái của AI**
 
@@ -85,7 +88,7 @@ Mục ghi **(mặc định)** là Claude đề xuất, chờ duyệt.
 Khi NGHỈ, lão đi ra xa và không bắt đầu đuổi.
 
 ## Nhân vật
-Điểm mạnh, yếu dưới đây dùng cho co-op.
+Bảng dưới chỉ dùng cho co-op, viết theo truyện cũ. Khi làm giai đoạn 2 phải viết lại cho khớp truyện mới.
 
 | | Mạnh | Yếu |
 |---|---|---|
@@ -115,7 +118,7 @@ Yên tĩnh → Đi săn → Nửa đêm (lão nhanh hơn, đèn tắt dần) →
 ## Hình ảnh
 3D chi tiết, không low-poly: bề mặt cong mượt, vật liệu PBR (gỗ, vải, tuyết, kim loại có vân và độ nhám thật). Vật trong tầm tay phải đẹp khi nhìn sát vì chơi góc nhìn thứ nhất. Tối, nhiều sương, tương phản mạnh.
 
-**Kiến trúc vùng cao (mặc định):** nhà trình tường đất vàng, mái ngói âm dương, cột gỗ kê đá, bờ rào đá xếp, ngô treo dưới mái, gùi tre, ruộng bậc thang, núi đá vôi, rừng thông. Tuyết mỏng và loang lổ, không dày kiểu châu Âu. Nhà nào có lò sưởi thì có **ống khói đá**, vì đó là đường đi tắt của Lão Khang. Mất điện nên chỉ có đèn dầu và lửa. Dấu Giáng sinh ít và cũ: vòng lá thông, chuông, hộp quà giấy nâu. **Màu đỏ để dành cho áo Lão Khang.**
+**Kiến trúc vùng cao (mặc định):** nhà trình tường đất vàng, mái ngói âm dương, cột gỗ kê đá, bờ rào đá xếp, ngô treo dưới mái, gùi tre, ruộng bậc thang, núi đá vôi, rừng thông. Tuyết mỏng và loang lổ, không dày kiểu châu Âu. Nhà nào có lò sưởi thì có **ống khói đá**, vì đó là đường đi tắt của Lão Khang. Mất điện nên chỉ có đèn pin và lửa. Dấu Giáng sinh ít và cũ: vòng lá thông, chuông, hộp quà giấy nâu. **Màu đỏ để dành cho áo Lão Khang.**
 
 Tuyết và trời xanh lạnh; chỉ cửa sổ vàng ấm và áo đỏ của lão nổi lên.
 
@@ -137,8 +140,8 @@ Máy điều khiển Lão Khang.
 |---|---|---|
 | **1.0 – Một cảnh đẹp** | Sân tuyết, một nhà trình tường sáng đèn, lão đứng trong sương | Nhìn ảnh chụp là ưng |
 | **1.1 – Khối thô chơi được** | Đi lại góc nhìn thứ nhất, cầm đèn, nhặt và đọc đồ, 1 câu đố, 1 đoạn trốn lão, 1 jumpscare | Người chơi thử hiểu phải làm gì và thấy sợ |
-| **1.2 – Chương 1 hoàn chỉnh** | Mô hình thật, âm thanh, đèn, lưu game | Chơi trọn chương 1 không lỗi Chặn |
-| **1.3 – Đủ truyện** | Cả 5 chương, đủ câu đố, 2 kết | Người mới chơi từ đầu tới cả hai kết |
+| **1.2 – Chương 1 hoàn chỉnh** | Chương 1 theo kịch bản mới: máy ảnh, sổ tay, đèn pin, sảnh, phòng khách, âm thanh, lưu game | Chơi trọn chương 1 không lỗi Chặn |
+| **1.3 – Đủ truyện** | Phần mở đầu, cả 6 chương, 3 kết | Người mới chơi từ đầu tới cả ba kết |
 
 ### Giai đoạn 2 – Chế độ co-op, 3–4 người (để sau)
 Chỉ bắt đầu khi giai đoạn 1 đạt. Dùng lại bản đồ và Lão Khang; 4 nhân vật chơi được, 3 lối thoát, luật ván ở mục trên.
@@ -169,6 +172,7 @@ Phòng thiếu người làm Noel thì máy làm thay.
 dem-24/
 ├── CLAUDE.md       Claude đọc đầu tiên
 ├── 01_TONG_QUAN.md, 03_RULES.md … 06_CHECK_BUG.md
+├── 07_KICH_BAN.md, 08_VOICE.md, 09_CHU_VIET_ANH.csv
 ├── .claude/skills/lam-game-dem-24/SKILL.md
 ├── blender/        file .blend và script dựng
 │   └── giay_phep/  ảnh chụp giấy phép
@@ -185,8 +189,8 @@ dem-24/
 ```
 
 ## Đang ở đâu
-- **Giai đoạn 1, mốc 1.2**, chờ người chơi thử. Chương 1 (`game/canh/chuong_1.tscn`) chơi trọn từ đầu tới hết, lưu được ra file. Mốc 1.0 và 1.1 đã qua
-- **Việc tiếp theo:** nghe thử âm thanh bằng tai, chỉnh độ khó, đo trên GTX 1660; đạt thì sang mốc 1.3 (các chương sau)
+- **Giai đoạn 1, mốc 1.2, đang làm lại theo kịch bản mới.** Chương 1 trong game (`game/canh/chuong_1.tscn`) vẫn là **truyện cũ**: Vy, đèn bão, Danh Sách. Dùng lại được Lão Khang và AI, tủ trốn, cảnh bị bắt, sân tuyết, âm thanh, lưu game
+- **Việc tiếp theo:** làm máy ảnh và sổ bằng chứng, rồi dựng sảnh và phòng khách của trại. Còn nợ: nghe thử âm thanh, chỉnh độ khó, đo trên GTX 1660
 - **Cập nhật:** 31/12/2026
 
 | Ngày | Đã xong | Còn dở, lưu ý |
@@ -201,3 +205,4 @@ dem-24/
 | 31/12/2026 | Đi rón rén, lão nghe tiếng chân; chìa khóa loé sáng, gợi ý sau 45 giây | Cân bằng mới thử bằng bot, chưa thử với người chơi mới |
 | 31/12/2026 | Mốc 1.2: Lão Khang có xương và cử động, lục lạc thu thật, tiếng thở, tiếng qua tường nghe đục, lưu tiến trình và tùy chọn ra file, nút Thoát | Ngoài lục lạc, các tiếng khác vẫn là tổng hợp. Chưa ai nghe duyệt. Chưa đo trên GTX 1660 |
 | 31/12/2026 | Lão thấy hoặc nghe là chạy ngay, bỏ trạng thái RÌNH. Sau khi bị bắt, lão xuất phát ở mốc khác, xa và khuất | Độ khó mới chỉ thử bằng bot |
+| 31/12/2026 | Nhận kịch bản, voice, chữ Việt Anh; chốt thay truyện cũ, giữ máu khi bị bắt | Code chưa đổi theo truyện mới. Luật mất giờ là mặc định, chưa thử |

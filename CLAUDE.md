@@ -18,3 +18,6 @@ Game kinh dị 3D góc nhìn thứ nhất, theo cốt truyện (khám phá, gi�
 | Review code | `04_REVIEW_CODE.md` |
 | Mô hình 3D | `05_TAO_3D.md` |
 | Tìm và sửa lỗi | `06_CHECK_BUG.md` |
+| Cốt truyện, chương, bằng chứng | `07_KICH_BAN.md` |
+| Lời thoại, thu giọng | `08_VOICE.md` |
+| Chữ trong game, Việt và Anh | `09_CHU_VIET_ANH.csv` |

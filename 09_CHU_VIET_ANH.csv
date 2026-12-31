@@ -21,13 +21,13 @@ c1_05_ha,Lúc nãy… làm gì có ai.,There was… no one there.
 c1_06_ha,Viện phí… tiền thuốc… tiền điện…,Hospital… medicine… electricity…
 c1_07_ha,Ai đắp chăn cho mình?,Who put this blanket on me?
 c2_01_ha,Thẻ của tòa soạn mình.,This badge is from my paper.
-c2_02_ha,Anh Hải. Anh ấy bảo nghỉ việc cơ mà.,Hải. They told me he quit.
+c2_02_ha,Anh Hải. Sếp bảo anh ấy nghỉ việc rồi cơ mà.,Hải. My boss told me he quit.
 c2_03_ha,Sếp nói dối.,My boss lied.
 c2_04_ha,Tí. Na. Bo. Sóc.,Tí. Na. Bo. Sóc.
 c2_05_ha,Lão giết anh ấy rồi.,That thing killed him.
 c3_01_ha,Nhóm máu… cân nặng… giá tiền?,Blood type… weight… price?
 c3_02_ha,Đây không phải hồ sơ nhận nuôi.,These aren't adoption papers.
-c3_03_ha,Ông ta… không qua được hàng rào.,He… can't cross the fence.
+c3_03_ha,Lão… không qua được hàng rào.,It… can't cross the fence.
 c3_04_ha,Ta chỉ xin ông ấy đợi.,I only asked him to wait.
 c3_05_ha,Dấu tay hướng lên trên.,The handprints go up.
 c3_06_ha,Lửa ở trên. Ông chạy lên làm gì?,The fire was up there. Why would he run up?
@@ -36,7 +36,7 @@ c4_02_ha,Dấu chân… trẻ con.,Footprints… a child's.
 c4_03_ha,Khoan! Cháu có chìa khóa đây!,Wait! I have the key!
 c4_04_ha,"Ông ơi, cháu lấy được chìa rồi.",Look… I got the key. I got it.
 c4_05_ha,Ông bảo đợi ông.,He told us to wait for him.
-c4_06_ha,Ông chưa làm đau mình lần nào.,You never hurt me. Not once.
+c4_06_ha,Ông tưởng mình là người của trại.,You thought I was one of them.
 c5_01_gd,Đốt cho sạch. Lần này đừng để sót gì.,Burn it all. Leave nothing this time.
 c5_02_gd,Cô nhà báo đâu? Quân bảo nó còn ở đây.,Where's the reporter? Quân said she's still here.
 c5_03_hai,Ông ấy… thả mình ra. Ông ấy chỉ thả mình ra thôi.,He… let me go. That's all he did. He let me go.
@@ -66,7 +66,7 @@ ui_co_chu,Cỡ chữ phụ đề,Subtitle size
 ui_giam_nhay,Giảm nhấp nháy,Reduce flashing
 ui_am_luong,Âm lượng,Volume
 ui_tam_dung,Tạm dừng,Paused
-ui_canh_bao,"Game có cảnh kinh dị, ánh sáng nhấp nháy, và nhắc tới trẻ em bị hại, bệnh ung thư. Không có hình ảnh trẻ em bị hại.","This game contains horror, flashing lights, and references to harm to children and to cancer. No harm to children is shown."
+ui_canh_bao,"Game có cảnh kinh dị, máu, ánh sáng nhấp nháy, và nhắc tới trẻ em bị hại, bệnh ung thư. Không có hình ảnh trẻ em bị hại.","This game contains horror, blood, flashing lights, and references to harm to children and to cancer. No harm to children is shown."
 ui_giong_viet,Lồng tiếng Việt,Vietnamese voices
 hd_giu_may,Giơ máy ảnh,Raise camera
 hd_lay_net,Lấy nét,Focus
@@ -129,11 +129,11 @@ bc01_dau,Dấu tay ở cầu thang. Ngã khi bỏ chạy.,Handprints on the stai
 bc01_sau,Dấu tay hướng lên. Ông chạy vào trong lửa.,The handprints go up. He ran into the fire.
 bc02_dau,Bao tải đầy đồ quý. Kẻ trộm.,A sack full of valuables. A thief.
 bc02_sau,Đồ không hề ám khói. Có người bỏ vào sau vụ cháy.,No smoke on any of it. Someone put it there after the fire.
-bc03_dau,Quà đổ tung tóe. Ông ta lục đồ.,Presents thrown everywhere. He was looting.
+bc03_dau,Quà đổ tung tóe. Lão lục đồ.,Presents thrown everywhere. He was looting.
 bc03_sau,Ông đổ quà ra để lấy chỗ giấu bọn trẻ.,He emptied the sack to make room for the children.
 bc04_dau,Hồ sơ nhận nuôi.,Adoption files.
 bc04_sau,Không có tên người nhận. Chỉ có giá.,No adoptive parents. Only prices.
-bc05_dau,Hợp đồng. Ông ta có mặt đêm đó.,A contract. He was there that night.
+bc05_dau,Hợp đồng. Lão có mặt đêm đó.,A contract. He was there that night.
 bc05_sau,Họ thuê ông tới đúng đêm đó để đổ tội.,They hired him for that night to take the blame.
 bc06_dau,Bài báo cũ. Tên người viết bị xé.,An old article. The byline is torn off.
 bc06_sau,Người viết: Quân. Sếp mình.,Written by Quân. My boss.
