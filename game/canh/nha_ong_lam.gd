@@ -3,7 +3,7 @@ extends Node3D
 ## Tầng trệt nhà ông Lâm. Giơ máy ảnh thì nhà bây giờ đổi thành trại trẻ cháy đen (07_KICH_BAN, chương 1).
 ## Đoạn trước đó, sáng 24/12, ở phong_tro.tscn.
 
-const CHO_BAT_DAU := Vector3(-0.3, 0.05, 0.2)
+const CHO_BAT_DAU := Vector3(0.2, 0.05, 0.2)
 
 const PHONG_TRO := "res://canh/phong_tro.tscn"
 
@@ -19,6 +19,7 @@ var _da_noi: Dictionary[String, bool] = {}
 @onready var gd: Node = $GiaoDien
 @onready var _lanh: Node3D = $NhaBayGio
 @onready var _chay: Node3D = $TraiChay
+@onready var chong: ChongAnh = $ChongAnh
 @onready var _den_pin: SpotLight3D = $DenPin
 @onready var _moi_truong: Environment = $MoiTruong.environment
 
@@ -33,7 +34,11 @@ func _ready() -> void:
 	nguoi.dang_giu.connect(gd.giu)
 	nguoi.muon_mo_so.connect(gd.mo_so)
 	gd.gan_may(nguoi.may)
-	nguoi.may.doi_giu.connect(_nhin_qua_ong_kinh)
+	nguoi.may.doi_giu.connect(_doi_ong_kinh)
+	chong.gan(nguoi, gd.khung)
+	chong.doi.connect(_doi_ong_kinh.unbind(1))
+	chong.khop.connect(_chong_khop)
+	$DauTay.visible = false
 	_cam_den_pin()
 	_nhin_qua_ong_kinh(false)
 	NavigationServer3D.map_set_cell_size(get_world_3d().navigation_map, $DuongDi.navigation_mesh.cell_size)
@@ -100,9 +105,29 @@ func _cam_den_pin() -> void:
 	nguoi.dat_den(true)
 
 
+## Đang chồng ảnh thì ống kính vẫn thấy nhà bây giờ, ảnh cũ là lớp mờ đè lên.
+func _doi_ong_kinh(_co := false) -> void:
+	var giu: bool = nguoi.may.dang_giu
+	_nhin_qua_ong_kinh(giu and not chong.dang_lam)
+	if chong.dang_lam and _noi_mot_lan("chong_anh"):
+		gd.thoai("c1_12_ha")
+	elif giu and not chong.dang_lam and _noi_mot_lan("ong_kinh"):
+		await gd.thoai("c1_10_ha")
+		if not chong.xong:
+			gd.viec(tr("ca_viec"))
+
+
+func _chong_khop() -> void:
+	$DauTay.visible = true
+	nguoi.may.net_vao(nguoi.mat.global_position.distance_to($DauTay.global_position))
+	gd.khung.chop()
+	AmThanh.phat(self, "bo_hong", -10.0)
+	nguoi.rung(0.35, 0.5)
+	await get_tree().create_timer(0.8, false).timeout
+	gd.thoai("c1_13_ha")
+
+
 func _nhin_qua_ong_kinh(co: bool) -> void:
-	if co and _noi_mot_lan("ong_kinh"):
-		gd.thoai("c1_10_ha")
 	_lanh.visible = not co
 	_chay.visible = co
 	# Đêm cháy: trời ám khói cam sẫm, không phải đêm sương xanh

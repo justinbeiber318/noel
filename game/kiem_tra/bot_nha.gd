@@ -140,6 +140,7 @@ func _di(nguoi: NguoiChoi, ban_do: RID, toi: Vector3) -> bool:
 
 func _chup(c: Node3D, nguoi: NguoiChoi, thu_muc: String) -> void:
 	c.gd.visible = false
+	c.get_node(^"DauTay").visible = true
 	var khung := root.get_viewport_rid()
 	RenderingServer.viewport_set_measure_render_time(khung, true)
 	for g: Array in GOC:

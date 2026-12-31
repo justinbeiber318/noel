@@ -102,3 +102,5 @@ Mức: **Chặn** / **Nặng** / **Nhẹ** (nghĩa ở `04_REVIEW_CODE.md`). Tr�
 **Nhà ông Lâm:** `godot --headless --fixed-fps 60 --path game -s res://kiem_tra/bot_nha.gd` kiểm đường đi, ống kính đổi cảnh và lão vòng ra sau lưng trong nhà. Thêm `-- <thư mục>` và bỏ `--headless` thì chụp ảnh các góc.
 
 **Phòng trọ, mở đầu:** `godot --headless --fixed-fps 60 --path game -s res://kiem_tra/bot_phong.gd` chơi từ lúc mở mắt tới lúc vào nhà ông Lâm bằng phím và chuột thật. Thêm `-- <thư mục>` và bỏ `--headless` thì chụp ảnh từng đoạn; thêm `canh` thì chỉ chụp các góc phòng.
+
+**Bản demo, phần trong nhà:** `godot --headless --fixed-fps 60 --path game -s res://kiem_tra/bot_demo.gd`. Dựng lại nhà bằng Blender thì phải chụp lại ảnh cũ của trò Chồng ảnh: `godot --path game --resolution 1920x1080 -s res://kiem_tra/chup_chong_anh.gd`, rồi `--import`.

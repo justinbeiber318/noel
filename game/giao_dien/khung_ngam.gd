@@ -13,6 +13,8 @@ var _tam := PanelContainer.new()
 var _hinh := TextureRect.new()
 var _chop := ColorRect.new()
 var _gio_bao: float = 0.0
+## Lời dẫn của trò đang chơi trong ống kính, trống thì hiện hướng dẫn thường.
+var _dan := ""
 var _hien_tam: Tween
 
 
@@ -37,7 +39,6 @@ func _ready() -> void:
 	_tam.add_child(_hinh)
 	add_child(_tam)
 	_tam.visible = false
-	_huong_dan.text = tr("hd_ngam")
 	for l: Label in [_huong_dan, _bao]:
 		l.set_anchors_preset(PRESET_CENTER_BOTTOM)
 		l.anchor_left = 0.2
@@ -52,8 +53,13 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_gio_bao -= delta
 	_bao.modulate.a = clampf(_gio_bao * 2.0, 0.0, 1.0)
-	_huong_dan.visible = may != null and may.dang_giu and SoTay.bang_chung.size() < 2
+	_huong_dan.visible = may != null and may.dang_giu and (SoTay.bang_chung.size() < 2 or _dan != "")
+	_huong_dan.text = tr(_dan if _dan != "" else "hd_ngam")
 	queue_redraw()
+
+
+func chi_dan(khoa: String) -> void:
+	_dan = khoa
 
 
 func bao(khoa: String) -> void:
@@ -110,10 +116,12 @@ func _draw() -> void:
 	var giua := o.get_center()
 	var co := Vector2(150, 100) if may.giua_net else Vector2(182, 124)
 	var mau := MAU_NET if may.giua_net else Color(MAU, 0.6)
-	_goc(Rect2(giua - co * 0.5, co), 22, mau)
+	if not may.khoa_chup:
+		_goc(Rect2(giua - co * 0.5, co), 22, mau)
 	if may.co_bang_chung:
 		draw_circle(giua + Vector2(0, co.y * 0.5 + 16), 5.0, mau)
-	_thuoc_net(Vector2(o.end.x - 84, giua.y), o.size.y * 0.5)
+	if not may.cuon_de_phong:
+		_thuoc_net(Vector2(o.end.x - 84, giua.y), o.size.y * 0.5)
 	_pin(Vector2(o.end.x - 128, o.position.y + 44))
 
 

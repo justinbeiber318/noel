@@ -8,9 +8,13 @@ signal sap_chup
 ## tam là null khi chạy không có hình.
 signal da_chup(ket_qua: BangChung.KetQua, ma: StringName, tam: Image)
 signal het_pin
+## Bấm chụp trong lúc đang khoá (chưa chồng khớp ảnh).
+signal bam_khi_khoa
 
 const NET_GAN: float = 0.5
 const NET_XA: float = 12.0
+const PHONG_GAN: float = 26.0
+const PHONG_XA: float = 60.0
 const CO_ANH := Vector2i(720, 480)
 
 @export var goc_ngam: float = 44.0
@@ -23,6 +27,9 @@ const CO_ANH := Vector2i(720, 480)
 @export var tieng_chup: float = 6.0
 
 var dang_giu := false
+var khoa_chup := false
+## Cuộn chuột để phóng ống kính thay vì lấy nét.
+var cuon_de_phong := false
 ## Khoảng cách lấy nét (mét).
 var net: float = 2.0
 ## Thứ ở giữa khung có đang rõ nét không, và trong khung có gì đáng chụp không.
@@ -57,14 +64,24 @@ func cap_nhat(y: YDinh, delta: float) -> void:
 		_gio(y.giu_may)
 	if not dang_giu:
 		return
-	if y.lay_net != 0:
+	if y.lay_net != 0 and cuon_de_phong:
+		goc_ngam = clampf(goc_ngam * pow(0.95, y.lay_net), PHONG_GAN, PHONG_XA)
+		AmThanh.phat(self, "nac_net", -26.0, 0.04)
+	elif y.lay_net != 0:
 		_dat_net(1.0 / net - y.lay_net * nac_net)
 		AmThanh.phat(self, "nac_net", -26.0, 0.04)
 	var tam := khung(_mat.get_viewport().get_visible_rect().size)
 	co_bang_chung = _tim(tam)[0] >= BangChung.KetQua.MO
 	giua_net = absf(1.0 / _xa_giua() - 1.0 / net) <= sai_net
-	if y.chup:
+	if y.chup and khoa_chup:
+		bam_khi_khoa.emit()
+	elif y.chup:
 		_chup()
+
+
+## Đặt nét sẵn vào khoảng cách cho trước (mét).
+func net_vao(xa: float) -> void:
+	_dat_net(1.0 / xa)
 
 
 ## Hạ máy tức thì, khi bị vồ hoặc về điểm lưu.

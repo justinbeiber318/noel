@@ -14,6 +14,8 @@
 [ext_resource type="Texture2D" path="res://models/tu_dung/anh/lich.png" id="lich"]
 [ext_resource type="Script" path="res://vat_the/den_chap_chon.gd" id="chap"]
 [ext_resource type="Script" path="res://vat_the/vat_tuong_tac.gd" id="vtt"]
+[ext_resource type="Script" path="res://tro_choi/chong_anh.gd" id="chong"]
+[ext_resource type="Texture2D" path="res://models/tu_dung/anh/dau_chan.png" id="chan"]
 
 [sub_resource type="Environment" id="moi_truong"]
 background_mode = 1
@@ -428,6 +430,7 @@ shape = SubResource("chan_cua")
 position = Vector3(1.5, 1.32, -3.36)
 script = ExtResource("bc")
 ma = &"bc01"
+tam_xa = 3.2
 chi_qua_ong_kinh = true
 
 [node name="Hinh" type="Decal" parent="DauTay"]
@@ -435,6 +438,20 @@ rotation_degrees = Vector3(90, 0, 0)
 size = Vector3(0.5, 0.5, 0.5)
 texture_albedo = ExtResource("tay")
 modulate = Color(0.02, 0.02, 0.02, 1)
+
+[node name="ChongAnh" type="Node3D" parent="."]
+position = Vector3(1.5, 0, -0.85)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("chong")
+goc_nguoc = -5.0
+goc_phong = 40.0
+
+[node name="DauChan" type="Decal" parent="ChongAnh"]
+size = Vector3(0.36, 0.3, 0.36)
+texture_albedo = ExtResource("chan")
+modulate = Color(0.9, 0.5, 0.2, 1)
+emission_energy = 1.0
+layers = 4
 
 [node name="DenPin" type="SpotLight3D" parent="."]
 position = Vector3(0.16, -0.18, 0)

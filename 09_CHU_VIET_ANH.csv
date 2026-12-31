@@ -32,6 +32,8 @@ c1_08_tre,Suỵt.,Shh.
 c1_09_ha,Tháng 12… của năm năm trước.,December… five years ago.
 c1_10_ha,Qua ống kính… sao lại cháy hết thế này?,Through the lens… why is everything burned?
 c1_11_ha,Vôi còn mới mà vết cháy vẫn thấm ra.,"The paint is new, but the burns still bleed through."
+c1_12_ha,Khoan… ảnh cũ với cầu thang này lệch nhau.,Wait… the old image doesn't line up with these stairs.
+c1_13_ha,Dấu tay. Bằng than.,Handprints. In soot.
 c2_01_ha,Hải. Thám tử tư.,Hải. Private detective.
 c2_02_ha,Có người tìm tới đây trước mình.,Someone came here before me.
 c2_03_ha,Sếp nói dối.,My boss lied.
@@ -229,3 +231,17 @@ mt_nhom,Tổ phóng viên,Reporters' group
 mt_nhom_1,Tối nay ai đi nhà thờ chụp không?,Anyone shooting the church tonight?
 mt_roi,[E] Gấp máy lại,[E] Close laptop
 mt_bam_me,Mẹ vừa gửi tin thoại,Mom sent a voice message
+ca_viec,"Có gì đó lạ ở cầu thang. Lại gần, giơ máy lên xem.",Something's off about the stairs. Get closer and raise the camera.
+ca_luat,"Đi, xoay máy và [Cuộn chuột] cho ảnh cũ khớp với cầu thang thật","Move, turn and [Mouse wheel] until the old image lines up with the real stairs"
+ca_tien,Tiến lên một chút,Step forward a little
+ca_lui,Lùi lại một chút,Step back a little
+ca_trai,Dịch sang trái,Move left
+ca_phai,Dịch sang phải,Move right
+ca_xoay_trai,Xoay máy sang trái,Turn the camera left
+ca_xoay_phai,Xoay máy sang phải,Turn the camera right
+ca_nguoc,Ngước máy lên,Tilt the camera up
+ca_cui,Chúc máy xuống,Tilt the camera down
+ca_phong,[Cuộn chuột lên] Phóng gần,[Wheel up] Zoom in
+ca_thu,[Cuộn chuột xuống] Thu ra xa,[Wheel down] Zoom out
+ca_giu,Giữ yên…,Hold still…
+ca_khop,Khớp rồi. [Chuột trái] Chụp,It lines up. [Left mouse] Take the photo

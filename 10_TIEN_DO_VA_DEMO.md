@@ -54,7 +54,7 @@ Mục tiêu: người chơi hiểu máy ảnh thấy được quá khứ, bị l
 |---|---|---|
 | D1 **(đã dựng, chờ duyệt)** | Dựng sảnh, cầu thang đá, hành lang, phòng khách, bản cháy trong ống kính | Đi lại được, ảnh chụp nhìn ưng |
 | D2 **(đã làm, chờ duyệt)** | Phòng trọ của Hạ An, tin nhắn trên laptop, chữ theo bản 4 | Không còn Vy, đèn bão, Danh Sách |
-| D3 | Mini game Chồng ảnh | Người mới tự hiểu trong 10 giây |
+| D3 **(đã làm, chờ duyệt)** | Mini game Chồng ảnh | Người mới tự hiểu trong 10 giây |
 | D4 | Chuông, lão cuối hành lang, trốn tủ, bị bắt sắp đặt | Chạy trọn không kẹt |
 | D5 | Đoạn săn thật, phòng trẻ em, tranh của Na, màn kết demo | Chơi từ đầu tới cuối |
 | D6 | Mặt trước nhà, cổng, xe; thay âm thanh tạm | Nghe và nhìn duyệt xong |
