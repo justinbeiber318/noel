@@ -19,7 +19,7 @@
 
 ## Cốt truyện
 **Đã chốt 31/12/2026: theo `07_KICH_BAN.md`**, thay hẳn truyện cũ (Vy, khu nghỉ Thông Già, Danh Sách). Lời thoại ở `08_VOICE.md`, chữ trong game ở `09_CHU_VIET_ANH.csv`.
-- **Bối cảnh:** trại trẻ Ban Mai bỏ hoang, vùng cao phía Bắc Việt Nam, kiểu Sa Pa, Cao Bằng. Sương dày, tuyết, xe chết máy trước cổng.
+- **Bối cảnh:** căn nhà bỏ hoang xây trên nền trại trẻ Ban Mai, vùng cao phía Bắc Việt Nam, kiểu Sa Pa, Cao Bằng. Sương dày, tuyết, xe chết máy trước cổng.
 - **Quá khứ:** 20 năm trước, trại bị cháy, bốn đứa trẻ mất tích. Ông Khang, người đóng ông già Noel, bị đổ tội.
 - **Hiện tại:** đêm 24 nào hồn ông cũng sống lại đêm cháy. Ông tưởng ai bước vào cũng là người của trại nên đánh đuổi.
 - **Cú lật:** ông chết vì quay lại lấy chìa khóa cứu bọn trẻ.
@@ -34,12 +34,14 @@ Mục ghi **(mặc định)** là Claude đề xuất, chờ duyệt.
 | Chương | Khu | Việc chính | Biết thêm |
 |---|---|---|---|
 | Mở đầu | Nhà Hạ An, trên xe | Học dùng máy ảnh, thắp hương | Vì sao cô không thể bỏ bài này |
-| 1. Bài giật gân | Cổng, sảnh, phòng khách | Chụp ảnh, trốn lần đầu | Ông là quỷ |
-| 2. Người đến trước | Bếp, phòng ngủ trẻ | Tìm pin và đồ của Hải | Ông đã giết Hải |
-| 3. Lệch dần | Văn phòng tầng trên, sân sau, chòi ông Phả | Đọc hồ sơ, xem mặt sau lá bùa | Có gì đó không đúng |
-| 4. Chiếc chìa khóa | Văn phòng, sân sau, hầm | Lấy chìa, tìm cửa hầm, giơ chìa | Ông vô tội |
+| 1. Căn nhà không cháy | Cổng, sảnh, phòng khách | Chồng ảnh, trốn lần đầu | Nhà có quỷ |
+| 2. Hai người mất tích | Phòng làm việc, phòng trẻ em | Dấu vết ông Lâm và Hải, tranh của Na | Ông bắt trẻ con, giết người |
+| 3. Lệch dần | Két, phòng tắm, sân sau, chòi ông Phả | Hồ sơ, phim, hợp đồng, bùa | Có gì đó không đúng |
+| 4. Chiếc chìa khóa | Phòng làm việc, cầu thang, sân sau, hầm | Dựng lại vụ án, giơ chìa | Ông vô tội |
 | 5. Chạy theo tiếng chuông | Cổng, cả căn nhà lúc cháy | Mở hòm thư, chạy theo tiếng chuông | Ông đang cứu mình |
-| 6. Gọi tên | Hầm | Đọc bằng chứng, gọi tên ông | Ba kết thúc |
+| 6. Ba tiếng chuông | Hầm, bệnh viện | Rung chuông, chọn bài viết | Ba kết thúc |
+
+Căn nhà là **nhà ông Lâm xây mới trên nền trại cũ**; trại cháy chỉ thấy qua ống kính. Thời lượng ước lượng và phạm vi demo: `10_TIEN_DO_VA_DEMO.md`.
 
 **Câu đố (mặc định):** gắn với đồ vật và chuyện đêm cháy, không phải khóa mã vô cớ (mã hòm thư lấy từ pin của Hải). Manh mối luôn nằm trong khu đang tới được. Đứng lâu không giải được thì có gợi ý nhẹ.
 
@@ -148,6 +150,7 @@ Máy điều khiển Lão Khang.
 | **1.0 – Một cảnh đẹp** | Sân tuyết, một nhà trình tường sáng đèn, lão đứng trong sương | Nhìn ảnh chụp là ưng |
 | **1.1 – Khối thô chơi được** | Đi lại góc nhìn thứ nhất, cầm đèn, nhặt và đọc đồ, 1 câu đố, 1 đoạn trốn lão, 1 jumpscare | Người chơi thử hiểu phải làm gì và thấy sợ |
 | **1.2 – Chương 1 hoàn chỉnh** | Chương 1 theo kịch bản mới: máy ảnh, sổ tay, đèn pin, sảnh, phòng khách, âm thanh, lưu game | Chơi trọn chương 1 không lỗi Chặn |
+| **1.2b – Bản demo** | Bước D1–D7 ở `10_TIEN_DO_VA_DEMO.md`, dài 15–20 phút **(mặc định)** | Ba người ngoài chơi hết, không lỗi Chặn |
 | **1.3 – Đủ truyện** | Phần mở đầu, cả 6 chương, 3 kết | Người mới chơi từ đầu tới cả ba kết |
 
 ### Giai đoạn 2 – Chế độ co-op, 3–4 người (để sau)

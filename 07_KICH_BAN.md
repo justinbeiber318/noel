@@ -4,7 +4,7 @@
 > Bản 4: ba kết thúc (vòng lặp, bịa chuyện, sự thật), sếp Quân hách dịch, mọi mini game đều bắt buộc, thời lượng 60–90 phút.
 
 ## 1. Ý chính
-Người chơi sợ một ông già Noel suốt cả game, rồi nhận ra ông chưa từng làm hại mình.
+Người chơi sợ một ông già Noel suốt cả game, rồi nhận ra ông không phải kẻ sát nhân: ông đánh cô vì tưởng cô là người của trại.
 **Quy tắc viết:** mọi thứ đáng sợ phải có nghĩa thứ hai, và nghĩa đó đúng ngay từ đầu. Người chơi lại lần hai phải thấy manh mối luôn ở đó.
 
 ## 2. Nhân vật
@@ -63,11 +63,12 @@ Không ai trong game khen cô mạnh mẽ hay than hộ cô. Người chơi tự
 | Sao bằng chứng nằm rải rác và bị khóa? | Hải thấy có người rình ngoài cổng nên giấu, cài khóa mà kẻ thô bạo không mở được |
 | Sao người của trại không đốt nhà từ trước? | Cháy lần hai sẽ có điều tra. Lời đồn ma giữ người ta tránh xa, rẻ hơn |
 | Ai làm ông Lâm và Hải biến mất? | Người của trại, chờ ngoài cổng |
+| Hải bị bắt rồi, ai bỏ thẻ nhớ vào hòm thư? **(mặc định)** | Không ai cả. Hải giấu sẵn máy quay **trong** hòm thư, ống kính nhìn qua khe về phía cổng. Máy tự quay tới lúc hết pin |
 | Ông Phả không biết có hầm? | Không. Ghi chép chỉ có câu: "Đêm nghe tiếng trẻ con cười, chắc ta lẩn thẩn rồi" |
 | Sao sếp chọn Hạ An? | Đang túng, sẽ viết đúng thứ được bảo. Nếu có biến mất cũng ít người hỏi |
 
 ### Bi kịch thật của ông Khang
-Ông nghĩ ngoài cổng là an toàn nên bế từng người ra đó. **Ông đã vô tình trao ông Lâm và Hải cho chính kẻ giết mình.** Tới chương 5, khi thấy đèn xe, ông mới hiểu, và lần đầu tiên ông kéo người **vào** thay vì đẩy ra.
+Với người lạ ông ra tay đuổi, vì tưởng là người của trại. Đuổi được rồi, ông bế họ tới **sát cổng, vẫn trong rào** (hồn không ra khỏi rào), nghĩ rằng ra khỏi nhà là an toàn. **Ông đã vô tình trao ông Lâm và Hải cho chính kẻ giết mình.** Tới chương 5, khi thấy đèn xe, ông mới hiểu, và lần đầu tiên ông kéo người **vào** thay vì đẩy ra.
 
 ### Luật của bùa
 - Hồn không ra khỏi hàng rào khu đất. Chòi ông Phả nằm ngoài rào nên là chỗ an toàn.
@@ -91,7 +92,6 @@ Mỗi đứa giữ một mảnh ký ức của đêm đó. Muốn có thì phả
 | **Tí**, 9 tuổi | Anh cả, không tin người lớn | Khóa cửa, tắt đèn, đuổi cô đi | Ô ăn quan | Luật ba tiếng chuông, chỗ treo chìa | Mở và khóa cửa cho cô |
 | **Sóc**, 4 tuổi | Sợ tối, không nói | Bóng nhỏ đứng cuối giường | Dắt tay đi qua chỗ tối | Đường tới cửa hầm | Nắm tay cô, chỉ hướng có chuông |
 
-- **Tấm chăn** mỗi lần Hạ An bị bắt là của Sóc. Cô chỉ biết khi thấy Sóc kéo lê đúng tấm chăn đó.
 - **Tí và Hạ An giống nhau:** đều phải làm người lớn quá sớm. Tí hỏi cô: *"Chị có mệt không?"* Đó là câu chưa ai trong game từng hỏi cô.
 - **Hiểu lầm lớn nhất:** tranh của Na khiến cô tin ông Khang bắt cóc bọn trẻ. Tới khi xếp đúng thứ tự, cùng bức tranh đó lại là cảnh cứu người.
 - Tuổi bốn đứa là **9-7-6-4**, cũng là mã hòm thư của Hải. Chỉ người thật sự quen bọn trẻ mới mở được.
@@ -105,7 +105,7 @@ Mỗi đứa giữ một mảnh ký ức của đêm đó. Muốn có thì phả
 | Bùa chôn bốn góc, dân bảo để nhốt quỷ | Xin ông ráng đợi |
 | Ông nổi giận khi tới gần hầm | Bọn trẻ ở dưới đó |
 | Tiếng cười, cửa tự khóa, đồ tự rơi | Bọn trẻ đang chơi, hoặc đang trốn |
-| Bị bắt, tỉnh dậy ngoài cổng, có chăn đắp | Ông tưởng ngoài đó an toàn; Sóc đắp chăn |
+| Bị bắt, đau thật, tỉnh dậy bên cổng | Ông tưởng cô là người của trại nên ra tay, rồi đem bỏ ở cổng để đuổi đi |
 | Hai người từng ở đây đều biến mất | Không ai mất trong nhà. Họ mất **ngoài cổng** |
 | Hương trên bàn thờ bố tắt rồi bùng cháy | Bố báo rằng có người đang đợi |
 
@@ -194,7 +194,7 @@ Trời tối dần, sương xuống, đường đèo. Radio nhắc vụ cháy n�
 | **Tổng** | | **62–90** | **11** | |
 
 - **Giờ trong truyện chạy theo tiến độ**, không theo đồng hồ thật. Đọc chậm, chơi chậm không bị phạt.
-- **Bị bắt:** tỉnh dậy ngoài cổng, mất viên pin đang dùng và **20 phút trong truyện**. Bằng chứng đã có thì giữ nguyên. Lần bị bắt sắp đặt ở chương 1 không tính.
+- **Bị bắt:** có máu, tỉnh dậy sát cổng, mất viên pin đang dùng và **20 phút trong truyện**. Bằng chứng đã có thì giữ nguyên. Lần bị bắt sắp đặt ở chương 1 không tính.
 - **Trời sáng lúc 6:00.** Chơi trơn tru thì mở được hầm lúc 4:00, nên bị bắt tới lần thứ 6 là không kịp, vào kết "Vòng lặp". Sổ tay luôn hiện giờ, và từ lần thứ 4 Hạ An tự nhắc: *"Sắp sáng rồi."*
 - Mở được hầm rồi thì đồng hồ dừng.
 - **Muốn sang chương sau phải lấy đủ bằng chứng của chương này.** Sổ tay luôn cho biết còn thiếu gì.
@@ -206,7 +206,7 @@ Trời tối dần, sương xuống, đường đèo. Radio nhắc vụ cháy n�
 3. **Chồng ảnh** *(mini game 1)*. Thấy dấu tay than trên cầu thang đá *(bằng chứng 1)*. Cô ghi: "Ngã khi bỏ chạy."
 4. **Hai tiếng chuông.** Xa, rồi gần, rồi im bặt. Chụp flash: ông già Noel đứng cuối hành lang. Nhìn lại, không có ai.
 5. **Trốn trong tủ.** Đôi ủng và bao tải kéo qua khe cửa. Ngay bên cạnh cô, một tiếng trẻ con thì thầm: "Suỵt."
-6. **Bị bắt lần đầu.** Đoạn này sắp đặt sẵn để dạy luật: tỉnh dậy ngoài cổng, có chăn đắp.
+6. **Bị bắt lần đầu.** Đoạn này sắp đặt sẵn để dạy luật: máu bắn lên mắt, tỉnh dậy bên cổng. Không có dấu hiệu nào cho thấy ông tốt.
 
 ### Chương 2 – Hai người mất tích
 1. **Tìm hiểu ông Lâm.** Nhật ký xây nhà: giữ cầu thang và ống khói cũ, nhặt được chìa khóa "không khớp cửa nào", treo ở phòng làm việc.
@@ -311,7 +311,7 @@ Trời tối dần, sương xuống, đường đèo. Radio nhắc vụ cháy n�
 ### Kết C – Vòng lặp
 **Nói gọn:** Hạ An không kịp tìm ra sự thật nên bị người của trại bắt đi, đúng như ông Lâm và Hải. Năm sau, sếp Quân lại lừa một phóng viên khác lên căn nhà đó. Chừng nào chưa ai mở được hầm, mỗi đêm 24 lại có thêm một người biến mất.
 
-1. **Hết đêm.** Trời hửng sáng, cửa hầm vẫn đóng. Ông Khang bế cô ra cổng, đặt xuống thật nhẹ. Ông tưởng ngoài đó an toàn. Sóc đắp chăn cho cô.
+1. **Hết đêm.** Trời hửng sáng, cửa hầm vẫn đóng. Ông Khang bế cô ra cổng, đặt xuống thật nhẹ. Ông tưởng ngoài đó an toàn.
 2. **Bị bắt đi.** Cô mở mắt, thấy đèn xe. Giám đốc trại bước xuống, nói vào điện thoại: *"Xong rồi anh Quân."* Màn hình tối. Không cho thấy gì thêm.
 3. **Mẹ đi tìm.** Điện thoại của cô rung trong tuyết, tin thoại của mẹ: *"An à… hôm nay con có về không? Mẹ đợi được."* Rồi ba tờ giấy tìm người dán cạnh nhau trên cột điện, tờ sau mới hơn tờ trước:
    - **Lâm** – mất tích đêm 24/12

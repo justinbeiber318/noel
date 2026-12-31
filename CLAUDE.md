@@ -21,3 +21,4 @@ Game kinh dị 3D góc nhìn thứ nhất, theo cốt truyện (khám phá, gi�
 | Cốt truyện, chương, bằng chứng | `07_KICH_BAN.md` |
 | Lời thoại, thu giọng | `08_VOICE.md` |
 | Chữ trong game, Việt và Anh | `09_CHU_VIET_ANH.csv` |
+| Tiến độ, phạm vi demo | `10_TIEN_DO_VA_DEMO.md` |
