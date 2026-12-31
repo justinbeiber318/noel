@@ -27,15 +27,14 @@ Bốn nhân viên kẹt ở khu nghỉ dưỡng trên núi đêm Giáng sinh, b�
 
 | Kỹ năng | Hoạt động | Cách đối phó |
 |---|---|---|
-| Chuông | Càng gần càng rõ | Nhỏ dần: lão đi xa. Đang rõ mà tắt đột ngột: lão đang rình, lúc đó còn nghe tiếng gỗ hoặc tiếng kéo bao tải **(mặc định)** |
+| Chuông | Càng gần càng rõ | Nhỏ dần: lão đi xa. Đang rõ mà tắt đột ngột: lão đang rình, lúc đó còn nghe tiếng gỗ hoặc tiếng kéo bao tải |
 | Ống khói | Đi tắt giữa các lò sưởi | Đốt lửa để chặn, tốn củi |
-| Danh Sách | Đuổi dai một mục tiêu. Chơi một mình: mỗi mảnh Danh Sách người chơi nhặt làm lão tìm lâu hơn **(mặc định)** | Trốn, cắt tầm nhìn |
+| Danh Sách | Đuổi dai một mục tiêu. Chơi một mình: mỗi mảnh Danh Sách người chơi nhặt làm lão tìm lâu hơn | Trốn, cắt tầm nhìn |
 | Hộp quà | Đặt quà giả làm bẫy | Quà giả có tiếng tích tắc |
 | Bao tải | Bắt người vác về kho cháy | Có thời gian ngắn để thoát |
 
 **Trạng thái của AI**
 
-RÌNH, NGHỈ và CHOÁNG là **(mặc định)**.
 
 | Đang ở | Khi | Chuyển sang |
 |---|---|---|
@@ -70,7 +69,7 @@ Khi NGHỈ, lão đi ra xa và không bắt đầu đuổi.
 ## Một ván (10–15 phút)
 Yên tĩnh → Đi săn → Nửa đêm (lão nhanh hơn, đèn tắt dần) → Thoát hoặc bị bắt.
 
-**Luật chơi (mặc định)**
+**Luật chơi**
 - **Trốn:** trong tủ, gầm giường, sau cây. Lão thấy lúc chui vào thì lôi ra được.
 - **Mang đồ:** 3 ô. Ắc quy chiếm 2 ô, các món khác 1 ô.
 - **Sức khỏe:** 2 mức, Khỏe và Bị thương. Bị thương thì chạy chậm hơn và để lại dấu máu nhỏ.
@@ -137,6 +136,7 @@ dem-24/
 ├── .claude/skills/lam-game-dem-24/SKILL.md
 ├── blender/        file .blend và script dựng
 │   └── giay_phep/  ảnh chụp giấy phép
+├── anh_chup/       ảnh từng mốc để so sánh
 └── game/           dự án Godot
     ├── canh/       bản đồ, màn chơi (.tscn)
     ├── nhan_vat/   người chơi, lao_khang
@@ -148,10 +148,11 @@ dem-24/
 ```
 
 ## Đang ở đâu
-- **Giai đoạn 1, mốc 1.0**, chưa bắt đầu
-- **Việc tiếp theo:** điền máy yếu nhất muốn hỗ trợ trong `03_RULES.md` mục 5, duyệt các mục **(mặc định)**, dựng cảnh mốc 1.0
+- **Giai đoạn 1, mốc 1.0**, đã dựng cảnh `game/canh/san_tuyet.tscn`, chờ duyệt ảnh trong `anh_chup/moc_1_0/`
+- **Việc tiếp theo:** điền máy yếu nhất muốn hỗ trợ trong `03_RULES.md` mục 5; duyệt ảnh mốc 1.0 rồi sang mốc 1.1
 - **Cập nhật:** 31/12/2026
 
 | Ngày | Đã xong | Còn dở, lưu ý |
 |---|---|---|
-| 31/12/2026 | Sửa tài liệu, tạo skill và `CLAUDE.md`, khởi tạo Git | Luật chơi và trạng thái AI mới là mặc định, chưa duyệt |
+| 31/12/2026 | Sửa tài liệu, tạo skill và `CLAUDE.md`, khởi tạo Git | Luật chơi và trạng thái AI đã duyệt cùng ngày |
+| 31/12/2026 | Dựng cảnh mốc 1.0: sân tuyết, nhà gỗ, Lão Khang, rừng thông, sương, tuyết rơi | Lão là tượng tự dựng, chưa có xương; mốc cần cử động thì chuyển sang thân Quaternius. Chưa có va chạm, chưa đi lại được. Mới đo tốc độ trên RTX 3060 Laptop |

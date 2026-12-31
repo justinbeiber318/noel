@@ -15,6 +15,11 @@ godot --headless --path game --quit-after 600
 ```
 Đọc **toàn bộ chữ in ra** và tìm `ERROR`, `SCRIPT ERROR`, `WARNING`. Đừng chỉ dựa vào việc lệnh chạy xong. Chế độ `--headless` không kiểm tra được hình ảnh.
 
+Chụp ảnh mọi camera trong nhóm `goc_chup` (thư mục phải có sẵn):
+```bash
+godot --path game -- --chup="<đường dẫn đầy đủ tới thư mục>"
+```
+
 Xem va chạm và đường đi:
 ```bash
 godot --path game --debug-collisions --debug-navigation

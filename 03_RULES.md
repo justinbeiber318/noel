@@ -13,7 +13,7 @@
 5. Không dùng tên, mặt nạ, nhân vật, nhạc của Friday the 13th; không dùng ông già Noel gắn với một hãng cụ thể.
 6. Nhạc Giáng sinh: bài cũ có thể hết bản quyền nhưng **bản thu** thì chưa chắc. Bản thu cũng phải là CC0.
 7. Tải về thì ghi ngay vào bảng cuối `05_TAO_3D.md`.
-8. **Font:** dùng CC0 hoặc SIL OFL **(mặc định)**. Font OFL phải kèm file giấy phép trong bản phát hành. Thử đủ dấu tiếng Việt trước khi dùng.
+8. **Font:** dùng CC0 hoặc SIL OFL. Font OFL phải kèm file giấy phép trong bản phát hành. Thử đủ dấu tiếng Việt trước khi dùng.
 
 ## 3. Code Godot
 1. GDScript, có khai báo kiểu. Tên file, hàm, biến: `chu_thuong_khong_dau`. Tên lớp: `VietHoaTungTu`.

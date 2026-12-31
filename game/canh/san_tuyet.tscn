@@ -1,0 +1,186 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://models/tu_dung/nen_tuyet.glb" id="nen"]
+[ext_resource type="PackedScene" path="res://models/tu_dung/nha_go.glb" id="nha"]
+[ext_resource type="PackedScene" path="res://models/tu_dung/lao_khang_tuong.glb" id="lao"]
+[ext_resource type="PackedScene" path="res://models/tu_dung/thong_1.glb" id="t1"]
+[ext_resource type="PackedScene" path="res://models/tu_dung/thong_2.glb" id="t2"]
+[ext_resource type="PackedScene" path="res://models/tu_dung/thong_3.glb" id="t3"]
+[ext_resource type="PackedScene" path="res://models/tu_dung/hang_rao.glb" id="rao"]
+[ext_resource type="Script" path="res://canh/rung_thong.gd" id="s_rung"]
+[ext_resource type="Script" path="res://vat_the/nha_go.gd" id="s_nha"]
+[ext_resource type="Script" path="res://vat_the/den_chap_chon.gd" id="s_den"]
+[ext_resource type="Script" path="res://he_thong/chup_anh.gd" id="s_chup"]
+
+[sub_resource type="Environment" id="moi_truong"]
+background_mode = 1
+background_color = Color(0.043, 0.078, 0.125, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.361, 0.478, 0.6, 1)
+ambient_light_energy = 0.16
+tonemap_mode = 2
+tonemap_exposure = 1.1
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.04
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.05
+volumetric_fog_albedo = Color(0.72, 0.77, 0.82, 1)
+volumetric_fog_emission = Color(0.05, 0.078, 0.108, 1)
+volumetric_fog_emission_energy = 0.4
+volumetric_fog_anisotropy = 0.35
+volumetric_fog_length = 60.0
+volumetric_fog_ambient_inject = 0.15
+adjustment_enabled = true
+adjustment_contrast = 1.08
+adjustment_saturation = 0.92
+
+[sub_resource type="FogMaterial" id="suong_sau_lung"]
+density = 0.14
+albedo = Color(0.72, 0.77, 0.82, 1)
+emission = Color(0.03, 0.045, 0.06, 1)
+height_falloff = 0.25
+edge_fade = 0.6
+
+[sub_resource type="ParticleProcessMaterial" id="hat_tuyet"]
+emission_shape = 3
+emission_box_extents = Vector3(12, 5, 12)
+direction = Vector3(0.3, -1, 0.1)
+spread = 12.0
+initial_velocity_min = 0.5
+initial_velocity_max = 1.0
+gravity = Vector3(0, 0, 0)
+turbulence_enabled = true
+turbulence_noise_strength = 0.35
+turbulence_noise_scale = 3.0
+turbulence_influence_min = 0.03
+turbulence_influence_max = 0.08
+scale_min = 0.5
+scale_max = 1.3
+
+[sub_resource type="Gradient" id="mo_dan"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 1, 1, 0.9, 1, 1, 1, 0.5, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="cham_tron"]
+gradient = SubResource("mo_dan")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="vl_tuyet"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.42, 0.5, 0.58, 0.75)
+albedo_texture = SubResource("cham_tron")
+billboard_mode = 3
+billboard_keep_scale = true
+proximity_fade_enabled = true
+proximity_fade_distance = 0.3
+distance_fade_mode = 1
+distance_fade_min_distance = 0.6
+distance_fade_max_distance = 1.8
+
+[sub_resource type="QuadMesh" id="o_tuyet"]
+material = SubResource("vl_tuyet")
+size = Vector2(0.04, 0.04)
+
+[node name="SanTuyet" type="Node3D"]
+
+[node name="MoiTruong" type="WorldEnvironment" parent="."]
+environment = SubResource("moi_truong")
+
+[node name="Trang" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-32, 148, 0)
+light_color = Color(0.6, 0.73, 0.9, 1)
+light_energy = 0.36
+light_volumetric_fog_energy = 0.45
+shadow_enabled = true
+shadow_blur = 1.5
+directional_shadow_max_distance = 50.0
+
+[node name="Nen" parent="." instance=ExtResource("nen")]
+
+[node name="NhaGo" parent="." instance=ExtResource("nha")]
+position = Vector3(-3.2, 0, -10.5)
+script = ExtResource("s_nha")
+
+[node name="DenTrongNha" type="OmniLight3D" parent="NhaGo"]
+position = Vector3(0, 1.75, 0.6)
+light_color = Color(1, 0.702, 0.278, 1)
+light_energy = 11.0
+light_volumetric_fog_energy = 0.7
+omni_range = 14.0
+omni_attenuation = 1.2
+shadow_enabled = true
+script = ExtResource("s_den")
+
+[node name="DenHien" type="OmniLight3D" parent="NhaGo"]
+position = Vector3(0.95, 2.02, 4.15)
+light_color = Color(1, 0.65, 0.26, 1)
+light_energy = 3.8
+light_volumetric_fog_energy = 0.7
+omni_range = 10.0
+omni_attenuation = 1.1
+shadow_enabled = true
+script = ExtResource("s_den")
+
+[node name="LaoKhang" parent="." instance=ExtResource("lao")]
+position = Vector3(2.3, 0, -4.6)
+rotation_degrees = Vector3(0, -14, 0)
+
+[node name="RungThong" type="Node3D" parent="."]
+script = ExtResource("s_rung")
+cac_mau = Array[PackedScene]([ExtResource("t1"), ExtResource("t2"), ExtResource("t3")])
+vung_trong = Array[Rect2]([Rect2(-8.5, -15.5, 14, 30), Rect2(-6, -6, 14.5, 20), Rect2(4, -16, 5.5, 12), Rect2(3, -24, 6, 10), Rect2(5.5, -42, 7, 20)])
+
+[node name="Rao1" parent="." instance=ExtResource("rao")]
+position = Vector3(-6.2, 0, -2.6)
+rotation_degrees = Vector3(0, 8, 0)
+
+[node name="Rao2" parent="." instance=ExtResource("rao")]
+position = Vector3(-4.2, 0, -2.8)
+rotation_degrees = Vector3(0, 2, 0)
+
+[node name="Rao3" parent="." instance=ExtResource("rao")]
+position = Vector3(5.6, 0, -6.2)
+rotation_degrees = Vector3(0, -6, 0)
+
+[node name="Rao4" parent="." instance=ExtResource("rao")]
+position = Vector3(7.6, 0, -6.0)
+rotation_degrees = Vector3(0, -4, 0)
+
+[node name="SuongSauLung" type="FogVolume" parent="."]
+position = Vector3(6, 1.5, -17)
+size = Vector3(14, 7, 18)
+material = SubResource("suong_sau_lung")
+
+[node name="TuyetRoi" type="GPUParticles3D" parent="."]
+position = Vector3(0, 4.5, -3)
+amount = 5000
+lifetime = 9.0
+preprocess = 9.0
+visibility_aabb = AABB(-16, -12, -16, 32, 20, 32)
+process_material = SubResource("hat_tuyet")
+draw_pass_1 = SubResource("o_tuyet")
+
+[node name="GocChinh" type="Camera3D" parent="." groups=["goc_chup"]]
+position = Vector3(0.2, 1.62, 3.6)
+rotation_degrees = Vector3(2.5, 2, 0)
+current = true
+fov = 58.0
+
+[node name="GocLaoKhang" type="Camera3D" parent="." groups=["goc_chup"]]
+position = Vector3(1.55, 1.5, -1.7)
+rotation_degrees = Vector3(-1, -14, 0)
+fov = 50.0
+
+[node name="GocTrenCao" type="Camera3D" parent="." groups=["goc_chup"]]
+position = Vector3(5, 5, 5)
+rotation_degrees = Vector3(-19, 28, 0)
+fov = 60.0
+
+[node name="ChupAnh" type="Node" parent="."]
+script = ExtResource("s_chup")
