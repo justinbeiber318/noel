@@ -141,6 +141,7 @@ func _chay() -> void:
 		"thu_tu": await _thu_tu()
 		"tuan_tra": await _tuan_tra()
 		"canh_bat": await _canh_bat()
+		"goc_bat": await _goc_bat()
 		"phim": await _phim()
 		"trong_nha": await _chi_trong_nha()
 	print("KET QUA %s: %s" % [kich_ban, "ĐẠT" if _loi == 0 else "%d HỎNG" % _loi])
@@ -289,8 +290,54 @@ func _canh_bat() -> void:
 			await _chup("bat_%s_%s" % [ten, moc])
 		await _cho(4.5)
 		_kt(not _nguoi.khoa and not _nguoi.dang_tron() and _nguoi.den_sang and not _c.gd._mau.visible, "bị bắt ở %s: về điểm lưu, sạch máu" % ten)
-		_kt(is_zero_approx(_nguoi.mat.rotation.z) and is_zero_approx(_nguoi.mat.h_offset), "camera hết rung, không lệch")
+		_kt(_nguoi.mat.rotation.is_zero_approx(), "camera hết rung, không lệch")
 		_kt(is_equal_approx(_c.gd._phu_de.self_modulate.a, 1.0) and not _c._ngo.is_empty() and _c._ngo.all(func(m: Array) -> bool: return m[0].get_surface_override_material(m[1]) == m[2]), "chữ và ngô dưới hiên hiện lại")
+
+
+## Bị vồ ở nhiều chỗ, nhiều tư thế: từng khung hình mặt nạ phải ở giữa màn hình và không bị tường che.
+func _goc_bat() -> void:
+	for co: StringName in [&"so", &"den", &"dau", &"chia"]:
+		TienTrinh.dat(co)
+	TienTrinh.luu(Transform3D(Basis.IDENTITY, Vector3(-4.6, 0.05, -7.6)))
+	# tên, chỗ người, hướng tới lão (độ), vận tốc, cao mắt, ngửa/cúi đầu
+	var ca: Array[Array] = []
+	for i in 8:
+		ca.append(["sân %d°" % (i * 45), Vector3(0, 0.05, 8.6), i * 45.0, Vector3(4.1, 0, 0), 1.6 if i % 2 == 0 else 0.95, [-1.4, 0.0, 1.3][i % 3]])
+	for i in 4:
+		ca.append(["sát tường hông %d°" % (i * 90), Vector3(-4.75, 0.05, 0.0), i * 90.0, Vector3(0, 0, -4.1), 1.6, 0.0])
+		ca.append(["cửa chính %d°" % (i * 90), Vector3(0, 0.42, 2.75), i * 90.0, Vector3(-2.1, 0, 0), 0.95, 0.6])
+		ca.append(["trong lán %d°" % (i * 90), Vector3(-4.9, 0.05, -9.2), i * 90.0, Vector3.ZERO, 1.6, 0.4])
+	for tu: String in ["TuSan", "TuLan", "TuSauNha"]:
+		ca.append([tu, Vector3.INF, 0.0, Vector3.ZERO, 1.42, 0.3])
+	for c: Array in ca:
+		_c._khoi_phuc()
+		await _cho(0.2)
+		if c[1] == Vector3.INF:
+			_nguoi.chui_vao(_c.get_node(c[0]))
+			_lao.xuat_hien(true, _nguoi.tu.vi_tri_ra(), 0.0)
+		else:
+			_nguoi.global_position = c[1]
+			_lao.xuat_hien(true, c[1] + Vector3(0, 0, 1).rotated(Vector3.UP, deg_to_rad(c[2])), 0.0)
+		_nguoi.velocity = c[3]
+		_nguoi.dau.position.y = c[4]
+		_nguoi.dau.rotation.x = c[5]
+		_c._bi_bat(_nguoi)
+		await _cho(0.15)
+		var lech: float = 0.0
+		var che: int = 0
+		var khung := root.get_visible_rect().size
+		for _i in 60:
+			await process_frame
+			var mat_na := _lao.global_transform * Vector3(0, LaoKhang.MAT_NA.x, LaoKhang.MAT_NA.y)
+			var cam := _nguoi.mat
+			lech = maxf(lech, 9.0 if cam.is_position_behind(mat_na) else (cam.unproject_position(mat_na) - khung * 0.5).length() / khung.y)
+			var tia := PhysicsRayQueryParameters3D.create(cam.global_position, mat_na, 1)
+			tia.hit_from_inside = true
+			if not _nguoi.get_world_3d().direct_space_state.intersect_ray(tia).is_empty():
+				che += 1
+		_kt(_lao.visible and lech < 0.12 and che == 0, "vồ ở %s: lệch tối đa %.0f%% màn hình, bị che %d khung" % [c[0], lech * 100.0, che])
+		await _cho(4.0)
+	_kt(not _nguoi.khoa and _nguoi.is_physics_processing(), "xong thì đi lại được")
 
 
 func _bam(ma: Key, giu: float = 0.1) -> void:

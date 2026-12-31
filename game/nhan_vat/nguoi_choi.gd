@@ -115,9 +115,15 @@ func _process(delta: float) -> void:
 
 
 func _lac_mat(manh: float) -> void:
-	mat.h_offset = randf_range(-1.0, 1.0) * manh * 0.05
-	mat.v_offset = randf_range(-1.0, 1.0) * manh * 0.05
-	mat.rotation.z = randf_range(-1.0, 1.0) * manh * 0.09
+	# Lắc góc nhìn chứ không xê dịch camera: mặt nạ ở sát mắt, xê vài cm là văng khỏi giữa màn hình
+	mat.rotation = Vector3(randf_range(-1.0, 1.0) * 0.028, randf_range(-1.0, 1.0) * 0.028, randf_range(-1.0, 1.0) * 0.09) * manh
+
+
+## Đứng khựng tại chỗ: hết đà chạy, không nhổm lên khi đang cúi. Thả ra bằng dung_khung(false).
+func dung_khung(co: bool) -> void:
+	velocity = Vector3.ZERO
+	set_physics_process(not co)
+	reset_physics_interpolation()
 
 
 func ra_khoi_tu() -> void:

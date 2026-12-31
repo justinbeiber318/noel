@@ -73,6 +73,7 @@ godot --path game --debug-collisions --debug-navigation
 - [ ] Chơi lại từ đầu 3 lần liền, không còn sót trạng thái cũ
 - [ ] Lưu rồi tải lại ở giữa câu đố: đồ, cửa, câu đố, jumpscare đã xảy ra đều đúng
 - [ ] Bị bắt thì về đúng điểm lưu, không mất đồ cần để giải đố
+- [ ] Bị vồ ở bất kỳ góc nào, tư thế nào thì mặt nạ cũng ở giữa màn hình (bot `goc_bat`)
 
 **Hình và tiếng**
 - [ ] Chỗ tối nhất vẫn thấy lối đi trên màn hình thường

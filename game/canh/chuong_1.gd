@@ -300,10 +300,14 @@ func _bi_bat(_ai: NguoiChoi) -> void:
 	var huong := -Vector3(tu_truoc.x, 0, tu_truoc.z).normalized()  # từ lão tới người
 	if huong == Vector3.ZERO:
 		huong = nguoi.global_basis.z
-	var mat := nguoi.dau.global_position
+	nguoi.dung_khung(true)
+	huong = _huong_thoang(huong)
+	var mat := nguoi.mat.global_position
 	gd.an_chu(true)
 	_an_ngo(true)
 	lao.dung_yen(lao.cho_di_mat(mat, huong, 1.1), atan2(huong.x, huong.z))
+	# Tính lại theo camera từng khung hình để mặt nạ luôn ở giữa màn hình
+	var di := func(xa: float) -> void: lao.global_position = lao.cho_di_mat(nguoi.mat.global_position, huong, xa)
 	_quay_mat_ve(mat - huong, 0.09)
 	_anh_mat.global_position = mat - huong * 0.12 - Vector3.UP * 0.34
 	_anh_mat.light_energy = 0.5
@@ -311,19 +315,20 @@ func _bi_bat(_ai: NguoiChoi) -> void:
 	AmThanh.phat(self, "vo_mat", am)
 	nguoi.rung(1.0, 0.6)
 	var vo := create_tween()
-	vo.tween_property(lao, "global_position", lao.cho_di_mat(mat, huong, giat_1), 0.11).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	vo.tween_method(di, 1.1, giat_1, 0.11).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 	vo.tween_interval(0.31)
 	# Cú giật thứ nhất trùng tiếng nặng trong vo_mat.wav (0,42 giây), cú thứ hai ở 0,8 giây
 	vo.tween_callback(func() -> void:
 		gd.mau_ban(1.1)
 		nguoi.rung(1.5, 0.5))
-	vo.tween_property(lao, "global_position", lao.cho_di_mat(mat, huong, giat_2), 0.05)
+	vo.tween_method(di, giat_1, giat_2, 0.05)
 	vo.tween_interval(0.33)
 	vo.tween_callback(nguoi.rung.bind(2.0, 0.5))
-	vo.tween_property(lao, "global_position", lao.cho_di_mat(mat, huong, giat_2 * 0.72), 0.04)
+	vo.tween_method(di, giat_2, giat_2 * 0.72, 0.04)
 	vo.tween_interval(0.3)
 	await vo.finished
 	await gd.man_den(1.0, 0.05)
+	nguoi.dung_khung(false)
 	lao.xuat_hien(false)
 	_anh_mat.light_energy = 0.0
 	AmThanh.phat(self, "bi_bat", am - 6.0)
@@ -333,6 +338,22 @@ func _bi_bat(_ai: NguoiChoi) -> void:
 	gd.noi("Mùi vải cháy. Tiếng chuông sát bên tai.", 2.4)
 	await get_tree().create_timer(2.2, false).timeout
 	_khoi_phuc()
+
+
+## Hướng gần nhất với hướng lão lao tới mà không bị tường, cột, tủ chắn trước mặt nạ.
+func _huong_thoang(huong: Vector3) -> Vector3:
+	var mat := nguoi.mat.global_position
+	var khong_gian := get_world_3d().direct_space_state
+	for do_lech: float in [0.0, 30.0, -30.0, 60.0, -60.0, 90.0, -90.0, 120.0, -120.0, 150.0, -150.0, 180.0]:
+		var thu := huong.rotated(Vector3.UP, deg_to_rad(do_lech))
+		var ngang := thu.cross(Vector3.UP) * 0.14
+		var thoang := true
+		for le: Vector3 in [Vector3.ZERO, ngang, -ngang]:
+			var tia := PhysicsRayQueryParameters3D.create(mat, mat - thu * 0.75 + le, 1)
+			thoang = thoang and khong_gian.intersect_ray(tia).is_empty()
+		if thoang:
+			return thu
+	return huong
 
 
 ## Ngô treo ngang tầm mắt dưới hiên che mất mặt nạ, nên giấu đi trong lúc bị vồ.
