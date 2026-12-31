@@ -1,0 +1,99 @@
+# Tạo và tìm mô hình 3D
+
+## Tự dựng hay tải về?
+| Tự dựng bằng Blender | Tải về (CC0) |
+|---|---|
+| Áo, mũ, mặt nạ gỗ, bao tải, chuông của Lão Khang | Cây thông, tuyết, hàng rào |
+| Kho cháy, lò sưởi chính | Bàn ghế, đồ bếp, hộp quà |
+| Danh Sách, bảng hiệu Thông Già | Thân người, bộ xương, hoạt ảnh (cả Lão Khang) |
+| Nhà chính (theo bản đồ) | Texture gỗ, tuyết, bầu trời |
+
+Quy tắc: thứ người chơi **nhớ** thì tự dựng, thứ lấp đầy cảnh thì tải về.
+
+---
+
+## A. Mô hình trên mạng, không đòi bản quyền
+Chỉ lấy **CC0**: dùng, sửa, bán đều được, không cần ghi nguồn. Các gói dưới được tra ngày 31/12/2026; mở trang xem lại giấy phép trước khi tải.
+
+| Gói | Dùng cho | Link |
+|---|---|---|
+| Kenney – Holiday Kit | Phần nhà gỗ, cây thông tuyết, hộp quà, vòng hoa | https://kenney.nl/assets/holiday-kit |
+| Kenney – Nature Kit | Cây, đá, cây bụi | https://kenney.nl/assets/nature-kit |
+| Quaternius – Universal Base Characters | Thân người cho 4 nhân vật và thân Lão Khang | https://quaternius.itch.io/universal-base-characters |
+| Quaternius – Universal Animation Library | Đi, chạy, bò, đẩy, ngã | https://quaternius.itch.io/universal-animation-library |
+| Quaternius – Universal Animation Library 2 | Thêm hoạt ảnh, có kiểu zombie | https://quaternius.itch.io/universal-animation-library-2 |
+| KayKit – Character Animations | Hoạt ảnh dự phòng | https://kaylousberg.itch.io/kaykit-character-animations |
+
+Nguồn để tìm thêm: **Poly Haven**, **ambientCG** (texture, bầu trời); **Freesound**, **OpenGameArt**, **Sketchfab** (có nhiều loại giấy phép, bắt buộc lọc CC0).
+
+**Mixamo:** dùng được trong game thương mại nhưng **không phải CC0**. Theo rule thì không dùng; bộ Quaternius thay được.
+
+### Trước khi tải
+- [ ] Trang của mẫu ghi rõ CC0 hoặc Public Domain
+- [ ] Không có nhãn NoAI
+- [ ] Không phải nhân vật, logo, đồ của game hay phim khác
+- [ ] Hợp kiểu low-poly, không quá giới hạn tam giác
+- [ ] Đã chụp màn hình phần giấy phép, lưu vào `blender/giay_phep/`
+
+### Làm cho các mẫu khác nguồn trông cùng một game
+1. Đưa về đúng tỉ lệ mét, so với khối người 1,7 m.
+2. Đổi màu theo bảng màu trong Tổng quan, giảm độ tươi. Gói Kenney khá vui mắt, phải làm tối và cũ đi.
+3. Độ nhám cao, gần như không bóng, trừ băng và kính.
+4. Thêm tuyết trên mặt hướng lên.
+5. Đặt cạnh mẫu đã duyệt, chụp dưới ánh sáng trong game rồi mới dùng.
+
+---
+
+## B. Dựng bằng Blender
+Claude viết script `bpy`, lưu `blender/dung_<ten>.py`, chạy lại phải ra cùng kết quả.
+
+1. **Tham khảo:** mô tả hình bóng trong 1–2 câu.
+2. **Khối thô:** đúng tỉ lệ, chưa chi tiết. Render ảnh, duyệt.
+3. **Chi tiết:** bo cạnh, vết cháy, vết nứt. Render lại, duyệt.
+4. **Gắn xương** (chỉ nhân vật):
+   - Dùng bộ xương có sẵn của thân Quaternius, giữ nguyên tên xương để hoạt ảnh chạy được.
+   - Chỉnh dáng Lão Khang (cao, gù, tay dài) xong mới gắn áo vào xương.
+   - Thử đi, chạy, cúi: áo không xuyên thân, chân không trượt.
+5. **Xuất GLB**, mở trong Godot, xem dưới ánh sáng thật.
+
+Mỗi bước render 3 góc: trước, bên, chéo trên. **Phải nhìn ảnh** rồi mới sang bước sau. Người đã sửa tay file `.blend` thì không chạy script đè lên.
+
+### Mô tả Lão Khang
+- Cao 2,1 m, vai rộng, lưng gù, hai tay hơi dài.
+- Nhìn bóng đen cũng nhận ra: mũ trùm nhọn, bao tải to một bên vai, chuông ở thắt lưng.
+- Áo dài đỏ sẫm, gấu cháy đen, viền lông xám bẩn.
+- Mặt nạ gỗ nụ cười hiền, nứt chéo qua một mắt. Càng hiền càng đáng sợ.
+- Thân và xương lấy từ Quaternius; phần nhìn thấy (áo, mũ, mặt nạ, bao tải, chuông) tự dựng.
+- Bốn vật riêng: thân (kèm áo, mũ), mặt nạ, bao tải, chuông. Mặt nạ và chuông gắn vào xương đầu, xương hông.
+
+### Xuất sang Godot
+```python
+from pathlib import Path
+import bpy
+
+GOC = Path(__file__).resolve().parents[1]  # script nằm trong blender/
+dich = GOC / "game/models/tu_dung/nha_go.glb"
+dich.parent.mkdir(parents=True, exist_ok=True)
+
+# Chỉ xuất các vật trong collection "nha_go"
+bpy.ops.object.select_all(action="DESELECT")
+for vat in bpy.data.collections["nha_go"].all_objects:
+    vat.select_set(True)
+
+bpy.ops.export_scene.gltf(
+    filepath=str(dich), use_selection=True,
+    export_format="GLB", export_yup=True, export_apply=True,
+    export_cameras=False, export_lights=False)
+```
+- Chạy: `blender --background --python blender/dung_nha_go.py`. Dán code vào Blender thì `__file__` không trỏ đúng, phải tự điền `GOC`.
+- Mô hình quay mặt về **−Y** trong Blender sẽ thành **+Z** trong Godot. Dùng `look_at(dich, Vector3.UP, true)` để nó quay mặt đúng về phía đích.
+- Tên vật kết thúc bằng `-col`: Godot tự tạo va chạm. `-colonly`: chỉ có va chạm, không hiện hình. Cả hai tạo va chạm theo lưới tam giác, hợp với sàn, tường. Vật dạng khối đơn giản dùng `-convcolonly` (khối lồi) cho nhẹ.
+- Mô hình có xương: bỏ `export_apply=True` nếu có shape key.
+
+---
+
+## C. Bảng nguồn
+Ghi cả mẫu CC0, để sau này chứng minh được.
+
+| File | Dùng ở đâu | Tác giả | Link | Giấy phép | Ngày tải | Đã sửa gì |
+|---|---|---|---|---|---|---|

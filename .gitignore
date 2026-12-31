@@ -1,0 +1,9 @@
+# Godot
+.godot/
+
+# Blender: bản sao lưu tự động
+*.blend[0-9]*
+
+# Riêng từng máy
+CLAUDE.local.md
+.claude/settings.local.json
