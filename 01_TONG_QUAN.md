@@ -46,7 +46,9 @@ Mục ghi **(mặc định)** là Claude đề xuất, chờ duyệt.
 - Không jumpscare khi đang đọc giấy tờ hoặc giải đố khó. Không làm người chơi thua ngay lập tức.
 - Theo luật nhấp nháy ở Rules mục 6, và có tùy chọn giảm âm lượng tiếng hù.
 
-**Tiếng chân (đã chốt 31/12/2026):** đi thường và chạy thì lão nghe thấy và **chạy thẳng tới chỗ có tiếng** (nghe được trong khoảng 6,5 m và 11 m; lão khựng nửa giây rồi mới lao). Giữ Alt đi rón rén, hoặc cúi, thì chậm nhưng lão không nghe; lão vẫn nhìn thấy được. Chỉnh ở `nguoi_choi.gd`.
+**Tiếng chân (đã chốt 31/12/2026):** đi thường và chạy thì lão nghe thấy và **chạy thẳng tới chỗ có tiếng** (nghe được trong khoảng 6,5 m và 11 m; lão khựng khoảng 0,3 giây rồi mới lao). Giữ Alt đi rón rén, hoặc cúi, thì chậm nhưng lão không nghe; lão vẫn nhìn thấy được. Chỉnh ở `nguoi_choi.gd`.
+
+**Thấy là đuổi (đã chốt 31/12/2026):** lão thấy người ở bất cứ khoảng cách nào trong tầm nhìn thì chạy hết tốc độ ngay (4,0 m/s; người chạy 4,7 m/s nhưng có hạn hơi), không đi bộ lại gần, không rình. Chui vào tủ khi lão còn trong 4 m và vừa nhìn thấy thì bị lôi ra. Chỉnh ở `nao_ai.gd` và `lao_khang.gd`.
 
 **Bị bắt (đã chốt 31/12/2026):** Lão Khang vồ tới dí mặt nạ sát mắt, máu bắn lên màn hình, camera rung, tối đen, rồi mới quay lại điểm lưu gần nhất. Cảnh vồ dài khoảng 1,2 giây; độ rung và âm lượng tiếng hù chỉnh được trong tùy chọn. Tự lưu khi giải xong câu đố hoặc vào khu mới.
 
@@ -55,7 +57,7 @@ Mục ghi **(mặc định)** là Claude đề xuất, chờ duyệt.
 
 | Kỹ năng | Hoạt động | Cách đối phó |
 |---|---|---|
-| Chuông | Càng gần càng rõ | Nhỏ dần: lão đi xa. Đang rõ mà tắt đột ngột: lão đang rình, lúc đó còn nghe tiếng gỗ hoặc tiếng kéo bao tải |
+| Chuông | Càng gần càng rõ | Nhỏ dần: lão đi xa. Dồn dập: lão đang chạy. Đang rõ mà tắt đột ngột: lão đang đứng lại nghe ngóng |
 | Ống khói | Đi tắt giữa các lò sưởi | Đốt lửa để chặn, tốn củi |
 | Danh Sách | Co-op: đuổi dai một mục tiêu. Cốt truyện: mỗi mảnh Danh Sách người chơi nhặt làm lão tìm lâu hơn | Trốn, cắt tầm nhìn |
 | Hộp quà | Đặt quà giả làm bẫy | Quà giả có tiếng tích tắc |
@@ -65,13 +67,10 @@ Mục ghi **(mặc định)** là Claude đề xuất, chờ duyệt.
 
 | Đang ở | Khi | Chuyển sang |
 |---|---|---|
-| TUẦN TRA | Nghe tiếng | KIỂM TRA |
-| TUẦN TRA | Thấy người ở gần | ĐUỔI |
-| TUẦN TRA | Thấy người ở xa | RÌNH |
+| TUẦN TRA | Nghe tiếng | KIỂM TRA (chạy tới chỗ có tiếng) |
+| TUẦN TRA | Thấy người, gần hay xa | ĐUỔI (chạy hết tốc độ ngay) |
 | KIỂM TRA | Thấy người | ĐUỔI |
 | KIỂM TRA | Hết giờ, không thấy gì | TUẦN TRA |
-| RÌNH | Tới đủ gần, hoặc người chơi bỏ chạy | ĐUỔI |
-| RÌNH | Mất dấu | TÌM |
 | ĐUỔI | Chạm người | BẮT |
 | ĐUỔI | Mất dấu | TÌM |
 | TÌM | Thấy lại | ĐUỔI |
@@ -201,3 +200,4 @@ dem-24/
 | 31/12/2026 | Cảnh bị bắt mới: lão dí sát mặt, máu, rung camera, tiếng gầm `vo_mat.wav` | Ngô treo dưới hiên bị giấu trong lúc vồ để không che mặt nạ. Tiếng gầm là âm tổng hợp tạm |
 | 31/12/2026 | Đi rón rén, lão nghe tiếng chân; chìa khóa loé sáng, gợi ý sau 45 giây | Cân bằng mới thử bằng bot, chưa thử với người chơi mới |
 | 31/12/2026 | Mốc 1.2: Lão Khang có xương và cử động, lục lạc thu thật, tiếng thở, tiếng qua tường nghe đục, lưu tiến trình và tùy chọn ra file, nút Thoát | Ngoài lục lạc, các tiếng khác vẫn là tổng hợp. Chưa ai nghe duyệt. Chưa đo trên GTX 1660 |
+| 31/12/2026 | Lão thấy hoặc nghe là chạy ngay, bỏ trạng thái RÌNH. Sau khi bị bắt, lão xuất phát ở mốc khác, xa và khuất | Độ khó mới chỉ thử bằng bot |

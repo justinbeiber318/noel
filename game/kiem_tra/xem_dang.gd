@@ -38,7 +38,7 @@ func _chay() -> void:
 	the.add_child(cam)
 	cam.make_current()
 	var xuong: Skeleton3D = dang._x
-	for v: float in [0.0, 0.8, 1.45, 3.55]:
+	for v: float in [0.0, 0.8, 1.45, 4.0]:
 		dang.dat_lai()
 		dang.toc = v
 		dang.nhin = Vector3(3, 1.6, 4) if v == 0.0 else Vector3.INF

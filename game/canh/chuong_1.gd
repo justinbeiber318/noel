@@ -43,6 +43,7 @@ var _kho_goi_y: float = 0.0
 var _cho_dien := false
 var _dang_trong_nha := false
 var _luc_lac_luc: int = -5000
+var _moc_cu: int = -1
 var _da_nhac_chia := false
 var _bep_goc: Vector3
 var _anh_goc: Vector3
@@ -148,13 +149,27 @@ func _khoi_phuc() -> void:
 		_bep.position = LO_SUOI
 		_cua_phai.rotation.y = 0.0
 	elif TienTrinh.roi(&"chia"):
-		lao.xuat_hien(true, TUYEN[0], PI)
-		nao.bat_dau(1)
+		var moc := _moc_xuat_phat()
+		lao.xuat_hien(true, TUYEN[moc], PI)
+		nao.bat_dau(moc + 1)
 	else:
 		lao.dung_yen(BONG_CHO, 0.35)
 	gd.man_den(0.0, 1.6)
 	gd.viec(_viec_can_lam())
 	_kho_goi_y = 0.0
+
+
+## Mỗi lần về điểm lưu lão xuất phát ở một mốc khác, đủ xa và khuất, để không lặp lại đúng cảnh vừa bị bắt.
+func _moc_xuat_phat() -> int:
+	var duoc: Array[int] = []
+	for i in TUYEN.size():
+		if i == _moc_cu or TUYEN[i].distance_to(nguoi.global_position) < 11.0:
+			continue
+		var tia := PhysicsRayQueryParameters3D.create(TUYEN[i] + Vector3.UP * 1.7, nguoi.mat.global_position, NaoAI.LOP_TUONG)
+		if not get_world_3d().direct_space_state.intersect_ray(tia).is_empty():
+			duoc.append(i)
+	_moc_cu = duoc.pick_random() if not duoc.is_empty() else 0
+	return _moc_cu
 
 
 func _process(delta: float) -> void:

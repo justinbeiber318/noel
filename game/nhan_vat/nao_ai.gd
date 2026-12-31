@@ -5,7 +5,7 @@ extends Node
 
 signal doi_trang_thai(moi: TrangThai)
 
-enum TrangThai { TUAN_TRA, KIEM_TRA, RINH, DUOI, TIM, BAT, NGHI }
+enum TrangThai { TUAN_TRA, KIEM_TRA, DUOI, TIM, BAT, NGHI }
 
 const LOP_TUONG: int = 1
 
@@ -16,15 +16,19 @@ const LOP_TUONG: int = 1
 @export var nua_goc_nhin: float = 58.0
 @export var tam_cam_thay: float = 1.4
 ## Giây nhìn liên tục để nhận ra người ở tầm xa nhất; càng gần càng nhanh.
-@export var giay_nhan_ra: float = 1.3
+@export var giay_nhan_ra: float = 0.35
 @export_group("Nhịp độ")
-@export var tam_duoi: float = 7.0
 @export var giay_kiem_tra: float = 3.5
 ## Nghe tiếng thì khựng lại, ngoảnh về phía đó ngần này giây rồi mới lao tới.
-@export var giay_khung: float = 0.5
+@export var giay_khung: float = 0.3
 @export var giay_mat_dau: float = 1.2
+## Chui vào tủ mà lão ở trong tầm này và vừa thấy thì bị lôi ra. Xa hơn thì lão chỉ sục sạo quanh đó.
+@export var tam_thay_chui_tu: float = 4.0
+@export var giay_nho_tu: float = 0.3
 @export var giay_tim: float = 14.0
-@export var giay_nghi: float = 7.0
+@export var giay_nghi: float = 5.0
+## Mới xuất hiện thì ngần này giây đầu chưa để ý gì, cho người chơi kịp định thần.
+@export var giay_an_toan: float = 2.5
 @export var giay_ket: float = 2.0
 
 ## Các điểm tuần tra nối vòng quanh nhà, cảnh đặt vào.
@@ -39,6 +43,7 @@ var _moc: int = 0
 var _nguoi: NguoiChoi
 var _cho_kiem := Vector3.ZERO
 var _khung: float = 0.0
+var _da_toi := false
 var _tu_nghi: ChoTron
 var _dung_gio: float = 0.0
 var _vi_tri_cu := Vector3.ZERO
@@ -64,14 +69,16 @@ func nghe(cho: Vector3, tam: float) -> void:
 	if not _than.hoat_dong or _than.global_position.distance_to(cho) > tam:
 		return
 	match trang_thai:
-		TrangThai.TUAN_TRA, TrangThai.TIM:
+		TrangThai.TUAN_TRA, TrangThai.TIM, TrangThai.NGHI:
+			if trang_thai == TrangThai.NGHI and _gio < giay_an_toan:
+				return
 			_cho_kiem = cho
 			_khung = giay_khung
 			_doi(TrangThai.KIEM_TRA)
 		TrangThai.KIEM_TRA:  # đang lao tới mà nghe thêm thì đổi hướng theo tiếng mới
 			_cho_kiem = cho
 			_gio = 0.0
-		TrangThai.RINH, TrangThai.DUOI:  # mất dấu mà còn nghe tiếng chân thì bám theo tiếng
+		TrangThai.DUOI:  # mất dấu mà còn nghe tiếng chân thì bám theo tiếng
 			if _tu_mat_dau > 0.3 and _tu_nghi == null:
 				_lan_cuoi = cho
 
@@ -85,7 +92,6 @@ func _physics_process(delta: float) -> void:
 	match trang_thai:
 		TrangThai.TUAN_TRA: _tuan_tra()
 		TrangThai.KIEM_TRA: _kiem_tra()
-		TrangThai.RINH: _rinh()
 		TrangThai.DUOI: _duoi()
 		TrangThai.TIM: _tim()
 		TrangThai.NGHI: _nghi()
@@ -97,7 +103,7 @@ func _doi(moi: TrangThai) -> void:
 	trang_thai = moi
 	_gio = 0.0
 	_dung_gio = 0.0
-	_than.im_lang = moi == TrangThai.RINH
+	_da_toi = false
 	doi_trang_thai.emit(moi)
 
 
@@ -119,7 +125,8 @@ func _cam_nhan(delta: float) -> void:
 		_tu_mat_dau += delta
 		_nghi_ngo = maxf(0.0, _nghi_ngo - delta * 0.5)
 		# Vừa thấy chui vào tủ thì nhớ cái tủ đó
-		if trang_thai == TrangThai.DUOI and _nguoi and _nguoi.dang_tron() and _tu_mat_dau < 0.5:
+		if trang_thai == TrangThai.DUOI and _nguoi and _nguoi.dang_tron() and _tu_mat_dau < giay_nho_tu \
+				and _than.global_position.distance_to(_nguoi.global_position) < tam_thay_chui_tu:
 			_tu_nghi = _nguoi.tu
 		return
 	_nghi_ngo = minf(1.0, _nghi_ngo + delta / (giay_nhan_ra * clampf(gan / tam_nhin_co_den, 0.15, 1.0)))
@@ -128,8 +135,9 @@ func _cam_nhan(delta: float) -> void:
 	_nguoi = thay
 	_lan_cuoi = thay.global_position
 	_tu_mat_dau = 0.0
-	if trang_thai in [TrangThai.TUAN_TRA, TrangThai.KIEM_TRA, TrangThai.TIM]:
-		_doi(TrangThai.DUOI if gan < tam_duoi or trang_thai != TrangThai.TUAN_TRA else TrangThai.RINH)
+	# Thấy là đuổi ngay, dù còn ở xa
+	if trang_thai in [TrangThai.TUAN_TRA, TrangThai.KIEM_TRA, TrangThai.TIM] or trang_thai == TrangThai.NGHI and _gio > giay_an_toan:
+		_doi(TrangThai.DUOI)
 
 
 func _nhin_thay(nguoi: NguoiChoi, xa: float) -> bool:
@@ -173,16 +181,6 @@ func _kiem_tra() -> void:
 			_gio = 20.0 - giay_kiem_tra
 
 
-func _rinh() -> void:
-	if _tu_mat_dau > giay_mat_dau * 2.0:
-		_doi(TrangThai.TIM)
-		return
-	_dat(_lan_cuoi, LaoKhang.Nhip.RINH)
-	var bo_chay := _nguoi.y_dinh.chay and _nguoi.velocity.length() > _nguoi.toc_di
-	if _than.global_position.distance_to(_lan_cuoi) < tam_duoi * 0.7 or bo_chay or _gio > 9.0:
-		_doi(TrangThai.DUOI)
-
-
 func _duoi() -> void:
 	if _tu_nghi:
 		_dat(_tu_nghi.vi_tri_ra(), LaoKhang.Nhip.DUOI)
@@ -204,8 +202,10 @@ func _tim() -> void:
 		_moc = _moc_gan_nhat()
 		_doi(TrangThai.TUAN_TRA)
 		return
-	_dat(_cho_kiem, LaoKhang.Nhip.DI)
+	# Chạy tới chỗ thấy lần cuối, tới rồi mới chậm lại sục quanh đó
+	_dat(_cho_kiem, LaoKhang.Nhip.DI if _da_toi else LaoKhang.Nhip.DUOI)
 	if _than.toi_noi(0.9):
+		_da_toi = true
 		var g := randf() * TAU
 		_cho_kiem = _than.global_position + Vector3(cos(g), 0, sin(g)) * randf_range(2.0, 4.5)
 		_cho_kiem = NavigationServer3D.map_get_closest_point(_than.get_world_3d().navigation_map, _cho_kiem)

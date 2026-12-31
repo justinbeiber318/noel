@@ -10,11 +10,11 @@ const NHOM := &"nguoi_choi"
 
 @export_group("Di chuyển")
 @export var toc_di: float = 2.1
-@export var toc_chay: float = 4.1
+@export var toc_chay: float = 4.7
 @export var toc_ron_ren: float = 1.15
 @export var toc_cui: float = 0.95
 @export var gia_toc: float = 9.0
-@export var suc_toi_da: float = 6.0
+@export var suc_toi_da: float = 7.0
 @export var toc_hoi_suc: float = 0.9
 @export_group("Tiếng động (mét nghe được)")
 ## Rón rén và đi khi cúi thì không có tiếng.

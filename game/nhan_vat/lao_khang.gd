@@ -10,7 +10,7 @@ const MAT_NA := Vector2(1.84, 0.35)
 
 @export var toc_di: float = 1.45
 @export var toc_rinh: float = 0.8
-@export var toc_duoi: float = 3.55
+@export var toc_duoi: float = 4.0
 @export var tam_bat: float = 1.15
 @export var cao_mat: float = 1.8
 

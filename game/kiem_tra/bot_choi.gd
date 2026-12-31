@@ -4,6 +4,8 @@ extends SceneTree
 ## Thêm theo_doi để in các lần lão đổi trạng thái, hat=<số> để đổi chuỗi ngẫu nhiên.
 ## Kịch bản: ve_cua (có sẵn đèn và chìa, từ lán về cửa), thang (chơi tới hết), bi_bat (cho bắt 3 lần rồi chơi tiếp), thu_tu (làm lộn thứ tự), tuan_tra (lão đi 10 phút),
 ## trong_nha (vào thẳng đoạn cuối), phim (gửi phím thật qua bàn phím),
+## thoat (bị đuổi ở nhiều khoảng cách thì chạy có thoát được không),
+## thay_duoi (lão thấy người ở xa thì chạy ngay),
 ## tieng_chan (lão nghe thấy đi thường và chạy, không nghe thấy rón rén và cúi),
 ## goc_bat (mặt nạ ở giữa màn hình dù bị vồ ở góc nào),
 ## luu (tắt mở lại game, file lưu hỏng, chơi xong),
@@ -26,6 +28,8 @@ var _anh := ""
 var _loi: int = 0
 var _xong := false
 var _ron_ren := false
+## Giây chờ thêm trong tủ, để mỗi lượt gặp lão ở chỗ khác.
+var _nan_na: float = 0.0
 
 
 func _init() -> void:
@@ -79,12 +83,15 @@ func _di(toi: Vector3, chay := false, sai := 0.35, dung_khi := Callable()) -> bo
 		while Vector2(diem.x - _nguoi.global_position.x, diem.z - _nguoi.global_position.z).length() > (sai if i == duong.size() - 1 else 0.15):
 			if _nguoi.khoa or dung_khi.is_valid() and dung_khi.call():
 				_y.huong = Vector2.ZERO
+				_y.cui = false
 				return false
 			_ngam = Vector3(diem.x, _nguoi.mat.global_position.y, diem.z)
 			var lech := absf(angle_difference(_nguoi.rotation.y, atan2(_nguoi.global_position.x - diem.x, _nguoi.global_position.z - diem.z)))
 			_y.huong = Vector2(0, 1) if lech < 0.6 else Vector2.ZERO
-			_y.chay = chay
-			_y.ron_ren = _ron_ren and not chay and _lao.global_position.distance_to(_nguoi.global_position) < 11.0
+			var bi_duoi := _ron_ren and _nao.trang_thai in [NaoAI.TrangThai.DUOI, NaoAI.TrangThai.KIEM_TRA]
+			_y.chay = chay or bi_duoi
+			# Lão ở gần thì cúi: không tiếng và khó bị nhìn thấy
+			_y.cui = _ron_ren and not _y.chay and _lao.global_position.distance_to(_nguoi.global_position) < 11.0
 			await physics_frame
 			gio += 1.0 / 60.0
 			if gio > 60.0:
@@ -93,7 +100,7 @@ func _di(toi: Vector3, chay := false, sai := 0.35, dung_khi := Callable()) -> bo
 				return false
 	_y.huong = Vector2.ZERO
 	_y.chay = false
-	_y.ron_ren = false
+	_y.cui = false
 	return true
 
 
@@ -155,6 +162,8 @@ func _chay() -> void:
 		"ve_cua": await _chi_ve_cua()
 		"luu": await _luu()
 		"canh_duoi": await _canh_duoi()
+		"thoat": await _thoat()
+		"thay_duoi": await _thay_duoi()
 		"tieng_chan": await _tieng_chan()
 		"trong_nha": await _chi_trong_nha()
 	TienTrinh.xoa_tep()
@@ -269,6 +278,7 @@ func _tron() -> void:
 			await _cho(7.0)
 			return
 		if gan < 8.0 and d > 9.0:
+			await _cho(randf_range(0.0, _nan_na))
 			break
 	print("     lão lại gần nhất %.1f m khi đang trốn" % gan)
 	_y.dung = true
@@ -467,6 +477,61 @@ func _canh_duoi() -> void:
 		_kt(_lao.global_position.distance_to(Vector3(-0.5, 0, 11.5)) > 2.0, "lão %s được %.1f m" % [ten, _lao.global_position.distance_to(Vector3(-0.5, 0, 11.5))])
 
 
+## Bị thấy bên hông nhà, bỏ chạy vòng ra tủ sau nhà. Chỉ đòi thoát được khi lão còn cách từ 7 m.
+func _thoat() -> void:
+	for xa: float in [9.0, 7.0, 5.0, 3.0]:
+		_c.choi_moi()
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		await _cho(0.3)
+		_nguoi.global_position = Vector3(-4.9, 0.05, 0.5)
+		_lao.xuat_hien(true, Vector3(-4.6, 0, 0.5 + xa), PI)
+		_nao.bat_dau(0)
+		_nao._doi(NaoAI.TrangThai.TUAN_TRA)
+		while _nao.trang_thai != NaoAI.TrangThai.DUOI:
+			await physics_frame
+		await _cho(0.35)  # người thật cần chừng ấy để phản ứng
+		var tu: ChoTron = _c.get_node("TuSauNha")
+		await _di(tu.vi_tri_ra(), true)
+		if not _nguoi.khoa:
+			_ngam = (tu.get_node("Vung") as Node3D).global_position
+			await _cho(0.35)
+			_y.dung = true
+		print("     tới tủ khi lão cách %.1f m, khoá=%s" % [_lao.global_position.distance_to(_nguoi.global_position), _nguoi.khoa])
+		await _cho(14.0)
+		var thoat := _nguoi.dang_tron() and TienTrinh.so_lan_bi_bat == 0
+		print("     lão cách %.0f m: %s" % [xa, "thoát" if thoat else "bị bắt"])
+		_kt(thoat or xa < 7.0, "bị đuổi từ %.0f m" % xa)
+		await _cho(5.0)
+
+
+## Người đứng im trước mặt lão ở nhiều khoảng cách: đo bao lâu thì lão chạy hết tốc độ, và có lúc nào đi bộ không.
+func _thay_duoi() -> void:
+	for ca: Array in [[8.5, false], [6.0, false], [11.0, true]]:
+		_c.choi_moi()
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		await _cho(0.3)
+		_nao.tuyen = PackedVector3Array()
+		_nguoi.global_position = Vector3(0.0, 0.05, 5.5) if ca[0] < 9.0 else Vector3(0, 0.45, 3.5)
+		_nguoi.co_den = ca[1]
+		_nguoi.dat_den(ca[1])
+		_lao.xuat_hien(true, _nguoi.global_position * Vector3(1, 0, 1) + Vector3(0, 0, ca[0]), PI)
+		_nao.bat_dau(0)
+		_nao._doi(NaoAI.TrangThai.TUAN_TRA)
+		var luc: float = -1.0
+		var dau := _lao.global_position
+		var bat: float = -1.0
+		for i in 60 * 8:
+			await physics_frame
+			if luc < 0.0 and _lao.velocity.length() > 3.6:
+				luc = i / 60.0
+			if _nguoi.khoa:
+				bat = i / 60.0
+				break
+		_kt(luc >= 0.0 and luc < 0.9, "cách %.1f m%s: chạy hết tốc độ sau %.2f giây" % [ca[0], " cầm đèn" if ca[1] else "", luc])
+		_kt(bat > 0.0 and bat < 1.2 + ca[0] / 3.5, "đứng im thì bị tóm sau %.1f giây" % bat)
+		await _cho(5.0)
+
+
 ## Lão đứng quay lưng ngoài sân, người đi sau lưng ở 6 m theo bốn kiểu.
 func _tieng_chan() -> void:
 	for kieu: Array in [["đi thường", true, 6.0], ["đi thường ở xa", false, 8.0], ["chạy", true, 6.0], ["chạy ở xa", true, 8.0], ["rón rén", false, 6.0], ["cúi", false, 6.0], ["rón rén sát lưng", false, 2.6], ["giữ cả Alt lẫn Shift", false, 6.0]]:
@@ -576,6 +641,7 @@ func _chi_ve_cua() -> void:
 	_c._khoi_phuc()
 	await _cho(0.5)
 	var luc := Engine.get_physics_frames()
+	_nan_na = 22.0
 	await _ve_cua()
 	print("     mất %d giây, bị bắt %d lần" % [(Engine.get_physics_frames() - luc) / 60, TienTrinh.so_lan_bi_bat])
 
