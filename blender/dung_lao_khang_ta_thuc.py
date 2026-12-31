@@ -1,6 +1,6 @@
 """Lão Khang tả thực: áo choàng len cháy sém, mũ trùm nhọn, mặt nạ gỗ cười hiền, bao tải, chuông.
 
-Tượng đứng yên, chưa có xương. Mặt quay về -Y. Chạy:
+Có xương (gan_xuong.py), cử động do game/nhan_vat/dang_lao.gd tính. Mặt quay về -Y. Chạy:
 blender --background --factory-startup --python blender/dung_lao_khang_ta_thuc.py -- [thư mục ảnh xem thử]
 """
 import math
@@ -14,6 +14,7 @@ import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
+from gan_xuong import gan_xuong
 from luoi_chi_tiet import Luoi, he_truc, nhieu, xuat
 from vai_mo_phong import Khoi, cat_bo, dat_toa_do, hoan_thien, mo_phong, phap_tuyen, toa_do, uv_hop, vong_bien, deu_vong, xem_dat_set
 
@@ -528,7 +529,7 @@ do_deo = do.tao(50)
 for v_ in (nguoi, ruot, loi_mu):
     bpy.data.objects.remove(v_)
 CAC_VAT = [ao, mu, bao, tay_p, tay_t, ung, mat_na, ham, lv, do_deo]
-xuat("lao_khang", CAC_VAT)
+xuat("lao_khang", CAC_VAT + [gan_xuong(CAC_VAT)])
 
 if "--" in sys.argv:
     tm = sys.argv[sys.argv.index("--") + 1]

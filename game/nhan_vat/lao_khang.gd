@@ -1,7 +1,7 @@
 class_name LaoKhang
 extends CharacterBody3D
 ## Thân Lão Khang: nhận ý định (đi đâu, nhanh hay chậm, rung chuông hay im) rồi thực hiện.
-## Chưa có xương nên dáng đi là lắc và nhún cả người.
+## Cử động xương nằm ở dang_lao.
 
 signal da_bat(nguoi: NguoiChoi)
 
@@ -12,7 +12,6 @@ const MAT_NA := Vector2(1.84, 0.35)
 @export var toc_rinh: float = 0.8
 @export var toc_duoi: float = 3.55
 @export var tam_bat: float = 1.15
-@export var buoc_dai: float = 0.72
 @export var cao_mat: float = 1.8
 
 enum Nhip { DUNG, RINH, DI, DUOI }
@@ -24,16 +23,19 @@ var huong_nhin := Vector3.ZERO
 var im_lang := false
 ## Tắt hẳn: ẩn, không va chạm, không suy nghĩ.
 var hoat_dong := false
+## Chỗ mắt đang hướng tới, INF là nhìn thẳng. Chỉ ảnh hưởng tới cái đầu.
+var nhin_vao := Vector3.INF
 
-var _pha: float = 0.0
 var _so_buoc: int = 0
 
 @onready var _hinh: Node3D = $Hinh
 @onready var _duong: NavigationAgent3D = $Duong
 @onready var _keo: AudioStreamPlayer3D = $KeoBao
+@onready var dang: DangLao = $Dang
 
 
 func _ready() -> void:
+	dang.gan(_hinh)
 	_keo.stream = AmThanh.lay_lap("keo_bao")
 	xuat_hien(false)
 
@@ -44,10 +46,13 @@ func xuat_hien(co: bool, cho := Vector3.INF, goc: float = 0.0) -> void:
 	$VaCham.set_deferred(&"disabled", not co)
 	velocity = Vector3.ZERO
 	nhip = Nhip.DUNG
+	nhin_vao = Vector3.INF
+	dang.kieu = DangLao.Kieu.SONG
 	if cho != Vector3.INF:
 		global_position = cho
 		rotation.y = goc
 		reset_physics_interpolation()
+		dang.dat_lai()
 	if not co:
 		_keo.stop()
 
@@ -62,8 +67,6 @@ func dung_yen(cho: Vector3, goc: float) -> void:
 	xuat_hien(true, cho, goc)
 	hoat_dong = false
 	_keo.stop()
-	_hinh.position = Vector3.ZERO
-	_hinh.rotation = Vector3.ZERO
 
 
 func diem_mat() -> Vector3:
@@ -106,13 +109,21 @@ func _physics_process(delta: float) -> void:
 	_dang_di(delta, Vector2(velocity.x, velocity.z).length())
 
 
+func _process(_delta: float) -> void:
+	dang.nhin = nhin_vao
+
+
 func _dang_di(delta: float, toc: float) -> void:
-	_pha += toc * delta * PI / buoc_dai
-	var k := minf(1.0, toc / toc_di)
-	_hinh.position.y = absf(sin(_pha)) * 0.045 * k
-	_hinh.rotation = Vector3(0.03 * k + 0.05 * maxf(0.0, toc - toc_di), sin(_pha) * 0.05 * k, sin(_pha) * 0.055 * k)
-	if toc > 0.2 and int(_pha / PI) != _so_buoc:
-		_so_buoc = int(_pha / PI)
+	dang.toc = lerpf(dang.toc, toc, 1.0 - exp(-8.0 * delta))
+	dang.pha += toc * delta * PI / DangLao.buoc_dai(dang.toc)
+	if nhip in [Nhip.DUOI, Nhip.RINH]:
+		nhin_vao = dich + Vector3.UP * 1.5
+	elif huong_nhin != Vector3.ZERO:
+		nhin_vao = diem_mat() + huong_nhin * 4.0
+	else:
+		nhin_vao = Vector3.INF
+	if toc > 0.2 and int(dang.pha / PI) != _so_buoc:
+		_so_buoc = int(dang.pha / PI)
 		AmThanh.phat_tai(get_parent(), "buoc_lao", global_position, -10.0 if im_lang else -2.0, 3.0)
 		if im_lang:
 			if _so_buoc % 3 == 0:

@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" path="res://nhan_vat/lao_khang.tscn" id="hinh"]
 [ext_resource type="Script" path="res://nhan_vat/lao_khang.gd" id="than"]
 [ext_resource type="Script" path="res://nhan_vat/nao_ai.gd" id="nao"]
+[ext_resource type="Script" path="res://nhan_vat/dang_lao.gd" id="dang"]
 
 [sub_resource type="CapsuleShape3D" id="vc"]
 radius = 0.36
@@ -32,3 +33,6 @@ max_distance = 22.0
 
 [node name="NaoAI" type="Node" parent="."]
 script = ExtResource("nao")
+
+[node name="Dang" type="Node" parent="."]
+script = ExtResource("dang")

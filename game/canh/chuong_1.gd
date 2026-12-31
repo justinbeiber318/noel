@@ -150,6 +150,8 @@ func _process(delta: float) -> void:
 	_am_luong(_tim, lerpf(-4.0, -40.0, clampf(gan / tam_nghe_tim, 0.0, 1.0)) if gan < tam_nghe_tim else -60.0, delta)
 	var cang := lao.hoat_dong and nao.trang_thai == NaoAI.TrangThai.DUOI
 	_am_luong(_nen, -8.0 if cang else (-24.0 if lao.hoat_dong else -60.0), delta)
+	if not lao.hoat_dong and lao.visible:
+		lao.nhin_vao = nguoi.mat.global_position  # đứng yên mà đầu cứ quay theo
 	if not lao.hoat_dong and lao.visible and not _cho_dien and not nguoi.khoa:
 		_xoa_bong()
 	_kho_goi_y += delta
@@ -325,6 +327,7 @@ func _bi_bat(_ai: NguoiChoi) -> void:
 	gd.an_chu(true)
 	_an_ngo(true)
 	lao.dung_yen(lao.cho_di_mat(mat, huong, 1.1), atan2(huong.x, huong.z))
+	lao.dang.kieu = DangLao.Kieu.VO
 	# Tính lại theo camera từng khung hình để mặt nạ luôn ở giữa màn hình
 	var di := func(xa: float) -> void: lao.global_position = lao.cho_di_mat(nguoi.mat.global_position, huong, xa)
 	_quay_mat_ve(mat - huong, 0.09)

@@ -5,6 +5,7 @@ extends SceneTree
 ## trong_nha (vào thẳng đoạn cuối), phim (gửi phím thật qua bàn phím),
 ## tieng_chan (lão nghe thấy đi thường và chạy, không nghe thấy rón rén và cúi),
 ## goc_bat (mặt nạ ở giữa màn hình dù bị vồ ở góc nào),
+## canh_duoi (chụp lão đi tới rồi đuổi),
 ## canh_bat (chụp cảnh bị bắt ở sân, trong tủ, sát tường).
 
 class BotDieuKhien:
@@ -151,6 +152,7 @@ func _chay() -> void:
 		"canh_bat": await _canh_bat()
 		"goc_bat": await _goc_bat()
 		"phim": await _phim()
+		"canh_duoi": await _canh_duoi()
 		"tieng_chan": await _tieng_chan()
 		"trong_nha": await _chi_trong_nha()
 	print("KET QUA %s: %s" % [kich_ban, "ĐẠT" if _loi == 0 else "%d HỎNG" % _loi])
@@ -350,6 +352,23 @@ func _goc_bat() -> void:
 		_kt(_lao.visible and lech < 0.12 and che == 0, "vồ ở %s: lệch tối đa %.0f%% màn hình, bị che %d khung" % [c[0], lech * 100.0, che])
 		await _cho(4.0)
 	_kt(not _nguoi.khoa and _nguoi.is_physics_processing(), "xong thì đi lại được")
+
+
+## Lão từ cuối sân đi tới rồi đuổi, chụp từ mắt người chơi.
+func _canh_duoi() -> void:
+	_nao.set_physics_process(false)
+	for ten: String in ["di", "rinh", "duoi"]:
+		_lao.xuat_hien(true, Vector3(-0.5, 0, 11.5), PI)
+		_nguoi.global_position = Vector3(0.0, 0.05, 4.6)
+		_nguoi.velocity = Vector3.ZERO
+		_lao.dich = Vector3(0.0, 0, 5.0)
+		_lao.nhip = {"di": LaoKhang.Nhip.DI, "rinh": LaoKhang.Nhip.RINH, "duoi": LaoKhang.Nhip.DUOI}[ten]
+		for k in 3:
+			for _i in {"di": 70, "rinh": 110, "duoi": 28}[ten]:
+				_ngam = _lao.global_position + Vector3.UP * 1.2
+				await physics_frame
+			await _chup("%s_%d" % [ten, k])
+		_kt(_lao.global_position.distance_to(Vector3(-0.5, 0, 11.5)) > 2.0, "lão %s được %.1f m" % [ten, _lao.global_position.distance_to(Vector3(-0.5, 0, 11.5))])
 
 
 ## Lão đứng quay lưng ngoài sân, người đi sau lưng ở 6 m theo bốn kiểu.
