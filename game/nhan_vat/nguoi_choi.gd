@@ -39,6 +39,8 @@ var _giu: float = 0.0
 var _quang_duong: float = 0.0
 var _nhip: float = 0.0
 var _goc_tu: float = 0.0
+var _rung: float = 0.0
+var _rung_tat: float = 1.0
 
 @onready var dau: Node3D = $Dau
 @onready var mat: Camera3D = $Dau/Mat
@@ -64,7 +66,9 @@ func dang_cui() -> bool:
 
 
 func dat_cho(cho: Transform3D) -> void:
-	_ra_khoi_tu()
+	ra_khoi_tu()
+	_rung = 0.0
+	_lac_mat(0.0)
 	global_position = cho.origin
 	rotation = Vector3(0, cho.basis.get_euler().y, 0)
 	dau.rotation = Vector3.ZERO
@@ -98,7 +102,25 @@ func bao_tieng(tam: float) -> void:
 	get_tree().call_group(&"nghe_tieng", &"nghe", global_position, tam)
 
 
-func _ra_khoi_tu() -> void:
+## Rung camera, độ mạnh giảm về 0 trong số giây cho trước.
+func rung(manh: float, giay: float) -> void:
+	_rung = maxf(_rung, manh * CaiDat.muc_rung)
+	_rung_tat = _rung / maxf(0.05, giay)
+
+
+func _process(delta: float) -> void:
+	if _rung > 0.0:
+		_rung = maxf(0.0, _rung - _rung_tat * delta)
+		_lac_mat(_rung)
+
+
+func _lac_mat(manh: float) -> void:
+	mat.h_offset = randf_range(-1.0, 1.0) * manh * 0.05
+	mat.v_offset = randf_range(-1.0, 1.0) * manh * 0.05
+	mat.rotation.z = randf_range(-1.0, 1.0) * manh * 0.09
+
+
+func ra_khoi_tu() -> void:
 	if tu == null:
 		return
 	global_position = tu.vi_tri_ra()
@@ -115,7 +137,7 @@ func _physics_process(delta: float) -> void:
 		if y_dinh.dung:
 			AmThanh.phat_tai(get_parent(), "tu", global_position, -4.0)
 			bao_tieng(3.0)
-			_ra_khoi_tu()
+			ra_khoi_tu()
 		_dat_nham(null)
 		_dung_mat(delta, 1.42)
 		return

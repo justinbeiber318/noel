@@ -18,6 +18,7 @@ var _tam := ColorRect.new()
 var _vong_giu := ProgressBar.new()
 var _thanh_suc := ProgressBar.new()
 var _man := ColorRect.new()
+var _mau := ColorRect.new()
 var _giay := PanelContainer.new()
 var _tieu_de := Label.new()
 var _noi_dung := Label.new()
@@ -93,6 +94,26 @@ func doc(tieu_de: String, noi_dung: String) -> void:
 	get_tree().paused = true
 
 
+## Giấu nhiệm vụ, gợi ý, phụ đề, thanh sức khi có cảnh dàn sẵn che màn hình.
+func an_chu(co: bool) -> void:
+	for c: CanvasItem in [_nhac, _phu_de, _viec, _tam, _vong_giu, _thanh_suc]:
+		c.self_modulate.a = 0.0 if co else 1.0
+
+
+## Máu bắn lên màn hình rồi chảy xuống trong số giây cho trước.
+func mau_ban(giay: float) -> void:
+	var vl: ShaderMaterial = _mau.material
+	vl.set_shader_parameter(&"mam", randf() * 50.0)
+	vl.set_shader_parameter(&"ti_le", _mau.size.x / maxf(1.0, _mau.size.y))
+	vl.set_shader_parameter(&"tien", 0.0)
+	_mau.visible = true
+	create_tween().tween_method(func(t: float) -> void: vl.set_shader_parameter(&"tien", t), 0.05, 1.0, giay)
+
+
+func lau_mau() -> void:
+	_mau.visible = false
+
+
 ## Kéo màn đen tới độ mờ cho trước, trả về khi xong.
 func man_den(do_mo: float, giay: float) -> void:
 	var t := create_tween()
@@ -147,6 +168,12 @@ func _dat(c: Control, trai: float, tren: float, phai: float, duoi: float) -> voi
 
 
 func _dung_man_choi() -> void:
+	var vl_mau := ShaderMaterial.new()
+	vl_mau.shader = preload("res://giao_dien/mau.gdshader")
+	_mau.material = vl_mau
+	_mau.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_mau.visible = false
+	_dat(_mau, 0, 0, 1, 1)
 	_man.color = Color(0, 0, 0, 1)
 	_dat(_man, 0, 0, 1, 1)
 	_tam.color = Color(1, 1, 1, 0.45)
@@ -224,6 +251,7 @@ func _dung_bang() -> void:
 	_nut_lai.pressed.connect(func() -> void: bat_dau_moi.emit())
 	_thanh_keo(cot, "Độ nhạy chuột", 0.0006, 0.006, CaiDat.do_nhay_chuot, func(v: float) -> void: CaiDat.do_nhay_chuot = v)
 	_thanh_keo(cot, "Âm lượng tiếng hù", 0.0, 1.0, CaiDat.am_luong_hu, func(v: float) -> void: CaiDat.am_luong_hu = v)
+	_thanh_keo(cot, "Rung camera", 0.0, 1.0, CaiDat.muc_rung, func(v: float) -> void: CaiDat.muc_rung = v)
 	var nhay := CheckBox.new()
 	nhay.text = "Giảm nhấp nháy"
 	nhay.add_theme_font_size_override(&"font_size", 22)

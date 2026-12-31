@@ -5,6 +5,9 @@ extends CharacterBody3D
 
 signal da_bat(nguoi: NguoiChoi)
 
+## Vị trí mặt nạ so với gốc (mét): x là cao, y là nhô ra trước.
+const MAT_NA := Vector2(1.84, 0.35)
+
 @export var toc_di: float = 1.45
 @export var toc_rinh: float = 0.8
 @export var toc_duoi: float = 3.55
@@ -49,10 +52,18 @@ func xuat_hien(co: bool, cho := Vector3.INF, goc: float = 0.0) -> void:
 		_keo.stop()
 
 
+## Đặt lão sao cho mặt nạ ở đúng khoảng cách trước mắt người bị bắt.
+func cho_di_mat(mat_nguoi: Vector3, huong_toi_nguoi: Vector3, xa: float) -> Vector3:
+	return mat_nguoi - huong_toi_nguoi * (xa + MAT_NA.y) - Vector3.UP * MAT_NA.x
+
+
 ## Đứng làm bóng trang trí, không có não điều khiển.
 func dung_yen(cho: Vector3, goc: float) -> void:
 	xuat_hien(true, cho, goc)
 	hoat_dong = false
+	_keo.stop()
+	_hinh.position = Vector3.ZERO
+	_hinh.rotation = Vector3.ZERO
 
 
 func diem_mat() -> Vector3:

@@ -53,7 +53,7 @@
 
 ## 6. Nội dung
 1. Nạn nhân đều là người lớn. Không có trẻ em bị hại.
-2. Bạo lực gợi là chính: cắt cảnh, bóng, âm thanh. Không tả chi tiết vết thương.
+2. Bạo lực gợi là chính: cắt cảnh, bóng, âm thanh. Máu bắn lên màn hình khi bị bắt thì được. Không tả chi tiết vết thương.
 3. Có cảnh báo nội dung và ánh sáng nhấp nháy khi mở game; có tùy chọn giảm nhấp nháy.
 
 ## 7. Git

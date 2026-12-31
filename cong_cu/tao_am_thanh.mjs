@@ -193,3 +193,23 @@ ghi('go_ket', vang(ket(1.1, 26, 58), 0.6), 0.6);
   cong(x, loc(trang(g), 'dai', 130, 3), 0, 0.5);
   ghi('nen_cang', lap(x, 1), 0.6);
 }
+// Lão vồ sát mặt: tiếng gầm méo, gỗ nứt, chuông rung loạn rồi tiếng ướt
+{
+  const g = 1.9, x = tao(g);
+  let p = 0, q = 0;
+  for (let i = 0; i < x.length; i++) {
+    const t = i / SR, f = 92 + 60 * Math.exp(-t * 5) - 22 * t + 9 * Math.sin(TAU * 27 * t);
+    p += f / SR; q += (f * 1.503) / SR;
+    x[i] = (((p % 1) * 2 - 1) + 0.7 * ((q % 1) * 2 - 1) + 0.9 * nhieu() * (0.4 + 0.6 * Math.abs(Math.sin(TAU * 31 * t)))) * Math.min(1, t / 0.006) * Math.exp(-t / 0.62);
+  }
+  const co = tao(g);
+  for (const [f, qq, k] of [[430, 3, 1], [1050, 4, 0.9], [2500, 4, 0.55], [150, 1.2, 1]]) cong(co, loc(x, 'dai', f, qq), 0, k);
+  const y = co.map((v) => Math.tanh(v * 3.2));
+  cong(y, tao(0.7).map((_, i) => { const t = i / SR; return Math.sin(TAU * (78 * t - 34 * t * t)) * Math.exp(-t / 0.18); }), 0, 1.5);
+  for (let i = 0; i < 16; i++) { const f = 500 + rnd() * 2400; cong(y, tao(0.5).map((_, j) => Math.sin(TAU * f * j / SR) * Math.exp(-j / SR / 0.09)), rnd() * 0.9, 0.16); }
+  for (const l of [0.42, 0.8]) { // hai cú giật
+    cong(y, nhan(loc(trang(0.35), 'thap', (t) => 1500 - 3000 * t), (t) => Math.exp(-t / 0.06)), l, 2.4);
+    for (let i = 0; i < 26; i++) cong(y, nhan(loc(trang(0.05), 'dai', 500 + rnd() * 1300, 3), (t) => Math.exp(-t / 0.012)), l + rnd() * 0.22, 0.7 * rnd());
+  }
+  ghi('vo_mat', vang(y, 0.7, 0.15), 0.95);
+}

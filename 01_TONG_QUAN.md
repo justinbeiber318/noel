@@ -14,7 +14,7 @@
 | Chế độ | **Làm trước: chế độ cốt truyện, 1 người.** Co-op là chế độ khác, **để sau** (giai đoạn 2, 3). **Đã chốt 31/12/2026** |
 | Góc nhìn | Thứ nhất. **Đã chốt 31/12/2026** |
 | Đồ họa | Tả thực, vật liệu PBR, **không low-poly**. **Đã chốt 31/12/2026** |
-| Tông | Kinh dị nghiêm túc, ít máu me **(mặc định)** |
+| Tông | Kinh dị nghiêm túc. Máu chỉ bắn lên màn hình khi bị bắt, **đã chốt 31/12/2026**; ngoài ra ít máu me **(mặc định)** |
 | Nền tảng | Windows **(mặc định)** |
 
 ## Cốt truyện
@@ -46,7 +46,7 @@ Mục ghi **(mặc định)** là Claude đề xuất, chờ duyệt.
 - Không jumpscare khi đang đọc giấy tờ hoặc giải đố khó. Không làm người chơi thua ngay lập tức.
 - Theo luật nhấp nháy ở Rules mục 6, và có tùy chọn giảm âm lượng tiếng hù.
 
-**Bị bắt (mặc định):** quay lại điểm lưu gần nhất. Tự lưu khi giải xong câu đố hoặc vào khu mới.
+**Bị bắt (đã chốt 31/12/2026):** Lão Khang vồ tới dí mặt nạ sát mắt, máu bắn lên màn hình, camera rung, tối đen, rồi mới quay lại điểm lưu gần nhất. Cảnh vồ dài khoảng 1,2 giây; độ rung và âm lượng tiếng hù chỉnh được trong tùy chọn. Tự lưu khi giải xong câu đố hoặc vào khu mới.
 
 ## Lão Khang
 Áo đỏ cháy sém, mặt nạ Noel bằng gỗ nứt, kéo bao tải. Không nói, chỉ có tiếng chuông.
@@ -196,3 +196,4 @@ dem-24/
 | 31/12/2026 | Chốt làm chế độ cốt truyện trước (khám phá, giải đố, jumpscare), co-op để sau | Nhân vật chính, 5 chương, luật jumpscare mới là mặc định, chưa duyệt |
 | 31/12/2026 | Dựng Lão Khang tả thực, đặt cạnh hiên nhà | Tượng đứng yên, chưa có xương và hoạt ảnh. Khoảng 364.000 tam giác, chưa đo trên GTX 1660 |
 | 31/12/2026 | Mốc 1.1: đi lại, đèn, đọc, nhặt, câu đố đèn dầu và chìa, AI Lão Khang, tủ trốn, điểm lưu, jumpscare cửa sổ, bảng cảnh báo và tùy chọn, bot chơi thử | Lão chưa có xương, đi bằng cách lắc người. Âm thanh tổng hợp tạm. Điểm lưu chỉ trong bộ nhớ. Họ "Đinh" của Vy và lời trong sổ trực là mặc định |
+| 31/12/2026 | Cảnh bị bắt mới: lão dí sát mặt, máu, rung camera, tiếng gầm `vo_mat.wav` | Ngô treo dưới hiên bị giấu trong lúc vồ để không che mặt nạ. Tiếng gầm là âm tổng hợp tạm |

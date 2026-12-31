@@ -2,7 +2,8 @@ extends SceneTree
 ## Bot chơi thử chương 1 bằng ý định, đi lại và va chạm như người thật. Không dùng trong game.
 ## godot --headless --fixed-fps 60 --path game -s res://kiem_tra/bot_choi.gd -- <kịch bản> [thư mục ảnh]
 ## Kịch bản: thang (chơi tới hết), bi_bat (cho bắt 3 lần rồi chơi tiếp), thu_tu (làm lộn thứ tự), tuan_tra (lão đi 10 phút),
-## trong_nha (vào thẳng đoạn cuối), phim (gửi phím thật qua bàn phím).
+## trong_nha (vào thẳng đoạn cuối), phim (gửi phím thật qua bàn phím),
+## canh_bat (chụp cảnh bị bắt ở sân, trong tủ, sát tường).
 
 class BotDieuKhien:
 	extends Node
@@ -139,6 +140,7 @@ func _chay() -> void:
 		"bi_bat": await _bi_bat()
 		"thu_tu": await _thu_tu()
 		"tuan_tra": await _tuan_tra()
+		"canh_bat": await _canh_bat()
 		"phim": await _phim()
 		"trong_nha": await _chi_trong_nha()
 	print("KET QUA %s: %s" % [kich_ban, "ĐẠT" if _loi == 0 else "%d HỎNG" % _loi])
@@ -259,6 +261,36 @@ func _trong_nha() -> void:
 		await process_frame
 	_kt(_xong, "tới màn kết")
 	await _chup("ket")
+
+
+func _canh_bat() -> void:
+	for co: StringName in [&"so", &"den", &"dau", &"chia"]:
+		TienTrinh.dat(co)
+	TienTrinh.luu(Transform3D(Basis.IDENTITY, Vector3(-4.6, 0.05, -7.6)))
+	for ten: String in ["san", "tu", "hien"]:
+		_c._khoi_phuc()
+		await _cho(1.8)
+		var lao_o := Vector3(0.8, 0, 8.0)
+		if ten == "tu":
+			_nguoi.chui_vao(_c.get_node("TuSan"))
+			lao_o = _nguoi.tu.vi_tri_ra()
+		else:
+			_nguoi.global_position = Vector3(0, 0.05, 8.6) if ten == "san" else Vector3(-2.4, 0.42, 2.95)
+			if ten == "hien":
+				lao_o = Vector3(-2.4, 0.38, 3.95)
+		_lao.xuat_hien(true, lao_o, 0.0)
+		await _cho(0.1)
+		_c._bi_bat(_nguoi)
+		for moc: String in ["1", "2", "3"]:
+			await _cho({"1": 0.25, "2": 0.33, "3": 0.42}[moc])
+			var mat_na := _lao.global_transform * Vector3(0, LaoKhang.MAT_NA.x, LaoKhang.MAT_NA.y)
+			var o_mat := _nguoi.mat.global_transform.affine_inverse() * mat_na
+			_kt(_lao.is_visible_in_tree() and o_mat.z < 0.0 and o_mat.length() < 0.5 and Vector2(o_mat.x, o_mat.y).length() < 0.2, "%s %s: mặt nạ dí giữa màn hình (%s, lão ở %s)" % [ten, moc, o_mat, _lao.global_position])
+			await _chup("bat_%s_%s" % [ten, moc])
+		await _cho(4.5)
+		_kt(not _nguoi.khoa and not _nguoi.dang_tron() and _nguoi.den_sang and not _c.gd._mau.visible, "bị bắt ở %s: về điểm lưu, sạch máu" % ten)
+		_kt(is_zero_approx(_nguoi.mat.rotation.z) and is_zero_approx(_nguoi.mat.h_offset), "camera hết rung, không lệch")
+		_kt(is_equal_approx(_c.gd._phu_de.self_modulate.a, 1.0) and not _c._ngo.is_empty() and _c._ngo.all(func(m: Array) -> bool: return m[0].get_surface_override_material(m[1]) == m[2]), "chữ và ngô dưới hiên hiện lại")
 
 
 func _bam(ma: Key, giu: float = 0.1) -> void:
