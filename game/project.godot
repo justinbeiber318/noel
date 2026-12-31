@@ -3,7 +3,7 @@ config_version=5
 [application]
 
 config/name="Đêm 24"
-run/main_scene="res://canh/chuong_1.tscn"
+run/main_scene="res://canh/phong_tro.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 boot_splash/bg_color=Color(0.043, 0.078, 0.125, 1)
 

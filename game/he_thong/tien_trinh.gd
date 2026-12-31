@@ -3,14 +3,22 @@ extends RefCounted
 ## Tiến trình cốt truyện: các cờ đã đạt và điểm lưu, ghi ra file để tắt game mở lại vẫn chơi tiếp được.
 
 const PHIEN_BAN: int = 1
-const CO_HOP_LE: Array[StringName] = [&"so", &"den", &"dau", &"chia", &"cua", &"trong_nha", &"pin"]
+const CO_HOP_LE: Array[StringName] = [&"so", &"den", &"dau", &"chia", &"cua", &"trong_nha", &"pin", &"d_chong", &"d_bat"]
+const TEP_CU := "user://tien_trinh.json"
+const TEP_DEMO := "user://demo.json"
 
 ## Để trống thì không ghi file. Bot đổi sang file riêng để không đụng bản lưu của người chơi.
-static var tep: String = "user://tien_trinh.json"
+static var tep: String = TEP_CU
 static var so_lan_bi_bat: int = 0
 static var _co: Dictionary[StringName, bool] = {}
 static var _luu_co: Dictionary[StringName, bool] = {}
 static var _luu_cho: Transform3D
+
+
+## Bản demo lưu riêng, không đè bản lưu của chương cũ. Bot đã đặt file riêng thì giữ nguyên.
+static func dung_ban_demo() -> void:
+	if tep == TEP_CU:
+		tep = TEP_DEMO
 
 
 static func dat(ten: StringName) -> void:

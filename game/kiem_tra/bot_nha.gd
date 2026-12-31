@@ -25,6 +25,12 @@ const GOC: Array[Array] = [
 	["4_cua_so", Vector3(-6.2, 0, -4.8), Vector3(-4.2, 1.0, 0), false], ["5_cay_thong", Vector3(-5.2, 0, -2.6), Vector3(-3.1, 1.0, -4.7), false],
 	["6_hanh_lang", Vector3(-1.0, 0, -6.0), Vector3(-1.0, 1.4, -13), false], ["6_hanh_lang_chay", Vector3(-1.0, 0, -6.0), Vector3(-1.0, 1.4, -13), true],
 	["7_phong_an", Vector3(-2.6, 0, -8.7), Vector3(-6.0, 0.8, -7.6), false], ["9_dau_tay", Vector3(1.6, 0.45, -2.2), Vector3(1.5, 1.32, -3.36), true],
+	["a_cong", Vector3(0.1, 0, 7.5), Vector3(-0.3, 2.6, 0), false], ["a_cong_chay", Vector3(0.1, 0, 7.5), Vector3(-0.3, 2.6, 0), true],
+	["b_ra_cong", Vector3(0.0, 0, 3.6), Vector3(0.3, 0.9, 10), false], ["b_xe", Vector3(-0.3, 0, 7.9), Vector3(0.6, 0.7, 12), false],
+	["c_hien", Vector3(-1.9, 0, 3.6), Vector3(0.4, 1.7, 0), false], ["d_canh_trai", Vector3(3.5, 0, 5.5), Vector3(-5, 2.6, -1), false],
+	["e_hom_thu", Vector3(0.5, 0, 7.5), Vector3(1.25, 1.2, 6.1), false],
+	["f_phong_tre", Vector3(0.35, 0, -9.95), Vector3(3.7, 1.25, -10.2), false], ["g_phong_tre", Vector3(3.2, 0, -10.2), Vector3(0.3, 0.9, -10.4), false],
+	["h_phong_tre_chay", Vector3(0.35, 0, -9.95), Vector3(3.7, 1.0, -10.2), true],
 	["8_lich", Vector3(-4.75, 0, -1.6), Vector3(-4.75, 1.6, 0), false],
 ]
 
@@ -141,9 +147,12 @@ func _di(nguoi: NguoiChoi, ban_do: RID, toi: Vector3) -> bool:
 func _chup(c: Node3D, nguoi: NguoiChoi, thu_muc: String) -> void:
 	c.gd.visible = false
 	c.get_node(^"DauTay").visible = true
+	c.kich.tranh.dat(1.0)
 	var khung := root.get_viewport_rid()
 	RenderingServer.viewport_set_measure_render_time(khung, true)
 	for g: Array in GOC:
+		if thu_muc.ends_with("moi") and not g[0][0] in "abcdefgh":
+			continue
 		nguoi.dung_khung(true)
 		nguoi.global_position = g[1]
 		nguoi.dau.position.y = nguoi.mat_dung

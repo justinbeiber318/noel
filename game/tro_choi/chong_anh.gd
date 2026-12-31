@@ -133,6 +133,12 @@ func _dat_lam(co: bool) -> void:
 	doi.emit(co)
 
 
+## Chơi tiếp từ bản lưu sau trò này: coi như đã khớp.
+func dat_xong() -> void:
+	xong = true
+	_dat_lam(false)
+
+
 func _xong() -> void:
 	xong = true
 	_dat_lam(false)

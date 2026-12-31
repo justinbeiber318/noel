@@ -45,8 +45,8 @@ Mục tiêu: người chơi hiểu máy ảnh thấy được quá khứ, bị l
 | Phần | Xong |
 |---|---|
 | Chương chơi được theo truyện mới | 0/6 |
-| Mini game | 0/11 (máy ảnh cho trò 1 đã có) |
-| Bằng chứng đặt đúng chỗ | 0/10 (3 cái đang đặt thử) |
+| Mini game | 1/11 (Chồng ảnh) |
+| Bằng chứng đặt đúng chỗ | 1/10 |
 | Kết thúc | 0/3 |
 
 ### Việc để ra demo
@@ -55,9 +55,9 @@ Mục tiêu: người chơi hiểu máy ảnh thấy được quá khứ, bị l
 | D1 **(đã dựng, chờ duyệt)** | Dựng sảnh, cầu thang đá, hành lang, phòng khách, bản cháy trong ống kính | Đi lại được, ảnh chụp nhìn ưng |
 | D2 **(đã làm, chờ duyệt)** | Phòng trọ của Hạ An, tin nhắn trên laptop, chữ theo bản 4 | Không còn Vy, đèn bão, Danh Sách |
 | D3 **(đã làm, chờ duyệt)** | Mini game Chồng ảnh | Người mới tự hiểu trong 10 giây |
-| D4 | Chuông, lão cuối hành lang, trốn tủ, bị bắt sắp đặt | Chạy trọn không kẹt |
-| D5 | Đoạn săn thật, phòng trẻ em, tranh của Na, màn kết demo | Chơi từ đầu tới cuối |
-| D6 | Mặt trước nhà, cổng, xe; thay âm thanh tạm | Nghe và nhìn duyệt xong |
+| D4 **(đã làm, chờ duyệt)** | Chuông, lão cuối hành lang, trốn tủ, bị bắt sắp đặt | Chạy trọn không kẹt |
+| D5 **(đã làm, chờ duyệt)** | Đoạn săn thật, phòng trẻ em, tranh của Na, màn kết demo | Chơi từ đầu tới cuối |
+| D6 **(hình đã dựng, âm thanh chưa)** | Mặt trước nhà, cổng, xe; thay âm thanh tạm | Nghe và nhìn duyệt xong |
 | D7 | Người ngoài chơi thử, đo GTX 1660, đóng gói bản Windows | 3 người chơi hết, không lỗi Chặn |
 
 ### Sau demo

@@ -17,6 +17,15 @@
 [ext_resource type="Script" path="res://tro_choi/chong_anh.gd" id="chong"]
 [ext_resource type="Texture2D" path="res://models/tu_dung/anh/dau_chan.png" id="chan"]
 
+[ext_resource type="PackedScene" path="res://models/tu_dung/nha_ngoai.glb" id="ngoai"]
+[ext_resource type="PackedScene" path="res://models/tu_dung/nha_ngoai_va_cham.glb" id="ngoai_vc"]
+[ext_resource type="PackedScene" path="res://models/tu_dung/san_vung_cao.glb" id="vung_cao"]
+[ext_resource type="PackedScene" path="res://models/tu_dung/nha_cua_tre.glb" id="cua_tre"]
+[ext_resource type="PackedScene" path="res://nhan_vat/lao_khang_song.tscn" id="lao"]
+[ext_resource type="Script" path="res://canh/kich_ban_demo.gd" id="kich"]
+[ext_resource type="Script" path="res://tro_choi/tranh_na.gd" id="tranh"]
+[ext_resource type="Texture2D" path="res://models/tu_dung/anh/bien_lam.png" id="bien"]
+
 [sub_resource type="Environment" id="moi_truong"]
 background_mode = 1
 background_color = Color(0.043, 0.078, 0.125, 1)
@@ -72,8 +81,46 @@ roughness = 0.9
 material = SubResource("vl_tuyet_san")
 size = Vector2(160, 160)
 
-[sub_resource type="BoxShape3D" id="chan_cua"]
-size = Vector3(10, 3, 0.2)
+[sub_resource type="ParticleProcessMaterial" id="hat_tuyet"]
+emission_shape = 3
+emission_box_extents = Vector3(9, 4, 5)
+direction = Vector3(0.3, -1, 0.1)
+spread = 12.0
+initial_velocity_min = 0.5
+initial_velocity_max = 1.0
+gravity = Vector3(0, 0, 0)
+turbulence_enabled = true
+turbulence_noise_strength = 0.35
+turbulence_noise_scale = 3.0
+turbulence_influence_min = 0.03
+turbulence_influence_max = 0.08
+scale_min = 0.5
+scale_max = 1.3
+
+[sub_resource type="BoxMesh" id="mai_tre"]
+size = Vector3(4.2, 0.1, 4.3)
+
+[sub_resource type="BoxShape3D" id="h_cua_tre"]
+size = Vector3(0.08, 2.1, 0.92)
+
+[sub_resource type="BoxShape3D" id="h_dung_cua"]
+size = Vector3(0.3, 1.9, 0.86)
+
+[sub_resource type="BoxShape3D" id="h_hom_thu"]
+size = Vector3(0.44, 0.44, 0.36)
+
+[sub_resource type="BoxShape3D" id="h_cong"]
+size = Vector3(2.8, 1.9, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="vl_bien"]
+transparency = 1
+albedo_texture = ExtResource("bien")
+albedo_color = Color(0.8, 0.8, 0.78, 1)
+roughness = 0.9
+
+[sub_resource type="QuadMesh" id="o_bien"]
+material = SubResource("vl_bien")
+size = Vector2(0.3, 0.15)
 
 [sub_resource type="ParticleProcessMaterial" id="hat_bui"]
 emission_shape = 3
@@ -107,6 +154,23 @@ height = 64
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="vl_tuyet"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.42, 0.5, 0.58, 0.75)
+albedo_texture = SubResource("cham_tron")
+billboard_mode = 3
+billboard_keep_scale = true
+proximity_fade_enabled = true
+proximity_fade_distance = 0.3
+distance_fade_mode = 1
+distance_fade_min_distance = 0.6
+distance_fade_max_distance = 1.8
+
+[sub_resource type="QuadMesh" id="o_tuyet"]
+material = SubResource("vl_tuyet")
+size = Vector2(0.024, 0.024)
 
 [sub_resource type="Gradient" id="g_khoi"]
 offsets = PackedFloat32Array(0, 0.2, 1)
@@ -225,7 +289,7 @@ light_energy = 0.9
 light_angular_distance = 0.6
 light_volumetric_fog_energy = 2.0
 shadow_enabled = true
-directional_shadow_max_distance = 25.0
+directional_shadow_max_distance = 32.0
 
 [node name="TrangCuoiHanhLang" type="SpotLight3D" parent="."]
 position = Vector3(-1.0, 3.6, -16.2)
@@ -268,6 +332,14 @@ position = Vector3(0.05, 5.97, -3.1)
 cast_shadow = 3
 mesh = SubResource("mai_sanh")
 
+[node name="MaiTre" type="MeshInstance3D" parent="NhaBayGio"]
+position = Vector3(1.85, 3.12, -10.2)
+cast_shadow = 3
+mesh = SubResource("mai_tre")
+
+[node name="TranhNa" type="Node3D" parent="NhaBayGio"]
+script = ExtResource("tranh")
+
 [node name="Bui" type="GPUParticles3D" parent="NhaBayGio"]
 position = Vector3(-3, 1.4, -5)
 amount = 500
@@ -305,6 +377,110 @@ loi_nhac = "Xem"
 
 [node name="Vung" type="CollisionShape3D" parent="NhaBayGio/XemDuoc/KhoiLo"]
 shape = SubResource("h_KhoiLo")
+
+[node name="HomThu" type="Area3D" parent="NhaBayGio/XemDuoc"]
+position = Vector3(1.25, 1.26, 6.1)
+script = ExtResource("vtt")
+ma = &"c1_15_ha"
+loi_nhac = "Xem"
+
+[node name="Vung" type="CollisionShape3D" parent="NhaBayGio/XemDuoc/HomThu"]
+shape = SubResource("h_hom_thu")
+
+[node name="CongSat" type="Area3D" parent="NhaBayGio/XemDuoc"]
+position = Vector3(0, 1, 8.68)
+script = ExtResource("vtt")
+ma = &"c1_14_ha"
+loi_nhac = "Xem"
+
+[node name="Vung" type="CollisionShape3D" parent="NhaBayGio/XemDuoc/CongSat"]
+shape = SubResource("h_cong")
+
+[node name="Ngoai" parent="." instance=ExtResource("ngoai")]
+script = ExtResource("gan")
+tu_tim = true
+
+[node name="BienLam" type="MeshInstance3D" parent="."]
+position = Vector3(1.25, 1.22, 6.243)
+mesh = SubResource("o_bien")
+
+[node name="VungCao" parent="." instance=ExtResource("vung_cao")]
+position = Vector3(-1.5, 0, -4)
+script = ExtResource("gan")
+tu_tim = true
+
+[node name="VaChamNgoai" parent="." groups=["nguon_duong_di"] instance=ExtResource("ngoai_vc")]
+
+[node name="TuyetRoi" type="GPUParticles3D" parent="."]
+position = Vector3(-1, 4.5, 6.4)
+amount = 4000
+lifetime = 9.0
+preprocess = 9.0
+visibility_aabb = AABB(-14, -12, -10, 28, 20, 20)
+process_material = SubResource("hat_tuyet")
+draw_pass_1 = SubResource("o_tuyet")
+
+[node name="DenXe" type="SpotLight3D" parent="."]
+position = Vector3(0.75, 0.66, 10.45)
+rotation_degrees = Vector3(2, 9, 0)
+light_color = Color(1, 0.8, 0.5, 1)
+light_energy = 5.0
+light_volumetric_fog_energy = 1.6
+shadow_enabled = true
+spot_range = 14.0
+spot_angle = 38.0
+
+[node name="CuaTre" type="Node3D" parent="."]
+position = Vector3(-0.15, 0, -9.5)
+
+[node name="Hinh" parent="CuaTre" instance=ExtResource("cua_tre")]
+script = ExtResource("gan")
+tu_tim = true
+
+[node name="Than" type="StaticBody3D" parent="CuaTre" groups=["nguon_duong_di"]]
+position = Vector3(0, 1.05, -0.45)
+
+[node name="Hinh" type="CollisionShape3D" parent="CuaTre/Than"]
+shape = SubResource("h_cua_tre")
+
+[node name="MoCuaTre" type="Area3D" parent="."]
+position = Vector3(-0.22, 1.05, -9.95)
+script = ExtResource("vtt")
+ma = &"cua_tre"
+
+[node name="Vung" type="CollisionShape3D" parent="MoCuaTre"]
+shape = SubResource("h_dung_cua")
+
+[node name="TrangPhongTre" type="SpotLight3D" parent="."]
+position = Vector3(1.85, 3.9, -16.0)
+rotation_degrees = Vector3(-32, 180, 0)
+light_color = Color(0.62, 0.74, 0.92, 1)
+light_energy = 8.0
+light_volumetric_fog_energy = 2.0
+shadow_enabled = true
+spot_range = 13.0
+spot_angle = 20.0
+
+[node name="Hat" type="OmniLight3D" parent="TrangPhongTre"]
+light_color = Color(0.62, 0.74, 0.92, 1)
+light_energy = 0.0
+light_specular = 0.0
+light_volumetric_fog_energy = 0.0
+omni_range = 5.0
+top_level = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 2.1, -10.4)
+
+[node name="AnhMat" type="OmniLight3D" parent="."]
+light_color = Color(1, 0.62, 0.35, 1)
+light_energy = 0.0
+light_volumetric_fog_energy = 0.0
+omni_range = 1.7
+shadow_enabled = true
+
+[node name="Lao" parent="." instance=ExtResource("lao")]
+
+[node name="KichBan" type="Node" parent="."]
+script = ExtResource("kich")
 
 [node name="TraiChay" type="Node3D" parent="."]
 visible = false
@@ -417,14 +593,8 @@ position = Vector3(-2.34, 0, -7.3)
 rotation_degrees = Vector3(0, -90, 0)
 
 [node name="SanTruoc" type="MeshInstance3D" parent="."]
-position = Vector3(0, -0.075, 0)
+position = Vector3(0, -0.3, 0)
 mesh = SubResource("san_truoc")
-
-[node name="ChanCua" type="StaticBody3D" parent="."]
-position = Vector3(0, 1.5, 1.3)
-
-[node name="Hinh" type="CollisionShape3D" parent="ChanCua"]
-shape = SubResource("chan_cua")
 
 [node name="DauTay" type="Node3D" parent="."]
 position = Vector3(1.5, 1.32, -3.36)

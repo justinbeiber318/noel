@@ -1,6 +1,12 @@
 extends SceneTree
-## Chơi phần trong nhà của bản demo: chồng ảnh, chụp dấu tay và các đoạn sau.
-## godot --headless --fixed-fps 60 --path game -s res://kiem_tra/bot_demo.gd -- [thư mục ảnh]
+## Chơi bản demo từ cổng tới màn kết. Các kịch bản:
+##   dau         cổng, vào nhà, chồng ảnh, chụp dấu tay, tới hai tiếng chuông
+##   tron        từ bản lưu: chuông, chụp flash thấy lão, trốn tủ, bị bắt sắp đặt, tỉnh dậy ở cổng
+##   khong_tron  không chụp, không trốn: vẫn phải qua được
+##   ngoi_li     trốn rồi ngồi lì trong tủ
+##   san         từ cổng: bị bắt thật một lần, rồi lẻn tới phòng trẻ em, xem hết tranh, tới màn kết
+##   menu        chơi tiếp và chơi lại từ phòng trọ
+## godot --headless --fixed-fps 60 --path game -s res://kiem_tra/bot_demo.gd -- <kịch bản> [thư mục ảnh]
 
 class Tay:
 	extends Node
@@ -14,6 +20,8 @@ class Tay:
 		ra.dung = y.dung
 		ra.giu_dung = y.giu_dung
 		ra.ron_ren = y.ron_ren
+		ra.bat_den = y.bat_den
+		y.bat_den = false
 		y.chup = false
 		y.dung = false
 		y.lay_net = 0
@@ -35,10 +43,10 @@ func _kt(dung: bool, ten: String) -> void:
 
 
 func _anh(ten: String) -> void:
-	if _tham_so.is_empty():
+	if _tham_so.size() < 2:
 		return
 	await RenderingServer.frame_post_draw
-	root.get_texture().get_image().save_png(_tham_so[0].path_join(ten + ".png"))
+	root.get_texture().get_image().save_png(_tham_so[1].path_join(ten + ".png"))
 
 
 func _cho(giay: float) -> void:
@@ -80,7 +88,36 @@ func _nhin(diem: Vector3) -> void:
 
 
 func _chay() -> void:
+	var ten: String = _tham_so[0] if not _tham_so.is_empty() else "dau"
 	CaiDat.tep = "user://bot_demo.cfg"
+	TienTrinh.tep = "user://bot_demo_%s.json" % ten
+	TienTrinh.xoa_tep()
+	match ten:
+		"dau":
+			await _vao([])
+			await _dau()
+		"tron", "khong_tron", "ngoi_li":
+			await _vao([&"d_chong"], Vector3(0.9, 0.05, -0.9))
+			await call("_" + ten)
+		"san":
+			await _vao([&"d_chong", &"d_bat"], NhaOngLam.CHO_BAT_DAU)
+			await _san()
+		"menu":
+			await _menu()
+	TienTrinh.xoa_tep()
+	print("XONG %s loi=%d" % [ten, _loi])
+	quit(1 if _loi else 0)
+
+
+func _vao(co: Array[StringName], cho := Vector3.ZERO) -> void:
+	if not co.is_empty():
+		TienTrinh.lam_moi(Transform3D(Basis.IDENTITY, cho))
+		for c in co:
+			TienTrinh.dat(c)
+		SoTay.them(&"bc01", null)
+		TienTrinh.luu(Transform3D(Basis.IDENTITY, cho))
+		_kt(TienTrinh.doc_tep(), "ban luu doc lai duoc")
+		NhaOngLam.tu_phong_tro = true
 	_c = (load("res://canh/nha_ong_lam.tscn") as PackedScene).instantiate()
 	_c.co_mo_dau = false
 	root.add_child(_c)
@@ -88,12 +125,201 @@ func _chay() -> void:
 	_nguoi = _c.nguoi
 	_c.add_child(_tay)
 	_nguoi.dieu_khien = _tay
-	_c.gd._nut.pressed.emit()
+	if co.is_empty():
+		_c.gd._nut.pressed.emit()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	_kt(await _doi(func() -> bool: return not _nguoi.khoa, 6), "vao nha di duoc")
+	_kt(await _doi(func() -> bool: return not _nguoi.khoa, 9), "vao choi, di duoc")
+
+
+func _toi_doan(d: KichBanDemo.Doan, giay: float) -> bool:
+	return await _doi(func() -> bool: return _c.kich.doan == d, giay)
+
+
+func _dau() -> void:
+	_kt(_nguoi.global_position.z > 6.5, "bat dau o trong cong")
+	await _cho(1.2)
+	await _anh("a_cong")
+	_kt(await _di(Vector3(-0.4, 0, -1.4), 14), "di bo tu cong vao nha")
+	_kt(_c.kich.doan == KichBanDemo.Doan.CHONG_ANH and _c.trong_nha, "vao nha thi sang doan chong anh")
 	await _chong_anh()
-	print("XONG loi=%d" % _loi)
-	quit(1 if _loi else 0)
+	_kt(await _toi_doan(KichBanDemo.Doan.CHUONG, 4), "ha may thi toi doan chuong")
+	_kt(FileAccess.file_exists(TienTrinh.tep) and TienTrinh.roi(&"d_chong"), "da luu sau bang chung 1")
+
+
+func _tron() -> void:
+	var k := _c.kich
+	_kt(k.doan == KichBanDemo.Doan.CHUONG, "choi tiep dung doan chuong")
+	await _di(Vector3(-0.9, 0, -1.8))
+	_kt(await _doi(func() -> bool: return k._cho_bong, 16), "hai tieng chuong roi den pin tat")
+	_kt(not _nguoi.den_sang and not _c.kich.lao.visible, "toi, chua thay lao")
+	_nhin(Vector3(-1.0, 1.4, -11.5))
+	_tay.y.giu_may = true
+	await _cho(0.6)
+	var luc_chup: Array[Vector3] = []
+	_nguoi.may.sap_chup.connect(func() -> void: luc_chup.append(k.lao.global_position if k.lao.visible else Vector3.INF))
+	_tay.y.chup = true
+	await _doi(func() -> bool: return not luc_chup.is_empty() and not k._co_bong, 2.0)
+	_kt(luc_chup.size() == 1 and luc_chup[0].distance_to(Vector3(-1, 0, -8.6)) < 0.3, "chup flash: lao dung trong hanh lang")
+	if _tham_so.size() > 1:
+		SoTay.anh_tam[0].get_image().save_png(_tham_so[1].path_join("z_flash.png"))
+	_kt(not k.lao.visible, "chup xong thi khong co ai")
+	await _cho(0.5)
+	await _anh("b_tam_anh")
+	_tay.y.giu_may = false
+	_kt(await _toi_doan(KichBanDemo.Doan.TRON, 8), "sang doan tron")
+	await _cho(0.3)
+	var tu: ChoTron = _c.get_node(^"NhaBayGio/TuSanh")
+	_kt(await _di(tu.vi_tri_ra(), 8), "chay toi tu")
+	_nhin(tu.global_position + Vector3.UP)
+	await _cho(0.2)
+	_tay.y.dung = true
+	await _cho(0.2)
+	_kt(_nguoi.dang_tron(), "chui vao tu")
+	_kt(await _doi(func() -> bool: return k._buoc_tron == 2, 30), "lao toi dung truoc tu")
+	await _cho(1.6)
+	_kt(k.lao.global_position.distance_to(_nguoi.global_position) < 1.9 and _c.gd._phu_de.text == tr("c1_08_tre"), "lao sat tu (%.1f m), co tieng suyt" % k.lao.global_position.distance_to(_nguoi.global_position))
+	await _anh("c_truoc_tu")
+	_kt(await _toi_doan(KichBanDemo.Doan.BAT, 14) and not k.lao.visible, "lao di khuat")
+	await _cho(1.0)
+	_tay.y.dung = true
+	await _cho(0.3)
+	_kt(not _nguoi.dang_tron(), "ra khoi tu")
+	await _bi_bat_sap_dat()
+
+
+func _bi_bat_sap_dat() -> void:
+	var k := _c.kich
+	_kt(await _doi(func() -> bool: return k._dang_bat, 40), "bi vo")
+	await _cho(0.6)
+	await _anh("d_bi_vo")
+	_kt(await _toi_doan(KichBanDemo.Doan.SAN, 12) and await _doi(func() -> bool: return not _nguoi.khoa, 5), "tinh day va di duoc")
+	_kt(_nguoi.global_position.distance_to(NhaOngLam.CHO_BAT_DAU) < 0.5 and _nguoi.den_sang, "tinh day o cong, den pin sang")
+	_kt(_c.gd._nhac.text == "", "khong con loi nhac ra khoi tu")
+	_kt(TienTrinh.so_lan_bi_bat == 0 and SoTay.pin > 0.8 and SoTay.co(&"bc01") and TienTrinh.roi(&"d_bat"), "lan sap dat: khong mat gi, da luu")
+	await _cho(1.5)
+	await _anh("e_tinh_day")
+
+
+func _khong_tron() -> void:
+	_kt(await _toi_doan(KichBanDemo.Doan.TRON, 55), "khong chup thi tu qua")
+	await _di(Vector3(-3.0, 0, -2.9))
+	await _bi_bat_sap_dat()
+
+
+func _ngoi_li() -> void:
+	_c.kich.giay_cho_chup = 1.0
+	_kt(await _toi_doan(KichBanDemo.Doan.TRON, 25), "toi doan tron")
+	var tu: ChoTron = _c.get_node(^"NhaBayGio/TuPhongKhach")
+	await _di(tu.vi_tri_ra(), 10)
+	_nhin(tu.global_position + Vector3.UP)
+	await _cho(0.2)
+	_tay.y.dung = true
+	await _bi_bat_sap_dat()
+
+
+func _san() -> void:
+	var k := _c.kich
+	_kt(k.doan == KichBanDemo.Doan.SAN and _nguoi.global_position.z > 6.5, "choi tiep o cong")
+	await _di(Vector3(-0.6, 0, -2.0), 14)
+	_kt(k.lao.hoat_dong and k.nao.is_physics_processing(), "vao nha thi lao ra san")
+	_kt(k.lao.global_position.distance_to(_nguoi.global_position) > 4.0, "lao khong hien ngay canh")
+	# Đứng ầm ĩ giữa sảnh cho lão bắt
+	var giay := 0
+	while not k._dang_bat and giay < 60:
+		giay += 1
+		_nguoi.bao_tieng(12.0)
+		await _cho(1.0)
+	_kt(k._dang_bat, "dung giua sanh lam on thi bi bat sau %d s" % giay)
+	_kt(await _doi(func() -> bool: return not k._dang_bat and not _nguoi.khoa, 14), "ve cong di duoc")
+	_kt(TienTrinh.so_lan_bi_bat == 1 and SoTay.pin < 0.2 and _nguoi.global_position.z > 6.5, "mat vien pin, tinh lan bat")
+	# Lẻn tới phòng trẻ em: chờ lão ở xa hành lang rồi mới đi
+	var lan := 0
+	while k.doan == KichBanDemo.Doan.SAN and lan < 8:
+		lan += 1
+		if await _len():
+			break
+		await _doi(func() -> bool: return not _nguoi.khoa and not k._dang_bat, 14)
+	_kt(k.doan == KichBanDemo.Doan.TRE, "len toi phong tre em (%d luot, bi bat %d lan)" % [lan, TienTrinh.so_lan_bi_bat])
+	if k.doan != KichBanDemo.Doan.TRE:
+		return
+	await _cho(0.6)
+	_kt(not k.lao.visible and not k._cua_dang_mo(), "vao la cua dong, lao o ngoai")
+	_nhin(k.tranh.cho_buc_cuoi())
+	await _doi(func() -> bool: return k.tranh._vl[5].get_shader_parameter(&"tien") > 0.45, 40)
+	await _anh("f_dang_ve")
+	_kt(await _doi(func() -> bool: return k.tranh._vl[5].get_shader_parameter(&"tien") >= 1.0, 10), "ve xong buc cuoi")
+	await _cho(1.0)
+	await _anh("g_ve_xong")
+	_kt(await _toi_doan(KichBanDemo.Doan.HET, 30), "toi man ket")
+	_kt(await _doi(func() -> bool: return _c.gd._bang.visible, 12), "hien bang het ban demo")
+	await _anh("h_het")
+	_kt(not FileAccess.file_exists(TienTrinh.tep), "xong thi xoa ban luu")
+
+
+## Một lượt lẻn như người chơi: tắt đèn, rón rén vào tủ sảnh, đợi lão qua phòng khách rồi mới ra hành lang mở cửa.
+func _len() -> bool:
+	var k := _c.kich
+	_tay.y.bat_den = _nguoi.den_sang
+	await _di(Vector3(1.2, 0, 0.7), 14)
+	_tay.y.ron_ren = true
+	await _di(Vector3(1.2, 0, -0.75), 6)
+	var tu: ChoTron = _c.get_node(^"NhaBayGio/TuSanh")
+	await _doi(func() -> bool: return k._dang_bat or k.lao.hoat_dong and k.lao.global_position.z < -6.4, 40)
+	await _di(tu.vi_tri_ra(), 8)
+	_nhin(tu.global_position + Vector3.UP)
+	await _cho(0.1)
+	_tay.y.dung = true
+	await _cho(0.2)
+	if k._dang_bat or not _nguoi.dang_tron():
+		print("  chua vao duoc tu: nguoi %s nham %s bat=%s, lao %s %s" % [_nguoi.global_position, _nguoi._dang_nham, k._dang_bat, k.lao.global_position, NaoAI.TrangThai.keys()[k.nao.trang_thai]])
+		return false
+	# Nghe lão đi qua sảnh, lên hành lang rồi rẽ vào phòng ăn thì ra
+	await _doi(func() -> bool: return k._dang_bat or k.lao.global_position.x > -1.6 and k.lao.global_position.z > -5.0, 60)
+	await _doi(func() -> bool: return k._dang_bat or k.nao.trang_thai == NaoAI.TrangThai.TUAN_TRA and k.lao.global_position.x < -4.0 and k.lao.global_position.z < -6.0, 60)
+	_tay.y.dung = true
+	await _cho(0.2)
+	await _di(Vector3(-0.75, 0, -9.95), 16)
+	_nguoi.rotation.y = -PI / 2
+	_nguoi.dau.rotation.x = -0.2
+	_tay.y.giu_dung = true
+	var mo := await _doi(func() -> bool: return k._cua_dang_mo() or k._dang_bat, 4)
+	_tay.y.giu_dung = false
+	_tay.y.ron_ren = false
+	if not mo or k._dang_bat:
+		print("  hong o cua: nguoi %s, lao %s %s" % [_nguoi.global_position, k.lao.global_position, NaoAI.TrangThai.keys()[k.nao.trang_thai]])
+		return false
+	_tay.y.huong = Vector2(0, 1)
+	var vao := await _toi_doan(KichBanDemo.Doan.TRE, 3)
+	await _cho(0.5)
+	_tay.y.huong = Vector2.ZERO
+	return vao
+
+
+func _menu() -> void:
+	TienTrinh.lam_moi(Transform3D(Basis.IDENTITY, NhaOngLam.CHO_BAT_DAU))
+	TienTrinh.dat(&"d_chong")
+	TienTrinh.dat(&"d_bat")
+	SoTay.them(&"bc01", null)
+	TienTrinh.luu(Transform3D(Basis.IDENTITY, NhaOngLam.CHO_BAT_DAU))
+	change_scene_to_file("res://canh/phong_tro.tscn")
+	await _cho_canh("PhongTro")
+	_kt(current_scene.gd._bang.visible and current_scene.gd._nut_lai.visible, "co ban luu thi co nut choi tiep va choi lai")
+	current_scene.gd._nut.pressed.emit()
+	await _cho_canh("NhaOngLam")
+	_c = current_scene
+	_kt(await _toi_doan(KichBanDemo.Doan.SAN, 4) and SoTay.co(&"bc01"), "choi tiep vao dung doan san, con bang chung")
+	_c.gd.bat_dau_moi.emit()
+	await _cho_canh("PhongTro")
+	_kt(not current_scene.gd._bang.visible and current_scene._bat_dau and not SoTay.co(&"bc01"), "choi lai tu dau thi vao thang, so trong")
+
+
+func _cho_canh(ten: String) -> void:
+	for _i in 600:
+		await process_frame
+		if current_scene != null and current_scene.name == ten:
+			break
+	await process_frame
+	await process_frame
 
 
 func _chong_anh() -> void:

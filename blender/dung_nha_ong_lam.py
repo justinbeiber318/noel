@@ -1,5 +1,6 @@
-"""Tầng trệt nhà ông Lâm: sảnh, hành lang, phòng khách, phòng ăn. Xuất 4 file:
-nha_chung (đồ đá còn lại từ trại cũ), nha_lanh (nhà bây giờ), nha_chay (trại cháy, chỉ thấy qua ống kính), nha_va_cham.
+"""Tầng trệt nhà ông Lâm: sảnh, hành lang, phòng khách, phòng ăn, phòng trẻ em. Xuất 5 file:
+nha_chung (đồ đá còn lại từ trại cũ), nha_lanh (nhà bây giờ), nha_chay (trại cháy, chỉ thấy qua ống kính), nha_va_cham, nha_cua_tre (cánh cửa phòng trẻ em).
+Mặt ngoài nhà và sân: dung_ngoai_nha.py.
 Cửa trước ở gốc toạ độ, nhà lùi về +Y (trong Godot là -Z). Đơn vị mét.
 blender --background --factory-startup --python blender/dung_nha_ong_lam.py
 """
@@ -12,7 +13,7 @@ import bpy
 from mathutils import Vector as V
 
 sys.path.insert(0, str(Path(__file__).parent))
-from luoi_chi_tiet import Luoi, chia, huong_ra_ngoai, mat_luoi, nhieu, xuat  # noqa: E402
+from luoi_chi_tiet import Luoi, chia, da, mat_luoi, nhieu, xuat  # noqa: E402
 
 random.seed(24)
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -30,35 +31,14 @@ TUONG = [
     ((-7.5, 6.2), (-2.2, 6.2), CAO, [(2.0, 3.1, 0, 2.1)]),
     ((-2.2, 6.2), (2.3, 6.2), CAO_SANH, [(.45, 1.95, 0, 2.4)]),
     ((-1.85, 6.2), (-1.85, 13), CAO, [(1.8, 2.9, 0, 2.1)]),
-    ((-.15, 6.2), (-.15, 13), CAO, []),
+    ((-.15, 6.2), (-.15, 13), CAO, [(3.3, 4.2, 0, 2.1)]),
     ((-1.85, 13), (-.15, 13), CAO, [(.45, 1.25, 1.0, 2.2)]),
     ((-7.5, 10), (-1.85, 10), CAO, [(2.0, 3.4, .9, 2.2)]),
+    ((-.15, 8.2), (3.8, 8.2), CAO, []),
+    ((3.8, 8.2), (3.8, 12.2), CAO, []),
+    ((-.15, 12.2), (3.8, 12.2), CAO, [(1.4, 2.6, .95, 2.15)]),
 ]
 DAY = .16
-
-
-@huong_ra_ngoai
-def da(l, tam, co, sac, k=3, gai=.12, vuong=.3, vl="da"):
-    lech, sang = random.uniform(0, 90), random.uniform(.75, 1.1)
-    for t in range(3):
-        for dau in (-1, 1):
-            hang = []
-            for i in range(k + 1):
-                for j in range(k + 1):
-                    p = [0, 0, 0]
-                    p[t], p[(t + 1) % 3], p[(t + 2) % 3] = dau, -1 + 2 * i / k, -1 + 2 * j / k
-                    v = V(p)
-                    v = v.lerp(v.normalized() * 1.18, vuong) * (1 + gai * nhieu(v, 1.3, lech) + gai * .5 * nhieu(v, 3.1, lech))
-                    v = V((v.x * co[0] / 2, v.y * co[1] / 2, v.z * co[2] / 2))
-                    c = sang * (.85 + .2 * nhieu(v, 6, lech))
-                    q = V(tam) + v
-                    hang.append((l.d(q, [min(1, s * c) for s in sac] + [0]), ((q[(t + 1) % 3] + lech) / .8, (q[(t + 2) % 3] + lech) / .8)))
-            for i in range(k):
-                for j in range(k):
-                    o = [i * (k + 1) + j, (i + 1) * (k + 1) + j, (i + 1) * (k + 1) + j + 1, i * (k + 1) + j + 1]
-                    if dau < 0:
-                        o.reverse()
-                    l.m(tuple(hang[q][0] for q in o), tuple(hang[q][1] for q in o), vl)
 
 
 # ==================== Phần đá cũ ====================
@@ -193,7 +173,7 @@ for x in TUONG:
     tuong(chay, *x, True)
 
 # ==================== Sàn, trần ====================
-PHONG = [(-7.5, -2.2, 0, 6.2, CAO), (-2.2, 2.3, 0, 6.2, CAO_SANH), (-1.85, -.15, 6.2, 13, CAO), (-7.5, -1.85, 6.2, 10, CAO)]
+PHONG = [(-7.5, -2.2, 0, 6.2, CAO), (-2.2, 2.3, 0, 6.2, CAO_SANH), (-1.85, -.15, 6.2, 13, CAO), (-7.5, -1.85, 6.2, 10, CAO), (-.15, 3.8, 8.2, 12.2, CAO)]
 
 
 def bui(x, y):
@@ -269,11 +249,7 @@ def canh_cua(l, tam, rong, cao, h, n, goc=0.0, sac=(.46, .34, .25)):
 
 
 canh_cua(lanh, (-.66, .02, 0), 1.34, 2.16, (1, 0, 0), (0, 1, 0), 1.5)         # cửa trước mở vào trong
-canh_cua(lanh, (-.26, 9.5, 0), .9, 2.1, (0, 1, 0), (-1, 0, 0))                # phòng trẻ em, đóng
 canh_cua(lanh, (1.15, 6.09, 3.22), .95, 2.05, (1, 0, 0), (0, -1, 0))          # đầu cầu thang, đóng
-for x, y in ((-.24, 9.46), (-.24, 10.44)):
-    lanh.van((x, y, 1.08), 2.2, .1, .06, (0, 0, 1), (-1, 0, 0), "go_van", GO)
-lanh.van((-.24, 9.95, 2.16), 1.1, .1, .06, (0, 1, 0), (-1, 0, 0), "go_van", GO)
 # Chỗ nghỉ đầu thang
 lanh.van((1.6, 6.1, 3.2), 1.3, .3, .06, (1, 0, 0), (0, 0, 1), "go_van", GO)
 
@@ -529,13 +505,94 @@ for i in range(0, 9, 2):
     p = V((T["x0"] + .07, T["y0"] + T["sau"] * (i + .5), T["cao"] * (i + 1)))
     chay.than_go(p, p + V((random.uniform(-.05, .05), 0, random.uniform(.25, .8))), .022, .01, sac=SAC_CHAY, n=8, go_ghe=.2)
 
+# ==================== Phòng trẻ em ====================
+def giuong_go(x, y, dai=1.75, rong=.82, chan=(.5, .5, .5)):
+    """Giường gỗ con, đầu giường quay về +x; chăn gối còn nguyên, phủ bụi."""
+    sac = (.5, .4, .3)
+    for sx in (-1, 1):
+        cao = .95 if sx > 0 else .62
+        for sy in (-1, 1):
+            lanh.than_go((x + sx * dai / 2, y + sy * rong / 2, 0), (x + sx * dai / 2, y + sy * rong / 2, cao), .032, sac=sac, n=12, cong=.002, go_ghe=.02)
+        for i in range(4):
+            lanh.van((x + sx * dai / 2, y, cao - .08 - i * .115), rong - .05, .105, .02, (0, 1, 0), (1, 0, 0), "go_van", sac)
+    for sy in (-1, 1):
+        lanh.van((x, y + sy * rong / 2, .32), dai, .14, .026, (1, 0, 0), (0, 1, 0), "go_van", sac)
+
+    def nem(u, v):
+        ria = min(u, dai - u, v, rong - v)
+        z = .36 + .12 * min(1, max(0, ria) / .07) ** .5 + .012 * nhieu((x + u, y + v, 0), 5)
+        return V((x - dai / 2 + u, y - rong / 2 + v, z)), (.42, .4, .36, 0), (u, v)
+    mat_luoi(lanh, nem, chia(.02, dai - .02, .06), chia(.02, rong - .02, .06), "vai_tron", (0, 0, 1))
+
+    def phu(u, v):  # chăn trùm quá mép, kéo lệch
+        xa = max(0, abs(v) - rong / 2)
+        z = .5 + .03 * nhieu((x + u * 1.3, y + v * 1.3, 2), 3) + .018 * nhieu((x + u, y + v, 7), 9)
+        z -= min(.3, xa * 1.0)
+        yy = max(-rong / 2 - .035, min(rong / 2 + .035, v)) + .012 * math.sin(u * 21 + x) * (1 if xa else 0)
+        c = .8 + .3 * nhieu((u, v, 3), 6)
+        return V((x - dai / 2 + .05 + u + .12 * nhieu((v, 0, x), 2), y + yy, z)), [q * c for q in chan] + [0], (u, v)
+    mat_luoi(lanh, phu, chia(0, dai * .66, .045), chia(-rong / 2 - .24, rong / 2 + .24, .045), "vai_hoa", (0, 0, 1))
+
+    def goi(g, t):
+        a, b = math.cos(g), math.sin(g)
+        k = math.sin(t * math.pi) ** .55
+        q = max(abs(a), abs(b)) ** .6
+        return V((x + dai / 2 - .24 + .15 * a / q * k, y + .27 * b / q * k, .53 - .055 * math.cos(t * math.pi) + .01 * nhieu((a, b, x), 4))), (.5, .48, .43, 0), (g * .2, t * .3)
+    mat_luoi(lanh, goi, [math.tau * i / 28 for i in range(29)], [i / 10 for i in range(11)], "vai_tron", (-1, 0, 0))
+
+
+giuong_go(2.72, 11.66, chan=(.4, .46, .5))
+giuong_go(2.72, 8.76, chan=(.5, .47, .36))
+# Chiếu giữa phòng
+lanh.van((1.95, 10.2, .006), 1.7, 1.25, .006, (1, 0, 0), (0, 0, 1), "chieu", (.5, .47, .38), venh=.003, bo=.002, doan=.1)
+# Rương đồ chơi, nắp hé
+for sy in (-1, 1):
+    lanh.van((.75, 11.86 + sy * .2, .21), .8, .4, .022, (1, 0, 0), (0, 1, 0), "go_van", (.44, .36, .28))
+for sx in (-1, 1):
+    lanh.van((.75 + sx * .39, 11.86, .21), .4, .4, .022, (0, 1, 0), (1, 0, 0), "go_van", (.44, .36, .28))
+lanh.van((.75, 11.86, .02), .78, .4, .022, (1, 0, 0), (0, 0, 1), "go_van", (.44, .36, .28))
+lanh.van((.75, 11.9, .5), .84, .45, .024, (1, 0, 0), (0, -.42, 1), "go_van", (.44, .36, .28))
+for i, m in enumerate(((.2, .24, .34), (.36, .32, .2), (.2, .3, .22), (.34, .3, .28), (.24, .22, .3))):  # khối gỗ
+    g = i * 1.3
+    x, y = (1.35, 1.52, 1.44, 1.72, 1.2)[i], (10.55, 10.62, 10.6, 10.35, 10.75)[i]
+    lanh.van((x, y, .045 if i != 2 else .118), .07, .07, .07, (math.cos(g), math.sin(g), 0), (0, 0, 1), "go_van", m, venh=0, bo=.005)
+# Bàn học thấp, hai ghế đẩu, giấy vẽ, sáp màu
+ban(lanh, .72, 8.68, .95, .5, .5, (.48, .38, .28), .045)
+for x, y in ((.45, 9.13), (1.4, 8.66)):
+    for i in range(2):
+        lanh.van((x, y - .07 + .14 * i, .29), .28, .135, .024, (1, 0, 0), (0, 0, 1), "go_van", (.46, .36, .27))
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            lanh.than_go((x + sx * .13, y + sy * .12, 0), (x + sx * .1, y + sy * .09, .28), .014, sac=(.46, .36, .27), n=8, cong=0, go_ghe=.02)
+for i in range(4):
+    g = .3 * i - .4
+    lanh.van((.5 + .13 * i, 8.66 + .05 * (i % 2), .503 + i * .0012), .297, .21, .001, (math.cos(g), math.sin(g), 0), (0, 0, 1), "vai_tron", (.62, .6, .54), venh=.001, bo=.0002, doan=.05)
+for i, m in enumerate(((.3, .06, .05), (.07, .12, .3), (.4, .3, .06), (.07, .2, .1), (.05, .05, .05))):
+    g = i * 2.2
+    p = V((.95 + .05 * i, 8.6 + .05 * (i * 2 % 5), .512))
+    lanh.than_go(p, p + V((math.cos(g), math.sin(g), 0)) * (.075 - .009 * i), .0048, vl="vai_tron", sac=m, n=8, cong=0, go_ghe=0)
+# Kệ treo tường và rèm
+lanh.van((-.0 + .02, 11.35, 1.35), .9, .2, .024, (0, 1, 0), (0, 0, 1), "go_van", GO)
+lanh.than_go((1.05, 12.03, 2.3), (2.65, 12.03, 2.3), .012, vl="sat", sac=(.4, .36, .32), n=8, cong=0, go_ghe=0)
+vai_ru(lanh, (1.08, 12.03, 2.29), .4, 1.6, (1, 0, 0), (0, 1, 0), (.17, .18, .17), 5)
+vai_ru(lanh, (2.2, 12.03, 2.29), .42, 1.56, (1, 0, 0), (0, 1, 0), (.17, .18, .17), 5)
+# Trại cháy: phòng ngủ của bọn trẻ, chỉ còn khung giường
+giuong_sat(2.7, 11.6, 0)
+giuong_sat(2.7, 8.85, .05)
+for i in range(9):
+    g = i * 2.4
+    p = V((1.0 + .25 * math.cos(g), 11.4 + .3 * math.sin(g), .04 + .03 * i))
+    chay.than_go(p - V((math.cos(g), math.sin(g), 0)) * .4, p + V((math.cos(g), math.sin(g), .15)) * .45, .045, .02, sac=SAC_CHAY, n=9, go_ghe=.25)
+cua_tre = Luoi("canh_cua_tre")  # gốc ở bản lề, cánh nằm dọc +Y
+canh_cua(cua_tre, (0, .01, 0), .88, 2.07, (0, 1, 0), (-1, 0, 0))
+
 # Gỗ trong trại cháy đều thành than; mức cháy theo từng chỗ để còn thớ gỗ nâu
 for i, p in enumerate(chay.dinh):
     if len(chay.mau[i]) == 4 and chay.mau[i][3] == 0:
         chay.mau[i] = (*chay.mau[i][:3], max(.55, min(1, .92 + .3 * nhieu(p, 1.4, 3))))
 chay.vl = [{"go_than": "go_than_do", "go_van": "go_than_do", "da": "tuong_chay"}.get(v, v) for v in chay.vl]
 # Nhà bây giờ: gỗ, sàn, đá thang chỉ sém ở gần nguồn lửa cũ
-for l, bat in ((lanh, 1.0), (chung, .27)):
+for l, bat in ((lanh, 1.0), (chung, .27), (cua_tre, 0.0)):
     ten = {i: v for i, v in enumerate(l.vl)}
     dung = {}
     for o, v in zip(l.mat, l.chi_so):
@@ -549,6 +606,7 @@ for l, bat in ((lanh, 1.0), (chung, .27)):
 xuat("nha_chung", [chung.tao(50)])
 xuat("nha_lanh", [lanh.tao(), kinh.tao()])
 xuat("nha_chay", [chay.tao(45)])
+xuat("nha_cua_tre", [cua_tre.tao()])
 
 # ==================== Va chạm ====================
 vc = []
@@ -564,7 +622,7 @@ def hop(x0, x1, y0, y1, a, b, doc_=0.0):
     vc.append(o)
 
 
-hop(-7.7, 2.5, -2.5, 13.2, -.3, 0)
+hop(-7.7, 4.0, -2.5, 13.2, -.3, 0)
 for (ax, ay), (bx, by), cao, lo in TUONG:
     doc_x = ay == by
     dau, cuoi = (ax, bx) if doc_x else (ay, by)
@@ -598,5 +656,9 @@ for x, y in ((-5.0, 7.65), (-4.2, 7.6), (-4.9, 9.1), (-3.4, 9.3)):
     hop(x - .25, x + .25, y - .25, y + .25, 0, .8)
 hop(-7.4, -6.83, 7.2, 9.4, 0, .88)
 hop(-2.12, -1.82, .5, 1.5, 0, .75)
+hop(1.82, 3.62, 11.22, 12.1, 0, .6)
+hop(1.82, 3.62, 8.3, 9.2, 0, .6)
+hop(.33, 1.17, 11.62, 12.1, 0, .6)
+hop(.24, 1.2, 8.4, 8.94, 0, .52)
 hop(-.7, -.53, .06, 1.38, 0, 2.2)  # cánh cửa trước đang mở
 xuat("nha_va_cham", vc)

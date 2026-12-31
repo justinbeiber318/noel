@@ -282,6 +282,30 @@ class Luoi:
         return vat
 
 
+@huong_ra_ngoai
+def da(l, tam, co, sac, k=3, gai=.12, vuong=.3, vl="da"):
+    lech, sang = random.uniform(0, 90), random.uniform(.75, 1.1)
+    for t in range(3):
+        for dau in (-1, 1):
+            hang = []
+            for i in range(k + 1):
+                for j in range(k + 1):
+                    p = [0, 0, 0]
+                    p[t], p[(t + 1) % 3], p[(t + 2) % 3] = dau, -1 + 2 * i / k, -1 + 2 * j / k
+                    v = Vector(p)
+                    v = v.lerp(v.normalized() * 1.18, vuong) * (1 + gai * nhieu(v, 1.3, lech) + gai * .5 * nhieu(v, 3.1, lech))
+                    v = Vector((v.x * co[0] / 2, v.y * co[1] / 2, v.z * co[2] / 2))
+                    c = sang * (.85 + .2 * nhieu(v, 6, lech))
+                    q = Vector(tam) + v
+                    hang.append((l.d(q, [min(1, s * c) for s in sac] + [0]), ((q[(t + 1) % 3] + lech) / .8, (q[(t + 2) % 3] + lech) / .8)))
+            for i in range(k):
+                for j in range(k):
+                    o = [i * (k + 1) + j, (i + 1) * (k + 1) + j, (i + 1) * (k + 1) + j + 1, i * (k + 1) + j + 1]
+                    if dau < 0:
+                        o.reverse()
+                    l.m(tuple(hang[q][0] for q in o), tuple(hang[q][1] for q in o), vl)
+
+
 def xuat(ten_file, cac_vat):
     dich = GOC / f"game/models/tu_dung/{ten_file}.glb"
     dich.parent.mkdir(parents=True, exist_ok=True)

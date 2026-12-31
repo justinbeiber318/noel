@@ -34,6 +34,14 @@ c1_10_ha,Qua ống kính… sao lại cháy hết thế này?,Through the lens�
 c1_11_ha,Vôi còn mới mà vết cháy vẫn thấm ra.,"The paint is new, but the burns still bleed through."
 c1_12_ha,Khoan… ảnh cũ với cầu thang này lệch nhau.,Wait… the old image doesn't line up with these stairs.
 c1_13_ha,Dấu tay. Bằng than.,Handprints. In soot.
+c1_14_ha,Xe chết máy rồi. Giờ ra đường cũng chỉ có sương mù.,The car's dead. There's nothing out there but fog.
+c1_15_ha,Lâm. Chắc là tên chủ nhà.,Lâm. Must be the owner.
+c1_16_ha,Mới có mỗi một tấm. Về tay không là mất việc. Cuối hành lang còn một phòng nữa.,"I've only got one shot. If I go back like this, I'm fired. There's one more room down the hall."
+c1_17_ha,Kẹt cứng.,Jammed.
+c1_18_ha,Nó… không vào đây.,It… won't come in here.
+c1_19_ha,Khoan. Tranh… đang tự vẽ.,Wait. The drawings… are drawing themselves.
+c1_20_ha,Ông già Noel… nhét bọn trẻ vào bao.,Santa… stuffing the children into his sack.
+c1_21_ha,Ơ… đèn pin?,Huh… my flashlight?
 c2_01_ha,Hải. Thám tử tư.,Hải. Private detective.
 c2_02_ha,Có người tìm tới đây trước mình.,Someone came here before me.
 c2_03_ha,Sếp nói dối.,My boss lied.
@@ -245,3 +253,11 @@ ca_phong,[Cuộn chuột lên] Phóng gần,[Wheel up] Zoom in
 ca_thu,[Cuộn chuột xuống] Thu ra xa,[Wheel down] Zoom out
 ca_giu,Giữ yên…,Hold still…
 ca_khop,Khớp rồi. [Chuột trái] Chụp,It lines up. [Left mouse] Take the photo
+d_vao_nha,Vào nhà xem thử,Take a look inside the house
+d_flash,"Tối quá. Giơ máy ảnh về phía tiếng chuông, chụp để lấy ánh đèn flash",Too dark. Raise the camera toward the bell and use the flash
+d_tron,Có người trong nhà. Tìm tủ mà trốn!,Someone's in the house. Find a closet and hide!
+d_san,Quay lại căn phòng cuối hành lang. Đừng để bị bắt,Get back to the room at the end of the hall. Don't get caught
+d_ron_ren,Nó nghe được tiếng chân. Giữ [Alt] để đi rón rén,It can hear footsteps. Hold [Alt] to sneak
+d_mo_cua,Mở cửa,Open the door
+d_het,Hết bản demo,End of demo
+d_het_chu,Cảm ơn bạn đã chơi thử. Đêm 24 mới chỉ bắt đầu.,Thanks for playing. The night of the 24th has only just begun.

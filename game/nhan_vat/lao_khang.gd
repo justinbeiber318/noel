@@ -84,7 +84,10 @@ func mat_truoc() -> Vector3:
 
 
 func toi_noi(sai: float = 0.7) -> bool:
-	return Vector2(dich.x - global_position.x, dich.z - global_position.z).length() < sai or _duong.is_navigation_finished()
+	if Vector2(dich.x - global_position.x, dich.z - global_position.z).length() < sai:
+		return true
+	# Hết đường chỉ có nghĩa khi đường đó tính cho đích hiện tại
+	return _duong.target_position.distance_to(dich) <= 0.35 and _duong.is_navigation_finished()
 
 
 func thu_bat(nguoi: NguoiChoi) -> bool:

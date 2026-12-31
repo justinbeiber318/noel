@@ -37,6 +37,7 @@ var _nut_lai := Button.new()
 var _nut_thoat := Button.new()
 var _gio_phu_de: float = 0.0
 var _gio_viec: float = 0.0
+var _o_tu := false
 
 
 func _ready() -> void:
@@ -141,6 +142,9 @@ func suc(ti_le: float) -> void:
 func trong_tu(co: bool) -> void:
 	if co:
 		_nhac.text = "[E]  Ra khỏi tủ"
+	elif _o_tu:
+		_nhac.text = ""
+	_o_tu = co
 
 
 func doc(tieu_de: String, noi_dung: String) -> void:

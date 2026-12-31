@@ -29,11 +29,15 @@ const SEP: Array = [
 ]
 const ME: Array = [["thoai", ["c0_01_me", "c0_02_me", "c0_03_me", "c0_04_me"]]]
 
+## Bỏ qua bảng đầu khi vừa bấm chơi lại.
+static var vao_thang := false
+
 var dang_ngoi := false
 var co_may := false
 var may_tinh := MayTinh.new()
 var _bam := false
 var _bat_dau := false
+var _co_ban_luu := false
 var _mat := Camera3D.new()
 var _mi := ColorRect.new()
 var _nguc: float = 0.0
@@ -48,7 +52,7 @@ var _nguc: float = 0.0
 
 
 func _ready() -> void:
-	TienTrinh.tep = ""
+	TienTrinh.dung_ban_demo()
 	SoTay.xoa()
 	AmThanh.dung_kenh()
 	AmThanh.trong_nha(true)
@@ -73,16 +77,26 @@ func _ready() -> void:
 	_cua.da_dung.connect(func(_v: VatTuongTac, _n: NguoiChoi) -> void: _ra_cua())
 	gd.tiep_tuc.connect(_tiep_tuc)
 	gd.bat_dau_moi.connect(func() -> void:
+		vao_thang = true
 		gd.dong_bang()
 		get_tree().reload_current_scene())
 	gd.hien_tam(false)
-	gd.mo_bang(tr("ui_ten_game").to_upper(), tr("ui_canh_bao"), tr("ui_vao_nha"), false)
+	if vao_thang:
+		vao_thang = false
+		_tiep_tuc()
+		return
+	_co_ban_luu = TienTrinh.doc_tep()
+	gd.mo_bang(tr("ui_ten_game").to_upper(), tr("ui_canh_bao"), tr("ui_choi_tiep" if _co_ban_luu else "ui_vao_nha"), _co_ban_luu)
 
 
 func _tiep_tuc() -> void:
 	gd.dong_bang()
-	if not _bat_dau:
+	if _co_ban_luu:
+		NhaOngLam.tu_phong_tro = true
+		get_tree().change_scene_to_file(NHA)
+	elif not _bat_dau:
 		_bat_dau = true
+		TienTrinh.lam_moi(Transform3D(Basis.IDENTITY, NhaOngLam.CHO_BAT_DAU))
 		_thuc_day()
 	elif dang_ngoi:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

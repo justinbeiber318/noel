@@ -42,6 +42,8 @@ const LOP_TUONG: int = 1
 
 ## Các điểm tuần tra nối vòng quanh nhà, cảnh đặt vào.
 var tuyen: PackedVector3Array = []
+## Giây đứng lại ngó quanh ở từng mốc, cùng thứ tự với tuyen. Để trống thì đi liền.
+var dung_moc: PackedFloat32Array = []
 var trang_thai := TrangThai.NGHI
 
 var _gio: float = 0.0
@@ -49,6 +51,7 @@ var _nghi_ngo: float = 0.0
 var _lan_cuoi := Vector3.ZERO
 var _tu_mat_dau: float = 99.0
 var _moc: int = 0
+var _cho_moc: float = 0.0
 var _nguoi: NguoiChoi
 var _cho_kiem := Vector3.ZERO
 var _khung: float = 0.0
@@ -68,6 +71,7 @@ func _ready() -> void:
 
 func bat_dau(moc: int) -> void:
 	_moc = moc
+	_cho_moc = 0.0
 	_nghi_ngo = 0.0
 	_tu_mat_dau = 99.0
 	_tu_nghi = null
@@ -180,8 +184,15 @@ func _tuan_tra() -> void:
 		_than.nhip = LaoKhang.Nhip.DUNG
 		return
 	_dat(tuyen[_moc % tuyen.size()], LaoKhang.Nhip.DI)
-	if _than.toi_noi():
-		_moc += 1
+	if not _than.toi_noi():
+		return
+	var i := _moc % tuyen.size()
+	if i < dung_moc.size() and _cho_moc < dung_moc[i]:
+		_cho_moc += get_physics_process_delta_time()
+		_than.nhip = LaoKhang.Nhip.DUNG
+		return
+	_cho_moc = 0.0
+	_moc += 1
 
 
 ## Chạy thẳng tới chỗ có tiếng (không vòng được, hoặc vừa vòng xong), tới nơi không thấy ai mới đứng ngó quanh.

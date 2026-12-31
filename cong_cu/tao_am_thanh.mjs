@@ -296,3 +296,31 @@ ghi('go_phim', nhan(loc(trang(0.05), 'dai', 1700, 1.5), (t) => Math.exp(-t * 130
   for (const luc of [5.2, 5.5, 5.95, 12.1, 12.35, 18.0]) cong(x, nhan(tao(0.12).map((_, i) => Math.sin(TAU * (3600 + 900 * Math.sin(i / SR * 60)) * i / SR)), (t) => Math.sin(Math.PI * t / 0.12) * 0.018), luc);
   ghi('hem_ngay', lap(x, 1), 0.45);
 }
+// Bản demo: tiếng "suỵt" sát tai, sáp màu cọ lên tường, đèn pin chập chờn, cửa sập
+{
+  const x = nhan(loc(trang(0.95), 'dai', (t) => 5200 - 900 * t, 1.1), (t) => Math.min(1, t * 14) * Math.exp(-Math.max(0, t - 0.45) * 9));
+  cong(x, nhan(loc(trang(0.95), 'dai', 2600, 2.4), (t) => Math.min(1, t * 9) * Math.exp(-Math.max(0, t - 0.4) * 10)), 0, 0.45);
+  ghi('suyt', x, 0.42);
+}
+{
+  const x = tao(2.2);
+  for (let t = 0.03; t < 2.0;) {
+    const d = 0.07 + rnd() * 0.13, f = 1500 + rnd() * 1300;
+    cong(x, nhan(loc(trang(d), 'dai', (s) => f * (1 + 0.35 * s / d), 1.3), (s) => Math.sin(Math.PI * Math.min(1, s / d)) ** 0.7 * (0.75 + 0.25 * Math.sin(TAU * 140 * s))), t, 0.5 + rnd() * 0.7);
+    t += d * (0.75 + rnd() * 0.5);
+  }
+  ghi('sap_mau', x, 0.45);
+}
+{
+  const x = tao(0.7);
+  for (const luc of [0, 0.09, 0.27, 0.33, 0.52]) cong(x, nhan(loc(trang(0.05), 'dai', 4200, 2), (t) => Math.exp(-t * 260)), luc, 0.5 + rnd());
+  cong(x, nhan(tao(0.6).map((_, i) => Math.sin(TAU * 100 * i / SR) + 0.4 * Math.sin(TAU * 300 * i / SR)), (t) => 0.12 * Math.exp(-t * 6)));
+  ghi('den_chap', x, 0.4);
+}
+{
+  const x = tao(0.9);
+  cong(x, nhan(loc(trang(0.6), 'thap', 190), (t) => Math.exp(-t * 13)), 0, 3);
+  cong(x, nhan(loc(trang(0.3), 'dai', 850, 1.2), (t) => Math.exp(-t * 32)), 0.004, 1.2);
+  cong(x, nhan(loc(trang(0.2), 'dai', 2400, 2), (t) => Math.exp(-t * 60)), 0.07, 0.5);
+  ghi('cua_sap', vang(x, 0.9, 0.22), 0.85);
+}

@@ -202,11 +202,12 @@ dem-24/
 ```
 
 ## Đang ở đâu
-- **Đang làm bản demo (mốc 1.2b)**, xem bước D1–D7 ở `10_TIEN_DO_VA_DEMO.md`. Bước D1 đã dựng xong, chờ người làm game duyệt hình
-- Cảnh mới: `game/canh/nha_ong_lam.tscn`, dựng bằng `blender/dung_nha_ong_lam.py`. Vào nhà, đi lại, xem lịch, vết cháy, lò sưởi; giơ máy ảnh thì thành trại cháy. **Chưa có lão, chưa có Chồng ảnh, chưa lưu game**
-- Bản demo bắt đầu ở `game/canh/phong_tro.tscn` (dựng bằng `blender/dung_phong_tro.py`, giấy tờ và hoa văn bằng `cong_cu/tao_anh_phong.py`), ra cửa thì sang nhà ông Lâm. Tin nhắn viết trong `phong_tro.gd`, màn hình laptop ở `game/giao_dien/may_tinh.gd` và `chat_may_tinh.gd`. Giọng thu xong bỏ vào `game/am_thanh/voice/<mã>.wav` là tự phát
-- Game bấm chạy vẫn vào `chuong_1.tscn`, tức **truyện cũ**. Đổi sang cảnh mới khi xong D5
-- **Việc tiếp theo:** D3, mini game Chồng ảnh. Còn nợ: nghe thử âm thanh, đo trên GTX 1660
+- **Đang làm bản demo (mốc 1.2b)**, xem bước D1–D7 ở `10_TIEN_DO_VA_DEMO.md`. D1–D5 và mặt ngoài nhà (D6) đã làm, **chờ người làm game chơi và duyệt**
+- Bấm chạy là vào `game/canh/phong_tro.tscn`, ra cửa thì sang `game/canh/nha_ong_lam.tscn`, chơi tới màn "Hết bản demo". Chương 1 truyện cũ vẫn còn ở `chuong_1.tscn`, mở riêng
+- Mạch truyện của demo: `game/canh/kich_ban_demo.gd` (mỗi lúc một đoạn, đổi qua `_sang()`). Đường tuần tra và chỗ lão đứng lại là `TUYEN`, `DUNG_MOC` trong đó. Cảnh vồ dùng chung: `game/canh/canh_bat.gd`
+- Dựng nhà: `blender/dung_nha_ong_lam.py` (trong nhà), `blender/dung_ngoai_nha.py` (mái, sân, cổng, xe). Phòng trọ: `blender/dung_phong_tro.py`. Tranh của Na: `cong_cu/tao_anh_na.py`
+- Demo lưu ở `user://demo.json`: sau bằng chứng 1, và mỗi lần tỉnh dậy ở cổng. Giọng thu xong bỏ vào `game/am_thanh/voice/<mã>.wav` là tự phát
+- **Việc tiếp theo:** nghe duyệt và thay âm thanh tạm (D6), rồi D7: người ngoài chơi thử, đo GTX 1660, đóng gói Windows
 - **Cập nhật:** 31/12/2026
 
 | Ngày | Đã xong | Còn dở, lưu ý |
@@ -227,3 +228,4 @@ dem-24/
 | 31/12/2026 | Lão nghe tiếng thì im chuông vòng ra sau lưng rồi vồ. Nhà: vết cháy thấm qua lớp vôi mới; trong ống kính là trại còn đỏ than, có khói | Trong nhà mới thử bằng bot, chưa đặt lão vào cảnh. Tỉ lệ 85% là mặc định |
 | 31/12/2026 | D2: điện thoại với tin nhắn sếp, tin thoại của mẹ, mở đầu bản demo. `08_VOICE.md` (69 câu) và `09_CHU_VIET_ANH.csv` theo kịch bản bản 4 | Câu sếp đáp khi chọn xin lỗi và các câu cảm thán mới của Hạ An là mặc định. Chưa có giọng thu, mới có phụ đề |
 | 31/12/2026 | Mở đầu làm lại: Hạ An tỉnh dậy trong phòng trọ cấp 4, đọc tin trên laptop có màn hình bấm được, lấy máy ảnh rồi đi. Lời sếp viết lại cho giống chat thật | Góc nhìn thứ nhất từ đầu. Ứng dụng chat không dùng tên hay biểu tượng Zalo vì là nhãn hiệu có thật |
+| 31/12/2026 | D4, D5, mặt ngoài nhà: sân và cổng, hai tiếng chuông, lão trong ảnh flash, trốn tủ, bị bắt sắp đặt, săn thật, phòng trẻ em, tranh tự hiện, màn kết, lưu và chơi tiếp. Sửa lỗi lão bỏ mốc khi vừa đổi đích | Mới thử bằng bot, chưa có người chơi. Lời `c1_12`–`c1_21`, đường tuần tra và thời gian là mặc định. Tiếng "suỵt", sáp màu, cửa sập là âm tổng hợp |
