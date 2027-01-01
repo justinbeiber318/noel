@@ -201,6 +201,9 @@ func _them() -> void:
 	await _lao_toi()
 	print("--- chong anh cuoi, lao len lau")
 	TienTrinh.so_lan_bi_bat = KichBanDemo.LAN_KET_GIO - 1  # như đã bị bắt ba lần
+	# Lên tới nơi rồi mới gọi lão ra: gọi lúc còn dưới nhà thì lão đứng cách 4 m, vồ luôn
+	var ch := _c.cac_chong[2]
+	_kt(await _di(ch.global_position + ch.global_basis * Vector3(0.2, 0, 0.3), 40), "len lau truoc khi lao ra")
 	k.lao.xuat_hien(true, KichBanDemo.TUYEN[0], 0.0)
 	k.nao.set_physics_process(true)
 	k.nao.bat_dau(0)
