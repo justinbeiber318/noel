@@ -190,6 +190,7 @@ dem-24/
 ├── blender/        file .blend và script dựng
 │   └── giay_phep/  ảnh chụp giấy phép
 ├── anh_chup/       ảnh từng mốc để so sánh
+├── quang_ba/       poster
 └── game/           dự án Godot
     ├── canh/       bản đồ, màn chơi (.tscn)
     ├── nhan_vat/   người chơi, lao_khang
@@ -203,9 +204,10 @@ dem-24/
 
 ## Đang ở đâu
 - **Đang làm bản demo (mốc 1.2b)**, xem bước D1–D7 ở `10_TIEN_DO_VA_DEMO.md`. D1–D6 và D6b số 1 (lục nhà tìm chìa), số 2 (trốn tìm với Bo), số 3 (thắp hương cho bố), số 4 (chuyện lạ trong nhà) đã làm, **chờ người làm game chơi và nghe duyệt**
-- Bấm chạy là vào `game/canh/phong_tro.tscn`, ra cửa thì sang `game/canh/nha_ong_lam.tscn`, chơi tới màn "Hết bản demo". Chương 1 truyện cũ vẫn còn ở `chuong_1.tscn`, mở riêng
+- Bấm chạy là vào Title Screen `game/canh/man_tieu_de.tscn`, bắt đầu thì qua màn đen "hư cấu" rồi tới `game/canh/phong_tro.tscn`, ra cửa thì sang `game/canh/nha_ong_lam.tscn`, chơi tới màn "Hết bản demo". Chương 1 truyện cũ vẫn còn ở `chuong_1.tscn`, mở riêng
 - Mạch truyện của demo: `game/canh/kich_ban_demo.gd` (mỗi lúc một đoạn, đổi qua `_sang()`). Đường tuần tra và chỗ lão đứng lại là `TUYEN`, `DUNG_MOC` trong đó. Cảnh vồ dùng chung: `game/canh/canh_bat.gd`
 - Dựng nhà: `blender/dung_nha_ong_lam.py` (trong nhà), `blender/dung_ngoai_nha.py` (mái, sân, cổng, xe). Phòng trọ: `blender/dung_phong_tro.py`. Tranh của Na: `cong_cu/tao_anh_na.py`
+- Title Screen, poster và icon dùng chung một cảnh, một mặt nạ, một logo. Đổi cảnh thì chạy lại: `cong_cu/tao_logo.py` (chữ), `cong_cu/tao_bong_tre.py` (bóng trên tuyết), `cong_cu/chup_poster.gd` (chụp), `cong_cu/ghep_poster.py` (ra `quang_ba/`, icon, màn chờ), rồi `--import`
 - Demo lưu ở `user://demo.json`: sau bằng chứng 1, và mỗi lần tỉnh dậy ở cổng. Giọng thu xong bỏ vào `game/am_thanh/voice/<mã>.wav` là tự phát
 - **Việc tiếp theo:** duyệt D6b số 1–4, sau đó D7: người ngoài chơi thử, đo GTX 1660, đóng gói Windows
 - Lục nhà tìm chìa: `game/canh/tim_chia.gd` (thứ tự, chỗ để, lời), giấy vẽ bằng `cong_cu/tao_anh_lam.py`. Lão đứng canh cuối hành lang 6 giây và nấn ná 7 giây lúc người chơi mới vào (`DUNG_MOC`, `giay_nan_na`): giảm là khó hơn hẳn
@@ -249,3 +251,5 @@ dem-24/
 | 01/01/2027 | Hạ An trong kính khung ảnh là người thật (trước là hình khối): tóc đen dài, áo len xám, mắt thiếu ngủ **(mặc định)**; lão hiện sau vai thì cô liếc ra sau. Dựng ở `blender/chup_an.py` | Chờ người làm game duyệt mặt Hạ An: đây là lần đầu thấy mặt nhân vật chính |
 | 01/01/2027 | Thắp hương bằng hai bàn tay thật của An: tay trái cầm ba nén, tay phải bật lửa, vẩy tắt ngọn, vái ba cái, cắm vào bát (`tay_thap_huong.gd`, `blender/dung_tay_an.py`). An ngó ra cửa sổ, góc bếp; bóng trong kính quay đầu theo bằng 21 ảnh chụp sẵn | Người làm game thấy cảnh châm hương cũ giả và muốn An có động tác quay đầu |
 | 01/01/2027 | Nói "Chắc tại con thức khuya quá thôi" xong An dụi mắt: hai nắm tay che mắt, hé ra thấy ảnh bố vẫn yên, dụi thêm, mở mắt là bị chộp ngay (`_dui_mat` trong `phong_tro.gd`) | Người làm game muốn nhân vật không tin vào thứ mình thấy, vừa dụi xong thì ma hiện luôn |
+| 01/01/2027 | An có nét mặt trong kính: lo, hoảng sợ, buồn, mấp máy miệng khi nói, chớp mắt (`BIEU_CAM` trong `blender/chup_an.py`, `net()`, `noi()`, `chop_mat()` trong `kinh_soi.gd`). Phải chụp hết ảnh trong một lượt chạy. Câu "Bố đừng làm con sợ" giờ nói lúc còn nhìn mình trong kính | Người làm game muốn An có biểu cảm khuôn mặt |
+| 01/01/2027 | Title Screen, poster, icon đồng bộ: nhà ông Lâm trong đêm, một ô cửa sáng, cây thông và dây đèn xanh đỏ, mặt nạ lão trên trời, bóng bốn đứa trẻ trên tuyết mà không có ai đứng. Chữ "ĐÊM 24" cào bằng vật nhọn, mũ chữ Ê là mái nhà. Bấm Bắt đầu thì ra màn đen ghi chuyện là hư cấu | Người làm game chọn kiểu chữ 2, muốn có màu Giáng sinh, và bỏ dòng cảnh báo khỏi màn hình đầu. Ngoại lệ: màu đỏ được dùng cho số 24 và đồ Giáng sinh ở Title Screen, poster. Câu trên poster "Đêm nay, ông già Noel không tới để tặng quà" là **mặc định**. Chưa đo trên GTX 1660 |

@@ -208,6 +208,15 @@ dt_cat,[E] Cất điện thoại,[E] Put phone away
 dt_dem,22:00. Xe chết máy trước cổng.,10:00 PM. The car dies at the gate.
 ui_vao_nha,Bắt đầu,Start
 ui_cat_giay,[E] Đặt xuống   ·   Lăn chuột: phóng to   ·   Di chuột: dời giấy,[E] Put down   ·   Scroll: zoom   ·   Move mouse: pan
+ui_do_nhay,Độ nhạy chuột,Mouse sensitivity
+ui_am_hu,Âm lượng tiếng hù,Jump scare volume
+ui_rung,Rung màn hình,Screen shake
+ui_bat,Bật,On
+ui_tat,Tắt,Off
+ui_quay_lai,Quay lại,Back
+ui_hu_cau_1,"Mọi nhân vật, địa danh và sự việc trong trò chơi này đều là hư cấu.","All characters, places and events in this game are fictional."
+ui_hu_cau_2,"Mọi sự giống nhau với người thật, việc thật chỉ là trùng hợp ngẫu nhiên.",Any resemblance to real people or real events is purely coincidental.
+ui_hu_cau_3,"Trò chơi có máu, tiếng động lớn và ánh sáng nhấp nháy.","This game contains blood, loud noises and flashing lights."
 hd_ong_kinh,Giơ máy ảnh lên xem thử.,Try looking through the camera.
 hd_xem,Xem,Look
 giay_chu_phan,Ông bảo đợi ông. Nghe ba tiếng chuông mới được ra.,He told us to wait for him. Don't come out until you hear three bells.
