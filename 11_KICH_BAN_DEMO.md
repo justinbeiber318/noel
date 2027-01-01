@@ -239,7 +239,12 @@ Demo không trả lời. Bản chính thức: đó là pin của Hải, thám t�
 
 > **An:** Dấu tay… toàn muội than.
 
-✋ Chụp lại. **Bằng chứng 1** vào sổ tay, ghi: *"Dấu tay than ở cầu thang, có người cháy gục trên bậc. Chắc ngã lúc bỏ chạy."* 🔴 Trong ảnh có người cháy đen gục trên cầu thang, tay với **lên** trên. An hiểu sai; hướng này là manh mối thật, phải khớp bằng chứng 1 trong `07_KICH_BAN.md`. Đây là suy luận sai có chủ ý; câu đúng để dành cho cuối game.
+✋ Chụp lại. **Bằng chứng 1** vào sổ tay, ghi: *"Dấu tay than ở cầu thang, có người cháy gục trên bậc. Chắc ôm đồ chạy xuống thì ngã."* 🔴 Trong ảnh có người cháy đen gục trên cầu thang, đầu hướng **lên** trên.
+
+An hạ máy xuống:
+> **An:** Ăn trộm, đốt nhà, rồi chạy xuống trượt chân ngã… Mà sao người lại hướng lên trên nhỉ?
+
+Tiếng khóc ở 3.4 cất lên cắt ngang, An không nghĩ tiếp. **Đây là easter egg (người làm game chốt 02/01/2027):** chi tiết thật duy nhất được hé trong demo, game không giải thích và không nhắc lại. Câu trả lời ở bằng chứng 1, cuối game. Đây là suy luận sai có chủ ý; câu đúng để dành cho cuối game.
 
 **Hai tấm Chồng ảnh nữa, không bắt buộc**, mở từ lúc nghe tiếng khóc và trong cả chặng tìm chìa:
 - 🟡 Trước lò sưởi: khớp thì hiện bóng một đứa trẻ.
@@ -449,10 +454,10 @@ Bức cuối: người áo đỏ, cái bao, mấy cái đầu trẻ con thò ra.
 2. Dấu vết của **bây giờ** (vết ủng, tờ giấy) chỉ hiện khi chụp có flash. Máy thấy **năm 2006** thì không thấy được chúng.
 3. Giấy không chỉ thẳng chỗ tiếp theo, người chơi phải tự suy ra.
 4. Chiếc chìa khóa cũ ông Lâm đào được **không nhắc tới trong demo**, để dành cho căn hầm.
-5. Không có gì gợi ý lão là người tốt.
+5. Không có gì gợi ý lão là người tốt. Ngoại lệ duy nhất: easter egg ở cầu thang (3.3).
 
 ## Còn chờ duyệt
 - Bị bắt thì tỉnh trong sảnh thay vì ở cổng, và ảnh hưởng của nó tới bản chính thức (`07_KICH_BAN.md`, mục 3 và 6).
 - Lời ghi của 12 ảnh phụ.
-- Lời mặc định: `c0_24`–`c0_28`, các câu `c1_25`–`c1_76` chưa có trong kịch bản gốc, tin của sếp `sep_q*`, và các tờ giấy trong nhà ông Lâm.
+- Lời mặc định: `c0_24`–`c0_28`, các câu `c1_25`–`c1_77` chưa có trong kịch bản gốc, tin của sếp `sep_q*`, và các tờ giấy trong nhà ông Lâm.
 - Tiếng trẻ con khóc và tiếng cào gỗ là **tiếng máy tạo, dùng tạm**, cần giọng thu thật.

@@ -74,7 +74,7 @@ func hien(ma: StringName) -> void:
 	if _hinh.has(ma):
 		_hinh[ma].visible = true
 	match ma:
-		&"bc01":  # gục trên cầu thang, đầu hướng lên: đúng chiều bằng chứng 1 (07_KICH_BAN), đừng quay ngược lại
+		&"bc01":  # gục trên cầu thang, đầu hướng lên: easter egg, An thắc mắc ở c1_77, đừng quay ngược lại
 			b.hien_bo(Vector3(1.5, 1.3, -3.45), PI, -BongMa.DOC)
 			b.roi(Vector3(1.4, 2.3, -2.5), 1.6, 3.5)
 		&"a_lich":  # treo ngược từ trần xuống, ngay cạnh tờ lịch

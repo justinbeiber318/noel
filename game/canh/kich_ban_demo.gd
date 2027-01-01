@@ -349,6 +349,8 @@ func _da_chup(kq: BangChung.KetQua, ma: StringName, tam: Image) -> void:
 		var het := Time.get_ticks_msec() + 9000
 		while nguoi.may.dang_giu and Time.get_ticks_msec() < het:
 			await get_tree().physics_frame
+		await _cho(0.8)
+		await gd.thoai("c1_77_ha")  # easter egg: tiếng khóc cắt ngang, không ai trả lời
 		_sang(Doan.KHOC)
 
 

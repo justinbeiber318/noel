@@ -223,6 +223,8 @@ func _dau() -> void:
 	await _cho(0.8)
 	await _anh("a_cua_sap")
 	await _chong_anh()
+	_kt(await _doi(func() -> bool: return _c.gd._phu_de.text == tr("c1_77_ha"), 4), "ha may thi An thac mac sao nguoi huong len")
+	await _doi(func() -> bool: return _c.kich.doan == KichBanDemo.Doan.KHOC, 8)
 	_kt(await _toi_doan(KichBanDemo.Doan.KHOC, 4), "ha may thi nghe tieng khoc")
 	_kt(FileAccess.file_exists(TienTrinh.tep) and TienTrinh.roi(&"d_chong"), "da luu sau bang chung 1")
 	_kt(await _doi(func() -> bool: return _c.gd._viec.text == tr("d_khoc"), 14), "co viec: toi xem tieng khoc")

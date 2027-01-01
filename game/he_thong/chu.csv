@@ -98,6 +98,7 @@ c1_73_ha,Chúng nó đang chạy trốn cái gì thế…?,What are they all run
 c1_74_ha,Ghê quá… Nó bám vào mặt mình…,God… It was on my face…
 c1_75_ha,Không có ai. …Không có ai cả.,Nobody. …There's nobody there.
 c1_76_ha,Cái gì… cái gì vừa bò theo mình?,What… what was crawling after me?
+c1_77_ha,"Ăn trộm, đốt nhà, rồi chạy xuống trượt chân ngã… Mà sao người lại hướng lên trên nhỉ?","Robbed the place, torched it, slipped running down… So why is he facing up the stairs?"
 c2_01_ha,Hải. Thám tử tư.,Hải. Private detective.
 c2_02_ha,Có người lên đây trước mình rồi.,Someone came up here before me.
 c2_03_ha,Sếp nói dối mình.,My boss lied to me.
@@ -303,7 +304,7 @@ giay_to_lam_nhat_ky,"Nhật ký làm nhà, 2021\n\n12/3. Dọn nền trại cũ.
 giay_to_lam_tui_ao,"13/12. Lại mất chìa. Tìm cả ngày không ra. Tối xuống dọn cơm, thấy nó nằm chình ình giữa bàn ăn.\n\nCạnh đấy ai bày sẵn hai cái bát. Nhà này có mỗi mình tôi.\n\nTừ giờ đi ngủ cũng phải giữ bên người.","Dec 13. Lost the key again. Searched all day. Came down to set the table for dinner, and there it was, right in the middle of it.\n\nNext to it, someone had set out two bowls. I'm the only one in this house.\n\nFrom now on I keep it on me, even when I sleep."
 giay_to_bo_thach,"Bác Lâm giấu dễ ợt.\nEm lấy chìa rồi nhé.\nLò tắt rồi, em hết sợ.\nÚp mặt vào lò\nđếm tới mười.\nTìm được thì em trả.\n\nBO",Mr. Lâm is so bad at hiding.\nI took the key.\nThe fire's out. I'm not scared anymore.\nPut your face to the fireplace\nand count to ten.\nFind it and I'll give it back.\n\nBO
 giay_to_lam_gam_giuong,"23/12. Chúng nó lại lấy chìa đi chơi. Giấu đâu cũng lôi ra được.\n\nChỉ có một chỗ chúng nó không dám bén mảng. Chúng nó sợ lửa.\n\nĐêm qua lại hai tiếng chuông. Có người lên cầu thang, bước nặng lắm. Tôi chui xuống gầm giường. Nó đứng ngay đấy.\nMai tôi xuống xã hỏi cho ra nhẽ.","Dec 23. They took the key to play with again. Wherever I hide it, they dig it out.\n\nThere is only one place they never dare go near. They are afraid of fire.\n\nLast night, two bells again. Someone came up the stairs. Heavy steps. I crawled under the bed. It stood right there.\nTomorrow I'm going down to the village office to get some answers."
-bc01_dau,"Dấu tay than ở cầu thang, có người cháy gục trên bậc. Chắc ngã lúc bỏ chạy.","Sooty handprints on the stairs, and a burned man collapsed on the steps. Must have fallen while running away."
+bc01_dau,"Dấu tay than ở cầu thang, có người cháy gục trên bậc. Chắc ôm đồ chạy xuống thì ngã.","Sooty handprints on the stairs, and a burned man collapsed on the steps. Must have fallen running down with the loot."
 bc01_sau,Dấu tay hướng lên. Ông chạy ngược vào chỗ cháy.,The handprints go up. He ran back into the fire.
 bc02_dau,Phim của Hải: bao tải nhét đầy đồ quý. Lão là kẻ trộm.,Hải's film: a sack stuffed with valuables. He was a thief.
 bc02_sau,Đồ không ám tí khói nào. Có người bỏ vào sau vụ cháy.,Not a trace of smoke on any of it. Someone put it there after the fire.
