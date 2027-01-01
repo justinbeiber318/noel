@@ -187,9 +187,17 @@ def dung():
     # Bàn thờ rung dồn dập dần, và tiếng gào của khuôn mặt trong ảnh
     lanh = [(dinh1(sat(giong(lay("leng_keng"), c))), 2.9 * (1 - (1 - i / 26) ** 1.7), .12 + .6 * i / 26) for i, c in enumerate(np.random.default_rng(4).uniform(.7, 1.25, 26))]
     ghi("rung_ban", mep(tron(3.4, *lanh, *[(mep(giong(nga, .7), .002, .1), 2.9 * (1 - (1 - i / 12) ** 1.7), .1 + .6 * i / 12) for i in range(12)], (thap(dinh1(lay("u")[:int(3.3 * SR)]), 160) * np.linspace(0, 1, int(3.3 * SR)), 0, 1.2)), .05, .08), -19)
-    gao = tron(2.4, (mep(dinh1(giong(lay("rong"), .8)), .004, .4), 0, .9), (mep(dinh1(giong(lay("gu"), 1.5))[:int(1.7 * SR)], .004, .6), 0, .8), (mep(giong(rit, .84), .004, .3), 0, .8), (mep(giong(rit, .55), .004, .6), .1, .7),
-               (dap, 0, 1.3), (dinh1(sat(lay("gay_b"), .4, .001)), 0, .8), (mep(dinh1(giong(lay("gam"), .7)), .01, .6), .25, .7))
-    ghi("gao_bo", mep(vang(gao, 1.0, .22), .002, .8)[:int(2.8 * SR)], -12)
+    # Gào phải to hết cỡ ngay từ phần nghìn giây đầu: bỏ đoạn lấy đà của từng bản thu, thêm một cú dập và tiếng gãy chồng lên đầu
+    def ngay(x, nguong=.55):
+        x = dinh1(x)
+        return mep(x[int(np.argmax(np.abs(x) > nguong)):], .001, .4)
+    gao = tron(2.2, (ngay(giong(rit, .84)), 0, 1.2), (ngay(giong(rit, 1.3)), 0, .7), (ngay(giong(rit, .55)), .02, .8), (ngay(giong(lay("rong"), .8)), 0, 1.0), (ngay(giong(lay("gu"), 1.5))[:int(1.5 * SR)], 0, .8),
+               (ngay(dap), 0, 1.5), (ngay(gay), 0, 1.2), (ngay(giong(nga, .8)), 0, 1.0), (ngay(giong(lay("gam"), .7)), .3, .7))
+    gao *= 1 + .9 * np.exp(-np.arange(len(gao)) / (.12 * SR))
+    ghi("gao_bo", mep(sat(vang(gao, .8, .16), .5), .001, .6)[:int(2.6 * SR)], -9)
+    # Bị lôi tuột vào: rít ngược lên rồi cụt ngang
+    hut = tron(.62, (mep(dinh1(giong(lay("u"), 1.6))[:int(.6 * SR)], .01, .01), 0, .7), (mep(giong(rit, .5)[::-1][-int(.6 * SR):], .01, .005), 0, .8), (mep(dinh1(lay("vai_d"))[:int(.6 * SR)], .01, .01), 0, .6))
+    ghi("keo_vao", mep(hut * np.linspace(.25, 1, len(hut)) ** 2, .01, .006), -13)
     ghi("bi_bat", mep(trum, 0.004, 0.7), -18)
 
 

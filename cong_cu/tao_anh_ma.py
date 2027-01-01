@@ -1,9 +1,7 @@
 """Các bản ma của ảnh thờ bố Hạ An, dùng trong cảnh thắp hương (game/canh/thap_huong.gd).
 tho_bo_1: mắt hoá đen. tho_bo_2: mắt chảy máu. tho_bo_3: mặt cháy sém há toác miệng. tho_bo_dau: đầu cắt rời để lao vào mắt.
-tho_bo_4: ảnh thường, mặt kính phản chiếu một bóng mũ đỏ đứng sau lưng (cần ảnh lão nền đen làm tham số).
-Cần Pillow và numpy. python cong_cu/tao_anh_ma.py [ảnh lão nền đen.png]
+Cần Pillow và numpy. python cong_cu/tao_anh_ma.py
 """
-import sys
 from pathlib import Path
 
 import numpy as np
@@ -135,13 +133,3 @@ m = Image.new("L", (W, H))
 ImageDraw.Draw(m).polygon([(x * K, y * K) for x, y in VIEN], fill=255)
 al = np.clip(mo(m.filter(ImageFilter.MinFilter(9)), 9), 0, 1) * (1 - muot(960, 1060, yy) * .9)
 Image.fromarray(np.dstack([np.clip(b * (.25 + .75 * al[..., None]), 0, 255), al * 255]).astype(np.uint8)).save(RA / "tho_bo_dau.png")
-
-if len(sys.argv) > 1:  # bóng trong kính: lão đứng chếch sau vai, cộng sáng lên ảnh thường đã dìm bớt
-    lao = Image.open(sys.argv[1]).convert("RGB")
-    co = 900 / lao.height
-    lao = lao.resize((int(lao.width * co), 900), Image.LANCZOS)
-    nen = Image.new("RGB", (W, H))
-    nen.paste(lao, (W - int(lao.width * .76), H - 900))
-    lao = np.asarray(nen.filter(ImageFilter.GaussianBlur(3))).astype(np.float32)
-    che = np.asarray(nen.convert("L").point(lambda v: 255 if v > 6 else 0).filter(ImageFilter.GaussianBlur(14))).astype(np.float32)[..., None] / 255
-    luu(A * .55 * (1 - .62 * che) + lao * np.array([.8, .62, .6]), "tho_bo_4.jpg")

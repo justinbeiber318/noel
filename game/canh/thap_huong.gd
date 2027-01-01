@@ -10,13 +10,15 @@ const CAO := 0.148  # đầu nén hương dưới cằm bố trong ảnh, không
 const BAN_LE := Vector3(0.106, 0.077, 0.0)
 const GOC_NGA := deg_to_rad(-80.0)
 
-## Ảnh bố: 0 thường, 1 mắt đen, 2 chảy máu, 3 há miệng, 4 có bóng sau lưng (cong_cu/tao_anh_ma.py).
+## Ảnh bố: 0 thường, 1 mắt đen, 2 chảy máu, 3 há miệng (cong_cu/tao_anh_ma.py).
 const ANH: Array[Texture2D] = [preload("res://models/tu_dung/anh/tho_bo.jpg"), preload("res://models/tu_dung/anh/tho_bo_1.jpg"), preload("res://models/tu_dung/anh/tho_bo_2.jpg"),
-	preload("res://models/tu_dung/anh/tho_bo_3.jpg"), preload("res://models/tu_dung/anh/tho_bo_4.jpg")]
+	preload("res://models/tu_dung/anh/tho_bo_3.jpg")]
 const DAU := preload("res://models/tu_dung/anh/tho_bo_dau.png")
+const TAY := preload("res://models/tu_dung/anh/tay_chay.png")  # blender/dung_tay_chay.py
 
 var do_lua: float = 0.0
 var anh_dang: int = 0
+var kinh := KinhSoi.new()
 var _mat_anh: int = -1  # bề mặt ảnh trên mesh khung
 var _mat_kinh: int = -1
 var _trong_suot := StandardMaterial3D.new()
@@ -36,6 +38,9 @@ var _bong_den: StandardMaterial3D
 var _bong_goc: float = 1.0
 var _troi: Environment
 var _troi_goc: float = 0.0
+var _toi: MeshInstance3D
+var _dau: MeshInstance3D
+var _tay: Array[MeshInstance3D] = []
 
 
 func _ready() -> void:
@@ -47,6 +52,8 @@ func _ready() -> void:
 			_mat_anh = i
 		elif luoi.mesh.surface_get_material(i).resource_name == "p_kinh_anh":
 			_mat_kinh = i
+	add_child(kinh)
+	_dat_kinh.call_deferred(kinh.vat_lieu)  # sau khi bàn thờ gắn xong vật liệu
 	_trong_suot.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_trong_suot.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_trong_suot.albedo_color = Color(0, 0, 0, 0)
@@ -269,6 +276,14 @@ func _nho(den: Light3D) -> float:
 	return _den[den]
 
 
+func _dat_kinh(vl: Material) -> void:
+	(_khung as MeshInstance3D).set_surface_override_material(_mat_kinh, vl)
+
+
+func soi_kinh(mat: Camera3D) -> void:
+	kinh.bat(_khung, mat)
+
+
 ## Đổi ảnh bố sang bản khác trong ngần này giây.
 func doi_anh(so: int, giay: float, tu_sang := 0.0) -> void:
 	if so == anh_dang:
@@ -280,7 +295,8 @@ func doi_anh(so: int, giay: float, tu_sang := 0.0) -> void:
 	_vl_anh.set_shader_parameter(&"dam", 0.5 if so in [2, 3] else 1.0)
 	anh_dang = so
 	# Mặt kính bắt ánh lửa thành một màng đục, che mất mặt
-	(_khung as MeshInstance3D).set_surface_override_material(_mat_kinh, _trong_suot if so in [1, 2, 3] else preload("res://vat_lieu/p_kinh_anh.tres"))
+	_dat_kinh(_trong_suot if so in [1, 2, 3] else kinh.vat_lieu)
+	kinh.nghi(so in [1, 2, 3])
 	(_khung as MeshInstance3D).set_surface_override_material(_mat_anh, _vl_anh if so > 0 or giay > 0.0 else preload("res://vat_lieu/p_anh_bo.tres"))
 	if giay <= 0.0:
 		_vl_anh.set_shader_parameter(&"k", 1.0)
@@ -291,34 +307,70 @@ func doi_anh(so: int, giay: float, tu_sang := 0.0) -> void:
 		_vl_anh.set_shader_parameter(&"gon", sin(k * PI)), 0.0, 1.0, giay)
 
 
-## Mặt trong ảnh lao ra khỏi bóng tối vào sát mắt. Gắn vào camera nên luôn ở giữa màn hình.
-## giat: gọi ở mỗi cú giật, để cảnh rung máy quay.
+## Không báo trước: hai bàn tay cháy thò khỏi khung ảnh chộp lấy, mặt bố đập vào mắt, rồi lôi người chơi vào trong miệng.
+## Gắn vào camera nên luôn ở giữa màn hình. giat: gọi ở mỗi cú giật, để cảnh rung máy quay. Xong thì màn vẫn đen, gọi don_lao().
 func lao_ra(mat: Camera3D, giat: Callable) -> void:
-	var toi := _tam_the(Vector2(6, 6), 100)
-	var mau_toi := toi.material_override as StandardMaterial3D
-	mau_toi.albedo_color = Color.BLACK
-	toi.position.z = -1.6
-	mat.add_child(toi)
-	await _cho(1.25)  # tối đen, không một tiếng động
-	var dau := _tam_the(Vector2(0.225, 0.3), 101)
-	var vl := dau.material_override as StandardMaterial3D
-	vl.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	var tu := mat.to_local(_khung.global_transform * (_khung as MeshInstance3D).get_aabb().get_center())
+	_toi = _tam_the(Vector2(6, 6), 100)
+	_toi.position.z = -1.6
+	(_toi.material_override as StandardMaterial3D).albedo_color = Color(0.05, 0.0, 0.0, 0.0)
+	mat.add_child(_toi)
+	_dau = _tam_the(Vector2(0.225, 0.3), 102)
+	var vl := _dau.material_override as StandardMaterial3D
 	vl.albedo_texture = DAU
-	vl.albedo_color = Color(1.5, 1.35, 1.3)
-	dau.position.z = -1.3
-	mat.add_child(dau)
-	giat.call(1.0)
-	var t := create_tween()
-	t.tween_property(dau, "position:z", -0.34, 0.13).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
-	t.tween_property(dau, "scale:y", 1.12, 0.3)
-	t.tween_callback(giat.bind(1.7))
-	t.tween_property(dau, "position:z", -0.2, 0.05)
-	t.parallel().tween_property(dau, "scale:y", 1.3, 0.05)
-	t.tween_property(dau, "position:z", -0.16, 0.42)
+	vl.albedo_color = Color(1.6, 1.4, 1.35)
+	_dau.position = tu
+	mat.add_child(_dau)
+	_tay.clear()
+	for phe: float in [-1.0, 1.0]:
+		var tay := _tam_the(Vector2(0.21, 0.21), 103)
+		var da := tay.material_override as StandardMaterial3D
+		da.albedo_texture = TAY
+		da.albedo_color = Color(0.95, 0.8, 0.74)
+		da.uv1_scale.x = phe  # âm: lật ảnh thành tay kia
+		tay.position = tu + Vector3(0.05 * phe, -0.08, 0.02)
+		tay.rotation.z = -0.5 * phe
+		mat.add_child(tay)
+		_tay.append(tay)
+	giat.call(1.6)
+	# Ba khung hình là đã tới nơi
+	var t := create_tween().set_parallel()
+	t.tween_property(_toi.material_override, "albedo_color:a", 1.0, 0.05)
+	t.tween_property(_dau, "position", Vector3(0, 0.0, -0.25), 0.055)
+	for i in 2:
+		var phe := -1.0 if i == 0 else 1.0
+		t.tween_property(_tay[i], "position", Vector3(0.125 * phe, -0.02, -0.215), 0.05)
+		t.tween_property(_tay[i], "rotation:z", 0.16 * phe, 0.05)
 	await t.finished
-	dau.queue_free()
-	await _cho(0.7)
-	toi.queue_free()
+	# Giật loạn từng khung hình, há thêm
+	var luc := 0.0
+	while luc < 0.5:
+		await get_tree().process_frame
+		var d := get_process_delta_time()
+		luc += d
+		_dau.position = Vector3(randf_range(-1, 1) * 0.008, randf_range(-1, 1) * 0.006, -0.25 + luc * 0.06)
+		_dau.rotation.z = randf_range(-1, 1) * 0.07
+		_dau.scale.y = 1.05 + luc * 0.5
+		for i in 2:
+			_tay[i].position.z = -0.215 + randf_range(-1, 1) * 0.008
+	# Lôi tuột vào miệng
+	giat.call(2.0)
+	t = create_tween().set_parallel().set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	t.tween_property(_dau, "position", Vector3(0, 0.055, -0.065), 0.3)
+	t.tween_property(_dau, "rotation:z", 0.0, 0.1)
+	t.tween_property(_dau, "scale", Vector3(1.5, 1.6, 1), 0.3)
+	for i in 2:
+		t.tween_property(_tay[i], "position", Vector3(0.17 if i else -0.17, -0.04, -0.15), 0.3)
+	await t.finished
+	(_toi.material_override as StandardMaterial3D).albedo_color = Color.BLACK
+	_dau.queue_free()
+	for tay in _tay:
+		tay.queue_free()
+	_tay.clear()
+
+
+func don_lao() -> void:
+	_toi.queue_free()
 
 
 func _tam_the(to: Vector2, uu_tien: int) -> MeshInstance3D:

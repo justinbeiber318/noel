@@ -1,7 +1,7 @@
 extends "res://kiem_tra/bot_demo.gd"
 ## Bot chơi cho người xem: một mạch từ giường phòng trọ tới màn kết, quay đầu từ từ như người.
 ## Mở cửa sổ và có tiếng, không đụng bản lưu của người chơi:
-##   godot --path game -s res://kiem_tra/bot_xem.gd [-- nha: bỏ qua phòng trọ]
+##   godot --path game -s res://kiem_tra/bot_xem.gd [-- nha: bỏ qua phòng trọ | huong: chỉ cảnh thắp hương]
 
 const QUAY := 3.2  # rad mỗi giây
 var _dich := Vector2.INF  # hướng nhìn đang quay tới: ngang, ngửa
@@ -18,6 +18,11 @@ func _chay() -> void:
 		await _vao([])
 	else:
 		await _phong_tro()
+		if "huong" in _tham_so:
+			TienTrinh.xoa_tep()
+			print("XONG xem huong loi=%d" % _loi)
+			quit(1 if _loi else 0)
+			return
 	print("--- vao nha, chup hom thu, chong anh")
 	await _dau()
 	print("--- tieng chuong, tron tu, bi vo")
@@ -147,6 +152,19 @@ func _phong_tro() -> void:
 	_nguoi = c.nguoi
 	c.add_child(_tay)
 	_nguoi.dieu_khien = _tay
+	if "huong" in _tham_so:
+		paused = false
+		c.gd.dong_bang()
+		c._bat_dau = true
+		c.gd.man_den(0.0, 0.6)
+		c._da_doc = true
+		c._ve_nguoi()
+		_nguoi.dat_cho(Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(1.6, 0.02, -2.0)))
+		c._lay_may()
+		await _cho(1.0)
+		await _thap_huong(c)
+		await _cho(3.0)
+		return
 	await _cho(2.0)
 	c.gd._nut.pressed.emit()
 	await _doi(func() -> bool: return c.gd._nhac.text == tr("pt_day"), 20)
@@ -177,17 +195,7 @@ func _phong_tro() -> void:
 	await _di(Vector3(1.2, 0, -3.1))
 	await _dung_vat(c._vat_may)
 	_kt(c.co_may, "lay may anh")
-	await _di(Vector3(1.4, 0, -1.8))
-	await _di(Vector3(1.0, 0, -1.7))
-	await _dung_vat(c.get_node("XemDuoc/" + PhongTro.BAN_THO))
-	for lan in 3:
-		_kt(await _doi(func() -> bool: return c.gd._nhac.text == tr("pt_cham"), 25), "cham huong lan %d" % (lan + 1))
-		await _cho(0.7)
-		await _phim(KEY_E, 2.6)
-	_kt(await _doi(func() -> bool: return c.gd._nhac.text == tr("pt_dung_anh"), 40), "khung anh do")
-	await _cho(1.0)
-	await _phim(KEY_E)
-	_kt(await _doi(func() -> bool: return not _nguoi.khoa and c.da_thap, 30), "thap huong xong")
+	await _thap_huong(c)
 	await _di(Vector3(1.2, 0, -1.6))
 	await _di(Vector3(0.8, 0, -0.7))
 	await _dung_vat(c._cua)
@@ -199,3 +207,17 @@ func _phong_tro() -> void:
 	_c.add_child(_tay)
 	_nguoi.dieu_khien = _tay
 	_kt(await _doi(func() -> bool: return not _nguoi.khoa, 30), "di duoc")
+
+
+func _thap_huong(c: PhongTro) -> void:
+	await _di(Vector3(1.4, 0, -1.8))
+	await _di(Vector3(1.0, 0, -1.7))
+	await _dung_vat(c.get_node("XemDuoc/" + PhongTro.BAN_THO))
+	for lan in 3:
+		_kt(await _doi(func() -> bool: return c.gd._nhac.text == tr("pt_cham"), 25), "cham huong lan %d" % (lan + 1))
+		await _cho(0.7)
+		await _phim(KEY_E, 2.6)
+	_kt(await _doi(func() -> bool: return c.gd._nhac.text == tr("pt_dung_anh"), 40), "khung anh do")
+	await _cho(1.0)
+	await _phim(KEY_E)
+	_kt(await _doi(func() -> bool: return not _nguoi.khoa and c.da_thap, 40), "thap huong xong")

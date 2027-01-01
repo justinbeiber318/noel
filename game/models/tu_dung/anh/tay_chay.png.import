@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d03duliqgfkkb"
-path.bptc="res://.godot/imported/tho_bo_4.jpg-ac1ca87c63ee41fa6d11a1b02e553e1f.bptc.ctex"
+uid="uid://55ordbdou507"
+path.bptc="res://.godot/imported/tay_chay.png-2c77a0bdfa8e18c0d70a41339f67bb9e.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://models/tu_dung/anh/tho_bo_4.jpg"
-dest_files=["res://.godot/imported/tho_bo_4.jpg-ac1ca87c63ee41fa6d11a1b02e553e1f.bptc.ctex"]
+source_file="res://models/tu_dung/anh/tay_chay.png"
+dest_files=["res://.godot/imported/tay_chay.png-2c77a0bdfa8e18c0d70a41339f67bb9e.bptc.ctex"]
 
 [params]
 

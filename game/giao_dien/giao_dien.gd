@@ -104,6 +104,13 @@ func thoai(ma: String) -> void:
 	await get_tree().create_timer(giay, false).timeout
 
 
+## Câu đang nói bị cắt ngang.
+func cat_thoai() -> void:
+	_loa_thoai.stop()
+	_phu_de.text = ""
+	_gio_phu_de = 0.0
+
+
 static func giay_thoai(ma: String) -> float:
 	if ResourceLoader.exists(THOAI % ma):
 		return (load(THOAI % ma) as AudioStream).get_length() + 0.4

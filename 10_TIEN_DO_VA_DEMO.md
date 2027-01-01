@@ -25,7 +25,7 @@ Mục tiêu: người chơi hiểu máy ảnh thấy được quá khứ, bị l
 
 | # | Cảnh | Phút |
 |---|---|---|
-| 1 | 11:07 sáng, phòng trọ của Hạ An: tỉnh dậy vì chuông, ngồi vào laptop đọc tin sếp, nghe tin thoại của mẹ, lấy máy ảnh, thắp hương cho bố (hai lần tắt, lần ba bàn thờ rung, ảnh bố chảy máu rồi lao ra, khung ảnh đổ úp) rồi đi. 22:00, xe chết máy trước cổng. So ảnh đống tro với căn nhà nguyên vẹn. Hiện tên game | 5–7 |
+| 1 | 11:07 sáng, phòng trọ của Hạ An: tỉnh dậy vì chuông, ngồi vào laptop đọc tin sếp, nghe tin thoại của mẹ, lấy máy ảnh, thắp hương cho bố (hai lần tắt, lần ba bàn thờ rung, ảnh bố chảy máu, yên lại rồi bất ngờ chộp lấy, khung ảnh đổ úp, kính soi thấy kẻ đứng sau) rồi đi. 22:00, xe chết máy trước cổng. So ảnh đống tro với căn nhà nguyên vẹn. Hiện tên game | 5–7 |
 | 2 | Chụp hòm thư, cửa tự mở, bước vào thì cửa sập lại. Vào sảnh và phòng khách: bụi, cây thông khô, lịch cũ, tên Lâm. Quả châu đỏ tự lăn ra sảnh, tiếng ủng trên trần | 3–4 |
 | 3 | Giơ máy ảnh: trong ống kính là trại cháy đen. Mini game Chồng ảnh, lấy bằng chứng 1 | 2–3 |
 | 4 | Hai tiếng chuông. Flash thấy lão cuối hành lang. Trốn tủ, có tiếng "Suỵt" | 2 |
