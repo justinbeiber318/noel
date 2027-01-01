@@ -1,11 +1,15 @@
 extends "res://kiem_tra/bot_demo.gd"
 ## Bot chơi cho người xem: một mạch từ giường phòng trọ tới màn kết, quay đầu từ từ như người.
 ## Mở cửa sổ và có tiếng, không đụng bản lưu của người chơi:
-##   godot --path game -s res://kiem_tra/bot_xem.gd [-- nha: bỏ qua phòng trọ | huong: chỉ cảnh thắp hương]
+##   godot --path game -s res://kiem_tra/bot_xem.gd [-- nha: bỏ qua phòng trọ | huong: chỉ cảnh thắp hương
+##     | them: những thứ không bắt buộc mà lượt chính không ghé: ghế trùm vải, gương, 12 ảnh phụ, Chồng ảnh 2 và 3, kẹt ở 23:59]
 
 const QUAY := 3.2  # rad mỗi giây
 var _dich := Vector2.INF  # hướng nhìn đang quay tới: ngang, ngửa
 var _phong: PhongTro
+## Người xem đọc được ngần này tiếng (từ) mỗi giây.
+const DOC := 5.2
+var _to_da_doc: Texture2D
 
 
 func _chay() -> void:
@@ -13,6 +17,12 @@ func _chay() -> void:
 	TienTrinh.tep = "user://bot_xem_%d.json" % OS.get_process_id()  # hai bot chạy cùng lúc không giẫm nhau
 	TienTrinh.xoa_tep()
 	Input.use_accumulated_input = false
+	if "them" in _tham_so:
+		await _them()
+		TienTrinh.xoa_tep()
+		print("XONG xem them loi=%d, %d giay" % [_loi, Engine.get_physics_frames() / 60])
+		quit(1 if _loi else 0)
+		return
 	if "nha" in _tham_so:
 		_tham_so = []
 		await _vao([])
@@ -23,9 +33,15 @@ func _chay() -> void:
 			print("XONG xem huong loi=%d" % _loi)
 			quit(1 if _loi else 0)
 			return
-	nhip_dt = 130
+	nhip_dt = 150
 	print("--- vao nha, chup hom thu, chong anh")
 	await _dau()
+	_c.gd.mo_so()
+	await _cho(5.0)
+	_c.gd.so_tay.visible = false
+	_c.gd._dong_so()
+	_kt(not _c.gd.so_tay.visible and not paused, "gap so lai")
+	await _cho(0.5)
 	print("--- tieng chuong, tron tu, bi vo")
 	SoTay.pin = 1.0
 	await _tron()
@@ -69,8 +85,10 @@ func _nhin(diem: Vector3) -> void:
 func _cho(giay: float) -> void:
 	while _dich != Vector2.INF:
 		await _nhip()
-	if is_instance_valid(_c) and _c.gd.dang_doc:
-		giay += 3.5  # để người xem kịp đọc giấy
+	var gd: GiaoDien = _phong.gd if is_instance_valid(_phong) else (_c.gd if is_instance_valid(_c) else null)
+	if gd != null and gd.dang_doc and gd._to.visible and gd._to_anh.texture != _to_da_doc:  # dừng theo độ dài chữ, mỗi tờ một lần
+		_to_da_doc = gd._to_anh.texture
+		giay += clampf(1.5 + gd._to_chu.text.replace("\n", " ").split(" ", false).size() / DOC, 3.5, 16.0)
 	for _i in int(giay * 60):
 		await _nhip()
 
@@ -123,6 +141,117 @@ func _bi_duoi() -> void:
 	_kt(await _doi(func() -> bool: return not k._dang_bat and not _nguoi.khoa, 40), "ve cong di duoc")
 	k.lao.hoat_dong = false
 	k.nao.set_physics_process(false)
+
+
+# ---------- Những thứ không bắt buộc ----------
+func _them() -> void:
+	_tham_so = []
+	nhip_dt = 150
+	await _vao([&"d_chong", &"d_bat", &"d_khoa", &"d_giay_1"], NhaOngLam.CHO_BAT_DAU)
+	var k := _c.kich
+	await _toi_doan(KichBanDemo.Doan.SAN, 8)
+	await _doi(func() -> bool: return not _nguoi.khoa, 10)
+	k.set_physics_process(false)  # lão đợi tới tấm ảnh cuối
+	k.lao.xuat_hien(false)
+	k.nao.set_physics_process(false)
+	print("--- ghe trum vai")
+	_kt(await _di(Vector3(-3.6, 0, -3.2), 30), "vao phong khach")
+	_nhin(HoangPhe.GHE + Vector3.UP)
+	await _cho(2.0)
+	await _phu_di(&"a_lich")
+	_nhin(HoangPhe.GHE + Vector3.UP)
+	await _cho(2.0)
+	await _phu_di(&"a_giay")
+	print("--- guong phong tam")
+	var g: GuongTam = _c.get_node(^"NhaBayGio/GuongTam")
+	_kt(await _di(Vector3(1.75, 0, -7.1), 30), "vao phong tam")
+	_nhin(GuongTam.CHO)
+	(_c.get_node(^"NhaBayGio/ChuyenLa") as ChuyenLa)._nghi = 0.0
+	_kt(await _doi(func() -> bool: return g.da_hu, 9), "guong dong")
+	await _cho(6.0)
+	print("--- anh phu tang tret")
+	for ma: StringName in [&"p_keo", &"p_ung", &"p_tay", &"a_bat"]:
+		await _phu_di(ma)
+	var hp: HoangPhe = _c.get_node(^"NhaBayGio/HoangPhe")
+	_kt(hp.da_tuot, "vai trum ghe da tuot")
+	_kt(await _di(Vector3(-3.6, 0, -3.2), 30), "quay lai phong khach")
+	_nhin(HoangPhe.GHE + Vector3.UP * 0.6)
+	await _cho(2.5)
+	await _chong(1, &"p_bong")
+	print("--- anh phu tren lau")
+	for ma: StringName in [&"a_kho", &"a_ket", &"p_giuong", &"a_giuong"]:
+		await _phu_di(ma)
+	print("--- chong anh cuoi, lao len lau")
+	TienTrinh.so_lan_bi_bat = KichBanDemo.LAN_KET_GIO - 1  # như đã bị bắt ba lần
+	k.lao.xuat_hien(true, KichBanDemo.TUYEN[0], 0.0)
+	k.nao.set_physics_process(true)
+	k.nao.bat_dau(0)
+	k.set_physics_process(true)
+	await _chong(2, &"p_mu")
+	_c.gd.mo_so()
+	await _cho(7.0)
+	_c.gd.so_tay.visible = false
+	_c.gd._dong_so()
+	_kt(SoTay.anh_phu.size() == 12, "du 12 anh phu")
+	print("--- bi bat hai lan, dien thoai ket o 23:59")
+	await _bi_vo()
+	await _cho(2.0)
+	await _di(Vector3(-0.6, 0, -2.0), 16)
+	await _bi_vo()
+	await _cho(4.0)
+
+
+## Làm ồn tới khi bị vồ, rồi đợi tỉnh dậy và xem xong điện thoại.
+func _bi_vo() -> void:
+	var k := _c.kich
+	for _i in 60:
+		if k._dang_bat:
+			break
+		_nguoi.bao_tieng(14.0)
+		await _cho(1.0)
+	_kt(k._dang_bat, "bi vo lan %d" % TienTrinh.so_lan_bi_bat)
+	_kt(await _doi(func() -> bool: return not k._dang_bat and not _nguoi.khoa, 50), "xem dien thoai xong")
+
+
+## Bấm Q cho đúng chế độ rồi giơ máy.
+func _gio_may(phoi: bool) -> void:
+	SoTay.pin = 1.0
+	if _nguoi.may.phoi_dem != phoi:
+		_tay.y.doi_che_do = true
+		await _cho(0.3)
+	_tay.y.giu_may = true
+	await _cho(1.3)
+
+
+func _phu_di(ma: StringName) -> void:
+	if SoTay.co(ma):
+		return
+	# Chỗ đứng trong bảng có khi lọt giữa bàn ghế: dừng ở chỗ gần nhất đi bộ tới được
+	var duong := NavigationServer3D.map_get_path(_nguoi.get_world_3d().navigation_map, _nguoi.global_position, DUNG_PHU[ma], true)
+	_kt(await _di(duong[-1] if duong.size() > 0 else DUNG_PHU[ma], 30), "di toi %s" % ma)
+	_nhin(AnhPhu.CHO[ma][0])
+	await _cho(0.5)
+	await _gio_may(String(ma).begins_with("p_"))
+	_tay.y.chup = true
+	_kt(await _doi(func() -> bool: return SoTay.co(ma), 4), "chup %s" % ma)
+	await _cho(1.6)
+	_tay.y.giu_may = false
+	await _cho(0.4)
+
+
+func _chong(so: int, ma: StringName) -> void:
+	var ch := _c.cac_chong[so]
+	_kt(await _di(ch.global_position + ch.global_basis * Vector3(-0.3 if so == 1 else 0.2, 0, 0.3), 30), "di toi %s" % ch.name)
+	_nhin(ch.global_position + ch.global_basis * Vector3(0, 1.2, -3))
+	await _cho(0.6)
+	await _gio_may(true)
+	_kt(await _khop_theo_chi_dan(ch), "%s: khop" % ch.name)
+	await _cho(1.6)
+	_tay.y.chup = true
+	_kt(await _doi(func() -> bool: return SoTay.co(ma), 4), "%s: chup duoc" % ch.name)
+	await _cho(1.6)
+	_tay.y.giu_may = false
+	await _cho(0.4)
 
 
 # ---------- Phòng trọ ----------
@@ -192,6 +321,16 @@ func _phong_tro() -> void:
 	await _cho(0.6)
 	await _phim(KEY_E)
 	_kt(await _doi(func() -> bool: return not _nguoi.khoa, 4), "doc xong tin, dung day")
+	for x: Array in [["c0_17_ha", Vector3(1.75, 0, -1.0)], ["c0_18_ha", Vector3(1.3, 0, -3.2)], ["c0_19_ha", Vector3(1.9, 0, -3.1)], ["c0_20_ha", Vector3(1.6, 0, -3.6)]]:
+		await _di(Vector3(1.4, 0, -1.8))
+		await _di(x[1])
+		await _dung_vat(c.get_node("XemDuoc/" + String(x[0])))
+		await _cho(0.3)
+		if c.gd.dang_doc:
+			c.gd._dong_giay()
+			await _cho(0.4)
+		else:
+			await _cho(3.0)
 	await _di(Vector3(1.4, 0, -1.8))
 	await _di(Vector3(1.2, 0, -3.1))
 	await _dung_vat(c._vat_may)
