@@ -74,12 +74,12 @@ def bo_noc(a, b):
         mai.van(a.lerp(b, (i + .5) / k) + V((0, 0, .05 + .01 * random.random())), .24, .28, .11, b - a, (0, 0, 1), "ngoi", (.42, .38, .36), 1, bo=.03, doan=.3)
 
 
-# Cánh trái: nóc dọc theo x ở y = 5
+# Cánh trái: nóc dọc theo x ở y = 5, mặt sau dừng ở tường khối hai tầng
 GT = math.radians(23)
 ht, zt = V((0, math.cos(GT), math.sin(GT))), CAO + .12 - .55 * math.tan(GT)
 doc_mai((-7.95, -.55, zt), (1, 0, 0), ht, 5.72, 5.55 / math.cos(GT))
-doc_mai((-7.95, 10.55, zt), (1, 0, 0), (0, -math.cos(GT), math.sin(GT)), 5.95, 5.55 / math.cos(GT), False)
 NOC_T = zt + 5.55 * math.tan(GT)
+doc_mai((-7.95, 6.14, NOC_T - 1.14 * math.tan(GT)), (1, 0, 0), (0, -math.cos(GT), math.sin(GT)), 5.72, 1.14 / math.cos(GT))
 bo_noc((-7.95, 5, NOC_T), (-2.25, 5, NOC_T))
 # Sảnh: nóc chạy từ trước ra sau, đầu hồi quay ra cổng
 GS, XG = math.radians(36), .05
@@ -92,8 +92,13 @@ bo_noc((XG, -.6, NOC_S), (XG, 6.8, NOC_S))
 for s in (-1, 1):  # ván riềm đầu hồi
     a, b = V((XG + s * ns, -.62, zs - .06)), V((XG, -.62, NOC_S - .06))
     mai.van((a + b) / 2, (b - a).length + .05, .2, .03, b - a, (0, 1, 0), "go_than", NAU, .3, venh=.003)
-# Phòng trẻ em và hành lang: mái dốc về sau, chỉ thấy thoáng qua
-doc_mai((4.25, 7.8, CAO + .05), (0, 1, 0), (-1, 0, .28), 4.8, 6.3, False)
+# Khối hai tầng phía sau: nóc dọc theo x ở y = 9.6. Đoạn giữa bị mái sảnh che nên không lợp từng viên
+zk = 5.9 - .45 * math.tan(GT)
+for x0, rong, ngoi in ((-7.95, 5.4, True), (-2.55, 5.1, False), (2.55, 1.7, True)):
+    doc_mai((x0, 5.75, zk), (1, 0, 0), ht, rong, 3.85 / math.cos(GT), ngoi)
+doc_mai((-7.95, 13.45, zk), (1, 0, 0), (0, -math.cos(GT), math.sin(GT)), 12.2, 3.85 / math.cos(GT), False)
+NOC_K = zk + 3.85 * math.tan(GT)
+bo_noc((-7.95, 9.6, NOC_K), (4.25, 9.6, NOC_K))
 
 
 # ==================== Tường đầu hồi, chân tường, cửa lá sách ====================
@@ -104,18 +109,20 @@ def voi(p, s):
     return (c * .8, c * .95, min(1, c * 1.18), max(0, min(1, .16 + .5 * max(0, nhieu((s * .5, p.z * .5, 0), 1, 5)))))
 
 
-def hoi(goc, h, nua, cao, ra):
+def hoi(goc, h, nua, cao, ra, den=None):
     """Tam giác tường đầu hồi: h dọc tường, tính từ giữa."""
     goc, h = V(goc), V(h)
 
     def ham(u, t):
         p = goc + h * u + V((0, 0, cao * max(.001, 1 - abs(u) / nua) * t + .01 * nhieu((u, t, 0), 2)))
         return p, voi(p, u), (u / 1.8, p.z / 1.8)
-    mat_luoi(vo, ham, chia(-nua, nua, .15, (0,)), [i / 12 for i in range(13)], "tuong_voi", ra)
+    mat_luoi(vo, ham, chia(-nua, den or nua, .15, (0,)), [i / 12 for i in range(13)], "tuong_voi", ra)
 
 
 hoi((XG, -.082, CAO_SANH - .02), (1, 0, 0), 2.33, 2.33 * math.tan(GS) + .1, (0, -1, 0))
-hoi((-7.582, 5, CAO - .02), (0, 1, 0), 5.08, 5.08 * math.tan(GT) + .1, (-1, 0, 0))
+hoi((-7.582, 5, CAO - .02), (0, 1, 0), 5.08, 5.08 * math.tan(GT) + .1, (-1, 0, 0), 1.2)
+for x, ra in ((-7.582, -1), (3.882, 1)):
+    hoi((x, 9.6, 5.68), (0, 1, 0), 3.48, 3.48 * math.tan(GT) + .2, (ra, 0, 0))
 for z, d in ((5.78, .05), (2.93, .045)):  # đai gỗ
     vo.van((XG, -.1, z), 4.7, .16, d, (1, 0, 0), (0, 1, 0), "go_than", NAU, .5)
 for x in (-2.24, 2.34):  # cột góc

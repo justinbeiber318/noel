@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://models/tai_ve/poly_haven/hanging_picture_frame_03/hanging_picture_frame_03_artwork_diff_1k.jpg" id="d"]
+[ext_resource type="Texture2D" path="res://models/tai_ve/poly_haven/hanging_picture_frame_03/hanging_picture_frame_03_artwork_nor_gl_1k.jpg" id="n"]
+[ext_resource type="Texture2D" path="res://models/tai_ve/poly_haven/hanging_picture_frame_03/hanging_picture_frame_03_artwork_rough_1k.jpg" id="arm"]
+
+[resource]
+albedo_color = Color(1, 1, 1, 1)
+roughness = 1.0
+metallic = 0
+cull_mode = 2
+albedo_texture = ExtResource("d")
+normal_enabled = true
+normal_texture = ExtResource("n")
+roughness_texture = ExtResource("arm")
+roughness_texture_channel = 1

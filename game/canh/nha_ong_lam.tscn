@@ -29,6 +29,8 @@
 [ext_resource type="Script" path="res://canh/bo_tron_tim.gd" id="bo_tron_tim"]
 [ext_resource type="Script" path="res://canh/chuyen_la.gd" id="chuyen_la"]
 [ext_resource type="Script" path="res://canh/hu_vat.gd" id="hu_vat"]
+[ext_resource type="PackedScene" path="res://models/tu_dung/nha_do.glb" id="nha_do"]
+[ext_resource type="PackedScene" path="res://models/tu_dung/nha_do_va_cham.glb" id="nha_do_vc"]
 [ext_resource type="Texture2D" path="res://models/tu_dung/anh/bien_lam.png" id="bien"]
 
 [sub_resource type="Environment" id="moi_truong"]
@@ -66,7 +68,7 @@ geometry_source_group_name = &"nguon_duong_di"
 cell_size = 0.1
 cell_height = 0.1
 agent_height = 1.9
-agent_radius = 0.4
+agent_radius = 0.3
 agent_max_climb = 0.2
 agent_max_slope = 40.0
 
@@ -272,6 +274,21 @@ size = Vector2(0.012, 0.009)
 [sub_resource type="BoxMesh" id="mai_thap"]
 size = Vector3(5.9, 0.1, 10.6)
 
+[sub_resource type="BoxMesh" id="mai_tren"]
+size = Vector3(11.9, 0.1, 7.5)
+
+[sub_resource type="StandardMaterial3D" id="vl_guong"]
+albedo_color = Color(0.5, 0.53, 0.55, 1)
+metallic = 1.0
+roughness = 0.12
+
+[sub_resource type="QuadMesh" id="o_guong"]
+material = SubResource("vl_guong")
+size = Vector2(0.48, 0.68)
+
+[sub_resource type="BoxShape3D" id="h_cua_kho"]
+size = Vector3(0.9, 1.9, 0.3)
+
 [sub_resource type="BoxMesh" id="mai_hanh_lang"]
 size = Vector3(2.4, 0.1, 7.3)
 
@@ -347,6 +364,19 @@ mesh = SubResource("mai_sanh")
 position = Vector3(1.85, 3.12, -10.2)
 cast_shadow = 3
 mesh = SubResource("mai_tre")
+
+[node name="MaiTren" type="MeshInstance3D" parent="NhaBayGio"]
+position = Vector3(-1.85, 5.95, -9.6)
+cast_shadow = 3
+mesh = SubResource("mai_tren")
+
+[node name="Do" parent="NhaBayGio" instance=ExtResource("nha_do")]
+script = ExtResource("gan")
+tu_tim = true
+
+[node name="Guong" type="MeshInstance3D" parent="NhaBayGio"]
+position = Vector3(1.75, 1.55, -8.1)
+mesh = SubResource("o_guong")
 
 [node name="TranhNa" type="Node3D" parent="NhaBayGio"]
 script = ExtResource("tranh")
@@ -520,6 +550,26 @@ omni_range = 5.0
 top_level = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 2.1, -10.4)
 
+[node name="TrangSau" type="SpotLight3D" parent="."]
+position = Vector3(-4.0, 7.6, -19.5)
+rotation_degrees = Vector3(-28, 180, 0)
+light_color = Color(0.62, 0.74, 0.92, 1)
+light_energy = 12.0
+light_volumetric_fog_energy = 1.5
+shadow_enabled = true
+spot_range = 17.0
+spot_angle = 34.0
+
+[node name="TrangTrai" type="SpotLight3D" parent="."]
+position = Vector3(-13.5, 7.0, -8.6)
+rotation_degrees = Vector3(-25, -90, 0)
+light_color = Color(0.62, 0.74, 0.92, 1)
+light_energy = 11.0
+light_volumetric_fog_energy = 1.5
+shadow_enabled = true
+spot_range = 17.0
+spot_angle = 30.0
+
 [node name="AnhMat" type="OmniLight3D" parent="."]
 light_color = Color(1, 0.62, 0.35, 1)
 light_energy = 0.0
@@ -626,7 +676,49 @@ script = ExtResource("chap")
 bien_do = 0.3
 toc_do = 1.2
 
+[node name="Than5" type="OmniLight3D" parent="TraiChay"]
+position = Vector3(-5.9, 3.7, -7.2)
+light_color = Color(1, 0.36, 0.1, 1)
+light_energy = 1.0
+light_volumetric_fog_energy = 2.0
+omni_range = 3.6
+omni_attenuation = 1.4
+script = ExtResource("chap")
+bien_do = 0.3
+toc_do = 1.2
+
+[node name="Than6" type="OmniLight3D" parent="TraiChay"]
+position = Vector3(-4.6, 0.5, -11.6)
+light_color = Color(1, 0.36, 0.1, 1)
+light_energy = 1.0
+light_volumetric_fog_energy = 2.0
+omni_range = 3.6
+omni_attenuation = 1.4
+script = ExtResource("chap")
+bien_do = 0.3
+toc_do = 1.2
+
+[node name="Than7" type="OmniLight3D" parent="TraiChay"]
+position = Vector3(-5.5, 3.7, -10.6)
+light_color = Color(1, 0.36, 0.1, 1)
+light_energy = 1.0
+light_volumetric_fog_energy = 2.0
+omni_range = 3.6
+omni_attenuation = 1.4
+script = ExtResource("chap")
+bien_do = 0.3
+toc_do = 1.2
+
 [node name="VaCham" parent="." groups=["nguon_duong_di"] instance=ExtResource("vc")]
+
+[node name="VaChamDo" parent="." groups=["nguon_duong_di"] instance=ExtResource("nha_do_vc")]
+
+[node name="MoCuaKho" type="Area3D" parent="."]
+position = Vector3(1.05, 4.2, -7.8)
+script = ExtResource("vtt")
+
+[node name="Vung" type="CollisionShape3D" parent="MoCuaKho"]
+shape = SubResource("h_cua_kho")
 
 [node name="DuongDi" type="NavigationRegion3D" parent="."]
 navigation_mesh = SubResource("luoi_duong")
@@ -634,6 +726,16 @@ navigation_mesh = SubResource("luoi_duong")
 [node name="TuSanh" parent="NhaBayGio" instance=ExtResource("tu")]
 position = Vector3(-1.72, 0, -4.8)
 rotation_degrees = Vector3(0, 90, 0)
+
+[node name="TuBep" parent="NhaBayGio" instance=ExtResource("tu")]
+position = Vector3(-6.9, 0, -12.5)
+
+[node name="TuLamViec" parent="NhaBayGio" instance=ExtResource("tu")]
+position = Vector3(-6.9, 3.2, -12.5)
+
+[node name="TuPhongNgu" parent="NhaBayGio" instance=ExtResource("tu")]
+position = Vector3(-0.64, 3.2, -9.9)
+rotation_degrees = Vector3(0, -90, 0)
 
 [node name="TuPhongKhach" parent="NhaBayGio" instance=ExtResource("tu")]
 position = Vector3(-6.5, 0, -5.7)

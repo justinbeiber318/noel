@@ -7,6 +7,7 @@ extends Control
 ##   ["nho", giờ]                            cuộc gọi nhỡ
 ##   ["chon", mã, mã...]                     người chơi chọn, một mã thì vẫn phải bấm
 ##   ["neu", {mã đã chọn: mã trả lời}]       sếp đáp tuỳ câu vừa chọn, không có thì bỏ qua
+##   ["hong"]                                tin vừa gửi không đi được
 ##   ["anh", đường dẫn ảnh, mã chú thích]
 ##   ["ngap", giây]                          đang nhập rồi dừng, không gửi gì
 ##   ["dung", giây]                          im lặng
@@ -87,6 +88,7 @@ func chay(ten: String, gio: String, doan: Array) -> void:
 				if buoc[1].has(_lan_chon):
 					await _toi(buoc[1][_lan_chon])
 			"chon": await _chon(buoc.slice(1))
+			"hong": await _hong()
 			"anh": await _anh(buoc[1], buoc[2])
 			"dung": await _cho(buoc[1])
 			"ngap": await _ngap(buoc[1])
@@ -163,6 +165,19 @@ func _chon(ds: Array) -> void:
 	if not tr(_lan_chon).begins_with("("):  # "(Không trả lời)" thì không gửi gì
 		await _gui(tr(_lan_chon))
 	await _cho(0.6)
+
+
+func _hong() -> void:
+	var hang := _hang(true)
+	var chu := _chu(tr("dt_dang_gui"), 16, mau_mo)
+	hang.add_child(chu)
+	_cuoi()
+	await _cho(1.4)
+	chu.text = tr("dt_gui_hong")
+	chu.add_theme_color_override(&"font_color", Color(0.95, 0.36, 0.3))
+	AmThanh.phat(self, "rung_may", -16.0)
+	_cuoi()
+	await _cho(0.8)
 
 
 func _gui(chu: String) -> void:

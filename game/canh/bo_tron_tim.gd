@@ -10,6 +10,7 @@ enum Buoc { NGHI, DEM, TIM, XONG }
 ## mã, chỗ tiếng gõ phát ra, cỡ vùng bấm (trùm ra ngoài khối va chạm và vùng bấm cũ ở đó), chỗ in dấu tay tro.
 const CHO: Dictionary[StringName, Array] = {
 	&"ban_an": [Vector3(-4.6, 0.4, -8.35), Vector3(1.76, 0.8, 1.02), Vector3(-3.92, 0.76, -8.3)],
+	&"giuong": [Vector3(-1.75, 3.55, -11.8), Vector3(1.6, 2.0, 2.3), Vector3(-2.45, 3.22, -11.35)],
 	&"cay_thong": [Vector3(-3.05, 0.9, -4.55), Vector3(1.0, 1.7, 1.0), Vector3(-2.28, 0.85, -4.0)],
 	&"giay": [Vector3(-1.95, 0.66, -0.97), Vector3(0.38, 0.72, 0.7), Vector3(-1.95, 0.64, -1.33)],
 	&"tu_bep": [Vector3(-7.08, 0.47, -8.3), Vector3(0.68, 0.94, 2.24), Vector3.ZERO],
@@ -17,7 +18,7 @@ const CHO: Dictionary[StringName, Array] = {
 	&"truong_ky": [Vector3(-5.0, 0.45, -1.0), Vector3(1.8, 0.9, 0.8), Vector3.ZERO],
 }
 ## Bo trốn lần lượt ở đây. Các chỗ còn lại là tìm hụt.
-const TRON: Array[StringName] = [&"ban_an", &"cay_thong", &"giay"]
+const TRON: Array[StringName] = [&"ban_an", &"giuong", &"giay"]
 const SO_DEM := 10
 
 @export var giay_moi_so: float = 1.25
@@ -26,14 +27,16 @@ const SO_DEM := 10
 @export var go_xa: float = 2.9
 ## Gần hơn mức này thì gõ dồn hết cỡ, xa hơn mức kia thì thưa hết cỡ (mét đường đi).
 @export var tam_gan: float = 1.3
-@export var tam_xa: float = 11.0
+@export var tam_xa: float = 18.0
 ## Cứ ngần này giây lại nghe cười khúc khích ở chỗ trốn.
 @export var giay_cuoi: float = 7.5
 @export_group("Gợi ý")
 @export var giay_goi_y: float = 40.0
 @export var so_lan_hut: int = 3
 @export_group("Tiếng lão quanh nhà")
-@export var giay_lao_qua: float = 19.0
+@export var giay_lao_qua: float = 15.0
+## Mỗi lần Bo đổi chỗ thì tiếng ủng dừng gần hơn (mét đường đi).
+@export var ung_gan: Array[float] = [6.5, 4.2, 2.4]
 
 var buoc := Buoc.NGHI
 ## Đang chơi thì kịch bản không thả lão.
@@ -246,11 +249,14 @@ func _go() -> void:
 
 ## Tính theo đường đi chứ không xuyên tường: đứng bên kia vách thì chưa phải là gần.
 func _duong_toi(cho: Vector3) -> float:
+	var thang := cho.distance_to(nguoi.global_position)
+	if thang < 2.6 and _thoang(cho):  # ngay trước mặt, khỏi vòng quanh bàn hay giường
+		return thang
 	var duong := NavigationServer3D.map_get_path(get_world_3d().navigation_map, nguoi.global_position, cho, true)
 	var dai := 0.0
 	for i in range(1, duong.size()):
 		dai += duong[i - 1].distance_to(duong[i])
-	return maxf(dai, Vector2(cho.x - nguoi.global_position.x, cho.z - nguoi.global_position.z).length())
+	return maxf(dai, thang)
 
 
 func _thoang(cho: Vector3) -> bool:
@@ -258,17 +264,35 @@ func _thoang(cho: Vector3) -> bool:
 	return get_world_3d().direct_space_state.intersect_ray(tia).is_empty()
 
 
-## Tiếng ủng ở phòng bên, chỉ để nghe: lão không có mặt.
+## Tiếng ủng lần theo đúng đường người chơi vừa đi, mỗi lượt dừng một gần hơn. Chỉ để nghe: lão không có mặt.
 func _lao_di_qua() -> void:
 	var lan := _luot_chay
-	var tu := Vector3(-1.0, 0.1, -11.5) if nguoi.global_position.x < -2.2 else Vector3(-4.9, 0.1, -7.2)
-	var toi := tu.lerp(nguoi.global_position, 0.45)
+	var tu := Vector3(-1.0, 0, -12.2)
+	for cho: Vector3 in [Vector3(-5.8, 0, -7.0), Vector3(-0.6, 0, -2.5), Vector3(1.6, 3.2, -7.0), Vector3(-6.0, 3.2, -7.0)]:
+		if absf(_duong_toi(cho) - 12.0) < absf(_duong_toi(tu) - 12.0):
+			tu = cho
+	var duong := NavigationServer3D.map_get_path(get_world_3d().navigation_map, nguoi.global_position, tu, true)
+	if duong.size() < 2:
+		return
+	var gan: float = ung_gan[mini(luot, ung_gan.size() - 1)]
+	var cho_dung := duong[0]
 	for i in 6:
-		AmThanh.phat_tai(self, "buoc_lao_go_%d" % (1 + i % 4), tu.lerp(toi, i / 5.0), 0.0, 4.0, 0.05, AmThanh.KENH_TUONG)
-		await _cho(0.72)
+		cho_dung = _tren_duong(duong, gan + (5 - i) * 0.72)
+		AmThanh.phat_tai(self, "buoc_lao_go_%d" % (1 + i % 4), cho_dung + Vector3.UP * 0.1, 1.0, 4.0, 0.05, AmThanh.KENH if _thoang(cho_dung) else AmThanh.KENH_TUONG)
+		await _cho(0.68)
 		if lan != _luot_chay:
 			return
-	AmThanh.phat_tai(self, "luc_lac_2", toi, -4.0, 4.0, 0.05, AmThanh.KENH_TUONG)
+	AmThanh.phat_tai(self, "luc_lac_2", cho_dung + Vector3.UP, -3.0, 4.0, 0.05, AmThanh.KENH if _thoang(cho_dung) else AmThanh.KENH_TUONG)
+
+
+## Điểm trên đường, cách đầu đường ngần ấy mét.
+func _tren_duong(duong: PackedVector3Array, met: float) -> Vector3:
+	for i in range(1, duong.size()):
+		var dai := duong[i - 1].distance_to(duong[i])
+		if met <= dai:
+			return duong[i - 1].lerp(duong[i], met / maxf(dai, 0.001))
+		met -= dai
+	return duong[-1]
 
 
 func _goi_y() -> void:
@@ -312,14 +336,11 @@ func _het() -> void:
 	var lan := _luot_chay
 	gd.viec("")
 	tim_thay_het.emit()
-	# Một quãng lặng, rồi kịch bản mới thả lão ra lại
-	await _cho(1.9)
-	if lan == _luot_chay:  # thua rồi vẫn cười, ngay sau gáy
-		AmThanh.phat_tai(self, "cuoi_gan", nguoi.mat.to_global(Vector3(0.25, -0.25, 0.5)), 6.0, 1.5)
-	await _cho(2.2)
+	# Cười một tiếng ngay sau gáy, rồi kịch bản thả lão lao tới liền
+	await _cho(0.9)
 	if lan == _luot_chay:
-		AmThanh.phat_tai(self, "cuoi_tre", Vector3(-1.0, 1.0, -11.5), 3.0, 7.0, 0.0, AmThanh.KENH_TUONG)
-	await _cho(1.6)
+		AmThanh.phat_tai(self, "cuoi_gan", nguoi.mat.to_global(Vector3(0.25, -0.25, 0.5)), 6.0, 1.5)
+	await _cho(1.1)
 	if lan == _luot_chay:
 		dang_choi = false
 

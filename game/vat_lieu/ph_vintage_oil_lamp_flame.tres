@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://models/tai_ve/poly_haven/vintage_oil_lamp/vintage_oil_lamp_flame_diff_1k.jpg" id="d"]
+
+[resource]
+albedo_color = Color(1, 1, 1, 1)
+roughness = 0
+metallic = 0
+cull_mode = 2
+albedo_texture = ExtResource("d")

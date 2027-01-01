@@ -194,6 +194,33 @@ Ghi cả mẫu CC0, để sau này chứng minh được.
 | `tai_ve/poly_haven/textures/wood_table_worn` | Bề mặt trong phòng trọ | Poly Haven | https://polyhaven.com/a/wood_table_worn | CC0 | 31/12/2026 | Không sửa file gốc |
 | `tai_ve/poly_haven/textures/worn_corrugated_iron` | Bề mặt trong phòng trọ | Poly Haven | https://polyhaven.com/a/worn_corrugated_iron | CC0 | 31/12/2026 | Không sửa file gốc |
 | `tai_ve/poly_haven/textures/worn_mossy_plasterwall` | Bề mặt trong phòng trọ | Poly Haven | https://polyhaven.com/a/worn_mossy_plasterwall | CC0 | 31/12/2026 | Không sửa file gốc |
+| `tai_ve/poly_haven/WoodenChair_01` | Đồ đạc nhà ông Lâm | Poly Haven | https://polyhaven.com/a/WoodenChair_01 | CC0 | 01/01/2027 | Lưới ở `blender/nguon`, giảm tam giác khi dựng |
+| `tai_ve/poly_haven/barrel_stove` | Đồ đạc nhà ông Lâm | Poly Haven | https://polyhaven.com/a/barrel_stove | CC0 | 01/01/2027 | Lưới ở `blender/nguon`, giảm tam giác khi dựng |
+| `tai_ve/poly_haven/book_encyclopedia_set_01` | Đồ đạc nhà ông Lâm | Poly Haven | https://polyhaven.com/a/book_encyclopedia_set_01 | CC0 | 01/01/2027 | Lưới ở `blender/nguon`, giảm tam giác khi dựng |
+| `tai_ve/poly_haven/brass_pot_01` | Đồ đạc nhà ông Lâm | Poly Haven | https://polyhaven.com/a/brass_pot_01 | CC0 | 01/01/2027 | Lưới ở `blender/nguon`, giảm tam giác khi dựng |
+| `tai_ve/poly_haven/hanging_picture_frame_01` | Đồ đạc nhà ông Lâm | Poly Haven | https://polyhaven.com/a/hanging_picture_frame_01 | CC0 | 01/01/2027 | Lưới ở `blender/nguon`, giảm tam giác khi dựng |
+| `tai_ve/poly_haven/hanging_picture_frame_02` | Đồ đạc nhà ông Lâm | Poly Haven | https://polyhaven.com/a/hanging_picture_frame_02 | CC0 | 01/01/2027 | Lưới ở `blender/nguon`, giảm tam giác khi dựng |
+| `tai_ve/poly_haven/hanging_picture_frame_03` | Đồ đạc nhà ông Lâm | Poly Haven | https://polyhaven.com/a/hanging_picture_frame_03 | CC0 | 01/01/2027 | Lưới ở `blender/nguon`, giảm tam giác khi dựng |
+| `tai_ve/poly_haven/jug_01` | Đồ đạc nhà ông Lâm | Poly Haven | https://polyhaven.com/a/jug_01 | CC0 | 01/01/2027 | Lưới ở `blender/nguon`, giảm tam giác khi dựng |
+| `tai_ve/poly_haven/mantel_clock_01` | Đồ đạc nhà ông Lâm | Poly Haven | https://polyhaven.com/a/mantel_clock_01 | CC0 | 01/01/2027 | Lưới ở `blender/nguon`, giảm tam giác khi dựng |
+| `tai_ve/poly_haven/metal_jug` | Đồ đạc nhà ông Lâm | Poly Haven | https://polyhaven.com/a/metal_jug | CC0 | 01/01/2027 | Lưới ở `blender/nguon`, giảm tam giác khi dựng |
+| `tai_ve/poly_haven/metal_office_desk` | Đồ đạc nhà ông Lâm | Poly Haven | https://polyhaven.com/a/metal_office_desk | CC0 | 01/01/2027 | Lưới ở `blender/nguon`, giảm tam giác khi dựng |
+| `tai_ve/poly_haven/ornate_mirror_01` | Đồ đạc nhà ông Lâm | Poly Haven | https://polyhaven.com/a/ornate_mirror_01 | CC0 | 01/01/2027 | Lưới ở `blender/nguon`, giảm tam giác khi dựng |
+| `tai_ve/poly_haven/painted_wooden_cabinet` | Đồ đạc nhà ông Lâm | Poly Haven | https://polyhaven.com/a/painted_wooden_cabinet | CC0 | 01/01/2027 | Lưới ở `blender/nguon`, giảm tam giác khi dựng |
+| `tai_ve/poly_haven/painted_wooden_nightstand` | Đồ đạc nhà ông Lâm | Poly Haven | https://polyhaven.com/a/painted_wooden_nightstand | CC0 | 01/01/2027 | Lưới ở `blender/nguon`, giảm tam giác khi dựng |
+| `tai_ve/poly_haven/painted_wooden_shelves` | Đồ đạc nhà ông Lâm | Poly Haven | https://polyhaven.com/a/painted_wooden_shelves | CC0 | 01/01/2027 | Lưới ở `blender/nguon`, giảm tam giác khi dựng |
+| `tai_ve/poly_haven/plunger` | Đồ đạc nhà ông Lâm | Poly Haven | https://polyhaven.com/a/plunger | CC0 | 01/01/2027 | Lưới ở `blender/nguon`, giảm tam giác khi dựng |
+| `tai_ve/poly_haven/small_wooden_table_01` | Đồ đạc nhà ông Lâm | Poly Haven | https://polyhaven.com/a/small_wooden_table_01 | CC0 | 01/01/2027 | Lưới ở `blender/nguon`, giảm tam giác khi dựng |
+| `tai_ve/poly_haven/standing_picture_frame_01` | Đồ đạc nhà ông Lâm | Poly Haven | https://polyhaven.com/a/standing_picture_frame_01 | CC0 | 01/01/2027 | Lưới ở `blender/nguon`, giảm tam giác khi dựng |
+| `tai_ve/poly_haven/vintage_grandfather_clock_01` | Đồ đạc nhà ông Lâm | Poly Haven | https://polyhaven.com/a/vintage_grandfather_clock_01 | CC0 | 01/01/2027 | Lưới ở `blender/nguon`, giảm tam giác khi dựng |
+| `tai_ve/poly_haven/vintage_oil_lamp` | Đồ đạc nhà ông Lâm | Poly Haven | https://polyhaven.com/a/vintage_oil_lamp | CC0 | 01/01/2027 | Lưới ở `blender/nguon`, giảm tam giác khi dựng |
+| `tai_ve/poly_haven/vintage_radio_transceiver` | Đồ đạc nhà ông Lâm | Poly Haven | https://polyhaven.com/a/vintage_radio_transceiver | CC0 | 01/01/2027 | Lưới ở `blender/nguon`, giảm tam giác khi dựng |
+| `tai_ve/poly_haven/wicker_basket_01` | Đồ đạc nhà ông Lâm | Poly Haven | https://polyhaven.com/a/wicker_basket_01 | CC0 | 01/01/2027 | Lưới ở `blender/nguon`, giảm tam giác khi dựng |
+| `tai_ve/poly_haven/wooden_bookshelf_worn` | Đồ đạc nhà ông Lâm | Poly Haven | https://polyhaven.com/a/wooden_bookshelf_worn | CC0 | 01/01/2027 | Lưới ở `blender/nguon`, giảm tam giác khi dựng |
+| `tai_ve/poly_haven/wooden_bowl_01` | Đồ đạc nhà ông Lâm | Poly Haven | https://polyhaven.com/a/wooden_bowl_01 | CC0 | 01/01/2027 | Lưới ở `blender/nguon`, giảm tam giác khi dựng |
+| `tai_ve/poly_haven/wooden_bucket_02` | Đồ đạc nhà ông Lâm | Poly Haven | https://polyhaven.com/a/wooden_bucket_02 | CC0 | 01/01/2027 | Lưới ở `blender/nguon`, giảm tam giác khi dựng |
+| `tai_ve/poly_haven/wooden_crate_01` | Đồ đạc nhà ông Lâm | Poly Haven | https://polyhaven.com/a/wooden_crate_01 | CC0 | 01/01/2027 | Lưới ở `blender/nguon`, giảm tam giác khi dựng |
+| `tai_ve/poly_haven/worn_metal_rack` | Đồ đạc nhà ông Lâm | Poly Haven | https://polyhaven.com/a/worn_metal_rack | CC0 | 01/01/2027 | Lưới ở `blender/nguon`, giảm tam giác khi dựng |
 | `blender/nguon/dau_nguoi/dau_nam.blend` | Mẫu để chụp ảnh thờ bố Hạ An | Blender Studio, Dan Ulrich (Human Base Meshes 1.4.1) | https://download.blender.org/demo/asset-bundles/human-base-meshes/ | CC0, ghi trong từng mẫu | 01/01/2027 | Chỉ giữ đầu và vai; nắn mặt, thêm tóc, áo trong `blender/chup_anh_bo.py` |
 | `blender/nguon/dau_nguoi/dau_nu.blend` | Mẫu để chụp Hạ An trong kính khung ảnh | Blender Studio, Dan Ulrich (Human Base Meshes 1.4.1, "Body Female - Realistic") | https://download.blender.org/demo/asset-bundles/human-base-meshes/ | CC0, ghi trong từng mẫu | 01/01/2027 | Chỉ giữ đầu và vai; nắn mặt, thêm tóc, áo len trong `blender/chup_an.py` |
 | `blender/nguon/dau_nguoi/tay_nu.blend` | Mẫu hai bàn tay Hạ An lúc thắp hương | Blender Studio, Dan Ulrich (Human Base Meshes 1.4.1, "Body Female - Realistic") | https://download.blender.org/demo/asset-bundles/human-base-meshes/ | CC0, ghi trong từng mẫu | 01/01/2027 | Chỉ giữ tay; uốn ngón cầm hương, bật lửa, chắp tay và thêm tay áo trong `blender/dung_tay_an.py` |

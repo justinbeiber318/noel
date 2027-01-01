@@ -15,7 +15,8 @@ class Tay:
 
 const DIEM: Dictionary[String, Vector3] = {
 	"phong_khach": Vector3(-3.0, 0, -2.9), "lo_suoi": Vector3(-6.3, 0, -3.1), "phong_an": Vector3(-5.8, 0, -7.0),
-	"cua_phong_an": Vector3(-2.4, 0, -8.7), "cuoi_hanh_lang": Vector3(-1.0, 0, -12.3), "sanh": Vector3(-0.6, 0, -3.0),
+	"cua_phong_an": Vector3(-2.4, 0, -8.7), "cuoi_hanh_lang": Vector3(-1.0, 0, -12.3), "bep": Vector3(-3.1, 0, -11.0), "phong_tam": Vector3(1.0, 0, -7.3),
+	"len_lau": Vector3(1.6, 3.2, -7.0), "lam_viec": Vector3(-4.6, 3.2, -11.6), "phong_ngu": Vector3(-2.75, 3.2, -11.4), "sanh": Vector3(-0.6, 0, -3.0),
 }
 ## [tên, chỗ đứng, điểm nhìn, qua ống kính]
 const GOC: Array[Array] = [
@@ -31,6 +32,12 @@ const GOC: Array[Array] = [
 	["e_hom_thu", Vector3(0.5, 0, 7.5), Vector3(1.25, 1.2, 6.1), false],
 	["f_phong_tre", Vector3(0.35, 0, -9.95), Vector3(3.7, 1.25, -10.2), false], ["g_phong_tre", Vector3(3.2, 0, -10.2), Vector3(0.3, 0.9, -10.4), false],
 	["h_phong_tre_chay", Vector3(0.35, 0, -9.95), Vector3(3.7, 1.0, -10.2), true],
+	["i_bep", Vector3(-3.1, 0, -10.3), Vector3(-6.5, 0.8, -12.0), false], ["i_bep_2", Vector3(-6.4, 0, -10.4), Vector3(-2.6, 1.0, -12.9), false], ["i_bep_chay", Vector3(-3.1, 0, -10.3), Vector3(-6.5, 0.8, -12.0), true],
+	["j_tam", Vector3(0.2, 0, -7.1), Vector3(3.6, 0.9, -7.2), false], ["j_tam_2", Vector3(2.5, 0, -6.9), Vector3(0.6, 0.9, -7.4), false],
+	["k_len_lau", Vector3(1.65, 1.4, -4.0), Vector3(1.6, 4.4, -7.9), false], ["k_hanh_lang_tren", Vector3(3.2, 3.2, -7.0), Vector3(-7.5, 4.4, -7.0), false], ["k_hanh_lang_tren_chay", Vector3(3.2, 3.2, -7.0), Vector3(-7.5, 4.4, -7.0), true],
+	["l_lam_viec", Vector3(-4.4, 3.2, -8.3), Vector3(-7.2, 3.9, -11.0), false], ["l_lam_viec_2", Vector3(-6.3, 3.2, -11.9), Vector3(-4.3, 4.0, -8.4), false], ["l_lam_viec_chay", Vector3(-4.4, 3.2, -8.3), Vector3(-7.2, 3.9, -11.0), true],
+	["m_ngu", Vector3(-1.5, 3.2, -8.4), Vector3(-2.0, 3.9, -12.5), false], ["m_ngu_2", Vector3(-2.9, 3.2, -12.2), Vector3(-0.8, 4.1, -9.0), false],
+	["m_kho", Vector3(0.2, 3.2, -6.6), Vector3(1.1, 4.3, -7.9), false], ["m_tu_ngoai", Vector3(-6.5, 0, 4.5), Vector3(-3.5, 4.0, -6.0), false],
 	["8_lich", Vector3(-4.75, 0, -1.6), Vector3(-4.75, 1.6, 0), false],
 ]
 
@@ -129,7 +136,7 @@ func _vong_trong_nha(c: Node3D, nguoi: NguoiChoi) -> void:
 func _di(nguoi: NguoiChoi, ban_do: RID, toi: Vector3) -> bool:
 	var duong := NavigationServer3D.map_get_path(ban_do, nguoi.global_position, toi, true)
 	var i := 0
-	for _k in 60 * 14:
+	for _k in 60 * 20:
 		if i >= duong.size():
 			break
 		var lech := duong[i] - nguoi.global_position
@@ -152,7 +159,7 @@ func _chup(c: Node3D, nguoi: NguoiChoi, thu_muc: String) -> void:
 	var khung := root.get_viewport_rid()
 	RenderingServer.viewport_set_measure_render_time(khung, true)
 	for g: Array in GOC:
-		if thu_muc.ends_with("moi") and not g[0][0] in "abcdefgh":
+		if thu_muc.ends_with("moi") and not g[0][0] in "ijklm":
 			continue
 		nguoi.dung_khung(true)
 		nguoi.global_position = g[1]

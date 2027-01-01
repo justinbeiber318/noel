@@ -61,7 +61,20 @@ Mục tiêu: người chơi hiểu máy ảnh thấy được quá khứ, bị l
 | D5 **(đã làm, chờ duyệt)** | Đoạn săn thật, phòng trẻ em, tranh của Na, màn kết demo | Chơi từ đầu tới cuối |
 | D6 **(đã làm, chờ nghe duyệt)** | Mặt trước nhà, cổng, xe; thay âm thanh tạm | Nghe và nhìn duyệt xong |
 | D6b | Làm demo dày hơn, mỗi phiên một việc: (1) lục nhà tìm chìa **(đã làm, chờ duyệt)**; (2) trốn tìm với Bo, Bo giữ chìa **(đã làm, chờ duyệt)**; (3) thắp hương cho bố trước khi đi **(đã làm, chờ duyệt)**; (4) chuyện lạ rải rác trong nhà **(đã làm, chờ duyệt)** | Người làm game thấy demo đủ dày |
+| D6c | Demo bản 2 theo `11_KICH_BAN_DEMO.md`: (1) nhà hai tầng, thêm sáu phòng; (2) lão biết lên lầu, đổi tầng theo manh mối; (3) tiếng khóc, chuỗi tìm chìa ba lượt cầu thang, tin sếp mỗi lần bị bắt; (4) máy ảnh hai chế độ và 12 ảnh phụ; (5) Chồng ảnh ba tấm | Người làm game chơi và duyệt |
 | D7 | Người ngoài chơi thử, đo GTX 1660, đóng gói bản Windows | 3 người chơi hết, không lỗi Chặn |
+
+### Demo và bản chính thức (chốt 01/01/2027)
+| | Demo | Bản chính thức thêm |
+|---|---|---|
+| Trong nhà | Tầng trệt: sảnh, khách, ăn, bếp, tắm, trẻ em. Tầng hai: hành lang, phòng làm việc, phòng ngủ | Phòng kho (demo khóa), gác mái, két sắt, phòng tối rửa phim |
+| Ngoài nhà | Sân trước | Sân sau có giếng, rừng thông, chòi ông Phả |
+| Dưới đất | **Không hé gì** | Hầm |
+| Quá khứ | Chỉ nhìn qua ống kính | **Bước hẳn vào trại trẻ năm 2006**: mỗi đứa trẻ một đoạn ký ức; trại có khu riêng: nhà ăn tập thể, dãy giường, phòng giám đốc |
+
+- **Bước vào trại 2006** (người làm game duyệt ý 01/01/2027, chưa làm): nội dung từng đoạn ở bảng 16 chặng trong `07_KICH_BAN.md` mục 6.
+- **Hết demo người chơi vẫn phải tin ông già Noel là kẻ ác.** Demo chỉ có bằng chứng số 1. Thứ chụp được trong phòng mới là **ảnh phụ**, không tính vào 10 bằng chứng, và chỉ được làm lão đáng ngờ hơn.
+- Máy ảnh hai chế độ (đã duyệt, chưa làm): "Chụp thường" có flash, thấy nhà bây giờ; "Phơi đêm" giữ yên tay khoảng 2 giây, không flash, tốn pin gấp ba, thấy trại năm 2006.
 
 ### Sau demo
 1. Chương 2 đủ, nhà Hạ An và mở đầu.

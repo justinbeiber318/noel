@@ -1,7 +1,7 @@
 # Đêm 24 – Kịch bản bản demo
 
-> Viết ngày 01/01/2027, chép theo đúng những gì game đang chạy. Lời thoại lấy từ `09_CHU_VIET_ANH.csv`.
-> Kịch bản cả game ở `07_KICH_BAN.md`. Thời lượng ước tính 24–37 phút, chưa có người ngoài chơi thử.
+> Bản 2, người làm game duyệt 01/01/2027. Lời thoại lấy từ `09_CHU_VIET_ANH.csv`. Kịch bản cả game ở `07_KICH_BAN.md`.
+> Chưa có người ngoài chơi thử nên chưa có số phút thật. Phần nào game chưa chạy thì ghi **(chưa làm)**.
 
 **Ký hiệu:** 🔴 cú hù · 🟡 chuyện rợn người · ✋ việc người chơi phải làm
 
@@ -12,6 +12,18 @@
 - **Ông Lâm:** chủ nhà, chỉ còn lại giấy tờ.
 - **Bo, Na và những đứa trẻ khác:** chỉ nghe tiếng, thấy chữ và tranh.
 - **Lão:** áo đỏ, mặt nạ gỗ cười, đeo chuông và bao tải.
+
+## Đường đi của demo
+| Chặng | Ở đâu | Người chơi làm gì | Hết chặng khi |
+|---|---|---|---|
+| 1 | Phòng trọ | Đọc tin sếp, nghe mẹ, lấy máy ảnh, thắp hương | Ra cửa |
+| 2 | Trước cổng | Chụp hòm thư | Cửa tự mở, vào thì sập lại |
+| 3 | Khắp nhà | Xem nhà, chụp dấu tay, lần theo tiếng trẻ con khóc | Cửa phòng cuối khóa, tiếng chuông thứ nhất |
+| 4 | Hành lang | Chụp flash thấy lão, tiếng chuông thứ hai, trốn tủ | Bị bắt, tỉnh ở cổng |
+| 5 | Hai tầng | Tìm chìa trong lúc né lão, chơi trốn tìm với Bo | Có chìa |
+| 6 | Phòng trẻ em | Xem tranh tự vẽ | Hai tiếng chuông sau lưng, hết demo |
+
+**Vì sao An không bỏ đi:** trong phòng khóa có tiếng trẻ con khóc, An tưởng lão nhốt một đứa trẻ. Cổng bị xích, xe chết máy, tin gửi không đi.
 
 **Hết demo, người chơi phải tin rằng:** lão là quỷ, lão bắt trẻ con nhét vào bao. Chưa ai được nghi ngờ điều đó.
 
@@ -159,6 +171,11 @@ Thử mở lại cửa: *"Kẹt cứng."*
 | Xem kệ giày | Ba chiếc giày. Chiếc thứ ba của ai? |
 | Xem cây thông | Cây thông khô quắt. Năm năm rồi chưa ai dọn. |
 | Xem ghế đổ | Ghế đổ. Đứng dậy vội lắm. |
+| Xem bếp lò | Bếp lò nguội ngắt. |
+| Xem giường ông Lâm trên lầu | Chăn hất tung. Như có người vừa vùng dậy. |
+| 🟡 Xem cửa phòng kho trên lầu, đóng ba tấm ván | Đóng đinh kín mít. …Có tiếng cào bên trong. |
+
+**Các phòng:** tầng trệt có sảnh, hành lang, phòng khách, phòng ăn, bếp, phòng tắm, phòng trẻ em (khóa). Tầng hai có hành lang, phòng làm việc, phòng ngủ, phòng kho (demo không mở).
 
 - 🟡 Quả châu đỏ rụng khỏi cây thông, tự lăn ra giữa sảnh.
 - 🟡 Trên trần có năm bước ủng nặng, đi tới ngay trên đầu người chơi rồi dừng.
@@ -168,12 +185,14 @@ Thử mở lại cửa: *"Kẹt cứng."*
 - 🔴 Chuột cống chạy ra ba lần, ở ba chỗ khác nhau: chạy ngang trước mặt; khựng lại quay mặt nhìn rồi mới chạy; lao thẳng vào chân.
   > **An:** *(lần đầu)* Chuột… Chỉ là chuột thôi.
 
-Các chuyện này xảy ra được cả ở đây lẫn lúc quay lại nhà (phần 5), mỗi chuyện một lần, tùy người chơi đi đâu trước.
+Các chuyện này xảy ra được cả ở đây lẫn ở chặng 5, mỗi chuyện một lần, tùy người chơi đi đâu trước.
 
 ### 3.2 Máy ảnh thấy quá khứ
 ✋ Giơ máy ảnh lên. Trong ống kính, căn nhà lành lặn biến thành trại trẻ cháy đen.
 
 > **An:** Qua ống kính… sao lại cháy hết thế này?
+
+**Hai chế độ máy ảnh (chưa làm):** *Chụp thường* có flash, thấy nhà bây giờ, lóe sáng nên lão dễ thấy. *Phơi đêm* phải giữ yên tay khoảng hai giây, không flash, tốn pin gấp ba, thấy trại năm 2006. Đổi bằng một phím.
 
 ### 3.3 Câu đố Chồng ảnh
 > **An:** Khoan… ảnh cũ với cầu thang này lệch nhau.
@@ -184,11 +203,20 @@ Các chuyện này xảy ra được cả ở đây lẫn lúc quay lại nhà (
 
 ✋ Chụp lại. **Bằng chứng 1** vào sổ tay, ghi: *"Dấu tay ở cầu thang. Ngã khi bỏ chạy."* Đây là suy luận sai có chủ ý; câu đúng để dành cho cuối game.
 
+### 3.4 Tiếng khóc
+🟡 Từ cuối hành lang vẳng ra tiếng trẻ con khóc nức nở.
+
+> **An:** Tiếng trẻ con khóc? …Ở cuối hành lang.
+
+✋ Tới mở cửa phòng cuối. Tiếng khóc đang nức nở thì im bặt.
+
+> **An:** Khóa rồi. …Em ơi? Ai nhốt em trong đó vậy?
+
+Không ai trả lời. Cả nhà im phăng phắc. **Tiếng chuông thứ nhất**, rất xa.
+
 ---
 
-## 4. Hai tiếng chuông
-
-Cả nhà im bặt. Một tiếng chuông ở xa. Một tiếng nữa, ngay cuối hành lang.
+## 4. Tiếng chuông thứ hai
 
 > **An:** Chuông?
 
@@ -196,11 +224,11 @@ Cả nhà im bặt. Một tiếng chuông ở xa. Một tiếng nữa, ngay cu�
 
 > **An:** Ơ… đèn pin?
 
-✋ Giơ máy về phía hành lang, chụp để đèn flash loé lên. 🔴 Trong tấm ảnh có lão. Ngoài đời không có ai.
+✋ Giơ máy, chụp để đèn flash loé lên. 🔴 **Trong tấm ảnh có lão. Ngoài đời không có ai.**
 
 > **An:** Lúc nãy… làm gì có ai.
 
-Đèn pin sáng lại. Lục lạc rung lên ở cuối hành lang.
+**Tiếng chuông thứ hai**, ngay trong nhà. Lần này lão có thật: lục lạc rung, tiếng ủng tiến lại.
 
 ✋ Tìm tủ mà trốn. Lão tới, đứng ngay trước cửa tủ. 🟡 Sát tai người chơi có tiếng trẻ con:
 
@@ -210,72 +238,98 @@ Lão bỏ đi. ✋ Bước ra khỏi tủ. 🔴 Lão vồ từ sau lưng. Cảnh
 
 ---
 
-## 5. Quay lại ngôi nhà
+## 5. Tìm chìa
 
 ### 5.1 Tỉnh dậy ở cổng
-> **An:** Lão kéo mình ra tận đây…
-> **An:** Mới có mỗi một tấm. Về tay không là mất việc. Cuối hành lang còn một phòng nữa.
+> **An:** Lão kéo mình ra tận đây… Nó không giết mình. Nó thả ra để săn tiếp.
 
-Từ đây lão săn thật. Lão nghe tiếng chân thì vòng ra sau lưng để vồ, nhìn thấy thì lao thẳng tới. 🔴 Mỗi lần bị bắt: tỉnh ở cổng, mất một viên pin, màn hình ghi *"20 phút đã trôi qua"*.
+Câu này An hiểu sai; nghĩa đúng để dành cho bản chính thức.
 
-🟡 Trên sàn có vết ủng dính tuyết:
-> **An:** Vết ủng… Dẫn thẳng tới cái tủ mình vừa nấp.
+An rút điện thoại ra. **22:40.**
+> **Sếp Quân:** Tới nơi chưa em
+> **Sếp Quân:** Có hình gì thì gửi anh xem trước
+> ✋ **An:** Anh ơi có người trong nhà này, gọi công an giúp em
+> *! Không gửi được*
 
-### 5.2 Cánh cửa khóa
-✋ Lẻn tới phòng cuối hành lang.
-> **An:** Khóa rồi. Ổ này còn mới… Chìa chắc vẫn trong nhà.
+> **An:** Tin của sếp thì tới. Tin mình gửi thì không đi.
+> **An:** Còn đứa nhỏ trong phòng đó. Lão nhốt nó. Phải tìm cho ra chìa.
+
+Cổng sắt giờ đã bị xích:
+> **An:** Xích từ bao giờ? Lúc nãy mình vào có xích đâu…
+
+### 5.2 Mỗi lần bị bắt
+Lão nghe tiếng chân thì vòng ra sau lưng để vồ, nhìn thấy thì lao thẳng tới. 🔴 Bị bắt thì tỉnh ở cổng, mất một viên pin, màn hình ghi *"20 phút đã trôi qua"*. Giấy và chìa đã tìm được thì giữ nguyên. **An luôn rút điện thoại ra, sếp đang giục:**
+
+| Lần | Giờ | Sếp Quân nhắn |
+|---|---|---|
+| 1 | 23:00 | Im thế em / Anh hỏi tiến độ mà không trả lời à |
+| 2 | 23:20 | Bên quảng cáo hỏi anh mấy lần rồi đấy / Chụp được con ma nào chưa :) |
+| 3 | 23:40 | Đừng có bảo anh là em bỏ về rồi nhé |
+| 4 | 00:00 | Phòng nhân sự hỏi anh có giữ em không / Anh đang nói đỡ cho em đấy |
+| 5 trở đi | 00:20… | Còn sống không em / 8 giờ sáng. Không có bài thì thôi nhé |
+
+Trong demo bị bắt bao nhiêu lần cũng được. Bản chính thức có 6 mạng, xem `07_KICH_BAN.md` mục 6.
 
 ### 5.3 Lần theo giấy của ông Lâm
-Lúc đang đọc giấy thì lão đứng yên. Tìm lâu quá thì game gợi ý chỗ tiếp theo.
+Phải lên xuống cầu thang **ba lượt**. Mỗi lần An tìm thêm được gì, lão đổi sang tuần tra đúng tầng An đang đứng, nên lối về luôn có lão. Lâu không tìm ra gì thì lão cũng tự đổi tầng. Lúc đang đọc giấy thì lão đứng yên. Bí lâu quá thì game mới gợi ý.
 
-**Tờ 1, bàn nước phòng khách**
+**Bước 1. Lên lầu, phòng làm việc.** Trên bàn giấy:
 > *Nhật ký xây nhà, 2021*
 > *12/3. Dọn nền trại cũ. Cầu thang đá với ống khói còn chắc, giữ lại, đỡ tiền.*
-> *2/4. Đào móng nhặt được cái chìa khóa cũ. Thử hết các cửa, không khớp cái nào.*
+> *2/4. Xong móng. Thợ không ai chịu ngủ lại, trả thêm tiền cũng không.*
 > *20/8. Xong nhà. Kê hai cái giường nhỏ ở phòng cuối, để dành hai cháu về chơi Tết.*
 > *3/11. Phòng cuối không có ai. Mà đêm nào cũng nghe tiếng trẻ con cười.*
 > *9/12. Thay ổ khóa phòng đó. Khóa luôn. Chìa cất trong áo khoác ngoài sảnh.*
 
 > **An:** Phòng cuối… có tiếng cười?
 
-**Tờ 2, túi áo khoác ở sảnh**
-> *13/12. Chìa không còn trong áo. Tìm cả ngày. Tối xuống dọn cơm, thấy nó nằm giữa bàn ăn.*
-> *Bên cạnh ai đã bày sẵn hai cái bát.*
-> *Tôi ở đây có một mình.*
+**Bước 2. Xuống sảnh, túi áo khoác.** Không có chìa, chỉ có giấy:
+> *13/12. Chìa lại mất. Tìm cả ngày. Tối xuống dọn cơm, thấy nó nằm giữa bàn ăn.*
+> *Bên cạnh ai đã bày sẵn hai cái bát. Tôi ở đây có một mình.*
+> *Từ nay ngủ cũng phải giữ bên người.*
 
 > **An:** Ở một mình. Vậy ai bày hai cái bát?
 
-**Tờ 3, trên bàn ăn** (chỉ hiện ra sau khi đọc tờ 2)
-> **An:** Tờ này… lúc nãy làm gì có.
+**Bước 3. Lên lầu, phòng ngủ.** Người chơi tự suy ra từ câu "ngủ cũng phải giữ bên người".
+> **An:** *(xem dưới gối)* Dưới gối không có gì. Tối quá… chụp một tấm có flash xem.
+
+✋ Chụp về phía giường. 🟡 Flash loé, trên sàn nổi lên vết ủng đi từ cửa tới sát giường rồi dừng.
+> **An:** Vết ủng… tới sát giường rồi dừng. Có tờ giấy dưới gầm.
 
 > *23/12. Chúng lại lấy chìa đi chơi. Giấu chỗ nào chúng cũng tìm ra.*
 > *Chỉ có một chỗ chúng không bao giờ dám lại gần. Chúng sợ lửa.*
-> *Đêm qua lại hai tiếng chuông. Rồi có người đi ngoài hành lang, nặng lắm.*
+> *Đêm qua lại hai tiếng chuông. Có người lên cầu thang, nặng lắm. Tôi chui xuống gầm giường. Nó đứng ngay đó.*
 > *Mai tôi xuống xã hỏi cho ra chuyện.*
 
 > **An:** "Chúng" là ai?
 
-**Tờ 4, trong miệng lò sưởi** ✋ Giữ E để thò tay vào. Không có chìa, chỉ có giấy viết bằng sáp màu:
-> *Bác Lâm giấu dễ quá. Em lấy chìa rồi.*
-> *Lò tắt rồi, em hết sợ.*
-> *Úp mặt vào lò đếm tới mười. Tìm được thì em trả.*
-> *BO*
+**Bước 4. Xuống tầng trệt, chỗ có lửa.** Có hai chỗ:
+- Bếp lò trong bếp là chỗ sai. 🔴 Cửa gang đổ ầm, lão nghe thấy.
+  > **An:** Không có! …Ồn quá, nó nghe thấy mất.
+- Lò sưởi phòng khách là chỗ đúng. ✋ Giữ E để thò tay vào. Chỉ có giấy viết bằng sáp màu:
+  > *Bác Lâm giấu dễ quá. Em lấy chìa rồi.*
+  > *Lò tắt rồi, em hết sợ.*
+  > *Úp mặt vào lò đếm tới mười. Tìm được thì em trả.*
+  > *BO*
 
-> **An:** Bo… là ai? Nhà này làm gì có trẻ con.
+  > **An:** Bo… là ai? Nhà này làm gì có trẻ con.
 
-**Chuyện lạ trong lúc tìm**
+**Bước 5. Trốn tìm với Bo**, xem 5.5.
 
+### 5.4 Chuyện lạ trong lúc tìm
 | Khi nào | Chuyện gì | An nói |
 |---|---|---|
-| 🔴 Đã đọc tờ 1, ở gần cửa sổ phòng khách | Hai bàn tay vỗ vào kính từ ngoài sân, để lại dấu đỏ | Ai… Ai ngoài đó? |
-| 🟡 Đã đọc tờ 1, lại gần phòng cuối | Cửa bị đập từ bên trong, rồi có tiếng nín cười | Phòng này khóa ngoài mà. Ai ở trong đó? |
-| 🟡 Đã đọc tờ 2, lại gần cây thông | Cây thông tự sáng đèn rồi tắt | Nhà này làm gì còn điện… |
+| 🟡 Lại gần cái tủ vừa nấp | Vết ủng dính tuyết dẫn tới đúng cái tủ | Vết ủng… Dẫn thẳng tới cái tủ mình vừa nấp. |
+| 🟡 Ở tầng trệt gần phòng cuối, chưa có chìa | Lại nghe tiếng khóc | |
+| 🔴 Đã đọc nhật ký, ở gần cửa sổ phòng khách | Hai bàn tay vỗ vào kính từ ngoài sân, để lại dấu đỏ | Ai… Ai ngoài đó? |
+| 🟡 Đã đọc nhật ký, lại gần phòng cuối | Cửa bị đập từ bên trong, rồi có tiếng nín cười | Vừa khóc đấy mà… sao lại cười? |
+| 🟡 Đã lục túi áo, lại gần cây thông | Cây thông tự sáng đèn rồi tắt | Nhà này làm gì còn điện… |
 | 🔴 Bước vào phòng ăn | Cái nồi trên tủ bếp tự rơi xuống sàn | |
-| 🟡 Đã đọc tờ 1, lại gần cây thông | Cây rùng mình, bảy quả châu rụng xuống lăn khắp sàn | Không có gió mà… |
-| 🔴 Biết cửa phòng cuối khóa, đang bật đèn pin | Đèn pin chớp rồi tắt, có hơi thở sát sau gáy, đèn sáng lại thì không có ai | Ai… Ai vừa thở sau lưng mình? |
+| 🟡 Đã đọc nhật ký, lại gần cây thông | Cây rùng mình, bảy quả châu rụng xuống lăn khắp sàn | Không có gió mà… |
+| 🔴 Đang bật đèn pin | Đèn chớp rồi tắt, có hơi thở sát sau gáy, đèn sáng lại thì không có ai | Ai… Ai vừa thở sau lưng mình? |
 | 🟡 Cứ 22 đến 40 giây lúc yên | Một tiếng động ở phòng khác: bát vỡ, gỗ kẹt, cửa tủ, tiếng gõ tường, trẻ con chạy trên trần, tiếng cười | |
 
-### 5.4 Trốn tìm với Bo
+### 5.5 Trốn tìm với Bo
 ✋ Úp mặt vào lò sưởi. Nếu lão đang đuổi: *"Không, không phải lúc này!"*
 
 Màn hình tối đen.
@@ -289,22 +343,24 @@ Tiếng chân trẻ con chạy, tiếng cười khúc khích. 🟡 Từ số nă
 
 ✋ Lần theo tiếng gõ, càng gần càng dồn:
 1. Dưới bàn ăn: *"Vừa ở đây mà. Nó chạy rồi."*
-2. Sau cây thông: *"Lại chạy. Nó đang nhử mình."*
-3. Kệ giày ngoài sảnh: chìa nằm trong chiếc giày thứ ba.
+2. Trên lầu, dưới gầm giường ông Lâm: *"Lại chạy. Nó đang nhử mình."*
+3. Kệ giày ngoài sảnh, chìa nằm trong chiếc giày thứ ba.
    > **An:** Trong chiếc giày thứ ba.
    > **An:** Đây rồi. Lạnh ngắt.
 
-Tìm nhầm chỗ: *"Không có."* Trong lúc chơi chỉ nghe tiếng lão quanh nhà chứ lão không bắt được, game **không báo** cho người chơi biết. Xong trò, 🟡 có tiếng cười ngay sau gáy, rồi lão săn lại.
+Tìm nhầm chỗ: *"Không có."*
 
-✋ Mang chìa về phòng cuối, mở cửa trong lúc né lão.
+🟡 Suốt trò, tiếng ủng lần theo sau lưng, **mỗi lượt dừng lại một gần hơn**. Thật ra lão không bắt người đang chơi, nhưng game không báo điều đó. 🔴 Vừa có chìa: tiếng cười ngay sau gáy, rồi **lão lao tới luôn**.
+
+✋ Mang chìa về phòng cuối, mở cửa.
 
 ---
 
 ## 6. Phòng trẻ em
 
-🔴 Cửa sập lại sau lưng. Tiếng ủng tới tận cửa rồi dừng. Một tiếng chuông ngoài cửa. Im lặng.
+🔴 Cửa sập lại sau lưng. Bên trong không có đứa trẻ nào. Tiếng ủng tới tận cửa. Lão **đập cửa** năm cái, rồi im.
 
-> **An:** Nó… không vào đây.
+> **An:** Nó… không vào được?
 
 🟡 Trên tường, từng bức tranh sáp màu tự hiện ra: ngôi nhà, bốn đứa trẻ nắm tay, cái chuông, cây thông, đám cháy.
 
@@ -314,7 +370,7 @@ Bức cuối: người áo đỏ, cái bao, mấy cái đầu trẻ con thò ra.
 
 > **An:** Ông già Noel… nhét bọn trẻ vào bao.
 
-Hai tiếng chuông, ngay sau lưng. 🔴 Màn hình tắt phụt, một tiếng sập lớn.
+🟡 Sau lưng, **cánh cửa từ từ mở**. Hai tiếng chuông, ngay sát gáy. 🔴 Màn hình tắt phụt, một tiếng sập lớn.
 
 **ĐÊM 24**
 
@@ -322,5 +378,13 @@ Hai tiếng chuông, ngay sau lưng. 🔴 Màn hình tắt phụt, một tiếng
 
 ---
 
+## Luật viết của demo
+1. Chuông luôn một cặp hai tiếng. Lão đi lại chỉ có lục lạc và tiếng ủng.
+2. Dấu vết của **bây giờ** (vết ủng, tờ giấy) chỉ hiện khi chụp có flash. Máy thấy **năm 2006** thì không thấy được chúng.
+3. Giấy không chỉ thẳng chỗ tiếp theo, người chơi phải tự suy ra.
+4. Chiếc chìa khóa cũ ông Lâm đào được **không nhắc tới trong demo**, để dành cho căn hầm.
+5. Không có gì gợi ý lão là người tốt.
+
 ## Còn chờ duyệt
-Lời mặc định: `c0_24`–`c0_28`, `c1_25`–`c1_46`, và các tờ giấy trong nhà ông Lâm.
+- Lời mặc định: `c0_24`–`c0_28`, các câu `c1_25`–`c1_61` chưa có trong kịch bản gốc, tin của sếp `sep_q*`, và các tờ giấy trong nhà ông Lâm.
+- Tiếng trẻ con khóc và tiếng cào gỗ là **tiếng máy tạo, dùng tạm**, cần giọng thu thật.

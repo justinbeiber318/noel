@@ -86,7 +86,7 @@ func mat_truoc() -> Vector3:
 
 
 func toi_noi(sai: float = 0.7) -> bool:
-	if Vector2(dich.x - global_position.x, dich.z - global_position.z).length() < sai:
+	if absf(dich.y - global_position.y) < 1.5 and Vector2(dich.x - global_position.x, dich.z - global_position.z).length() < sai:
 		return true
 	# Hết đường chỉ có nghĩa khi đường đó tính cho đích hiện tại
 	return _duong.target_position.distance_to(dich) <= 0.35 and _duong.is_navigation_finished()
@@ -151,7 +151,7 @@ func _tieng_buoc() -> void:
 		if _so_buoc % 3 == 0:
 			AmThanh.phat_tai(get_parent(), "go_ket", global_position, -7.0, 3.0, 0.1, kenh)
 		return
-	AmThanh.phat_tai(get_parent(), "chuong_%d" % (1 + _so_buoc % 3), global_position + Vector3.UP, 0.0, 5.0, 0.03, kenh)
+	# Đi chỉ có lục lạc. Chuông luôn một cặp hai tiếng, do kịch bản phát
 	AmThanh.phat_tai(get_parent(), "luc_lac_%d" % randi_range(1, 4), global_position + Vector3.UP, 0.0 if nhip == Nhip.DUOI else -5.0, 4.5, 0.05, kenh)
 
 

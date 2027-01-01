@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cemg5hf70p1ks"
-path.bptc="res://.godot/imported/lam_ban_an.jpg-13c7a8ebd300aa5fce226f6d990268cc.bptc.ctex"
+uid="uid://1nd53s5ewjwm"
+path.bptc="res://.godot/imported/hanging_picture_frame_02_artwork_diff_1k.jpg-3623b3623356873b11f3aff0b3851323.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://models/tu_dung/anh/giay/lam_ban_an.jpg"
-dest_files=["res://.godot/imported/lam_ban_an.jpg-13c7a8ebd300aa5fce226f6d990268cc.bptc.ctex"]
+source_file="res://models/tai_ve/poly_haven/hanging_picture_frame_02/hanging_picture_frame_02_artwork_diff_1k.jpg"
+dest_files=["res://.godot/imported/hanging_picture_frame_02_artwork_diff_1k.jpg-3623b3623356873b11f3aff0b3851323.bptc.ctex"]
 
 [params]
 

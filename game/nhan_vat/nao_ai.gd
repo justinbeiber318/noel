@@ -39,6 +39,8 @@ const LOP_TUONG: int = 1
 ## Mới xuất hiện thì ngần này giây đầu chưa để ý gì, cho người chơi kịp định thần.
 @export var giay_an_toan: float = 2.5
 @export var giay_ket: float = 2.0
+## Lệch độ cao được nhân lên ngần này khi tính tầm nghe.
+@export var can_san: float = 1.6
 
 ## Các điểm tuần tra nối vòng quanh nhà, cảnh đặt vào.
 var tuyen: PackedVector3Array = []
@@ -80,9 +82,28 @@ func bat_dau(moc: int, nan_na := 0.0) -> void:
 	_doi(TrangThai.NGHI)
 
 
+## Lao thẳng tới một chỗ, không cần nghe thấy gì.
+func lao_toi(cho: Vector3) -> void:
+	_cho_kiem = cho
+	_khung = giay_khung
+	_doi(TrangThai.KIEM_TRA)
+
+
+## Đổi vòng tuần tra, bắt đầu từ mốc đầu. Đang đuổi hay đang tìm thì làm xong mới theo vòng mới.
+func doi_tuyen(moi: PackedVector3Array, dung: PackedFloat32Array) -> void:
+	tuyen = moi
+	dung_moc = dung
+	_moc = 0
+	_cho_moc = 0.0
+
+
 ## Gọi khi có tiếng động; tam là khoảng cách còn nghe được, huong là phía người đó đang hướng tới (nghe bước chân đoán được).
 func nghe(cho: Vector3, tam: float, huong := Vector3.ZERO) -> void:
-	if not _than.hoat_dong or _than.global_position.distance_to(cho) > tam:
+	if not _than.hoat_dong:
+		return
+	var lech := cho - _than.global_position
+	lech.y *= can_san  # khác tầng thì sàn ván cản bớt
+	if lech.length() > tam:
 		return
 	match trang_thai:
 		TrangThai.TUAN_TRA, TrangThai.TIM, TrangThai.NGHI:

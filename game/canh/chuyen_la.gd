@@ -172,6 +172,8 @@ func _physics_process(delta: float) -> void:
 	if _nghi > 0.0 or not _yen():
 		return
 	var p := nguoi.global_position
+	if p.y > 0.6:  # các chuyện này đều ở tầng trệt
+		return
 	var khach := p.x < -2.3 and p.z > -6.1
 	match kich.doan:
 		KichBanDemo.Doan.CHONG_ANH:

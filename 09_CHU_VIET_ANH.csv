@@ -31,7 +31,7 @@ c1_03_ha,Mùi khói. Hai mươi năm rồi mà…,Smoke. After twenty years…
 c1_04_ha,Chuông?,A bell?
 c1_05_ha,Lúc nãy… làm gì có ai.,There was… no one there.
 c1_06_ha,Viện phí… tiền thuốc… tiền điện…,Hospital… medicine… electricity…
-c1_07_ha,Lão kéo mình ra tận đây…,It dragged me all the way out here…
+c1_07_ha,Lão kéo mình ra tận đây… Nó không giết mình. Nó thả ra để săn tiếp.,It dragged me all the way out here… It didn't kill me. It let me go so it can hunt me again.
 c1_08_tre,Suỵt.,Shh.
 c1_09_ha,Tháng 12… của năm năm trước.,December… five years ago.
 c1_10_ha,Qua ống kính… sao lại cháy hết thế này?,Through the lens… why is everything burned?
@@ -40,19 +40,19 @@ c1_12_ha,Khoan… ảnh cũ với cầu thang này lệch nhau.,Wait… the old 
 c1_13_ha,Dấu tay. Bằng than.,Handprints. In soot.
 c1_14_ha,Xe chết máy rồi. Giờ ra đường cũng chỉ có sương mù.,The car's dead. There's nothing out there but fog.
 c1_15_ha,Lâm. Chắc là tên chủ nhà.,Lâm. Must be the owner.
-c1_16_ha,Mới có mỗi một tấm. Về tay không là mất việc. Cuối hành lang còn một phòng nữa.,"I've only got one shot. If I go back like this, I'm fired. There's one more room down the hall."
+c1_16_ha,Còn đứa nhỏ trong phòng đó. Lão nhốt nó. Phải tìm cho ra chìa.,There's a child in that room. It locked them in. I have to find the key.
 c1_17_ha,Kẹt cứng.,Jammed.
-c1_18_ha,Nó… không vào đây.,It… won't come in here.
+c1_18_ha,Nó… không vào được?,It… can't get in?
 c1_19_ha,Khoan. Tranh… đang tự vẽ.,Wait. The drawings… are drawing themselves.
 c1_20_ha,Ông già Noel… nhét bọn trẻ vào bao.,Santa… stuffing the children into his sack.
 c1_21_ha,Ơ… đèn pin?,Huh… my flashlight?
 c1_22_ha,Ơ… cửa tự mở?,Huh… did that door just open?
 c1_23_ha,Gió à? …Chụp vài tấm rồi về.,"The wind? …A few photos, then I'm gone."
 c1_24_ha,Khóa rồi. Chụp cái hòm thư trước đã.,Locked. I'll get a shot of the mailbox first.
-c1_25_ha,Khóa rồi. Ổ này còn mới… Chìa chắc vẫn trong nhà.,Locked. This lock is newer… The key must still be in the house.
+c1_25_ha,Khóa rồi. …Em ơi? Ai nhốt em trong đó vậy?,Locked. …Hello? Who locked you in there?
 c1_26_ha,Phòng cuối… có tiếng cười?,Laughter… in the room at the end?
 c1_27_ha,Ở một mình. Vậy ai bày hai cái bát?,He lived alone. So who set out two bowls?
-c1_28_ha,Tờ này… lúc nãy làm gì có.,This note… it wasn't here before.
+c1_28_ha,Vết ủng… tới sát giường rồi dừng. Có tờ giấy dưới gầm.,Boot prints… they stop right at the bed. There's a note underneath.
 c1_29_ha,“Chúng” là ai?,Who are “they”?
 c1_30_ha,Đây rồi. Lạnh ngắt.,Got it. Ice cold.
 c1_31_ha,Ba chiếc giày. Chiếc thứ ba của ai?,Three shoes. Whose is the third?
@@ -69,12 +69,21 @@ c1_41_ha,"Không, không phải lúc này!","No, not now!"
 c1_42_ha,Trong chiếc giày thứ ba.,Inside the third shoe.
 c1_43_ha,Vết ủng… Dẫn thẳng tới cái tủ mình vừa nấp.,Boot prints... straight to the wardrobe I was hiding in.
 c1_44_ha,Ai… Ai ngoài đó?,Who... Who's out there?
-c1_45_ha,Phòng này khóa ngoài mà. Ai ở trong đó?,This room is locked from the outside. Who is in there?
+c1_45_ha,Vừa khóc đấy mà… sao lại cười?,They were crying a moment ago… why are they laughing?
 c1_46_ha,Nhà này làm gì còn điện…,This house has no power...
 c1_47_ha,Chuột… Chỉ là chuột thôi.,A rat... Just a rat.
 c1_48_ha,Không có gió mà…,But there's no wind...
 c1_49_ha,Ai… Ai vừa thở sau lưng mình?,Who... Who was breathing behind me?
 c1_50_ha,Nó dừng rồi. Như có người vừa đứng dậy.,It stopped. Like someone just got up.
+c1_51_ha,Xích từ bao giờ? Lúc nãy mình vào có xích đâu…,When did that chain get here? It wasn't there when I came in…
+c1_52_ha,Dưới gối không có gì. Tối quá… chụp một tấm có flash xem.,Nothing under the pillow. Too dark… I'll take a flash photo.
+c1_54_ha,Đóng đinh kín mít. …Có tiếng cào bên trong.,Nailed shut. …Something is scratching inside.
+c1_55_ha,Tin của sếp thì tới. Tin mình gửi thì không đi.,His messages get through. Mine don't.
+c1_56_ha,Tiếng trẻ con khóc? …Ở cuối hành lang.,Is that a child crying? …At the end of the hall.
+c1_57_ha,Ổ này còn mới. Chìa chắc vẫn trong nhà.,This lock is newer. The key must still be in the house.
+c1_59_ha,Chăn hất tung. Như có người vừa vùng dậy.,The blanket's thrown back. Like someone just jumped out of bed.
+c1_60_ha,"Không có! …Ồn quá, nó nghe thấy mất.",Not here! …Too loud. It must have heard that.
+c1_61_ha,Bếp lò nguội ngắt.,The stove is stone cold.
 c2_01_ha,Hải. Thám tử tư.,Hải. Private detective.
 c2_02_ha,Có người tìm tới đây trước mình.,Someone came here before me.
 c2_03_ha,Sếp nói dối.,My boss lied.
@@ -199,6 +208,18 @@ sep_06b,Xem rồi thì cũng trả lời anh một câu chứ,I can see you've r
 sep_07a,"Có vụ này ngon hơn, em xem đi",Got something better. Take a look
 sep_08a,Tối nay là tròn 20 năm. Nghe bảo sau này ai dọn lên đấy ở cũng mất tích,Twenty years ago tonight. They say everyone who's moved in since has gone missing
 sep_13a,"Hỏi lắm thế, đi đi",Enough questions. Get going
+sep_q0a,Tới nơi chưa em,You there yet?
+sep_q0b,Có hình gì thì gửi anh xem trước,Send me whatever shots you've got
+sep_q_an,"Anh ơi có người trong nhà này, gọi công an giúp em",There's someone in this house. Please call the police
+sep_q1a,Im thế em,Why so quiet?
+sep_q1b,Anh hỏi tiến độ mà không trả lời à,I asked for an update. You ignoring me?
+sep_q2a,Bên quảng cáo hỏi anh mấy lần rồi đấy,The ad people keep asking me about this
+sep_q2b,Chụp được con ma nào chưa :),Got a ghost on camera yet? :)
+sep_q3a,Đừng có bảo anh là em bỏ về rồi nhé,Don't tell me you gave up and went home
+sep_q4a,Phòng nhân sự hỏi anh có giữ em không,HR wants to know if I'm keeping you
+sep_q4b,Anh đang nói đỡ cho em đấy,I'm sticking my neck out for you here
+sep_q5a,Còn sống không em,You still alive?
+sep_q5b,8 giờ sáng. Không có bài thì thôi nhé,"8 AM. No story, no job"
 moi_01,Dậy chưa em,You up yet?
 moi_02,Trước giờ có ai lên đó tìm hiểu chưa chị?,Has anyone ever gone up there to look into it?
 la_01,Tôi là em gái anh Lâm. Tôi tin chị.,I'm Lâm's sister. I believe you.
@@ -210,6 +231,8 @@ dt_bo_qua,[E] Đọc nhanh,[E] Skip ahead
 dt_nghe,[E] Nghe tin thoại,[E] Play voice message
 dt_cat,[E] Cất điện thoại,[E] Put phone away
 dt_dem,22:00. Xe chết máy trước cổng.,10:00 PM. The car dies at the gate.
+dt_dang_gui,Đang gửi…,Sending…
+dt_gui_hong,! Không gửi được,! Not delivered
 ui_vao_nha,Bắt đầu,Start
 ui_cat_giay,[E] Đặt xuống   ·   Lăn chuột: phóng to   ·   Di chuột: dời giấy,[E] Put down   ·   Scroll: zoom   ·   Move mouse: pan
 ui_do_nhay,Độ nhạy chuột,Mouse sensitivity
@@ -245,10 +268,10 @@ giay_to_lich_truyen,"Lịch truyền của mẹ\n\nđợt 1: 14/9 ✓\nđợt 2:
 giay_to_giay_khen,GIẤY KHEN\nTòa soạn trao tặng\n\nHạ An\nPhóng viên trẻ triển vọng\nNăm 2022\n\nTổng biên tập: Quân,CERTIFICATE OF MERIT\nPresented by the newspaper to\n\nHạ An\nPromising Young Reporter\n2022\n\nEditor-in-chief: Quân
 giay_to_bao_cu,"TIN TỨC CUỐI TUẦN\nThứ Bảy, 19/12/2026\n\nVùng cao đón rét đậm\nChợ phiên cuối năm\nGiá cả thị trường\nMẹo nhỏ trong nhà\nRao vặt","WEEKEND NEWS\nSaturday, December 19, 2026\n\nBitter Cold Heads for the Highlands\nFreezing nights from the 23rd, with frost and possible snow.\n\nThe Year-End Market\nVillagers come down the mountain before dawn to trade at the last market of the year.\n\nMarket Prices  ·  Household Tips\n\nClassifieds\nRooms to rent near the hospital. Scrap metal and paper bought."
 giay_to_lich,THÁNG 12 – 2026\n\n24\nTHỨ NĂM\n\nhạn bài!\nTết Dương lịch còn 8 ngày,DECEMBER 2026\n\n24\nTHURSDAY\n\nstory due!\n8 days until New Year's Day
-giay_to_lam_nhat_ky,"Nhật ký xây nhà, 2021\n\n12/3. Dọn nền trại cũ. Cầu thang đá với ống khói còn chắc, giữ lại, đỡ tiền.\n2/4. Đào móng nhặt được cái chìa khóa cũ. Thử hết các cửa, không khớp cái nào.\n20/8. Xong nhà. Kê hai cái giường nhỏ ở phòng cuối, để dành hai cháu về chơi Tết.\n3/11. Phòng cuối không có ai. Mà đêm nào cũng nghe tiếng trẻ con cười.\n9/12. Thay ổ khóa phòng đó. Khóa luôn. Chìa cất trong áo khoác ngoài sảnh.","House-building diary, 2021\n\nMar 12. Cleared the old orphanage site. The stone stairs and chimney are still solid. Keeping them, saves money.\nApr 2. Found an old key while digging the foundation. Tried every door. It fits none of them.\nAug 20. House finished. Put two small beds in the end room, for when the two little ones visit at Tết.\nNov 3. No one is in the end room. But every night I hear children laughing.\nDec 9. Changed the lock on that room. Locked it for good. The key is in my coat in the entrance hall."
-giay_to_lam_tui_ao,"13/12. Chìa không còn trong áo. Tìm cả ngày. Tối xuống dọn cơm, thấy nó nằm giữa bàn ăn.\n\nBên cạnh ai đã bày sẵn hai cái bát.\n\nTôi ở đây có một mình.","Dec 13. The key is gone from my coat. Searched all day. Came down to set the table for dinner, and there it was, in the middle of it.\n\nNext to it, someone had already set out two bowls.\n\nI live here alone."
-giay_to_lam_ban_an,"23/12. Chúng lại lấy chìa đi chơi. Giấu chỗ nào chúng cũng tìm ra.\n\nChỉ có một chỗ chúng không bao giờ dám lại gần. Chúng sợ lửa.\n\nĐêm qua lại hai tiếng chuông. Rồi có người đi ngoài hành lang, nặng lắm.\n\nMai tôi xuống xã hỏi cho ra chuyện.","Dec 23. They took the key to play with again. Wherever I hide it, they find it.\n\nThere is only one place they never dare go near. They are afraid of fire.\n\nLast night, two bells again. Then someone walking in the hallway. Heavy steps.\n\nTomorrow I'm going down to the village office to get some answers."
+giay_to_lam_nhat_ky,"Nhật ký xây nhà, 2021\n\n12/3. Dọn nền trại cũ. Cầu thang đá với ống khói còn chắc, giữ lại, đỡ tiền.\n2/4. Xong móng. Thợ không ai chịu ngủ lại, trả thêm tiền cũng không.\n20/8. Xong nhà. Kê hai cái giường nhỏ ở phòng cuối, để dành hai cháu về chơi Tết.\n3/11. Phòng cuối không có ai. Mà đêm nào cũng nghe tiếng trẻ con cười.\n9/12. Thay ổ khóa phòng đó. Khóa luôn. Chìa cất trong áo khoác ngoài sảnh.","House-building diary, 2021\n\nMar 12. Cleared the old orphanage site. The stone stairs and chimney are still solid. Keeping them, saves money.\nApr 2. Foundation done. None of the workers will stay the night, not even for extra pay.\nAug 20. House finished. Put two small beds in the end room, for when the two little ones visit at Tết.\nNov 3. No one is in the end room. But every night I hear children laughing.\nDec 9. Changed the lock on that room. Locked it for good. The key is in my coat in the entrance hall."
+giay_to_lam_tui_ao,"13/12. Chìa lại mất. Tìm cả ngày. Tối xuống dọn cơm, thấy nó nằm giữa bàn ăn.\n\nBên cạnh ai đã bày sẵn hai cái bát. Tôi ở đây có một mình.\n\nTừ nay ngủ cũng phải giữ bên người.","Dec 13. The key is gone again. Searched all day. Came down to set the table for dinner, and there it was, in the middle of it.\n\nNext to it, someone had already set out two bowls. I live here alone.\n\nFrom now on I keep it on me, even when I sleep."
 giay_to_bo_thach,"Bác Lâm giấu dễ quá.\nEm lấy chìa rồi.\nLò tắt rồi, em hết sợ.\nÚp mặt vào lò\nđếm tới mười.\nTìm được thì em trả.\n\nBO",Mr. Lâm hides things too easy.\nI took the key.\nThe fire's out. I'm not scared anymore.\nPut your face to the fireplace\nand count to ten.\nFind me and I'll give it back.\n\nBO
+giay_to_lam_gam_giuong,"23/12. Chúng lại lấy chìa đi chơi. Giấu chỗ nào chúng cũng tìm ra.\n\nChỉ có một chỗ chúng không bao giờ dám lại gần. Chúng sợ lửa.\n\nĐêm qua lại hai tiếng chuông. Có người lên cầu thang, nặng lắm. Tôi chui xuống gầm giường. Nó đứng ngay đó.\nMai tôi xuống xã hỏi cho ra chuyện.","Dec 23. They took the key to play with again. Wherever I hide it, they find it.\n\nThere is only one place they never dare go near. They are afraid of fire.\n\nLast night, two bells again. Someone came up the stairs. Heavy steps. I crawled under the bed. It stood right there.\nTomorrow I'm going down to the village office to get some answers."
 bc01_dau,Dấu tay ở cầu thang. Ngã khi bỏ chạy.,Handprints on the stairs. Fell while running away.
 bc01_sau,Dấu tay hướng lên. Ông chạy vào trong lửa.,The handprints go up. He ran into the fire.
 bc02_dau,Phim của Hải. Bao tải đầy đồ quý. Kẻ trộm.,Hải's film. A sack full of valuables. A thief.
@@ -320,10 +343,10 @@ d_het,Hết bản demo,End of demo
 d_het_chu,Cảm ơn bạn đã chơi thử. Đêm 24 mới chỉ bắt đầu.,Thanks for playing. The night of the 24th has only just begun.
 d_chup_thu,"Chụp hòm thư bên lối vào: giữ [Chuột phải], bấm [Chuột trái]","Photograph the mailbox by the path: hold [Right mouse], press [Left mouse]"
 d_viec_chia,Tìm chìa khóa phòng cuối hành lang,Find the key to the room at the end of the hall
-d_goi_1,Ông chủ nhà chắc có ghi lại. Tìm ở bàn nước phòng khách,The owner must have kept notes. Try the low table in the living room
-d_goi_2,Chìa từng cất trong áo khoác treo ở sảnh,The key used to be in the coat hanging in the entrance hall
-d_goi_3,Chìa từng nằm giữa bàn ăn. Qua phòng ăn xem,The key once turned up on the dining table. Check the dining room
-d_goi_4,Chỗ trẻ con không dám lại gần: lò sưởi,The one place the children won't go near: the fireplace
+d_goi_1,"Gợi ý: phòng làm việc trên lầu, ông chủ nhà chắc có ghi lại",Hint: the study upstairs. The owner must have kept notes
+d_goi_2,Gợi ý: chìa từng cất trong áo khoác treo ở sảnh,Hint: the key used to be in the coat hanging in the entrance hall
+d_goi_3,"Gợi ý: lên phòng ngủ trên lầu, chụp flash về phía giường",Hint: go to the bedroom upstairs and take a flash photo of the bed
+d_goi_4,Gợi ý: chỗ bọn trẻ không dám lại gần là lò sưởi phòng khách,Hint: the place the children won't go near is the living room fireplace
 d_co_chia,Có chìa rồi. Quay lại phòng cuối hành lang,You have the key. Go back to the room at the end of the hall
 d_tho_tay,Thò tay vào miệng lò,Reach into the fireplace
 d_luc_ao,Lục túi áo,Search the pockets
@@ -336,3 +359,6 @@ d_goi_5,Gợi ý: úp mặt vào miệng lò sưởi,Hint: cover your eyes at th
 d_bo_ban_an,Gợi ý: tiếng gõ dưới bàn ăn,Hint: the knocking is under the dining table
 d_bo_cay_thong,Gợi ý: tiếng gõ sau cây thông khô,Hint: the knocking is behind the dried-up tree
 d_bo_giay,Gợi ý: tiếng gõ ở kệ giày ngoài sảnh,Hint: the knocking is at the shoe rack in the hall
+d_khoc,Có tiếng khóc ở phòng cuối hành lang. Tới xem,Someone is crying in the room at the end of the hall. Go and look
+d_goi_3b,Gợi ý: tờ giấy cạnh gầm giường trong phòng ngủ,Hint: the note by the bed in the bedroom
+d_bo_giuong,Gợi ý: tiếng gõ dưới gầm giường phòng ngủ trên lầu,Hint: the knocking is under the bed in the upstairs bedroom

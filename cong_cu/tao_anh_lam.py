@@ -43,7 +43,7 @@ viet(a, 96, 78, "Nhật ký xây nhà, 2021", 50)
 y = 138
 for ngay, dong in (
     ("12/3", ("Dọn nền trại cũ. Cầu thang đá với ống", "khói còn chắc, giữ lại, đỡ tiền.")),
-    ("2/4", ("Đào móng nhặt được cái chìa khóa cũ.", "Thử hết các cửa, không khớp cái nào.")),
+    ("2/4", ("Xong móng. Thợ không ai chịu ngủ lại,", "trả thêm tiền cũng không.")),
     ("20/8", ("Xong nhà. Kê hai cái giường nhỏ ở phòng", "cuối, để dành hai cháu về chơi Tết.")),
     ("3/11", ("Phòng cuối không có ai. Mà đêm nào", "cũng nghe tiếng trẻ con cười.")),
     ("9/12", ("Thay ổ khóa phòng đó. Khóa luôn.", "Chìa cất trong áo khoác ngoài sảnh.")),
@@ -56,16 +56,16 @@ for ngay, dong in (
 luu(a, "lam_nhat_ky", .5, (("doc", .03),))
 
 # 2. Mẩu giấy trong túi áo khoác: tờ xé từ cùng cuốn sổ
-a = to(620, 560, (236, 231, 212))
-ke(a, 70, 560, 48)
-for i, c in enumerate(("13/12. Chìa không còn trong áo.", "Tìm cả ngày. Tối xuống dọn cơm,", "thấy nó nằm giữa bàn ăn.", "", "Bên cạnh ai đã bày sẵn hai cái bát.", "", "Tôi ở đây có một mình.")):
-    viet(a, 44, 114 + i * 48, c, 41 if i < 6 else 46)
+a = to(620, 660, (236, 231, 212))
+ke(a, 70, 660, 48)
+for i, c in enumerate(("13/12. Chìa lại mất. Tìm cả ngày.", "Tối xuống dọn cơm, thấy nó nằm", "giữa bàn ăn.", "", "Bên cạnh ai đã bày sẵn hai cái bát.", "Tôi ở đây có một mình.", "", "Từ nay ngủ cũng phải giữ bên người.")):
+    viet(a, 44, 114 + i * 48, c, 39)
 luu(a, "lam_tui_ao", .7, (("ngang", .5), ("doc", .5)))
 
-# 3. Tờ giấy tự hiện trên bàn ăn
+# 3. Tờ giấy dưới gầm giường ông Lâm
 a = to(620, 700, (232, 226, 206))
 ke(a, 70, 700, 48)
-for i, c in enumerate(("23/12. Chúng lại lấy chìa đi chơi.", "Giấu chỗ nào chúng cũng tìm ra.", "", "Chỉ có một chỗ chúng không bao giờ", "dám lại gần. Chúng sợ lửa.", "", "Đêm qua lại hai tiếng chuông. Rồi có", "người đi ngoài hành lang, nặng lắm.", "", "Mai tôi xuống xã hỏi cho ra chuyện.")):
+for i, c in enumerate(("23/12. Chúng lại lấy chìa đi chơi.", "Giấu chỗ nào chúng cũng tìm ra.", "", "Chỉ có một chỗ chúng không bao giờ", "dám lại gần. Chúng sợ lửa.", "", "Đêm qua lại hai tiếng chuông. Có người", "lên cầu thang, nặng lắm. Tôi chui xuống", "gầm giường. Nó đứng ngay đó.", "Mai tôi xuống xã hỏi cho ra chuyện.")):
     viet(a, 36, 114 + i * 48, c, 38)
 m = Image.new("L", a.size, 0)  # mấy vệt muội than, cỡ ngón tay trẻ con
 d = ImageDraw.Draw(m)
@@ -73,7 +73,7 @@ for k, (x, yy) in enumerate(((462, 614), (492, 596), (522, 594), (550, 608))):
     d.ellipse([v * K for v in (x - 11, yy - 15, x + 11, yy + 15)], fill=150)
     d.ellipse([v * K for v in (x - 6, yy + 34, x + 10, yy + 60)], fill=70)
 a.paste(Image.new("RGB", a.size, (40, 36, 34)), (0, 0), m.filter(ImageFilter.GaussianBlur(5 * K)))
-luu(a, "lam_ban_an", .55, (("ngang", .5),))
+luu(a, "lam_gam_giuong", .55, (("ngang", .5),))
 
 # 4. Tờ giấy của Bo trong lò: bìa vở xé, chữ sáp màu xiêu vẹo của đứa trẻ sáu tuổi
 a = to(640, 600, (214, 200, 170))

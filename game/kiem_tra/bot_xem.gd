@@ -23,6 +23,7 @@ func _chay() -> void:
 			print("XONG xem huong loi=%d" % _loi)
 			quit(1 if _loi else 0)
 			return
+	nhip_dt = 130
 	print("--- vao nha, chup hom thu, chong anh")
 	await _dau()
 	print("--- tieng chuong, tron tu, bi vo")
@@ -119,7 +120,7 @@ func _bi_duoi() -> void:
 		_nguoi.bao_tieng(12.0)
 		await _cho(1.0)
 	_kt(k._dang_bat, "lam on thi bi bat")
-	_kt(await _doi(func() -> bool: return not k._dang_bat and not _nguoi.khoa, 16), "ve cong di duoc")
+	_kt(await _doi(func() -> bool: return not k._dang_bat and not _nguoi.khoa, 40), "ve cong di duoc")
 	k.lao.hoat_dong = false
 	k.nao.set_physics_process(false)
 
@@ -206,6 +207,7 @@ func _phong_tro() -> void:
 	_tay = Tay.new()
 	_c.add_child(_tay)
 	_nguoi.dieu_khien = _tay
+	_bam_dien_thoai()
 	_kt(await _doi(func() -> bool: return not _nguoi.khoa, 30), "di duoc")
 
 

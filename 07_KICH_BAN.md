@@ -202,10 +202,38 @@ Trời tối dần, sương xuống, đường đèo. Radio nhắc vụ cháy n�
 
 - **Giờ trong truyện chạy theo tiến độ**, không theo đồng hồ thật. Đọc chậm, chơi chậm không bị phạt.
 - **Bị bắt:** có máu, tỉnh dậy sát cổng, mất viên pin đang dùng và **20 phút trong truyện**. Bằng chứng đã có thì giữ nguyên. Lần bị bắt sắp đặt ở chương 1 không tính.
-- **Trời sáng lúc 6:00.** Chơi trơn tru thì mở được hầm lúc 4:00, nên bị bắt tới lần thứ 6 là không kịp, vào kết "Vòng lặp". Sổ tay luôn hiện giờ, và từ lần thứ 4 Hạ An tự nhắc: *"Sắp sáng rồi."*
-- Mở được hầm rồi thì đồng hồ dừng.
+- **Sáu mạng cho cả đêm (mặc định).** Trời sáng lúc 6:00. Bị bắt tới lần thứ 6 là không kịp, vào kết "Vòng lặp". Sổ tay luôn hiện giờ.
+  - Lần bị bắt sắp đặt ở chương 1 và các lần trong bản demo không tính.
+  - Chơi xong ký ức của **Na** và của **Bo** thì mỗi đứa trả lại 1 mạng, tối đa vẫn là 6. Người chơi kém có đường gỡ, mà vẫn đúng truyện: bọn trẻ đang giúp.
+  - Từ lần thứ 4 Hạ An tự nhắc: *"Sắp sáng rồi."*
+  - Mở được hầm rồi thì đồng hồ dừng, không mất mạng nữa.
+  - Sau kết "Vòng lặp" chơi tiếp từ chặng 9 (két của ông Lâm) với 3 mạng, không phải chơi lại cả game.
+- **Mỗi lần bị bắt, An rút điện thoại ra** ở cổng: sếp đang giục bài, mỗi lần gắt hơn. Tin sếp tới được, tin An gửi thì không đi.
 - **Muốn sang chương sau phải lấy đủ bằng chứng của chương này.** Sổ tay luôn cho biết còn thiếu gì.
 - Bản đồ nhỏ, đi từ đầu này tới đầu kia dưới 1 phút, để thời gian dành cho sợ và chơi, không phải đi bộ.
+
+### Mười sáu chặng của cả game (duyệt 01/01/2027)
+Demo là chặng 1–6, chi tiết ở `11_KICH_BAN_DEMO.md`. Bản chính thức đi tiếp chặng 7–16. Nội dung từng chương bên dưới vẫn dùng, chỗ nào khác thì theo bảng này.
+
+| Chặng | Ở đâu | Chính | Bằng chứng | Người chơi tin rằng |
+|---|---|---|---|---|
+| 7. Hai người mất tích | Phòng kho, gác mái | Xếp tranh của Na, ghép báo. Thấy ảnh bọn trẻ năm 2006: chúng đã chết từ lâu, vậy đứa trẻ khóc trong phòng khóa là ai? | 3, 6 | Lão giết người |
+| 8. Ký ức của Na | **Bước vào trại 2006**: dãy giường | Xem đêm đó qua mắt Na. Cắt ngang lúc người áo đỏ nhét bạn vào bao | – | Đã tận mắt thấy lão bắt trẻ con |
+| 9. Trong két có gì | Phòng làm việc, phòng tắm thành phòng tối | Nghe khóa két, rửa phim | 4, 2 | Có gì đó không đúng |
+| 10. Ký ức của Bo | Trại 2006: nhà ăn, phòng giám đốc | Lão nhận phong bì của giám đốc. Cắt ngang | 5 | Lão được thuê |
+| 11. Ngoài hàng rào | Sân sau, giếng, rừng thông, chòi ông Phả | Đọc ghi chép, cọ than | 8, 7 | Có người nói lão bị oan |
+| 12. Dựng lại vụ án | Phòng làm việc | **Bước ngoặt.** Ghép ba câu, chơi ô ăn quan với Tí | – | Ông vô tội |
+| 13. Ký ức của Tí và Sóc | Trại đang cháy | Xem nốt phần bị cắt ở chặng 8 và 10 | – | Ông cứu bọn trẻ |
+| 14. Căn hầm | Sân sau, hầm | Dắt Sóc, giơ chìa khóa | 9 | Bọn trẻ vẫn đang đợi |
+| 15. Chạy theo tiếng chuông | Cổng, nhà cháy | Mở hòm thư, chạy theo ông | 10 | Ông đang cứu mình |
+| 16. Ba tiếng chuông | Hầm, bệnh viện | Rung chuông, lựa chọn cuối, ba kết | – | – |
+
+**Ba chỗ khác với bản 4**
+1. An cầu cứu từ đầu, nhưng tin không gửi được. Sếp thì vẫn nhắn tới. Cảnh "có sóng ở cổng" của chương 2 nối tiếp việc này.
+2. Ghi chú của Hải có câu *"Ai ra tới đường đều không về."* Kèm đèn xe lạ ngoài cổng, người chơi hiểu vì sao không bỏ chạy.
+3. Tiếng trẻ con khóc ở demo được trả lời ở chặng 7: không ai bị nhốt cả, đó là bọn trẻ của 20 năm trước.
+
+Thời lượng cả 16 chặng ước đoán khoảng 3 giờ, **chưa đo**. Dài hơn mục tiêu 60–90 phút cũ vì thêm phòng và ba đoạn ký ức.
 
 ### Chương 1 – Căn nhà không cháy
 1. **Vào nhà.** Cửa khóa. Cô chụp hòm thư ngoài sân làm tấm đầu tiên; hạ máy xuống thì cửa **tự mở**. Vừa bước vào, cửa **sập lại** sau lưng (chốt 31/12/2026). Đồ đạc còn nguyên, bụi dày, cây thông khô, lịch dừng ở tháng 12 năm năm trước. Tên trên hòm thư: Lâm. Quanh cầu thang, ống khói và trên các khung cửa có vết cháy sém **thấm qua lớp vôi mới**, sơn lại bao nhiêu lần vẫn hiện **(mặc định)**.
@@ -335,7 +363,7 @@ Trời tối dần, sương xuống, đường đèo. Radio nhắc vụ cháy n�
 **Bỏ ngỏ:** Duy có làm được điều Hạ An chưa kịp làm không?
 
 - **Tự bỏ về:** từ chương 2, người chơi có thể đi ngược ra đường. Cô đi được một đoạn thì đèn xe bật lên trước mặt.
-- **Sau kết này:** chơi tiếp từ đầu chương 3 với đồng hồ được trả lại, không phải chơi lại cả game. Coi như đêm đó có một kết cục khác.
+- **Sau kết này:** chơi tiếp từ chặng 9 (đầu chương 3) với 3 mạng, không phải chơi lại cả game. Coi như đêm đó có một kết cục khác.
 
 ### Khi mở được hầm: lựa chọn cuối
 **7:40 sáng, hành lang bệnh viện**

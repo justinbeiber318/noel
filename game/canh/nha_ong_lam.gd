@@ -159,3 +159,5 @@ func _nhin_qua_ong_kinh(co: bool) -> void:
 	$Trang.light_energy = 0.3 if co else 0.9
 	$TrangCuoiHanhLang.visible = not co
 	$TrangPhongTre.visible = not co
+	$TrangSau.visible = not co
+	$TrangTrai.visible = not co

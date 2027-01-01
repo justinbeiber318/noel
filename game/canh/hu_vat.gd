@@ -167,19 +167,20 @@ func _physics_process(delta: float) -> void:
 		return
 	var p := nguoi.global_position
 	var san := kich.doan == KichBanDemo.Doan.SAN
-	var khach := p.x < -2.3 and p.z > -6.1
-	var hanh_lang := p.x > -1.77 and p.x < -0.23 and p.z < -8.0 and p.z > -10.5
+	var tret := p.y < 0.6
+	var khach := tret and p.x < -2.3 and p.z > -6.1
+	var hanh_lang := tret and p.x > -1.77 and p.x < -0.23 and p.z < -8.0 and p.z > -10.5
 	if not da.has(&"bong") and hanh_lang and nguoi.den_sang and _dang_nhin(CUOI, 0.9):
 		_lam(&"bong", _bong_chay)
 	elif not da.has(&"ghe") and khach and p.distance_to(CHO_GHE) > 2.2 and not _dang_nhin(CHO_GHE + Vector3.UP * 0.5, 0.35):
 		_lam(&"ghe", _ghe_tu_dua)
-	elif san and not da.has(&"noi") and p.x < -2.5 and p.z < -6.5 and p.distance_to(CHO_NOI) > 1.8:
+	elif san and not da.has(&"noi") and tret and p.x < -2.5 and p.z < -6.5 and p.distance_to(CHO_NOI) > 1.8:
 		_lam(&"noi", _noi_roi)
 	elif san and not da.has(&"rung") and TienTrinh.roi(&"d_giay_1") and khach and p.distance_to(ChuyenLa.CAY) < 2.6:
 		_lam(&"rung", _chau_rung)
 	elif san and not da.has(&"gay") and TienTrinh.roi(&"d_khoa") and nguoi.den_sang:
 		_lam(&"gay", _tho_sau_gay)
-	elif _cho_chuot <= 0.0 and da.get(&"chuot", 0) < so_chuot and p.distance_to(_noi_chuot) > 3.0:
+	elif _cho_chuot <= 0.0 and (tret or p.y > 3.0) and da.get(&"chuot", 0) < so_chuot and p.distance_to(_noi_chuot) > 3.0:
 		var duong := _duong_chuot()
 		if not duong.is_empty():
 			_cho_chuot = giay_chuot
@@ -216,7 +217,8 @@ func _noi_nho(ma: String) -> void:
 ## Đường chạy cắt ngang trước mặt, từ chân vách này sang chân vách kia: [đầu, giữa tầm mắt, cuối]. Rỗng nếu chỗ này không có đường đẹp.
 ## Lần cuối thì từ trong tối lao thẳng vào chân người chơi.
 func _duong_chuot() -> Array[Vector3]:
-	var p := nguoi.global_position * Vector3(1, 0, 1)
+	var san := Vector3.UP * (3.2 if nguoi.global_position.y > 2.0 else 0.0)
+	var p := nguoi.global_position * Vector3(1, 0, 1) + san
 	var truoc := (-nguoi.global_basis.z * Vector3(1, 0, 1)).normalized()
 	if da.get(&"chuot", 0) == so_chuot - 1:
 		var den := _tia(p + Vector3.UP * 0.07, p + Vector3.UP * 0.07 + truoc * 6.0)
@@ -235,10 +237,10 @@ func _duong_chuot() -> Array[Vector3]:
 		var b := _tia(giua, giua + ngang * 4.5)
 		if a.is_empty() or b.is_empty() or (a.position as Vector3).distance_to(b.position) < 1.1:
 			continue
-		var ra: Array[Vector3] = [(a.position - ngang * 0.3) * Vector3(1, 0, 1), (b.position + ngang * 0.3) * Vector3(1, 0, 1)]
+		var ra: Array[Vector3] = [(a.position - ngang * 0.3) * Vector3(1, 0, 1) + san, (b.position + ngang * 0.3) * Vector3(1, 0, 1) + san]
 		if randf() < 0.5:
 			ra.reverse()
-		ra.insert(1, giua * Vector3(1, 0, 1))
+		ra.insert(1, giua * Vector3(1, 0, 1) + san)
 		return ra
 	return []
 
