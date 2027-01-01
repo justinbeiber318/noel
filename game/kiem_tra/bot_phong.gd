@@ -328,6 +328,7 @@ func _thap_huong(c: PhongTro) -> void:
 	_kt(await _doi(func() -> bool: return h.kinh._lao.global_position.is_equal_approx(PhongTro.CHO_GAN), 4), "chop nua thi da sat vai")
 	await _cho(0.4)
 	await _anh("t5_c_gan")
+	_kt(h.kinh._vl_an.albedo_texture == KinhSoi.AN_LIEC, "An trong kinh liec ra sau vai")
 	_kt(h.kinh._lao.find_children("*", "GeometryInstance3D", true, false).all(func(m: GeometryInstance3D) -> bool: return m.layers & c._mat.cull_mask == 0), "mat thuong khong thay ke trong kinh")
 	_kt(await _doi(func() -> bool: return not h.kinh.co_lao(), 5), "quay lai thi khong co ai")
 	await _cho(0.5)

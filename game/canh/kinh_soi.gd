@@ -1,9 +1,12 @@
 class_name KinhSoi
 extends Node3D
 ## Mặt kính khung ảnh bố soi được thật: một máy quay đối xứng qua mặt kính, nhìn lại căn phòng.
-## Bóng Hạ An và kẻ đội mũ đỏ là mô hình chỉ máy quay này thấy, nên quay lại thì không có ai.
+## Hạ An và kẻ đội mũ đỏ chỉ máy quay này thấy, nên quay lại thì không có ai.
 
 const LOP := 1 << 19
+const AN := preload("res://models/tu_dung/anh/an_soi.png")
+const AN_LIEC := preload("res://models/tu_dung/anh/an_soi_liec.png")
+const AN_RONG := 0.6  # mét, bằng RONG trong chup_an.py; mắt cao hơn tâm ảnh 0,1
 ## Giữa mặt kính và hướng kính, theo toạ độ của khung (blender/dung_ban_tho.py).
 const GIUA := Vector3(0.0776, 0.254, 0.0)
 const HUONG := Vector3(0.9945, 0.1048, 0.0)
@@ -20,7 +23,9 @@ var _khung: Node3D
 var _mat: Camera3D
 var _may := Camera3D.new()
 var _hinh := SubViewport.new()
-var _an := Node3D.new()
+var _an := MeshInstance3D.new()
+var _vl_an := StandardMaterial3D.new()
+var _tho: float = 0.0
 var _lao: LaoKhang
 var _den := OmniLight3D.new()
 
@@ -52,30 +57,26 @@ func _rieng(goc: Node) -> void:
 		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
-## Đầu, tóc, vai Hạ An: trong kính chỉ là một bóng tối.
+## Hạ An trong kính: ảnh chụp nền trong suốt từ mô hình thật (blender/chup_an.py), vì chỉ nhìn thẳng mặt qua kính.
 func _dung_an() -> void:
-	add_child(_an)
+	var the := QuadMesh.new()
+	the.size = Vector2.ONE * AN_RONG
+	_an.mesh = the
+	_vl_an.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_vl_an.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_vl_an.albedo_texture = AN
+	_vl_an.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	_an.material_override = _vl_an
+	_an.rotation.y = -PI * 0.5  # mặt nhìn về bàn thờ
+	_an.layers = LOP
+	_an.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_an.visible = false
-	var da := StandardMaterial3D.new()
-	da.albedo_color = Color(0.20, 0.13, 0.10)
-	var toc := StandardMaterial3D.new()
-	toc.albedo_color = Color(0.012, 0.010, 0.010)
-	toc.roughness = 0.55
-	var ao := StandardMaterial3D.new()
-	ao.albedo_color = Color(0.045, 0.05, 0.06)
-	# vị trí, cỡ, vật liệu; mặt nhìn về -x
-	for x: Array in [[Vector3(-0.005, -0.03, 0), Vector3(0.17, 0.225, 0.145), da], [Vector3(0.02, 0.015, 0), Vector3(0.20, 0.20, 0.172), toc], [Vector3(0.035, -0.12, 0), Vector3(0.12, 0.36, 0.19), toc],
-			[Vector3(0.01, -0.17, 0), Vector3(0.095, 0.17, 0.10), da], [Vector3(0.02, -0.37, 0), Vector3(0.22, 0.32, 0.42), ao], [Vector3(0.02, -0.62, 0), Vector3(0.24, 0.75, 0.37), ao]]:
-		var m := MeshInstance3D.new()
-		var cau := SphereMesh.new()
-		cau.radius = 0.5
-		cau.height = 1.0
-		m.mesh = cau
-		m.position = x[0]
-		m.scale = x[1]
-		m.material_override = x[2]
-		_an.add_child(m)
-	_rieng(_an)
+	add_child(_an)
+
+
+## An liếc ra sau vai, hoặc nhìn thẳng vào kính.
+func liec(co: bool) -> void:
+	_vl_an.albedo_texture = AN_LIEC if co else AN
 
 
 func bat(khung: Node3D, mat: Camera3D) -> void:
@@ -109,7 +110,7 @@ func nghi(co: bool) -> void:
 
 
 func dat_ro(muc: float, giay: float) -> void:
-	var toi := 0.5 if muc > ro else 0.12
+	var toi := 0.78 if muc > ro else 0.12
 	var tu := Vector2(_soi, _toi)
 	var t := create_tween()
 	t.tween_method(func(k: Vector2) -> void:
@@ -139,13 +140,17 @@ func co_lao() -> bool:
 	return _lao.visible
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if not dang_soi:
 		return
 	_may.environment.ambient_light_energy = get_world_3d().environment.ambient_light_energy  # phòng tối thì trong kính cũng tối
 	vat_lieu.set_shader_parameter(&"loa", 0.05 * clampf(_may.environment.ambient_light_energy / _nen_goc, 0.12, 1.0))
 	_hinh.size = Vector2i(get_viewport().get_visible_rect().size * 0.6)
-	_an.global_position = _mat.global_position + Vector3(0.02, 0, 0)
+	_tho += delta
+	_an.global_position = _mat.global_position + Vector3(0.0, -0.1 + sin(_tho * 1.6) * 0.0012, 0)
+	_an.rotation.x = sin(_tho * 0.45) * 0.012
+	_vl_an.albedo_color = Color.WHITE * lerpf(0.42, 0.95, clampf(_may.environment.ambient_light_energy / _nen_goc, 0.0, 1.0))
+	_vl_an.albedo_color.a = 1.0
 	var n := (_khung.global_basis * HUONG).normalized()
 	var p := _khung.global_transform * GIUA
 	var g := _mat.global_transform

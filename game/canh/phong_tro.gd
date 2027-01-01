@@ -489,6 +489,7 @@ func _co_nguoi_sau(ca_phong: Array[Light3D]) -> void:
 		huong.sam(ca_phong, 0.03, 0.04)
 		await _cho(0.2)
 		kinh.dat_lao(cho[0], cho[1])
+		kinh.liec(cho[0] == CHO_GAN)
 		huong.sam(ca_phong, 0.13, 0.06)
 		if cho[0] == CHO_GAN:
 			AmThanh.phat_tai(self, "luc_lac_1", _mat.global_position + Vector3(0.6, -0.2, -0.3), 0.0, 2.0)
@@ -498,6 +499,7 @@ func _co_nguoi_sau(ca_phong: Array[Light3D]) -> void:
 	await _dua_mat(TRUOC_BAN_THO, -0.05, 0.0, -PI * 0.5, 0.38)
 	_rung_mat(0.25, 0.5)
 	kinh.dat_lao(Vector3.INF)
+	kinh.liec(false)
 	await _cho(1.7)
 	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_mat, "fov", 30.0, 1.2)
 	await _dua_mat(TRUOC_BAN_THO, -0.1, 0.0, PI * 0.5, 1.2)
