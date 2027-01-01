@@ -345,7 +345,7 @@ func _tieng() -> void:
 # ---------- Menu ----------
 func _dung_menu() -> void:
 	var ten := TextureRect.new()
-	ten.texture = load("res://giao_dien/tieu_de/logo.png") as Texture2D
+	ten.name = "Logo"
 	ten.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	ten.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_dat(ten, 0.035, 0.09, 0.495, 0.47)
@@ -378,15 +378,17 @@ func _viet_menu() -> void:
 		for n in cot.get_children():
 			cot.remove_child(n)
 			n.queue_free()
+	(get_node(^"Logo") as TextureRect).texture = load("res://giao_dien/tieu_de/logo%s.png" % ("" if CaiDat.ngon_ngu == "vi" else "_en")) as Texture2D
 	if _co_ban_luu:
 		_nut(_cot, tr("ui_choi_tiep"), _choi_tiep)
 	_nut(_cot, tr("ui_choi_moi" if _co_ban_luu else "ui_vao_nha"), _choi_moi)
 	_nut(_cot, tr("ui_tuy_chon"), _mo_tuy_chon.bind(true))
+	_nut(_cot, "English" if CaiDat.ngon_ngu == "vi" else "Tiếng Việt", func() -> void:  # viết bằng thứ tiếng kia, người không đọc được menu vẫn nhận ra
+		_doi_ngon_ngu()
+		(_cot.get_child(-2) as Button).grab_focus())
 	_nut(_cot, tr("ui_thoat"), func() -> void: get_tree().quit())
 	_nut(_bang_chon, "%s:  %s" % [tr("ui_ngon_ngu"), "Tiếng Việt" if CaiDat.ngon_ngu == "vi" else "English"], func() -> void:
-		CaiDat.ngon_ngu = "en" if CaiDat.ngon_ngu == "vi" else "vi"
-		CaiDat.dat_ngon_ngu()
-		_viet_menu()
+		_doi_ngon_ngu()
 		(_bang_chon.get_child(0) as Button).grab_focus(), 24)
 	_keo(tr("ui_do_nhay"), 0.0006, 0.006, CaiDat.do_nhay_chuot, func(v: float) -> void: CaiDat.do_nhay_chuot = v)
 	_keo(tr("ui_am_hu"), 0.0, 1.0, CaiDat.am_luong_hu, func(v: float) -> void: CaiDat.am_luong_hu = v)
@@ -398,6 +400,11 @@ func _viet_menu() -> void:
 	_nut(_bang_chon, tr("ui_quay_lai"), _mo_tuy_chon.bind(false), 28)
 	if not _bang_chon.visible:
 		(_cot.get_child(0) as Button).grab_focus()
+
+
+func _doi_ngon_ngu() -> void:
+	CaiDat.chon_ngon_ngu("en" if CaiDat.ngon_ngu == "vi" else "vi")
+	_viet_menu()
 
 
 func _nut(cot: Node, chu: String, lam: Callable, co: int = 38) -> void:

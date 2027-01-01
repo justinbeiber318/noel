@@ -13,7 +13,7 @@ size = Vector3(0.9, 1.7, 0.16)
 [node name="TuGo" type="Area3D"]
 script = ExtResource("s")
 ma = &"tu"
-loi_nhac = "Trốn vào tủ"
+loi_nhac = "hd_tron_tu"
 
 [node name="Hinh" parent="." instance=ExtResource("tu")]
 script = ExtResource("gan")

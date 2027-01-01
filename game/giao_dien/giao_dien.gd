@@ -29,6 +29,8 @@ var _mau := ColorRect.new()
 var _giay := PanelContainer.new()
 var _to := Control.new()  # tờ giấy cầm lên xem
 var _to_anh := TextureRect.new()
+var _to_dich := PanelContainer.new()  # bản dịch bên cạnh tờ giấy, chỉ hiện khi chơi tiếng khác
+var _to_chu := Label.new()
 var _to_lon: float = 1.0
 var _to_lech := Vector2.ZERO
 var _tieu_de := Label.new()
@@ -46,8 +48,6 @@ var _o_tu := false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	# Chưa có mục chọn ngôn ngữ, mà các chữ khác vẫn là tiếng Việt
-	TranslationServer.set_locale("vi")
 	CaiDat.doc()
 	_dung_man_choi()
 	_dung_giay()
@@ -81,7 +81,7 @@ func _unhandled_input(su_kien: InputEvent) -> void:
 		_dong_giay()
 	elif su_kien.is_action_pressed(&"ui_cancel") and not _bang.visible:
 		get_viewport().set_input_as_handled()
-		mo_bang("Tạm dừng", "", "Chơi tiếp", true)
+		mo_bang(tr("ui_tam_dung"), "", tr("ui_choi_tiep"), true)
 
 
 # ---------- Gọi từ cảnh ----------
@@ -139,7 +139,7 @@ func viec(cau: String, giu_lai := false) -> void:
 
 
 func nham(vat: VatTuongTac) -> void:
-	_nhac.text = "" if vat == null else ("[Giữ E]  " if vat.giu_giay > 0.0 else "[E]  ") + vat.loi_nhac
+	_nhac.text = "" if vat == null else (tr("hd_giu_e") + "  " if vat.giu_giay > 0.0 else "[E]  ") + tr(vat.loi_nhac)
 
 
 ## Lời nhắc của cảnh dàn sẵn, chữ đã gồm phím.
@@ -159,7 +159,7 @@ func suc(ti_le: float) -> void:
 
 func trong_tu(co: bool) -> void:
 	if co:
-		_nhac.text = "[E]  Ra khỏi tủ"
+		_nhac.text = tr("hd_ra_tu")
 	elif _o_tu:
 		_nhac.text = ""
 	_o_tu = co
@@ -177,6 +177,9 @@ func doc(tieu_de: String, noi_dung: String) -> void:
 func xem_to(anh: Texture2D) -> void:
 	AmThanh.phat(self, "giay", -8.0)
 	_to_anh.texture = anh
+	var ma := "giay_to_" + anh.resource_path.get_file().get_basename()
+	_to_chu.text = tr(ma)
+	_to_dich.visible = CaiDat.ngon_ngu != "vi" and _to_chu.text != ma
 	_to_lon = 1.0
 	_to_lech = Vector2.ZERO
 	_to.visible = true
@@ -208,13 +211,13 @@ func _xem_ky(su_kien: InputEvent) -> void:
 func _xep_to() -> void:
 	var khung_nhin := _to.get_viewport_rect().size
 	var anh := _to_anh.texture.get_size()
-	var cho := Vector2(khung_nhin.x * 0.86, khung_nhin.y * 0.75)
+	var cho := Vector2(khung_nhin.x * (0.52 if _to_dich.visible else 0.86), khung_nhin.y * 0.75)
 	var co := anh * minf(cho.x / anh.x, cho.y / anh.y) * _to_lon
 	var du := ((co - cho) * 0.5).max(Vector2.ZERO)
 	_to_lech = _to_lech.clamp(-du, du)
 	_to_anh.size = co
 	_to_anh.pivot_offset = co * 0.5
-	_to_anh.position = Vector2(khung_nhin.x * 0.5, khung_nhin.y * 0.4) - co * 0.5 + _to_lech
+	_to_anh.position = Vector2(khung_nhin.x * (0.32 if _to_dich.visible else 0.5), khung_nhin.y * 0.4) - co * 0.5 + _to_lech
 
 
 ## Nối với máy ảnh của người chơi.
@@ -383,6 +386,22 @@ func _dung_to() -> void:
 	_to_anh.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_to_anh.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_to.add_child(_to_anh)
+	var nen := StyleBoxFlat.new()
+	nen.bg_color = Color(0.02, 0.022, 0.028, 0.82)
+	nen.set_content_margin_all(28)
+	_to_dich.add_theme_stylebox_override(&"panel", nen)
+	_to_dich.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_to.add_child(_to_dich)
+	_to_dich.anchor_left = 0.62
+	_to_dich.anchor_right = 0.95
+	_to_dich.anchor_top = 0.4
+	_to_dich.anchor_bottom = 0.4
+	_to_dich.grow_vertical = Control.GROW_DIRECTION_BOTH
+	_to_chu.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_to_chu.add_theme_font_override(&"font", load("res://giao_dien/font/Lora.ttf") as Font)
+	_to_chu.add_theme_font_size_override(&"font_size", 25)
+	_to_chu.add_theme_color_override(&"font_color", MAU_CHU)
+	_to_dich.add_child(_to_chu)
 	var chan := _nhan(20)
 	chan.text = tr("ui_cat_giay")
 	chan.modulate.a = 0.75
@@ -413,7 +432,7 @@ func _dung_giay() -> void:
 	_noi_dung.add_theme_constant_override(&"line_spacing", 8)
 	_noi_dung.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var gap := Label.new()
-	gap.text = "[E]  Gấp lại"
+	gap.text = tr("hd_gap_lai")
 	gap.add_theme_color_override(&"font_color", Color(MAU_MUC, 0.6))
 	gap.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	cot.add_child(gap)
@@ -437,24 +456,24 @@ func _dung_bang() -> void:
 	for nut: Button in [_nut, _nut_lai, _nut_thoat]:
 		nut.add_theme_font_size_override(&"font_size", 28)
 		cot.add_child(nut)
-	_nut_lai.text = "Chơi lại từ đầu"
-	_nut_thoat.text = "Thoát game"
+	_nut_lai.text = tr("ui_choi_lai")
+	_nut_thoat.text = tr("ui_thoat")
 	_nut_thoat.pressed.connect(func() -> void:
 		CaiDat.ghi()
 		get_tree().quit())
 	_nut.pressed.connect(func() -> void: tiep_tuc.emit())
 	_nut_lai.pressed.connect(func() -> void: bat_dau_moi.emit())
-	_thanh_keo(cot, "Độ nhạy chuột", 0.0006, 0.006, CaiDat.do_nhay_chuot, func(v: float) -> void: CaiDat.do_nhay_chuot = v)
-	_thanh_keo(cot, "Âm lượng tiếng hù", 0.0, 1.0, CaiDat.am_luong_hu, func(v: float) -> void: CaiDat.am_luong_hu = v)
-	_thanh_keo(cot, "Rung camera", 0.0, 1.0, CaiDat.muc_rung, func(v: float) -> void: CaiDat.muc_rung = v)
+	_thanh_keo(cot, tr("ui_do_nhay"), 0.0006, 0.006, CaiDat.do_nhay_chuot, func(v: float) -> void: CaiDat.do_nhay_chuot = v)
+	_thanh_keo(cot, tr("ui_am_hu"), 0.0, 1.0, CaiDat.am_luong_hu, func(v: float) -> void: CaiDat.am_luong_hu = v)
+	_thanh_keo(cot, tr("ui_rung"), 0.0, 1.0, CaiDat.muc_rung, func(v: float) -> void: CaiDat.muc_rung = v)
 	var nhay := CheckBox.new()
-	nhay.text = "Giảm nhấp nháy"
+	nhay.text = tr("ui_giam_nhay")
 	nhay.button_pressed = CaiDat.giam_nhap_nhay
 	nhay.add_theme_font_size_override(&"font_size", 22)
 	nhay.toggled.connect(func(co: bool) -> void: CaiDat.giam_nhap_nhay = co)
 	cot.add_child(nhay)
 	var phim := _nhan(20)
-	phim.text = "WASD đi   ·   Chuột nhìn   ·   Shift chạy   ·   Alt đi rón rén   ·   Ctrl/C cúi\nĐi thường và chạy thì có tiếng chân. Rón rén hoặc cúi thì không.\nE dùng, nhặt, đọc   ·   F bật tắt đèn   ·   Tab sổ tay   ·   Esc tạm dừng\nChuột phải giơ máy ảnh   ·   Cuộn chuột (hoặc Z, X) lấy nét   ·   Chuột trái chụp"
+	phim.text = tr("ui_phim")
 	phim.modulate.a = 0.7
 	cot.add_child(phim)
 	_bang.visible = false

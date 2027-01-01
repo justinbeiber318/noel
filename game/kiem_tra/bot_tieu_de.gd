@@ -37,6 +37,39 @@ func _cho_canh(duong: String) -> bool:
 	return false
 
 
+## Chạy có hình thì chụp lại.
+func _chup(ten: String) -> void:
+	var ra := OS.get_cmdline_user_args()
+	if ra:
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png(ra[0].path_join(ten + ".png"))
+
+
+## Mỗi tờ giấy xem được phải có bản dịch, vừa màn hình và không lẫn vào phụ đề; chơi tiếng Việt thì không hiện.
+func _giay_to() -> void:
+	var gd := GiaoDien.new()
+	root.add_child(gd)
+	await process_frame
+	var thu_muc := "res://models/tu_dung/anh/giay/"
+	for tep: String in ResourceLoader.list_directory(thu_muc):
+		for ma: String in ["vi", "en"]:
+			CaiDat.ngon_ngu = ma
+			CaiDat.dat_ngon_ngu()
+			gd.xem_to(load(thu_muc + tep) as Texture2D)
+			for _i in 30:
+				await process_frame
+			var o := gd._to_dich.get_global_rect()
+			if ma == "vi":
+				_kt(not o.has_area() or not gd._to_dich.visible, tep + ": tieng Viet khong hien ban dich")
+			else:
+				_kt(gd._to_dich.visible and o.position.y > 0.0 and o.end.y < root.get_visible_rect().size.y * 0.8 and o.position.x > gd._to_anh.get_global_rect().end.x, "%s: co ban dich, vua man hinh (%.0f toi %.0f)" % [tep, o.position.y, o.end.y])
+				await _chup("giay_" + tep.get_basename())
+	gd.queue_free()
+	CaiDat.ngon_ngu = "vi"
+	CaiDat.dat_ngon_ngu()
+	await process_frame
+
+
 func _chay() -> void:
 	var so := OS.get_process_id()
 	CaiDat.tep = "user://bot_td_%d.cfg" % so
@@ -44,8 +77,20 @@ func _chay() -> void:
 	_kt(ProjectSettings.get_setting("application/run/main_scene") == "res://canh/man_tieu_de.tscn", "mo game la vao Title Screen")
 	for ma: String in ["application/config/icon", "application/config/windows_native_icon", "application/boot_splash/image"]:
 		_kt(FileAccess.file_exists(ProjectSettings.get_setting(ma) as String), "co tep " + ma)
+	for x: Array in [["vi", "vi"], ["vi_VN", "vi"], ["vi-VN", "vi"], ["en_US", "en"], ["ja_JP", "en"], ["fr", "en"]]:
+		_kt(CaiDat.theo_may(x[0]) == x[1], "may %s thi chu %s" % x)
+	CaiDat.ghi()
+	_kt(not FileAccess.get_file_as_string(CaiDat.tep).contains("ngon_ngu"), "chua tu chon thi khong nho ngon ngu")
+	CaiDat.ngon_ngu = "vi"
+	await _giay_to()
 	var m: ManTieuDe = await _mo()
-	_kt(_chu(m._cot) == (["Bắt đầu", "Tùy chọn", "Thoát"] as Array[String]), "chua co ban luu: %s" % [_chu(m._cot)])
+	_kt(_chu(m._cot) == (["Bắt đầu", "Tùy chọn", "English", "Thoát"] as Array[String]), "chua co ban luu: %s" % [_chu(m._cot)])
+	(m._cot.get_child(2) as Button).pressed.emit()
+	_kt(_chu(m._cot) == (["Start", "Options", "Tiếng Việt", "Quit"] as Array[String]) and (m.get_node(^"Logo") as TextureRect).texture.resource_path.ends_with("logo_en.png"), "nut doi ngon ngu: %s" % [_chu(m._cot)])
+	if OS.get_cmdline_user_args():
+		await create_timer(6.0).timeout
+		await _chup("tieu_de_en")
+	(m._cot.get_child(2) as Button).pressed.emit()
 	(m._cot.get_child(1) as Button).pressed.emit()
 	_kt(m._bang_chon.visible and not m._cot.visible, "mo tuy chon")
 	(m._bang_chon.get_child(0) as Button).pressed.emit()
@@ -69,10 +114,7 @@ func _chay() -> void:
 			break
 	_kt(thay and m._man.color.a > 0.99, "man den ghi loi hu cau")
 	await create_timer(2.0).timeout
-	var ra := OS.get_cmdline_user_args()
-	if ra:  # chạy có hình thì chụp lại
-		await RenderingServer.frame_post_draw
-		root.get_texture().get_image().save_png(ra[0].path_join("hu_cau.png"))
+	await _chup("hu_cau")
 	_kt(current_scene == m, "con giu man den cho nguoi choi doc")
 	var phim := InputEventKey.new()
 	phim.keycode = KEY_SPACE
@@ -85,7 +127,7 @@ func _chay() -> void:
 	TienTrinh.dat(&"trong_nha")
 	TienTrinh.luu(Transform3D(Basis.IDENTITY, NhaOngLam.CHO_BAT_DAU))
 	m = await _mo()
-	_kt(_chu(m._cot).size() == 4 and _chu(m._cot)[0] == "Chơi tiếp", "co ban luu: %s" % [_chu(m._cot)])
+	_kt(_chu(m._cot).size() == 5 and _chu(m._cot)[0] == "Chơi tiếp", "co ban luu: %s" % [_chu(m._cot)])
 	(m._cot.get_child(0) as Button).pressed.emit()
 	_kt(await _cho_canh("res://canh/nha_ong_lam.tscn"), "choi tiep thi vao nha ong Lam")
 	TienTrinh.xoa_tep()

@@ -9,8 +9,9 @@ static var am_luong_hu: float = 0.8
 static var giam_nhap_nhay: bool = false
 ## Nhân với độ rung camera.
 static var muc_rung: float = 1.0
-## Ngôn ngữ chữ: vi hoặc en.
-static var ngon_ngu: String = "vi"
+## Ngôn ngữ chữ: vi hoặc en. Lần đầu theo ngôn ngữ của máy (hoặc --language), người chơi tự chọn rồi thì nhớ lựa chọn đó.
+static var ngon_ngu: String = theo_may(TranslationServer.get_locale())
+static var da_chon_ngon_ngu: bool = false
 
 
 static func doc() -> void:
@@ -22,8 +23,23 @@ static func doc() -> void:
 	am_luong_hu = _so(f, "am_luong_hu", am_luong_hu, 0.0, 1.0)
 	muc_rung = _so(f, "muc_rung", muc_rung, 0.0, 1.0)
 	giam_nhap_nhay = f.get_value("choi", "giam_nhap_nhay", false) == true
-	ngon_ngu = "en" if f.get_value("choi", "ngon_ngu", "vi") is String and f.get_value("choi", "ngon_ngu", "vi") == "en" else "vi"
+	var luu: Variant = f.get_value("choi", "ngon_ngu", "")
+	if luu is String and luu in ["vi", "en"]:
+		da_chon_ngon_ngu = true
+		ngon_ngu = luu
 	dat_ngon_ngu()
+
+
+## Máy tiếng Việt thì chữ Việt, còn lại tiếng Anh.
+static func theo_may(ma: String) -> String:
+	return "vi" if ma.to_lower().get_slice("_", 0).get_slice("-", 0) == "vi" else "en"
+
+
+static func chon_ngon_ngu(ma: String) -> void:
+	ngon_ngu = ma
+	da_chon_ngon_ngu = true
+	dat_ngon_ngu()
+	ghi()
 
 
 static func dat_ngon_ngu() -> void:
@@ -38,7 +54,8 @@ static func ghi() -> void:
 	f.set_value("choi", "am_luong_hu", am_luong_hu)
 	f.set_value("choi", "muc_rung", muc_rung)
 	f.set_value("choi", "giam_nhap_nhay", giam_nhap_nhay)
-	f.set_value("choi", "ngon_ngu", ngon_ngu)
+	if da_chon_ngon_ngu:
+		f.set_value("choi", "ngon_ngu", ngon_ngu)
 	f.save(tep)
 
 

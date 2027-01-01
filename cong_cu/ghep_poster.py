@@ -29,11 +29,17 @@ R, C = nen.size
 y = np.linspace(0, 1, C)[:, None, None]
 toi = 1 - .80 * np.clip((y - .74) / .20, 0, 1) ** 1.2  # chân poster tối dần cho chữ
 nen = Image.fromarray((np.asarray(nen, float) * toi).astype(np.uint8))
-logo = Image.open(TD / "logo.png")
-logo = logo.resize((int(R * .80), int(R * .80 * logo.height / logo.width)), Image.LANCZOS)
+
+
+def lay_logo(ten, rong):
+    l = Image.open(TD / f"{ten}.png")
+    return l.resize((rong, int(rong * l.height / l.width)), Image.LANCZOS)
+
+
 (GOC / "quang_ba").mkdir(exist_ok=True)
 for ten, cau in CAU.items():
     p = nen.copy()
+    logo = lay_logo(ten.replace("poster", "logo"), int(R * .80))
     p.paste(logo, ((R - logo.width) // 2, int(C * .925) - logo.height), logo)
     chu_gian(p, int(C * .962), cau, 50, 5, (206, 212, 220))
     p.save(GOC / "quang_ba" / f"{ten}.png")
@@ -58,6 +64,6 @@ cac[0].save(TD / "icon.ico", sizes=[(c, c) for c in co], append_images=cac[1:])
 
 # Màn chờ lúc mở game: logo giữa nền đen, trùng khung đầu của Title Screen
 cho = Image.new("RGB", (1920, 1080))
-l = logo.resize((900, int(900 * logo.height / logo.width)), Image.LANCZOS)
+l = lay_logo("logo", 900)
 cho.paste(l, ((1920 - 900) // 2, (1080 - l.height) // 2), l)
 cho.save(TD / "man_cho.png")

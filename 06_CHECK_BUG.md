@@ -101,7 +101,7 @@ Mức: **Chặn** / **Nặng** / **Nhẹ** (nghĩa ở `04_REVIEW_CODE.md`). Tr�
 
 **Nhà ông Lâm:** `godot --headless --fixed-fps 60 --path game -s res://kiem_tra/bot_nha.gd` kiểm đường đi, ống kính đổi cảnh và lão vòng ra sau lưng trong nhà. Thêm `-- <thư mục>` và bỏ `--headless` thì chụp ảnh các góc.
 
-**Title Screen:** `godot --headless --fixed-fps 60 --path game -s res://kiem_tra/bot_tieu_de.gd` kiểm menu, đổi ngôn ngữ, lưu tùy chọn, màn đen hư cấu, bắt đầu và chơi tiếp vào đúng cảnh.
+**Title Screen:** `godot --headless --fixed-fps 60 --path game -s res://kiem_tra/bot_tieu_de.gd` kiểm menu, đổi ngôn ngữ, lưu tùy chọn, màn đen hư cấu, bắt đầu và chơi tiếp vào đúng cảnh, và mọi tờ giấy đều có bản dịch vừa màn hình. Các bot chạy theo ngôn ngữ của máy; thêm `--language vi` hoặc `--language en` ngay sau `--path game` để kiểm từng thứ tiếng.
 
 **Phòng trọ, mở đầu:** `godot --headless --fixed-fps 60 --path game -s res://kiem_tra/bot_phong.gd` chơi từ lúc mở mắt tới lúc vào nhà ông Lâm bằng phím và chuột thật. Thêm `-- <thư mục>` và bỏ `--headless` thì chụp ảnh từng đoạn; thêm `canh` thì chỉ chụp các góc phòng.
 

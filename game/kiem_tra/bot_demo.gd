@@ -399,7 +399,7 @@ func _chia() -> void:
 			_kt(_c.gd._viec.text == tr("d_viec_chia") and not k._cua_dang_mo(), "cua khoa, viec la tim chia")
 		if i == 2:
 			_kt(k.chia._giay[2].visible, "doc giay trong ao xong thi tren ban an co to giay")
-	_kt(k.chia.bo.buoc == BoTronTim.Buoc.XONG and k.chia.bo._vung.values().all(func(v: VatTuongTac) -> bool: return v.collision_layer == 0 and v.loi_nhac == "Tìm ở đây"), "choi xong thi het cho tim")
+	_kt(k.chia.bo.buoc == BoTronTim.Buoc.XONG and k.chia.bo._vung.values().all(func(v: VatTuongTac) -> bool: return v.collision_layer == 0 and v.loi_nhac == tr("d_tim_o_day")), "choi xong thi het cho tim")
 	_kt(k.chia._vung.all(func(v: VatTuongTac) -> bool: return v.loi_nhac in ["Cầm lên xem", "Lục túi áo"]), "loi nhac tieng Viet")
 	_kt(_c.gd._viec.text == tr("d_co_chia"), "co chia thi quay lai phong cuoi")
 	_kt(FileAccess.get_file_as_string(TienTrinh.tep).contains("d_chia"), "chia da ghi vao ban luu")
