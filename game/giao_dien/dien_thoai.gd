@@ -14,6 +14,8 @@ extends Control
 ##   ["thoai", [mã...]]                      tin thoại, bấm nghe thì chạy phụ đề
 
 signal phat_thoai(ma: String)
+## Bấm vào ảnh trong khung chat.
+signal bam_anh(anh: Texture2D)
 
 const NEN := Color(0.055, 0.06, 0.07)
 const RONG: float = 470.0
@@ -197,6 +199,11 @@ func _anh(duong_dan: String, chu: String) -> void:
 	hinh.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	hinh.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	hinh.custom_minimum_size = Vector2(340, 227)
+	hinh.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	hinh.gui_input.connect(func(su_kien: InputEvent) -> void:
+		var bam := su_kien as InputEventMouseButton
+		if bam and bam.pressed and bam.button_index == MOUSE_BUTTON_LEFT:
+			bam_anh.emit(hinh.texture))
 	cot.add_child(hinh)
 	cot.add_child(_chu(tr(chu), 16, mau_mo))
 	hang.add_child(cot)

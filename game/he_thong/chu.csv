@@ -100,6 +100,10 @@ c1_75_ha,Không có ai. …Không có ai cả.,Nobody. …There's nobody there.
 c1_76_ha,Cái gì… cái gì vừa bò theo mình?,What… what was crawling after me?
 c1_77_ha,"Ăn trộm, đốt nhà, rồi chạy xuống trượt chân ngã… Mà sao người lại hướng lên trên nhỉ?","Robbed the place, torched it, slipped running down… So why is he facing up the stairs?"
 c1_78_ha,Không phải ngoài sân… Nó ở ngay sau lưng mình.,It wasn't outside… It was right behind me.
+c1_79_ha,"T, N, B, S… Có ai đo chiều cao cho bọn trẻ ở đây.","T, N, B, S… Someone measured the kids' heights here."
+c1_80_ha,Có đứa nào… đang nắm vạt áo mình.,Someone… is holding on to my coat.
+c1_81_tre,Chị nhích ra tí.,Scoot over a little.
+c1_82_tre,Chị đếm lố rồi. Lão cũng đang đếm đấy.,"You counted too far. He's still counting too, you know."
 c2_01_ha,Hải. Thám tử tư.,Hải. Private detective.
 c2_02_ha,Có người lên đây trước mình rồi.,Someone came up here before me.
 c2_03_ha,Sếp nói dối mình.,My boss lied to me.
@@ -397,6 +401,7 @@ d_goi_3b,Gợi ý: tờ giấy cạnh gầm giường trong phòng ngủ,Hint: t
 d_bo_giuong,Gợi ý: tiếng gõ dưới gầm giường phòng ngủ trên lầu,Hint: the knocking is under the bed in the upstairs bedroom
 d_viec_lau,"Lên lầu, tìm phòng của chủ nhà xem chìa khóa cất ở đâu",Go upstairs and find the owner's room. He must have kept the key somewhere
 d_nhat_pin,Nhặt pin,Take the battery
+d_mo_mat_du,Đủ mười rồi. Mở mắt,That's ten. Open your eyes
 ma_thuong,Chụp thường,Flash
 ma_phoi,Phơi đêm,Night exposure
 a_lich,Trong ảnh có cái mặt treo ngược cạnh tờ lịch.,"In the photo, a face hangs upside down by the calendar."

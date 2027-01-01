@@ -70,7 +70,7 @@ Trang quản lý bài viết: bài chợ phiên An mới đăng được 41 lư�
 
 > **Sếp Quân:** Anh nói thật, giờ chẳng ai đọc mấy bài tử tế đấy đâu. Anh cần view, thật hay không tính sau
 > **Sếp Quân:** Có vụ này ngon hơn, em xem đi
-> *(gửi ảnh đống tro: "Trại trẻ Ban Mai, 20 năm trước")*
+> *(gửi ảnh trại đang cháy trong đêm: "Trại trẻ Ban Mai, 20 năm trước". Bấm vào thì phóng to, xem mục 7)*
 > **Sếp Quân:** Trại trẻ Ban Mai. Đêm Noel 2006 có lão mặc đồ ông già Noel vào trộm đồ, xong phóng hỏa, chết 4 đứa nhỏ
 > **Sếp Quân:** Tối nay là tròn 20 năm. Nghe bảo sau này ai dọn lên đấy ở cũng mất tích
 > **Sếp Quân:** Em lên đấy luôn tối nay đi. Viết sao cho người ta sợ là được, không cần đào sâu đâu
@@ -411,6 +411,8 @@ Tiếng chân trẻ con chạy, tiếng cười khúc khích. 🟡 Từ số nă
 3. 🔴 Bị bắt thật, mất pin và 20 phút như mọi lần.
    > **Bo:** Chơi ăn gian là bị bắt đấy.
 
+Đủ mười thì màn hình nhắc *"Đủ mười rồi. Mở mắt"*, ✋ bấm E. Không bấm thì vẫn tối, xem easter egg 5 ở mục 7.
+
 Đếm xong:
 > **An:** Có ai đâu… Tiếng gõ ở chỗ nào thế?
 
@@ -451,15 +453,30 @@ Bức cuối: người áo đỏ, cái bao, mấy cái đầu trẻ con thò ra.
 
 ---
 
+## 7. Easter egg
+Người làm game duyệt 02/01/2027. Không có chỉ dẫn, không tính vào sổ tay, không ai trong demo giải thích.
+
+| # | Làm gì thì thấy | Người chơi thấy | Ý nghĩa thật, để dành cho bản chính thức |
+|---|---|---|---|
+| 1 | Chụp bằng chứng 1 ở cầu thang | Người cháy gục hướng **lên** trên, bên hông có chuông (3.3) | Ông Khang chạy ngược lên lấy chìa cứu bọn trẻ |
+| 2 | Phơi đêm vào chỗ treo gương phòng tắm | Trong ảnh có tấm gương, An đứng trong gương, một bóng trẻ con nắm vạt áo. *"Có đứa nào… đang nắm vạt áo mình."* | Sóc, 4 tuổi, sợ tối nên bám theo An từ đầu |
+| 3 | Phơi đêm vào vách cạnh cửa phòng trẻ em | Bốn vạch phấn T9, N7, B6, S4. *"T, N, B, S… Có ai đo chiều cao cho bọn trẻ ở đây."* | Tuổi của Tí, Na, Bo, Sóc: **9-7-6-4 là mã hòm thư** |
+| 4 | Bấm vào ảnh sếp gửi trên laptop | Góc ảnh in giờ 23:41 đêm 24/12/2006, lửa còn đỏ | Sếp Quân có mặt ngay lúc cháy, không phải "nghe bảo" |
+| 5 | Trốn tìm: đếm đủ mười mà không mở mắt, chờ tới 24 | Tiếng gõ theo nhịp, rồi **Bo:** *"Chị đếm lố rồi. Lão cũng đang đếm đấy."* | Cả nhà vẫn mắc trong trò trốn tìm năm đó |
+| 6 | Ngồi yên trong tủ một phút (ở chặng 5) | Hơi thở nhẹ ngay bên cạnh, rồi: *"Chị nhích ra tí."* | Bọn trẻ vẫn đang trốn cùng An |
+| 7 | Chơi hết demo rồi mở lại màn hình đầu | Trên tuyết có thêm bóng thứ năm, người lớn, tóc dài | An cũng kẹt trong đêm 24 |
+
+---
+
 ## Luật viết của demo
 1. Chuông luôn một cặp hai tiếng. Lão đi lại chỉ có lục lạc và tiếng ủng.
 2. Dấu vết của **bây giờ** (vết ủng, tờ giấy) chỉ hiện khi chụp có flash. Máy thấy **năm 2006** thì không thấy được chúng.
 3. Giấy không chỉ thẳng chỗ tiếp theo, người chơi phải tự suy ra.
 4. Chiếc chìa khóa cũ ông Lâm đào được **không nhắc tới trong demo**, để dành cho căn hầm.
-5. Không có gì gợi ý lão là người tốt. Ngoại lệ duy nhất: easter egg ở cầu thang (3.3).
+5. Không có gì gợi ý lão là người tốt. Ngoại lệ duy nhất: easter egg ở cầu thang (3.3, mục 7).
 
 ## Còn chờ duyệt
 - Bị bắt thì tỉnh trong sảnh thay vì ở cổng, và ảnh hưởng của nó tới bản chính thức (`07_KICH_BAN.md`, mục 3 và 6).
 - Lời ghi của 12 ảnh phụ.
-- Lời mặc định: `c0_24`–`c0_28`, các câu `c1_25`–`c1_78` chưa có trong kịch bản gốc, tin của sếp `sep_q*`, và các tờ giấy trong nhà ông Lâm.
+- Lời mặc định: `c0_24`–`c0_28`, các câu `c1_25`–`c1_82` chưa có trong kịch bản gốc, tin của sếp `sep_q*`, và các tờ giấy trong nhà ông Lâm.
 - Tiếng trẻ con khóc và tiếng cào gỗ là **tiếng máy tạo, dùng tạm**, cần giọng thu thật.

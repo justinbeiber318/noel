@@ -364,6 +364,19 @@ func _xem_lai_may(c: PhongTro, lan: int) -> void:
 	await _bam_chuot(c, chat._lien_he["sep_ten"])
 	await _cho(0.2)
 	_kt(chat._ten.text == tr("sep_ten") and chat._cot.get_child_count() > 15, "con du tin cu cua sep (%d)" % chat._cot.get_child_count())
+	var hinh: TextureRect
+	for o: TextureRect in chat._cot.find_children("*", "TextureRect", true, false):
+		if o.texture and o.texture.resource_path == PhongTro.ANH_TRAI:
+			hinh = o
+	chat._cuon.ensure_control_visible(hinh)
+	await _cho(0.3)
+	await _bam_chuot(c, hinh)
+	await _cho(0.3)
+	_kt(c.may_tinh.xem_anh.visible, "bam anh cua sep thi phong to")
+	await _anh("71_anh_sep")
+	await _bam_chuot(c, c.may_tinh.xem_anh)
+	await _cho(0.2)
+	_kt(not c.may_tinh.xem_anh.visible, "bam lan nua thi dong anh")
 	await _anh("m_xem_lai_sep")
 	await _bam_chuot(c, chat._lien_he["mt_chu_tro"])
 	await _cho(0.2)

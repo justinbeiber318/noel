@@ -11,6 +11,7 @@ const MO := Color(0.46, 0.49, 0.54)
 
 var chat := ChatMayTinh.new()
 var thong_bao := Button.new()
+var xem_anh := ColorRect.new()
 
 
 func _ready() -> void:
@@ -18,6 +19,7 @@ func _ready() -> void:
 	_dung_trang()
 	_dung_thong_bao()
 	add_child(chat)
+	_dung_xem_anh()
 
 
 func _chu(chu: String, co: int, mau: Color) -> Label:
@@ -106,3 +108,24 @@ func _dung_thong_bao() -> void:
 		thong_bao.visible = false
 		da_mo_chat.emit())
 	add_child(thong_bao)
+
+
+## Bấm ảnh trong chat thì phóng to kín màn hình laptop, bấm lần nữa thì đóng.
+func _dung_xem_anh() -> void:
+	xem_anh.color = Color(0.02, 0.02, 0.025, 0.96)
+	xem_anh.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	xem_anh.visible = false
+	var hinh := TextureRect.new()
+	hinh.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 24)
+	hinh.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	hinh.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	hinh.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	xem_anh.add_child(hinh)
+	add_child(xem_anh)
+	chat.bam_anh.connect(func(anh: Texture2D) -> void:
+		hinh.texture = anh
+		xem_anh.visible = true)
+	xem_anh.gui_input.connect(func(su_kien: InputEvent) -> void:
+		var bam := su_kien as InputEventMouseButton
+		if bam and bam.pressed and bam.button_index == MOUSE_BUTTON_LEFT:
+			xem_anh.visible = false)

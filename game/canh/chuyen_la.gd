@@ -270,6 +270,9 @@ func _vo_kinh() -> void:
 		await _cho(1.3)
 	gd.thoai("c1_44_ha")
 	await _cho(1.5)
+	# Trong lúc đó đã chơi với Bo, đọc giấy, chui tủ, bị bắt hay đi khỏi phòng thì thôi, không giằng người chơi
+	if nguoi.khoa or nguoi.dang_tron() or nguoi.may.dang_giu or bo.dang_choi or gd.dang_doc or nguoi.global_position.distance_to(KINH[gan]) > 5.0:
+		return
 	var b := kich.nha.bong_ma
 	var giua := KINH[gan] + Vector3(0.26, 0.02, 0.0)  # lệch khỏi dấu tay
 	var den_cu := nguoi.den_sang

@@ -20,6 +20,8 @@ const CHO: Dictionary[StringName, Array] = {
 ## Bo trốn lần lượt ở đây. Các chỗ còn lại là tìm hụt.
 const TRON: Array[StringName] = [&"ban_an", &"giuong", &"giay"]
 const SO_DEM := 10
+## Easter egg: đủ mười mà cứ úp mặt tới số này thì Bo lên tiếng.
+const SO_LO := 24
 
 @export var giay_moi_so: float = 1.25
 @export_group("Tiếng gõ")
@@ -152,6 +154,22 @@ func bat_dau() -> void:
 		await _cho(giay_moi_so)
 		if lan != _luot_chay:
 			return
+	# Đủ mười: bấm là mở mắt. Không bấm thì vẫn tối, gỗ kẹt theo nhịp đếm, tới 24 thì tự mở
+	gd.nhac("[E]  " + tr("d_mo_mat_du"))
+	for lo in range(SO_DEM + 1, SO_LO + 1):
+		_dem = lo
+		AmThanh.phat_tai(self, "go_tuong", _sau_lung(7.0 - lo * 0.25) + Vector3.UP, -6.0, 3.0, 0.03)
+		await _cho(giay_moi_so)
+		if lan != _luot_chay:
+			return
+	_tho.stop()
+	gd.nhac("")
+	await gd.thoai("c1_82_tre")
+	if lan == _luot_chay:
+		_xong_dem()
+
+
+func _xong_dem() -> void:
 	_mo_mat()
 	_bat_dau_tim()
 
@@ -195,6 +213,10 @@ func _unhandled_input(su_kien: InputEvent) -> void:
 ## Mở mắt sớm là ăn gian, mỗi lần một nặng: lão sau lưng, mặt cháy trước mặt, lần ba thì bị bắt thật. Xong phải đếm lại từ đầu.
 func ti_hi() -> void:
 	if buoc != Buoc.DEM:
+		return
+	if _dem >= SO_DEM:
+		if _dem < SO_LO:
+			_xong_dem()
 		return
 	_doi_buoc(Buoc.NGHI)
 	_so_gian += 1

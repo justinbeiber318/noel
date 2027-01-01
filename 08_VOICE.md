@@ -137,6 +137,10 @@ Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`
 | `c1_76_ha` | Hạ An | Cái gì… cái gì vừa bò theo mình? | Hoảng, hụt hơi | Người cháy bò theo lên thang |
 | `c1_77_ha` | Hạ An | Ăn trộm, đốt nhà, rồi chạy xuống trượt chân ngã… Mà sao người lại hướng lên trên nhỉ? | Lẩm bẩm, thấy lạ | Vừa hạ máy sau bằng chứng 1, bỏ lửng |
 | `c1_78_ha` | Hạ An | Không phải ngoài sân… Nó ở ngay sau lưng mình. | Thì thào, lạnh người | Vừa quay lại từ cửa kính, không thấy ai |
+| `c1_79_ha` | Hạ An | T, N, B, S… Có ai đo chiều cao cho bọn trẻ ở đây. | Trầm, tò mò | Easter egg: vạch đo chiều cao |
+| `c1_80_ha` | Hạ An | Có đứa nào… đang nắm vạt áo mình. | Nín thở, không dám cúi xuống | Easter egg: bàn tay trong gương |
+| `c1_81_tre` | Sóc | Chị nhích ra tí. | Thì thào, ngái ngủ, không đáng sợ | Easter egg: ngồi lâu trong tủ |
+| `c1_82_tre` | Bo | Chị đếm lố rồi. Lão cũng đang đếm đấy. | Thì thào sát tai, hơi cười | Easter egg: đếm tới 24 |
 
 ### Chương 2
 | Mã | Ai | Lời | Cảm xúc | Cách đọc |

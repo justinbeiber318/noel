@@ -84,6 +84,7 @@ func _chay() -> void:
 	CaiDat.ngon_ngu = "vi"
 	await _giay_to()
 	var m: ManTieuDe = await _mo()
+	_kt(not m._canh.has_node(^"BongAn"), "chua choi xong demo thi chi co bon cai bong")
 	_kt(_chu(m._cot) == (["Bắt đầu", "Tùy chọn", "English", "Thoát"] as Array[String]), "chua co ban luu: %s" % [_chu(m._cot)])
 	(m._cot.get_child(2) as Button).pressed.emit()
 	_kt(_chu(m._cot) == (["Start", "Options", "Tiếng Việt", "Quit"] as Array[String]) and (m.get_node(^"Logo") as TextureRect).texture.resource_path.ends_with("logo_en.png"), "nut doi ngon ngu: %s" % [_chu(m._cot)])
@@ -100,8 +101,10 @@ func _chay() -> void:
 	m._mo_tuy_chon(false)
 	CaiDat.ngon_ngu = "vi"
 	CaiDat.giam_nhap_nhay = false
+	CaiDat.da_xong_demo = false
 	CaiDat.doc()
 	_kt(CaiDat.ngon_ngu == "en" and CaiDat.giam_nhap_nhay, "tuy chon con nguyen sau khi doc lai")
+	CaiDat.da_xong_demo = true  # lượt mở màn hình đầu sau có bóng thứ năm
 	CaiDat.ngon_ngu = "vi"
 	CaiDat.ghi()
 	(m._cot.get_child(0) as Button).pressed.emit()
@@ -127,6 +130,7 @@ func _chay() -> void:
 	TienTrinh.dat(&"trong_nha")
 	TienTrinh.luu(Transform3D(Basis.IDENTITY, NhaOngLam.CHO_BAT_DAU))
 	m = await _mo()
+	_kt(m._canh.has_node(^"BongAn"), "xong demo roi thi co cai bong thu nam")
 	_kt(_chu(m._cot).size() == 5 and _chu(m._cot)[0] == "Chơi tiếp", "co ban luu: %s" % [_chu(m._cot)])
 	(m._cot.get_child(0) as Button).pressed.emit()
 	_kt(await _cho_canh("res://canh/nha_ong_lam.tscn"), "choi tiep thi vao nha ong Lam")

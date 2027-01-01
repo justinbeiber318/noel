@@ -79,7 +79,7 @@ func _quay(toi: Vector2) -> bool:
 
 func _nhin(diem: Vector3) -> void:
 	var h := diem - _nguoi.global_position - Vector3(0, _nguoi.mat_dung, 0)
-	_dich = Vector2(atan2(-h.x, -h.z), atan2(h.y, Vector2(h.x, h.z).length()))
+	_dich = Vector2(atan2(-h.x, -h.z), clampf(atan2(h.y, Vector2(h.x, h.z).length()), -1.35, 1.3))  # quá mức cổ cúi được thì quay mãi không tới
 
 
 func _cho(giay: float) -> void:
@@ -175,7 +175,8 @@ func _them() -> void:
 	print("--- nhat pin")
 	for v: VatTuongTac in [_c.pin_nhat.vat[3], _c.pin_nhat.vat[0]]:
 		var duong := NavigationServer3D.map_get_path(_nguoi.get_world_3d().navigation_map, _nguoi.global_position, v.global_position, true)
-		await _di(duong[-1], 30)
+		var ve := (duong[-2] - duong[-1]) * Vector3(1, 0, 1)
+		await _di(duong[-1] + ve.limit_length(0.7), 30)  # đứng trước viên pin, không giẫm lên
 		_nhin(v.global_position)
 		await _cho(0.6)
 		_tay.y.dung = true

@@ -64,6 +64,8 @@ func _ready() -> void:
 	if chi_hinh:
 		return
 	CaiDat.doc()
+	if CaiDat.da_xong_demo:
+		_them_bong_an()
 	TienTrinh.dung_ban_demo()
 	_co_ban_luu = TienTrinh.doc_tep()
 	AmThanh.dung_kenh()
@@ -123,6 +125,19 @@ func _dung_canh() -> void:
 	_may.look_at_from_position(mat_may, nhin_may)
 	_may.fov = fov_may
 	_may.make_current()
+
+
+## Easter egg: chơi hết demo rồi thì cạnh bốn đứa trẻ có thêm bóng một người lớn tóc dài. Poster không có.
+func _them_bong_an() -> void:
+	var bong := Decal.new()
+	bong.name = "BongAn"
+	bong.texture_albedo = load("res://giao_dien/tieu_de/bong_an.png") as Texture2D
+	bong.size = Vector3(0.85, 1.5, 1.5)
+	bong.rotation_degrees.y = -32.0
+	bong.position = Vector3(-3.65, 0.1, 4.09)  # đứng riêng phía trước, quay về bốn đứa trẻ
+	bong.upper_fade = 0.001
+	bong.lower_fade = 0.001
+	_canh.add_child(bong)
 
 
 ## Ô cửa duy nhất còn sáng đèn.

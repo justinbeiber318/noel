@@ -12,6 +12,8 @@ static var muc_rung: float = 1.0
 ## Ngôn ngữ chữ: vi hoặc en. Lần đầu theo ngôn ngữ của máy (hoặc --language), người chơi tự chọn rồi thì nhớ lựa chọn đó.
 static var ngon_ngu: String = theo_may(TranslationServer.get_locale())
 static var da_chon_ngon_ngu: bool = false
+## Đã chơi hết bản demo ít nhất một lần: Title Screen có thêm cái bóng thứ năm.
+static var da_xong_demo: bool = false
 
 
 static func doc() -> void:
@@ -23,6 +25,7 @@ static func doc() -> void:
 	am_luong_hu = _so(f, "am_luong_hu", am_luong_hu, 0.0, 1.0)
 	muc_rung = _so(f, "muc_rung", muc_rung, 0.0, 1.0)
 	giam_nhap_nhay = f.get_value("choi", "giam_nhap_nhay", false) == true
+	da_xong_demo = f.get_value("choi", "da_xong_demo", false) == true
 	var luu: Variant = f.get_value("choi", "ngon_ngu", "")
 	if luu is String and luu in ["vi", "en"]:
 		da_chon_ngon_ngu = true
@@ -54,6 +57,7 @@ static func ghi() -> void:
 	f.set_value("choi", "am_luong_hu", am_luong_hu)
 	f.set_value("choi", "muc_rung", muc_rung)
 	f.set_value("choi", "giam_nhap_nhay", giam_nhap_nhay)
+	f.set_value("choi", "da_xong_demo", da_xong_demo)
 	if da_chon_ngon_ngu:
 		f.set_value("choi", "ngon_ngu", ngon_ngu)
 	f.save(tep)

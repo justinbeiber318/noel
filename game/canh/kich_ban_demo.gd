@@ -923,6 +923,8 @@ func _phong_tre() -> void:
 	gd.noi("", 0.0)
 	await gd.dong_chu("ui_ten_game", 3.0, 92)
 	TienTrinh.xoa_tep()
+	CaiDat.da_xong_demo = true
+	CaiDat.ghi()
 	gd.tiep_tuc.connect(func() -> void: gd.bat_dau_moi.emit())
 	gd.mo_bang(tr("d_het"), tr("d_het_chu"), tr("ui_choi_moi"), false)
 

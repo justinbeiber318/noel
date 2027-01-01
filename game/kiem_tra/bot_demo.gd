@@ -13,6 +13,7 @@ extends SceneTree
 ##   luc_nha     như trên nhưng lão săn thật: đo xem né lão lục nhà mất bao lâu, bị bắt mấy lần
 ##   kinh_di     gương phòng tắm, ghế trùm vải xoay theo người rồi vải tuột
 ##   phu         đổi chế độ máy ảnh, chụp đủ 12 ảnh phụ, hai tấm Chồng ảnh sau (lão lên lầu), sổ tay, lưu và đọc lại
+##   bi_mat      easter egg: gương, vạch đo, ngồi lâu trong tủ, đếm tới 24
 ##   menu        chơi tiếp và chơi lại từ phòng trọ
 ## godot --headless --fixed-fps 60 --path game -s res://kiem_tra/bot_demo.gd -- <kịch bản> [thư mục ảnh]
 
@@ -135,6 +136,9 @@ func _chay() -> void:
 		"phu":
 			await _vao([&"d_chong", &"d_bat", &"d_khoa"], NhaOngLam.CHO_BAT_DAU)
 			await _phu()
+		"bi_mat":
+			await _vao([&"d_chong", &"d_bat", &"d_khoa"], NhaOngLam.CHO_BAT_DAU)
+			await _bi_mat()
 		"menu":
 			await _menu()
 	TienTrinh.xoa_tep()
@@ -356,6 +360,7 @@ func _san() -> void:
 	_kt(await _doi(func() -> bool: return _c.gd._bang.visible, 12), "hien bang het ban demo")
 	await _anh("h_het")
 	_kt(not FileAccess.file_exists(TienTrinh.tep), "xong thi xoa ban luu")
+	_kt(CaiDat.da_xong_demo and FileAccess.get_file_as_string(CaiDat.tep).contains("da_xong_demo=true"), "nho la da xong demo, de man dau co bong thu nam")
 
 
 ## Mở mắt sớm ba lần liền, rồi nhặt pin.
@@ -438,7 +443,9 @@ func _choi_bo(ky := false) -> bool:
 		_nhin(LUC[6][2])
 		await _cho(0.2)
 		_tay.y.dung = true
-	_kt(await _doi(func() -> bool: return bo.buoc == BoTronTim.Buoc.TIM, 20), "dem du muoi thi mo mat di tim")
+	await _doi(func() -> bool: return bo._dem > BoTronTim.SO_DEM, 20)
+	bo.ti_hi()  # đủ mười rồi thì mở mắt không phải ăn gian
+	_kt(await _doi(func() -> bool: return bo.buoc == BoTronTim.Buoc.TIM, 2) and bo.dang_choi, "dem du muoi thi mo mat di tim")
 	_kt(not _nguoi.khoa and not k.lao.hoat_dong, "di duoc, lao khong ra trong luc choi")
 	_tay.y.ron_ren = false
 	for i in BoTronTim.TRON.size():
@@ -490,6 +497,7 @@ func _chup_giuong(nhin: Vector3, ten_anh: String) -> bool:
 
 ## Nhìn rồi bấm (giữ) phím dùng; có giấy thì cất. Trả về true nếu cờ đã đạt.
 func _luc(viec: Array, ten_anh := "") -> bool:
+	await _doi(func() -> bool: return not _nguoi.khoa or _c.kich._dang_bat, 6)  # cảnh cửa kính đang giữ người chơi
 	if viec[0] == &"d_chia":
 		return await _choi_bo(ten_anh != "")
 	if viec[0] == &"d_ung":
@@ -1211,3 +1219,48 @@ func _chong_anh() -> void:
 	_tay.y.giu_may = false
 	await _cho(0.4)
 	_kt(is_equal_approx(may.goc_ngam, 44.0) and _c.get_node(^"NhaBayGio").visible, "ha may thi tro lai binh thuong")
+
+
+func _bi_mat() -> void:
+	var k := _c.kich
+	var may := _nguoi.may
+	var bm := _c.bi_mat
+	await _toi_doan(KichBanDemo.Doan.SAN, 5)
+	k.set_physics_process(false)
+	k.lao.xuat_hien(false)
+	_c.get_node(^"NhaBayGio/ChuyenLa").set_physics_process(false)
+	_c.get_node(^"NhaBayGio/HuVat").set_physics_process(false)
+	_c.get_node(^"NhaBayGio/GuongTam").da_hu = true
+	await _doi(func() -> bool: return not _c.gd.dang_noi(), 12)
+	may.dat_che_do(true)
+	for x: Array in [[&"vach", Vector3(-1.5, 0, -9.1), BiMat.VACH, "c1_79_ha"], [&"guong", Vector3(1.75, 0, -6.95), BiMat.GUONG, "c1_80_ha"]]:
+		SoTay.pin = 1.0
+		await _dat_nguoi(x[1], x[2])
+		_tay.y.giu_may = true
+		await _cho(1.0)
+		_nhin(x[2])
+		await _cho(0.4)
+		_kt(not bm._guong.visible, "%s: dang ngam thi chua co gi la" % x[0])
+		await _anh("bm_%s_ngam" % x[0])
+		_tay.y.chup = true
+		_kt(await _doi(func() -> bool: return bm.da.has(x[0]), 5), "chup duoc: %s" % x[0])
+		await _cho(1.0)
+		await _anh("bm_%s" % x[0])
+		_kt(await _doi(func() -> bool: return _c.gd._phu_de.text == tr(x[3]), 5) and not bm._guong.visible, "%s: An noi, guong mat" % x[0])
+		_tay.y.giu_may = false
+		await _cho(2.0)
+	_kt(SoTay.anh_phu.is_empty() and SoTay.bang_chung.size() == 1, "khong tinh vao so tay")
+	bm.giay_trong_tu = 3.0
+	_nguoi.chui_vao(_c.get_node(^"NhaBayGio/TuSanh") as ChoTron)
+	_kt(await _doi(func() -> bool: return bm._tho.playing, 4), "trong tu co hoi tho ben canh")
+	_kt(await _doi(func() -> bool: return bm.da.has(&"tu") and _c.gd._phu_de.text == tr("c1_81_tre") and not bm._tho.playing, 3), "ngoi lau thi co dua len tieng")
+	_tay.y.dung = true
+	_kt(await _doi(func() -> bool: return not _nguoi.dang_tron(), 4), "van ra khoi tu duoc")
+	await _cho(1.0)
+	var bo := k.chia.bo
+	bo.giay_moi_so = 0.25
+	await _dat_nguoi(LUC[6][1], LUC[6][2])
+	bo.bat_dau()
+	_kt(await _doi(func() -> bool: return bo._dem == 12, 8) and bo.buoc == BoTronTim.Buoc.DEM and _nguoi.khoa, "du muoi ma khong bam thi van up mat")
+	_kt(await _doi(func() -> bool: return _c.gd._phu_de.text == tr("c1_82_tre"), 8) and bo._dem == 24, "toi 24 thi Bo len tieng")
+	_kt(await _doi(func() -> bool: return bo.buoc == BoTronTim.Buoc.TIM and not _nguoi.khoa, 8) and bo._so_gian == 0, "roi tu mo mat, choi tiep, khong tinh an gian")

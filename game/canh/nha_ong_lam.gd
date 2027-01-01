@@ -23,6 +23,7 @@ var trong_nha := false
 var bong_ma := BongMa.new()
 var anh_ma := AnhMa.new()
 var pin_nhat := PinNhat.new()
+var bi_mat := BiMat.new()
 var _da_noi: Dictionary[String, bool] = {}
 var _qua_ong_kinh := false
 
@@ -43,6 +44,7 @@ var _qua_ong_kinh := false
 func _ready() -> void:
 	add_child(bong_ma)
 	add_child(anh_ma)
+	add_child(bi_mat)
 	$NhaBayGio.add_child(pin_nhat)
 	_dung_song_sat()
 	TienTrinh.dung_ban_demo()
