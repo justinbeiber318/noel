@@ -26,6 +26,7 @@ const TIN_SEP: Array[Array] = [
 	[["toi", "sep_q4a"], ["toi", "sep_q4b"]],
 	[["toi", "sep_q5a"], ["toi", "sep_q5b"]],
 ]
+const LAN_KET_GIO := 4
 ## Chỗ lão có thể đứng trong tấm ảnh.
 const CHO_BONG: Array[Vector3] = [Vector3(-1.0, 0, -3.4), Vector3(-1.0, 0, -8.6), Vector3(-1.0, 0, -7.4), Vector3(-1.0, 0, -11.0)]
 
@@ -203,6 +204,7 @@ func _cho(giay: float) -> void:
 # ---------- Cổng ----------
 func _mo_dau() -> void:
 	if nha.co_mo_dau:
+		await gd.dong_chu("dt_chieu", 3.0)
 		await gd.dong_chu("dt_dem", 2.4)
 	await gd.man_den(0.0, 1.6)
 	create_tween().tween_property(_den_xe, "light_energy", 0.0, 9.0).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
@@ -583,7 +585,7 @@ func _bi_bat() -> void:
 	if sap_dat:
 		TienTrinh.dat(&"d_bat")
 	TienTrinh.luu(Transform3D(Basis.IDENTITY, NhaOngLam.CHO_BAT_DAU))
-	if not sap_dat:
+	if not sap_dat and TienTrinh.so_lan_bi_bat < LAN_KET_GIO:
 		await gd.dong_chu("bao_mat_gio", 1.6)
 	await _tinh_day(sap_dat)
 
@@ -630,6 +632,12 @@ func _tinh_day(lan_dau: bool, co_tin := true) -> void:
 	_viec_san()
 
 
+## Giờ trên điện thoại sau ngần này lần bị bắt. Demo không qua nửa đêm: từ lần thứ tư kẹt ở 23:59, bản chính thức mới sang 0:00.
+static func gio(lan: int) -> String:
+	var phut := 22 * 60 + 40 + 20 * lan if lan < LAN_KET_GIO else 23 * 60 + 59
+	return "%02d:%02d" % [phut / 60, phut % 60]
+
+
 ## An rút điện thoại: cúi đầu, tay run, tin của sếp tới. Tin đến được mà tin gửi thì không đi.
 func _xem_dien_thoai(lan_dau: bool) -> void:
 	var lan := 0 if lan_dau else TienTrinh.so_lan_bi_bat
@@ -638,11 +646,12 @@ func _xem_dien_thoai(lan_dau: bool) -> void:
 	gd.hien_tam(false)
 	create_tween().tween_property(nguoi.dau, "rotation:x", -0.45, 0.5).set_trans(Tween.TRANS_SINE)
 	await _cho(0.35)
-	var phut := 22 * 60 + 40 + 20 * lan
-	await gd.dien_thoai.chay("sep_ten", "%02d:%02d" % [phut / 60 % 24, phut % 60], TIN_SEP[mini(lan, TIN_SEP.size() - 1)])
+	await gd.dien_thoai.chay("sep_ten", gio(lan), TIN_SEP[mini(lan, TIN_SEP.size() - 1)])
 	create_tween().tween_property(nguoi.dau, "rotation:x", 0.0, 0.5).set_trans(Tween.TRANS_SINE)
 	if lan_dau:
 		await gd.thoai("c1_55_ha")
+	elif lan == LAN_KET_GIO + 1:
+		await gd.thoai("c1_66_ha")
 
 
 ## Dây xích quấn cổng sắt: lúc An vào thì chưa có.

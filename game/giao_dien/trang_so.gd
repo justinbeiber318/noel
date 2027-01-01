@@ -9,8 +9,8 @@ const GIAY: Texture2D = preload("res://models/tu_dung/anh/giay_so.png")
 const CO_TRANG := Vector2(760, 900)
 const MUC := Color(0.12, 0.13, 0.24)
 const MUC_MOI := Color(0.07, 0.06, 0.07)
-## Khoản, số tiền, đã trả chưa. Số tiền là mặc định, chưa chốt.
-const CHI: Array[Array] = [["so_vien_phi", "4.200.000", false], ["so_thuoc", "1.850.000", false], ["so_dien", "312.000", true], ["so_cho_minh", "", false]]
+## Khoản, số tiền, đã trả chưa. Viện phí và tiền phòng khớp với hai tờ giấy trong phòng trọ (cong_cu/tao_anh_phong.py).
+const CHI: Array[Array] = [["so_vien_phi", "14.600.000", false], ["so_phong", "2.114.000", false], ["so_thuoc", "1.850.000", true], ["so_cho_minh", "", false]]
 
 var _so := Control.new()
 var _doi: int = 0

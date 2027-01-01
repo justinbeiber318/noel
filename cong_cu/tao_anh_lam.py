@@ -39,14 +39,14 @@ def luu(anh, ten, *a, **k):
 # 1. Nhật ký xây nhà, trên bàn nước phòng khách
 a = to(700, 940, (236, 231, 212))
 ke(a, 96, 940, 42, 78)
-viet(a, 96, 78, "Nhật ký xây nhà, 2021", 50)
+viet(a, 96, 78, "Nhật ký làm nhà, 2021", 50)
 y = 138
 for ngay, dong in (
-    ("12/3", ("Dọn nền trại cũ. Cầu thang đá với ống", "khói còn chắc, giữ lại, đỡ tiền.")),
-    ("2/4", ("Xong móng. Thợ không ai chịu ngủ lại,", "trả thêm tiền cũng không.")),
-    ("20/8", ("Xong nhà. Kê hai cái giường nhỏ ở phòng", "cuối, để dành hai cháu về chơi Tết.")),
-    ("3/11", ("Phòng cuối không có ai. Mà đêm nào", "cũng nghe tiếng trẻ con cười.")),
-    ("9/12", ("Thay ổ khóa phòng đó. Khóa luôn.", "Chìa cất trong áo khoác ngoài sảnh.")),
+    ("12/3", ("Dọn nền trại cũ. Cầu thang đá với ống", "khói vẫn chắc, giữ lại cho đỡ tốn.")),
+    ("2/4", ("Xong móng. Thợ không ai chịu ngủ lại,", "trả thêm cũng lắc.")),
+    ("20/8", ("Nhà xong. Kê hai cái giường con ở phòng", "cuối, Tết hai cháu lên chơi có chỗ ngủ.")),
+    ("3/11", ("Phòng cuối có ai đâu mà đêm nào", "cũng nghe trẻ con cười.")),
+    ("9/12", ("Thay ổ khóa phòng ấy, khóa hẳn. Chìa", "để trong túi áo khoác ngoài sảnh.")),
 ):
     viet(a, 8, y - 4, ngay, 33, (150, 46, 40))
     for c in dong:
@@ -58,14 +58,14 @@ luu(a, "lam_nhat_ky", .5, (("doc", .03),))
 # 2. Mẩu giấy trong túi áo khoác: tờ xé từ cùng cuốn sổ
 a = to(620, 660, (236, 231, 212))
 ke(a, 70, 660, 48)
-for i, c in enumerate(("13/12. Chìa lại mất. Tìm cả ngày.", "Tối xuống dọn cơm, thấy nó nằm", "giữa bàn ăn.", "", "Bên cạnh ai đã bày sẵn hai cái bát.", "Tôi ở đây có một mình.", "", "Từ nay ngủ cũng phải giữ bên người.")):
+for i, c in enumerate(("13/12. Lại mất chìa. Tìm cả ngày", "không ra. Tối xuống dọn cơm, thấy nó", "nằm chình ình giữa bàn ăn.", "", "Cạnh đấy ai bày sẵn hai cái bát.", "Nhà này có mỗi mình tôi.", "", "Từ giờ đi ngủ cũng phải giữ bên người.")):
     viet(a, 44, 114 + i * 48, c, 39)
 luu(a, "lam_tui_ao", .7, (("ngang", .5), ("doc", .5)))
 
 # 3. Tờ giấy dưới gầm giường ông Lâm
 a = to(620, 700, (232, 226, 206))
 ke(a, 70, 700, 48)
-for i, c in enumerate(("23/12. Chúng lại lấy chìa đi chơi.", "Giấu chỗ nào chúng cũng tìm ra.", "", "Chỉ có một chỗ chúng không bao giờ", "dám lại gần. Chúng sợ lửa.", "", "Đêm qua lại hai tiếng chuông. Có người", "lên cầu thang, nặng lắm. Tôi chui xuống", "gầm giường. Nó đứng ngay đó.", "Mai tôi xuống xã hỏi cho ra chuyện.")):
+for i, c in enumerate(("23/12. Chúng nó lại lấy chìa đi chơi.", "Giấu đâu cũng lôi ra được.", "", "Chỉ có một chỗ chúng nó không dám", "bén mảng. Chúng nó sợ lửa.", "", "Đêm qua lại hai tiếng chuông. Có người", "lên cầu thang, bước nặng lắm. Tôi chui", "xuống gầm giường. Nó đứng ngay đấy.", "Mai tôi xuống xã hỏi cho ra nhẽ.")):
     viet(a, 36, 114 + i * 48, c, 38)
 m = Image.new("L", a.size, 0)  # mấy vệt muội than, cỡ ngón tay trẻ con
 d = ImageDraw.Draw(m)
@@ -96,7 +96,7 @@ def chu_sap(anh, x, y, chu, co, mau):
     anh.paste(Image.new("RGB", anh.size, mau), (0, 0), ImageChops.multiply(lop, hat))
 
 
-for i, (c, m) in enumerate((("Bác Lâm giấu dễ quá.", 0), ("Em lấy chìa rồi.", 0), ("Lò tắt rồi, em hết sợ.", 0), ("Úp mặt vào lò", 1), ("đếm tới mười.", 1), ("Tìm được thì em trả.", 0), ("BO", 2))):
+for i, (c, m) in enumerate((("Bác Lâm giấu dễ ợt.", 0), ("Em lấy chìa rồi nhé.", 0), ("Lò tắt rồi, em hết sợ.", 0), ("Úp mặt vào lò", 1), ("đếm tới mười.", 1), ("Tìm được thì em trả.", 0), ("BO", 2))):
     chu_sap(a, 40 if i < 6 else 430, 88 + i * 76, c, 48 if i < 6 else 70, SAP[m])
 luu(a, "bo_thach", .8, (("ngang", .5),))
 

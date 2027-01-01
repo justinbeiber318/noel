@@ -58,7 +58,7 @@ d.text((530, 34), "Số: 0012407", font=f(16), fill=(176, 36, 36), anchor="rm")
 d.text((530, 56), "Liên 2: giao người bệnh", font=f(14), fill=den, anchor="rm")
 d.text((280, 104), "PHIẾU THU VIỆN PHÍ", font=f(36), fill=den, anchor="mm")
 d.text((280, 138), "Ngày 07 tháng 12 năm 2026", font=f(17), fill=den, anchor="mm")
-for y, a1, b1 in ((176, "Người bệnh:", "giường 14, phòng 302"), (204, "Khoa:", "Nội 2, hoá trị ban ngày"), (232, "Người nộp:", "Hạ An (con gái)")):
+for y, a1, b1 in ((176, "Người bệnh:", "giường 14, phòng 302"), (204, "Khoa:", "Nội 2, hoá trị"), (232, "Người nộp:", "Hạ An (con gái)")):
     d.text((40, y), a1, font=f(18), fill=den, anchor="lm")
     d.text((160, y), b1, font=f(27, True), fill=(38, 44, 110), anchor="lm")
     for x in range(156, 520, 7):

@@ -101,7 +101,9 @@ func _nhin(diem: Vector3) -> void:
 
 func _chay() -> void:
 	var ten: String = _tham_so[0] if not _tham_so.is_empty() else "dau"
-	CaiDat.tep = "user://bot_demo.cfg"
+	CaiDat.tep = "user://bot_demo_%s.cfg" % ten  # không giữ lựa chọn cũ, để --language có tác dụng
+	if FileAccess.file_exists(CaiDat.tep):
+		DirAccess.remove_absolute(CaiDat.tep)
 	TienTrinh.tep = "user://bot_demo_%s.json" % ten
 	TienTrinh.xoa_tep()
 	match ten:
@@ -323,6 +325,7 @@ func _san() -> void:
 	_kt(await _doi(func() -> bool: return not k._dang_bat and not _nguoi.khoa, 14), "ve cong di duoc")
 	_kt(TienTrinh.so_lan_bi_bat == 1 and SoTay.pin < 0.2 and _nguoi.global_position.z > 6.5, "mat vien pin, tinh lan bat")
 	_kt(k._cua_truoc_mo and k._cua_truoc.rotation.y > 1.0, "tinh o cong thi cua lai mo")
+	_kt(range(7).map(KichBanDemo.gio) == ["22:40", "23:00", "23:20", "23:40", "23:59", "23:59", "23:59"], "dem demo khong qua nua dem")
 	# Lẻn tới phòng trẻ em: chờ lão ở xa hành lang rồi mới đi
 	var lan := 0
 	while k.doan == KichBanDemo.Doan.SAN and lan < 8:
@@ -493,7 +496,7 @@ func _chia() -> void:
 		if i == 4:
 			await _bep_lo()
 	_kt(k.chia.bo.buoc == BoTronTim.Buoc.XONG and k.chia.bo._vung.values().all(func(v: VatTuongTac) -> bool: return v.collision_layer == 0 and v.loi_nhac == tr("d_tim_o_day")), "choi xong thi het cho tim")
-	_kt(k.chia._vung.all(func(v: VatTuongTac) -> bool: return v.loi_nhac in ["Cầm lên xem", "Lục túi áo"]), "loi nhac tieng Viet")
+	_kt(k.chia._vung.all(func(v: VatTuongTac) -> bool: return v.loi_nhac in [tr("pt_doc"), tr("d_luc_ao")]), "loi nhac dung ngon ngu")
 	_kt(_c.gd._viec.text == tr("d_co_chia"), "co chia thi quay lai phong cuoi")
 	_kt(FileAccess.get_file_as_string(TienTrinh.tep).contains("d_chia"), "chia da ghi vao ban luu")
 	for x: Array in TimChia.XEM:

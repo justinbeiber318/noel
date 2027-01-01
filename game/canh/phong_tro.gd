@@ -498,9 +498,10 @@ func _thap_huong() -> void:
 	await _cho(0.9)
 	await _dua_mat(TRUOC_BAN_THO + Vector3(-0.2, 0.2, 0), -0.5, 0.0, PI * 0.5, 1.6)  # rướn lại nhìn khung ảnh úp
 	await _cho(0.8)
-	# Rất xa, một tiếng chuông
-	AmThanh.phat_tai(self, "chuong_1", Vector3(6, 3, 30), 0.0, 9.0, 0.0, AmThanh.KENH_TUONG)
-	await _cho(3.0)
+	# Rất xa, hai tiếng chuông: cả game chuông luôn một cặp
+	for _i in 2:
+		AmThanh.phat_tai(self, "chuong_1", Vector3(6, 3, 30), 0.0, 9.0, 0.0, AmThanh.KENH_TUONG)
+		await _cho(2.2)
 	gd.nhac(tr("pt_dung_anh"))
 	await _doi_bam()
 	gd.nhac("")
