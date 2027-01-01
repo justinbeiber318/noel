@@ -13,7 +13,7 @@
 ## 2. Vai
 | Vai | Giọng | Tính cách | Số câu |
 |---|---|---|---|
-| **Hạ An** | Nữ, 27, giọng Bắc | Trầm vừa, mệt, thông minh. Không ngọt, không diễn. Đầu game mỉa, giữa game run, cuối game dịu | 82 |
+| **Hạ An** | Nữ, 27, giọng Bắc | Trầm vừa, mệt, thông minh. Không ngọt, không diễn. Đầu game mỉa, giữa game run, cuối game dịu | 86 |
 | **Mẹ** | Nữ, khoảng 55, giọng Bắc | Ấm, yếu hơi, luôn cố vui. Không rên rỉ | 10 |
 | **Sếp Quân** | Nam, khoảng 50, giọng Bắc | Hách dịch mà không quát. Coi mọi chuyện là món hàng. Chỉ có tiếng ở cuộc gọi cuối | 5 |
 | **Hải** | Nam, khoảng 30, giọng Bắc | Thám tử tư. Chỉ có một câu, trong phim, thở dốc | 1 |
@@ -23,7 +23,7 @@
 | **Giám đốc** | Nam, khoảng 60, giọng Bắc | Lịch sự, đều đều. Càng nhẹ càng đáng sợ | 3 |
 | **Bọn trẻ** | Trẻ em hoặc người lớn giả giọng | Hồn nhiên, vui | 3 |
 
-Tổng: **110 câu**. Hai vai nên thu người thật trước nhất: Mẹ và Hạ An.
+Tổng: **114 câu**. Hai vai nên thu người thật trước nhất: Mẹ và Hạ An.
 
 ## 3. Toàn bộ lời thoại
 Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`.
@@ -102,6 +102,10 @@ Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`
 | `c1_40_ha` | Hạ An | Lại chạy. Nó đang nhử mình. | Bực lẫn sợ | Tìm đúng chỗ thứ hai |
 | `c1_41_ha` | Hạ An | Không, không phải lúc này! | Hoảng | Bấm đếm khi lão đang đuổi |
 | `c1_42_ha` | Hạ An | Trong chiếc giày thứ ba. | Rùng mình | Thấy chìa trong giày, nói liền trước `c1_30_ha` |
+| `c1_43_ha` | Hạ An | Vết ủng… Dẫn thẳng tới cái tủ mình vừa nấp. | Lạnh gáy, nói khẽ | Thấy lối ủng trước tủ |
+| `c1_44_ha` | Hạ An | Ai… Ai ngoài đó? | Hoảng, cố nén | Hai bàn tay vỗ vào kính |
+| `c1_45_ha` | Hạ An | Phòng này khóa ngoài mà. Ai ở trong đó? | Thì thầm | Cửa phòng trẻ em bị đập từ bên trong |
+| `c1_46_ha` | Hạ An | Nhà này làm gì còn điện… | Ngơ ngác, sợ | Cây thông tự sáng đèn |
 
 ### Chương 2
 | Mã | Ai | Lời | Cảm xúc | Cách đọc |

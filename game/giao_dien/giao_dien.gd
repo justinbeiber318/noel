@@ -90,6 +90,10 @@ func noi(cau: String, giay: float = 4.0) -> void:
 	_gio_phu_de = giay
 
 
+func dang_noi() -> bool:
+	return _gio_phu_de > 0.0 and _phu_de.text != ""
+
+
 ## Một câu thoại: hiện phụ đề, có file am_thanh/voice/<mã>.wav thì phát. Đợi được tới khi nói xong.
 func thoai(ma: String) -> void:
 	var giay := giay_thoai(ma)

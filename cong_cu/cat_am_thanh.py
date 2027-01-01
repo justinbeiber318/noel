@@ -160,6 +160,14 @@ def dung():
     ghi("bung_lua", mep(tron(1.7, (dinh1(giong(khu_xi(lay("diem"), bot=8), .6)), 0, 1.0), (dinh1(giong(cao(lay("lua"), 70)[:int(1.6 * SR)], .8)), .1, .6)), .004, .5), -19)
     ghi("khung_do", mep(vang(tron(.8, (dinh1(sat(giong(lay("van_c"), .72))), 0, 1.0), (dinh1(sat(giong(lay("van_e"), .8))), .17, .35), (dinh1(lay("leng_keng")), .01, .12)), .4, .15), .001, .3), -18)
 
+    # ---- Chuyện lạ trong nhà ----
+    cach = np.cumsum([0, .32, .3, .2, .26, .3, .34, .38, .42, .48, .55, .6])
+    ghi("chau_lan", mep(tron(4.9, *[(thap(dinh1(sat(giong(lay("leng_keng"), 1.5 + .07 * (i % 3)))), 6000)[:int(.25 * SR)], l, .5 * .86 ** i) for i, l in enumerate(cach)],
+                              *[(mep(giong(dinh1(sat(lay("van_c"))), 1.9)[:int(.1 * SR)], .001, .05), l, .6 * .9 ** i) for i, l in enumerate(cach)],
+                              (thap(dinh1(lay("keo_dat")[:int(4 * SR)]), 900) * np.linspace(1, 0, len(lay("keo_dat")[:int(4 * SR)])) ** 1.5, .8, .3)), .001, .3), -21)
+    ghi("vo_kinh", mep(vang(tron(1.3, (thap(dinh1(sat(giong(lay("nga"), 1.25))), 2400), 0, 1.0), (dinh1(sat(giong(lay("leng_keng"), .55))), .004, .35), (dinh1(sat(giong(lay("leng_keng"), .8))), .03, .2)), .35, .14), .001, .4), -15)
+    ghi("dap_cua", mep(vang(tron(.9, (thap(dinh1(sat(giong(lay("nga"), .9))), 1500), 0, 1.0), (dinh1(sat(giong(lay("van_e"), .7))), 0, .6), (dinh1(lay("leng_keng")), .02, .1)), .4, .16), .001, .3), -16)
+
     # ---- Người ----
     tim = thap(dan(mep(lay("tim"), 0.01, 0.15), 0.95), 700)
     ghi("tim", nang(tim, 75, 6, 0.8), -30)
@@ -176,6 +184,12 @@ def dung():
               *[(giong(nga, 0.8), l, 0.9) for l in (0.42, 0.8)], *[(dinh1(lay("vai_" + d)), l, 0.5) for d, l in (("a", 0.4), ("c", 0.78))])
     ghi("vo_mat", mep(vang(vo, 0.7, 0.18), 0.002, 0.7)[:int(2.8 * SR)], -11)
     trum = tron(1.7, (dinh1(lay("vai_a")), 0, 0.9), (thap(dinh1(lay("vai_b")), 1800), 0.22, 0.8), (thap(dinh1(lay("vai_d")), 700), 0.3, 0.7), (giong(nga, 0.6), 0.06, 1.0))
+    # Bàn thờ rung dồn dập dần, và tiếng gào của khuôn mặt trong ảnh
+    lanh = [(dinh1(sat(giong(lay("leng_keng"), c))), 2.9 * (1 - (1 - i / 26) ** 1.7), .12 + .6 * i / 26) for i, c in enumerate(np.random.default_rng(4).uniform(.7, 1.25, 26))]
+    ghi("rung_ban", mep(tron(3.4, *lanh, *[(mep(giong(nga, .7), .002, .1), 2.9 * (1 - (1 - i / 12) ** 1.7), .1 + .6 * i / 12) for i in range(12)], (thap(dinh1(lay("u")[:int(3.3 * SR)]), 160) * np.linspace(0, 1, int(3.3 * SR)), 0, 1.2)), .05, .08), -19)
+    gao = tron(2.4, (mep(dinh1(giong(lay("rong"), .8)), .004, .4), 0, .9), (mep(dinh1(giong(lay("gu"), 1.5))[:int(1.7 * SR)], .004, .6), 0, .8), (mep(giong(rit, .84), .004, .3), 0, .8), (mep(giong(rit, .55), .004, .6), .1, .7),
+               (dap, 0, 1.3), (dinh1(sat(lay("gay_b"), .4, .001)), 0, .8), (mep(dinh1(giong(lay("gam"), .7)), .01, .6), .25, .7))
+    ghi("gao_bo", mep(vang(gao, 1.0, .22), .002, .8)[:int(2.8 * SR)], -12)
     ghi("bi_bat", mep(trum, 0.004, 0.7), -18)
 
 

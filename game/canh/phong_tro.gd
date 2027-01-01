@@ -51,6 +51,9 @@ var _co_ban_luu := false
 var _mat := Camera3D.new()
 var _mi := ColorRect.new()
 var _nguc: float = 0.0
+var _rung: float = 0.0
+var _rung_tat: float = 0.0  # mỗi giây bớt đi ngần này; 0 là giữ nguyên
+var _goc_rung := Vector3.ZERO
 
 @onready var nguoi: NguoiChoi = $NguoiChoi
 @onready var huong: ThapHuong = $BanTho/ThapHuong
@@ -119,6 +122,7 @@ func _process(delta: float) -> void:
 	if _mat.current and not dang_ngoi:  # hơi thở, đầu còn nặng
 		_mat.h_offset = sin(_nguc * 0.7) * 0.003
 		_mat.v_offset = sin(_nguc * 1.6) * 0.005
+	_lac(delta)
 
 
 # ---------- Thức dậy ----------
@@ -386,19 +390,46 @@ func _thap_huong() -> void:
 	huong.tat(0.16)
 	await huong.chap_cho(den_tho)
 	await gd.thoai("c0_09_ha")
-	# Lần ba: im hẳn, rồi chân hương bùng cháy
+	# Lần ba: im hẳn. Bàn thờ bắt đầu rung, mắt bố trong ảnh đen lại
 	await _cham_huong()
-	create_tween().tween_property($TiengHem, "volume_db", -60.0, 1.4)
-	await _cho(2.6)
+	huong.khoi_mong()
+	create_tween().tween_property($TiengHem, "volume_db", -60.0, 1.0)
+	await _cho(1.4)
+	AmThanh.phat_tai(self, "rung_ban", $BanTho.global_position + Vector3(0.2, 0.1, 0), 2.0)
+	_rung_mat(0.01, 0.0)
+	create_tween().tween_property(self, "_rung", 0.42 * CaiDat.muc_rung, 3.0).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	create_tween().tween_property(_mat, "fov", 27.0, 3.1).set_trans(Tween.TRANS_SINE)  # dí dần vào mặt bố
+	create_tween().tween_property(self, "_goc_rung", Vector3(0.05, PI * 0.5, 0), 3.1).set_trans(Tween.TRANS_SINE)
+	await _cho(1.0)
+	huong.doi_anh(1, 1.3)
+	await _cho(2.1)
+	# Chân hương bùng cháy, phòng sầm tối, ảnh chảy máu rồi há miệng
+	_rung_mat(1.1, 1.0)
+	huong.sam(ca_phong, 0.06, 0.12)
+	huong.doi_anh(2, 0.35, 0.12)
 	AmThanh.phat_tai(self, "bung_lua", $BanTho.global_position + Vector3(0.2, 0.2, 0), 2.0)
-	await huong.bung_chay(1.15)
+	get_tree().create_timer(0.85, false).timeout.connect(func() -> void:
+		huong.doi_anh(3, 0.45, 0.16)
+		_rung_mat(0.7, 1.2))
+	await huong.bung_chay(1.75)
+	# Tắt ngấm. Rồi khuôn mặt ấy lao ra
 	huong.sam(ca_phong, 0.1, 0.05)
-	await _cho(0.35)
+	var am := linear_to_db(maxf(0.001, CaiDat.am_luong_hu))
+	await huong.lao_ra(_mat, func(manh: float) -> void:
+		if manh <= 1.0:
+			AmThanh.phat(self, "gao_bo", am)
+		_rung_mat(manh, 0.7))
+	huong.doi_anh(0, 0.0)
+	_mat.fov = 46.0
+	_goc_rung = Vector3(-0.12, PI * 0.5, 0)
+	_mat.rotation = _goc_rung
+	AmThanh.phat(self, "tim", -2.0)
 	huong.do_khung()
 	await _cho(0.27)
 	AmThanh.phat_tai(self, "khung_do", $BanTho.global_position + Vector3(0.2, 0.1, 0), 3.0)
+	_rung_mat(0.45, 0.4)
 	await _cho(0.8)
-	huong.sam(ca_phong, 1.0, 2.2)
+	huong.sam(ca_phong, 0.42, 2.2)  # chưa sáng hẳn lại
 	await _cho(0.9)
 	await _dua_mat(TRUOC_BAN_THO + Vector3(-0.2, 0.2, 0), -0.5, 0.0, PI * 0.5, 1.6)  # rướn lại nhìn khung ảnh úp
 	await _cho(0.8)
@@ -408,17 +439,51 @@ func _thap_huong() -> void:
 	gd.nhac(tr("pt_dung_anh"))
 	await _doi_bam()
 	gd.nhac("")
+	huong.doi_anh(4, 0.0)
 	AmThanh.phat_tai(self, "vai", $BanTho.global_position, -8.0)
 	_dua_mat(TRUOC_BAN_THO, -0.12, 0.0, PI * 0.5, 1.9)
 	await huong.dung_khung()
 	AmThanh.phat_tai(self, "go_ket", $BanTho.global_position, -18.0)
-	await _cho(0.5)
+	await _co_nguoi_sau()
+	huong.sam(ca_phong, 1.0, 2.5)
 	await gd.thoai("c0_10_ha")
 	await gd.thoai("c0_11_ha")
 	huong.con_mot_nen()  # không ai nhắc, ai quay lại nhìn thì thấy
 	da_thap = true
 	create_tween().tween_property($TiengHem, "volume_db", hem, 6.0)
 	gd.viec(tr("pt_viec_cua"))
+
+
+## Khung dựng lên, mặt kính soi thấy có kẻ đội mũ đỏ đứng ngay sau. Quay phắt lại: không có ai. Nhìn lại ảnh: bố vẫn như cũ.
+func _co_nguoi_sau() -> void:
+	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_mat, "fov", 36.0, 1.5)
+	await _cho(1.5)
+	AmThanh.phat_tai(self, "luc_lac_1", _mat.global_position + Vector3(0.9, -0.3, 0.2), -2.0, 2.0)
+	_rung_mat(0.35, 0.4)
+	await _cho(0.55)
+	create_tween().tween_property(_mat, "fov", 62.0, 0.3)
+	await _dua_mat(TRUOC_BAN_THO, -0.05, 0.0, -PI * 0.5, 0.38)
+	_rung_mat(0.25, 0.5)
+	huong.doi_anh(0, 0.0)
+	await _cho(1.7)
+	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_mat, "fov", 46.0, 1.2)
+	await _dua_mat(TRUOC_BAN_THO, -0.12, 0.0, PI * 0.5, 1.2)
+	await _cho(0.6)
+
+
+## Rung máy quay đang mượn, quanh góc nhìn lúc gọi. giay 0: rung mãi tới lần gọi sau.
+func _rung_mat(manh: float, giay: float) -> void:
+	if _rung <= 0.0:
+		_goc_rung = _mat.rotation
+	_rung = maxf(_rung, manh * CaiDat.muc_rung)
+	_rung_tat = _rung / giay if giay > 0.0 else 0.0
+
+
+func _lac(delta: float) -> void:
+	if _rung <= 0.0:
+		return
+	_rung = maxf(0.0, _rung - _rung_tat * delta)
+	_mat.rotation = _goc_rung + Vector3(randf_range(-1, 1) * 0.022, randf_range(-1, 1) * 0.022, randf_range(-1, 1) * 0.06) * _rung
 
 
 func _lay_may() -> void:

@@ -6,6 +6,7 @@ extends SceneTree
 ##   ngoi_li     trốn rồi ngồi lì trong tủ
 ##   san         từ cổng: bị bắt thật một lần, rồi lẻn tới phòng trẻ em, xem hết tranh, tới màn kết
 ##   chia        lão đứng ngoài: cửa phòng cuối khóa, đọc ba tờ giấy, thò tay vào lò, trốn tìm với Bo lấy chìa, mở cửa; gợi ý, lưu giữa chừng
+##   la          từng chuyện lạ trong nhà (chuyen_la.gd)
 ##   luc_nha     như trên nhưng lão săn thật: đo xem né lão lục nhà mất bao lâu, bị bắt mấy lần
 ##   menu        chơi tiếp và chơi lại từ phòng trọ
 ## godot --headless --fixed-fps 60 --path game -s res://kiem_tra/bot_demo.gd -- <kịch bản> [thư mục ảnh]
@@ -107,6 +108,9 @@ func _chay() -> void:
 		"chia", "luc_nha":
 			await _vao([&"d_chong", &"d_bat"], NhaOngLam.CHO_BAT_DAU)
 			await call("_" + ten)
+		"la":
+			await _vao([&"d_chong", &"d_bat", &"d_khoa", &"d_giay_1", &"d_giay_2"], NhaOngLam.CHO_BAT_DAU)
+			await _la()
 		"menu":
 			await _menu()
 	TienTrinh.xoa_tep()
@@ -219,6 +223,7 @@ func _tron() -> void:
 	await _cho(0.3)
 	_kt(not _nguoi.dang_tron(), "ra khoi tu")
 	await _bi_bat_sap_dat()
+	_kt((_c.get_node(^"NhaBayGio/ChuyenLa") as ChuyenLa)._ung.size() > 6, "quay lai thi co loi ung toi cai tu vua nap")
 
 
 func _bi_bat_sap_dat() -> void:
@@ -413,6 +418,54 @@ func _chia() -> void:
 	_tay.y.huong = Vector2(0, 1)
 	_kt(await _toi_doan(KichBanDemo.Doan.TRE, 4), "vao phong tre em")
 	_tay.y.huong = Vector2.ZERO
+
+
+## Từng chuyện lạ: đứng đúng chỗ thì xảy ra, chỉ một lần, lão đang đuổi thì không.
+func _la() -> void:
+	var k := _c.kich
+	var l: ChuyenLa = _c.get_node(^"NhaBayGio/ChuyenLa")
+	l.giay_cach = 3.0
+	var goc_cua := l._canh_cua.position
+	k._tu_ghe = _c.get_node(^"NhaBayGio/TuSanh")
+	l._in_dau_ung()
+	_kt(l._ung.size() > 6, "co loi ung toi tu (%d dau)" % l._ung.size())
+	k.set_physics_process(false)  # lão không ra
+	var toi := func(cho: Vector3, nhin: Vector3) -> void:
+		_nguoi.dat_cho(Transform3D(Basis.IDENTITY, cho))
+		_nhin(nhin)
+	_nguoi.dat_cho(Transform3D(Basis.IDENTITY, Vector3(0.6, 0.05, -1.0)))
+	_nhin(Vector3(-0.6, 0.0, -3.2))
+	await _cho(0.4)
+	await _anh("la_ung_loi")
+	k.lao.hoat_dong = true
+	k.nao.trang_thai = NaoAI.TrangThai.DUOI
+	toi.call(Vector3(-0.6, 0.05, -4.2), Vector3(-1.5, 0.4, -4.8))
+	await _cho(3.5)
+	_kt(l.da.is_empty(), "lao dang duoi thi khong co chuyen la")
+	k.nao.trang_thai = NaoAI.TrangThai.TUAN_TRA
+	k.lao.hoat_dong = false
+	for x: Array in [[&"ung", Vector3(-0.6, 0.05, -4.2), Vector3(-1.5, 0.4, -4.8), 1.0, "c1_43_ha"], [&"kinh", Vector3(-5.0, 0.05, -2.6), Vector3(-5.5, 1.5, 0), 2.9, "c1_44_ha"],
+			[&"cua", Vector3(-1.0, 0.05, -7.6), Vector3(-0.15, 1.2, -9.9), 4.9, "c1_45_ha"], [&"den", Vector3(-5.2, 0.05, -3.2), Vector3(-3.05, 1.2, -4.55), 2.6, "c1_46_ha"]]:
+		toi.call(x[1], x[2])
+		_kt(await _doi(func() -> bool: return l.da.has(x[0]), 12), "xay ra: %s" % x[0])
+		if x[0] == &"cua":
+			await _cho(0.1)
+		_kt(await _doi(func() -> bool: return _c.gd._phu_de.text == tr(x[4]), 8), "co loi: %s" % x[0])
+		await _anh("la_%s" % x[0])
+		await _cho(1.0)
+	await _doi(func() -> bool: return not l._den.visible, 8)
+	_kt(not l._den.visible and is_zero_approx(l._den.light_energy), "xong thi den cay thong tat")
+	# Lúc mới vào nhà
+	k.doan = KichBanDemo.Doan.CHONG_ANH
+	toi.call(Vector3(-3.4, 0.05, -2.0), Vector3(-2.3, 0.1, -3.6))
+	_kt(await _doi(func() -> bool: return l.da.has(&"chau"), 8), "qua chau rung")
+	await _cho(2.4)
+	await _anh("la_chau")
+	_kt(await _doi(func() -> bool: return l.da.has(&"tran"), 12), "tieng ung tren tran")
+	await _cho(3.5)
+	_kt(l._chau.position.distance_to(ChuyenLa.LAN[-1]) < 0.05, "qua chau lan toi giua sanh")
+	_kt(l._canh_cua.position.distance_to(goc_cua) < 0.001, "cua tre ve dung cho")
+	_kt(l.da.size() == 6, "du sau chuyen")
 
 
 ## Né lão mà lục: lão ở xa và không thấy thì đi tiếp, gần thì chui tủ.

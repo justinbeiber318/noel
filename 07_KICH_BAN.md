@@ -171,7 +171,7 @@ Chiều, trước khi ra xe. Bàn thờ nhỏ, ảnh bố, đĩa quýt. Người
 
 1. Châm lần một: hương tắt. Cửa sổ đóng, không có gió.
 2. Châm lần hai: lại tắt. Đèn điện trên bàn thờ chập chờn.
-3. Châm lần ba: chân hương **bùng cháy**, rồi tắt ngấm. Khung ảnh bố đổ úp xuống.
+3. Châm lần ba: im phăng phắc, bàn thờ rung bần bật, mắt bố trong ảnh hóa đen. Chân hương **bùng cháy**, ảnh bố chảy máu rồi há miệng. Tắt ngấm, tối đen, khuôn mặt ấy **lao ra**. Khung ảnh bố đổ úp xuống. Dựng khung lên, mặt kính soi thấy một kẻ đội mũ đỏ đứng ngay sau lưng; quay lại thì không có ai. *(Nghĩa thật, không nói ra: bố báo có người đang đợi.)*
 4. Im lặng. Rất xa, một tiếng chuông.
 
 > **Hạ An:** *(dựng lại khung ảnh)* Bố đừng làm con sợ. Con không đi thì lấy gì đóng tiền cho mẹ…

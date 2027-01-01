@@ -27,6 +27,7 @@
 [ext_resource type="Script" path="res://tro_choi/tranh_na.gd" id="tranh"]
 [ext_resource type="Script" path="res://canh/tim_chia.gd" id="tim_chia"]
 [ext_resource type="Script" path="res://canh/bo_tron_tim.gd" id="bo_tron_tim"]
+[ext_resource type="Script" path="res://canh/chuyen_la.gd" id="chuyen_la"]
 [ext_resource type="Texture2D" path="res://models/tu_dung/anh/bien_lam.png" id="bien"]
 
 [sub_resource type="Environment" id="moi_truong"]
@@ -354,6 +355,9 @@ script = ExtResource("tim_chia")
 
 [node name="BoTronTim" type="Node3D" parent="NhaBayGio"]
 script = ExtResource("bo_tron_tim")
+
+[node name="ChuyenLa" type="Node3D" parent="NhaBayGio"]
+script = ExtResource("chuyen_la")
 
 [node name="Bui" type="GPUParticles3D" parent="NhaBayGio"]
 position = Vector3(-3, 1.4, -5)

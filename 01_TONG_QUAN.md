@@ -202,14 +202,16 @@ dem-24/
 ```
 
 ## Đang ở đâu
-- **Đang làm bản demo (mốc 1.2b)**, xem bước D1–D7 ở `10_TIEN_DO_VA_DEMO.md`. D1–D6 và D6b số 1 (lục nhà tìm chìa), số 2 (trốn tìm với Bo), số 3 (thắp hương cho bố) đã làm, **chờ người làm game chơi và nghe duyệt**
+- **Đang làm bản demo (mốc 1.2b)**, xem bước D1–D7 ở `10_TIEN_DO_VA_DEMO.md`. D1–D6 và D6b số 1 (lục nhà tìm chìa), số 2 (trốn tìm với Bo), số 3 (thắp hương cho bố), số 4 (chuyện lạ trong nhà) đã làm, **chờ người làm game chơi và nghe duyệt**
 - Bấm chạy là vào `game/canh/phong_tro.tscn`, ra cửa thì sang `game/canh/nha_ong_lam.tscn`, chơi tới màn "Hết bản demo". Chương 1 truyện cũ vẫn còn ở `chuong_1.tscn`, mở riêng
 - Mạch truyện của demo: `game/canh/kich_ban_demo.gd` (mỗi lúc một đoạn, đổi qua `_sang()`). Đường tuần tra và chỗ lão đứng lại là `TUYEN`, `DUNG_MOC` trong đó. Cảnh vồ dùng chung: `game/canh/canh_bat.gd`
 - Dựng nhà: `blender/dung_nha_ong_lam.py` (trong nhà), `blender/dung_ngoai_nha.py` (mái, sân, cổng, xe). Phòng trọ: `blender/dung_phong_tro.py`. Tranh của Na: `cong_cu/tao_anh_na.py`
 - Demo lưu ở `user://demo.json`: sau bằng chứng 1, và mỗi lần tỉnh dậy ở cổng. Giọng thu xong bỏ vào `game/am_thanh/voice/<mã>.wav` là tự phát
-- **Việc tiếp theo:** duyệt D6b số 1–3, rồi D6b số 4 (chuyện lạ trong nhà), sau đó D7: người ngoài chơi thử, đo GTX 1660, đóng gói Windows
+- **Việc tiếp theo:** duyệt D6b số 1–4, sau đó D7: người ngoài chơi thử, đo GTX 1660, đóng gói Windows
 - Lục nhà tìm chìa: `game/canh/tim_chia.gd` (thứ tự, chỗ để, lời), giấy vẽ bằng `cong_cu/tao_anh_lam.py`. Lão đứng canh cuối hành lang 6 giây và nấn ná 7 giây lúc người chơi mới vào (`DUNG_MOC`, `giay_nan_na`): giảm là khó hơn hẳn
 - Thắp hương: trình tự và lời ở `_thap_huong()` trong `phong_tro.gd`; hương, khói, lửa, khung ảnh ở `game/canh/thap_huong.gd`. Khung ảnh bố là mesh riêng `khung_anh_bo` trong `ban_tho.glb`
+- Ảnh ma của bố: `cong_cu/tao_anh_ma.py` (mắt đen, chảy máu, há miệng, bóng mũ đỏ trong kính). Cú lao ra là `lao_ra()` trong `thap_huong.gd`, rung máy quay là `_rung_mat()` trong `phong_tro.gd`, theo mức rung và âm lượng tiếng hù trong tùy chọn
+- Chuyện lạ trong nhà: `game/canh/chuyen_la.gd`, điều kiện từng chuyện ở `_physics_process()`. Mỗi chuyện một lần, cách nhau ít nhất `giay_cach` giây, không xảy ra khi lão đang đuổi hoặc đang chơi với Bo
 - Trốn tìm với Bo: `game/canh/bo_tron_tim.gd` (chỗ trốn `CHO`, thứ tự `TRON`, nhịp gõ). Lão bị cất đi trong lúc chơi, tiếng ủng chỉ để nghe; đúng luật kịch bản mục 6, **không báo cho người chơi biết**. Chương 3 dùng lại trò này để đưa hợp đồng, nhớ đổi chỗ trốn
 - **Luật giữ bí mật (đã chốt 01/01/2027):** chỉ khi giải gần hết bằng chứng người chơi mới nhận ra sự thật. Trước đó, mọi giấy tờ, lời thoại, câu đố thêm vào chỉ được làm lão đáng ngờ hơn, không gợi ý lão là người tốt.
 - Bàn thờ bố: `blender/dung_ban_tho.py` dựng, `cong_cu/tao_anh_tho.py` vẽ men sứ, gỗ chạm và làm cũ ảnh, `blender/chup_anh_bo.py` chụp chân dung bố (người không có thật). Giấy tờ: `cong_cu/tao_anh_phong.py giay`, bản phóng to ở `game/models/tu_dung/anh/giay/`; thêm tờ mới thì vẽ ở đó rồi thêm một dòng vào `XEM` trong `phong_tro.gd`
@@ -241,3 +243,5 @@ dem-24/
 | 01/01/2027 | D6b số 1: phòng trẻ em bị khóa, lục nhà tìm chìa trong lúc né lão. Lão nấn ná lâu hơn lúc người chơi mới vào và ở cuối hành lang | Bot biết sẵn chỗ giấu mất khoảng 195 giây, bị bắt 2 lần; chưa có người chơi thử. Chuyện ông Lâm khóa phòng cuối và lời `c1_25`–`c1_33` là mặc định. Chữ trên giấy mới có tiếng Việt |
 | 01/01/2027 | D6b số 2: trốn tìm với Bo. Giấy sáp màu trong lò, úp mặt đếm tới mười, ba chỗ trốn, gợi ý sau 40 giây hoặc 3 lần tìm hụt | Mới thử bằng bot. Tiếng gõ, chân chạy, trẻ đùa cắt từ bản thu CC0 có sẵn, **chưa ai nghe duyệt**. Bo lộ tên ngay trong demo và lời `c1_34`–`c1_42` là mặc định |
 | 01/01/2027 | D6b số 3: thắp hương cho bố trước khi đi, đủ bốn bước theo kịch bản. Trốn tìm với Bo có tiếng trẻ con cười khúc khích thật (bản thu CC0) | Mới thử bằng bot, **tiếng chưa ai nghe duyệt**. Cảnh vẫn là buổi trưa, kịch bản ghi buổi chiều. Chưa làm đoạn quàng khăn của mẹ. Lời `c0_24`–`c0_27` là mặc định |
+| 01/01/2027 | Thắp hương kinh dị hơn theo yêu cầu: bàn thờ rung, màn hình rung, mắt bố trong ảnh hóa đen, chảy máu, há miệng, tối đen rồi khuôn mặt lao ra; dựng khung lên thì kính soi thấy bóng mũ đỏ sau lưng | Mới thử bằng bot và ảnh chụp, **chưa ai chơi duyệt**. Đây là jumpscare đầu tiên của game. Kịch bản gốc ghi cảnh này "không hù": đã sửa `07_KICH_BAN.md` |
+| 01/01/2027 | D6b số 4: sáu chuyện lạ (quả châu lăn, bước ủng trên trần, lối ủng tới tủ, bàn tay vỗ kính, cửa phòng trẻ em bị đập từ trong, cây thông tự sáng) | Mới thử bằng bot. Lời `c1_43`–`c1_46` là mặc định. Tiếng chưa ai nghe duyệt |

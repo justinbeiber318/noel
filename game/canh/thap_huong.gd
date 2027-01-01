@@ -10,7 +10,17 @@ const CAO := 0.148  # đầu nén hương dưới cằm bố trong ảnh, không
 const BAN_LE := Vector3(0.106, 0.077, 0.0)
 const GOC_NGA := deg_to_rad(-80.0)
 
+## Ảnh bố: 0 thường, 1 mắt đen, 2 chảy máu, 3 há miệng, 4 có bóng sau lưng (cong_cu/tao_anh_ma.py).
+const ANH: Array[Texture2D] = [preload("res://models/tu_dung/anh/tho_bo.jpg"), preload("res://models/tu_dung/anh/tho_bo_1.jpg"), preload("res://models/tu_dung/anh/tho_bo_2.jpg"),
+	preload("res://models/tu_dung/anh/tho_bo_3.jpg"), preload("res://models/tu_dung/anh/tho_bo_4.jpg")]
+const DAU := preload("res://models/tu_dung/anh/tho_bo_dau.png")
+
 var do_lua: float = 0.0
+var anh_dang: int = 0
+var _mat_anh: int = -1  # bề mặt ảnh trên mesh khung
+var _mat_kinh: int = -1
+var _trong_suot := StandardMaterial3D.new()
+var _vl_anh := ShaderMaterial.new()
 var _nen: Array[Node3D] = []
 var _than: Array[MeshInstance3D] = []
 var _dom: Array[StandardMaterial3D] = []
@@ -24,16 +34,31 @@ var _goc_khung: Transform3D
 var _den: Dictionary[Light3D, float] = {}
 var _bong_den: StandardMaterial3D
 var _bong_goc: float = 1.0
+var _troi: Environment
+var _troi_goc: float = 0.0
 
 
 func _ready() -> void:
 	_khung = get_parent().find_child("khung_anh_bo", true, false)
 	_goc_khung = _khung.transform
+	var luoi := _khung as MeshInstance3D
+	for i in luoi.mesh.get_surface_count():
+		if luoi.mesh.surface_get_material(i).resource_name == "p_anh_bo":  # bàn thờ gắn vật liệu thật sau khi node này sẵn sàng
+			_mat_anh = i
+		elif luoi.mesh.surface_get_material(i).resource_name == "p_kinh_anh":
+			_mat_kinh = i
+	_trong_suot.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_trong_suot.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_trong_suot.albedo_color = Color(0, 0, 0, 0)
+	_vl_anh.shader = preload("res://vat_lieu/anh_ma.gdshader")
 	_chan_cu = get_parent().find_child("chan_huong", true, false)
 	_bong_den = load("res://vat_lieu/p_den_tho.tres") as StandardMaterial3D
 	if _bong_den:
 		_bong_goc = _bong_den.emission_energy_multiplier
 	var hat := _vl_khoi()
+	_troi = get_world_3d().environment
+	if _troi:
+		_troi_goc = _troi.ambient_light_energy
 	for i in 3:
 		_dung_nen(i, hat)
 	for m: MeshInstance3D in [_bat_lua, MeshInstance3D.new(), MeshInstance3D.new(), MeshInstance3D.new()]:
@@ -48,8 +73,10 @@ func _ready() -> void:
 	add_child(_anh)
 
 
-## Trả lại bóng đèn thờ: vật liệu dùng chung, không để nó tối mãi.
+## Trả lại bóng đèn thờ và ánh sáng nền: tài nguyên dùng chung, không để nó tối mãi.
 func _exit_tree() -> void:
+	if _troi:
+		_troi.ambient_light_energy = _troi_goc
 	if _bong_den:
 		_bong_den.emission_energy_multiplier = _bong_goc
 
@@ -203,6 +230,12 @@ func chay_deu() -> void:
 		_khoi[i].emitting = true
 
 
+## Lần cuối khói thật mỏng, để thấy rõ mặt trong ảnh.
+func khoi_mong() -> void:
+	for k in _khoi:
+		k.amount_ratio = 0.15
+
+
 func _do(i: int, manh: float) -> void:
 	_dom[i].emission_energy_multiplier = manh
 
@@ -226,6 +259,7 @@ func chap_cho(cac_den: Array[Light3D]) -> void:
 			den.light_energy = _nho(den) * nac
 		if _bong_den:
 			_bong_den.emission_energy_multiplier = _bong_goc * nac
+		doi_anh(1 if nac < 0.5 else 0, 0.0)  # mỗi lần đèn tụt, mắt trong ảnh đen lại
 		await _cho(randf_range(0.19, 0.3))
 
 
@@ -235,6 +269,74 @@ func _nho(den: Light3D) -> float:
 	return _den[den]
 
 
+## Đổi ảnh bố sang bản khác trong ngần này giây.
+func doi_anh(so: int, giay: float, tu_sang := 0.0) -> void:
+	if so == anh_dang:
+		return
+	_vl_anh.set_shader_parameter(&"tu", ANH[anh_dang])
+	_vl_anh.set_shader_parameter(&"sang", ANH[so])
+	_vl_anh.set_shader_parameter(&"tu_sang", tu_sang)
+	_vl_anh.set_shader_parameter(&"gon", 0.0)
+	_vl_anh.set_shader_parameter(&"dam", 0.5 if so in [2, 3] else 1.0)
+	anh_dang = so
+	# Mặt kính bắt ánh lửa thành một màng đục, che mất mặt
+	(_khung as MeshInstance3D).set_surface_override_material(_mat_kinh, _trong_suot if so in [1, 2, 3] else preload("res://vat_lieu/p_kinh_anh.tres"))
+	(_khung as MeshInstance3D).set_surface_override_material(_mat_anh, _vl_anh if so > 0 or giay > 0.0 else preload("res://vat_lieu/p_anh_bo.tres"))
+	if giay <= 0.0:
+		_vl_anh.set_shader_parameter(&"k", 1.0)
+		return
+	var t := create_tween()
+	t.tween_method(func(k: float) -> void:
+		_vl_anh.set_shader_parameter(&"k", k)
+		_vl_anh.set_shader_parameter(&"gon", sin(k * PI)), 0.0, 1.0, giay)
+
+
+## Mặt trong ảnh lao ra khỏi bóng tối vào sát mắt. Gắn vào camera nên luôn ở giữa màn hình.
+## giat: gọi ở mỗi cú giật, để cảnh rung máy quay.
+func lao_ra(mat: Camera3D, giat: Callable) -> void:
+	var toi := _tam_the(Vector2(6, 6), 100)
+	var mau_toi := toi.material_override as StandardMaterial3D
+	mau_toi.albedo_color = Color.BLACK
+	toi.position.z = -1.6
+	mat.add_child(toi)
+	await _cho(1.25)  # tối đen, không một tiếng động
+	var dau := _tam_the(Vector2(0.225, 0.3), 101)
+	var vl := dau.material_override as StandardMaterial3D
+	vl.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	vl.albedo_texture = DAU
+	vl.albedo_color = Color(1.5, 1.35, 1.3)
+	dau.position.z = -1.3
+	mat.add_child(dau)
+	giat.call(1.0)
+	var t := create_tween()
+	t.tween_property(dau, "position:z", -0.34, 0.13).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	t.tween_property(dau, "scale:y", 1.12, 0.3)
+	t.tween_callback(giat.bind(1.7))
+	t.tween_property(dau, "position:z", -0.2, 0.05)
+	t.parallel().tween_property(dau, "scale:y", 1.3, 0.05)
+	t.tween_property(dau, "position:z", -0.16, 0.42)
+	await t.finished
+	dau.queue_free()
+	await _cho(0.7)
+	toi.queue_free()
+
+
+func _tam_the(to: Vector2, uu_tien: int) -> MeshInstance3D:
+	var m := MeshInstance3D.new()
+	var the := QuadMesh.new()
+	the.size = to
+	m.mesh = the
+	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var vl := StandardMaterial3D.new()
+	vl.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	vl.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	vl.no_depth_test = true
+	vl.disable_fog = true
+	vl.render_priority = uu_tien
+	m.material_override = vl
+	return m
+
+
 ## Cả phòng sầm xuống hoặc sáng lại.
 func sam(cac_den: Array[Light3D], muc: float, giay: float) -> void:
 	var t := create_tween().set_parallel()
@@ -242,17 +344,22 @@ func sam(cac_den: Array[Light3D], muc: float, giay: float) -> void:
 		t.tween_property(den, "light_energy", _nho(den) * muc, giay)
 	if _bong_den:
 		t.tween_property(_bong_den, "emission_energy_multiplier", _bong_goc * muc, giay)
+	if _troi:
+		t.tween_property(_troi, "ambient_light_energy", _troi_goc * muc, giay)
 
 
 ## Chân hương bùng cháy một lúc rồi tắt ngấm, chỉ còn chân đỏ cháy dở.
 func bung_chay(giay: float) -> void:
+	for i in 3:
+		_khoi[i].emitting = false
+		_khoi[i].visible = false  # khói đục che mất mặt trong ảnh
 	var t := create_tween()
 	t.tween_method(_lua_bung, 0.0, 1.0, 0.16)
 	t.tween_method(_lua_bung, 1.0, 0.85, giay)
 	t.tween_method(_lua_bung, 0.85, 0.0, 0.07)
 	await t.finished
 	for i in 3:
-		_khoi[i].emitting = false
+		_khoi[i].visible = true
 		_than[i].visible = false
 		_do(i, 0.0)
 		_nen[i].visible = i == 1
@@ -272,7 +379,7 @@ func _lua_bung(k: float) -> void:
 	for i in 3:
 		_chay[i].visible = k > 0.0
 		_chay[i].position = _nen[i].position + Vector3(0.004 * i, 0.01, 0.026 * (i - 1))
-		_chay[i].scale = Vector3(0.1 + 0.02 * (i % 2), (0.2 + 0.05 * (i % 2)) * (0.4 + 0.6 * k), 1)
+		_chay[i].scale = Vector3(0.1 + 0.02 * (i % 2), (0.125 + 0.03 * (i % 2)) * (0.4 + 0.6 * k), 1)
 		(_chay[i].material_override as ShaderMaterial).set_shader_parameter(&"manh", 1.0 * k)
 	_anh.position = BAT + Vector3(0.1, 0.2, 0)
 	_anh.light_energy = k * randf_range(0.34, 0.5)
