@@ -227,6 +227,7 @@ func gan_may(may: MayAnh) -> void:
 	may.sap_chup.connect(hide)  # chữ không được lọt vào ảnh
 	may.da_chup.connect(_da_chup)
 	may.het_pin.connect(khung.bao.bind("bao_can_pin"))
+	may.rung_tay.connect(khung.bao.bind("bao_rung_tay"))
 
 
 func _da_chup(kq: BangChung.KetQua, ma: StringName, tam: Image) -> void:
@@ -235,7 +236,10 @@ func _da_chup(kq: BangChung.KetQua, ma: StringName, tam: Image) -> void:
 	khung.xem_tam(tam, 2.0)
 	var khoa: String = {BangChung.KetQua.DUOC: "bao_bang_chung", BangChung.KetQua.MO: "bao_mo", BangChung.KetQua.XA: "bao_xa",
 		BangChung.KetQua.CHE: "bao_bi_che", BangChung.KetQua.CO_ROI: "bao_co_roi"}.get(kq, "")
-	if khoa != "" and (kq != BangChung.KetQua.DUOC or SoTay.co(ma)):
+	if kq == BangChung.KetQua.DUOC and ma in SoTay.MA_PHU:
+		var so := SoTay.anh_phu.size()
+		khung.bao(tr("bao_anh_phu") % [so, SoTay.MA_PHU.size()] + ("   ·   " + tr("bao_them_pin") if so % SoTay.PHU_MOI_PIN == 0 else ""))
+	elif khoa != "" and (kq != BangChung.KetQua.DUOC or SoTay.co(ma)):
 		khung.bao(khoa)
 	elif SoTay.pin < 0.26 and SoTay.pin_du == 0:
 		khung.bao("bao_het_pin")

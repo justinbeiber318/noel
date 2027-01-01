@@ -15,6 +15,7 @@
 [ext_resource type="Script" path="res://vat_the/den_chap_chon.gd" id="chap"]
 [ext_resource type="Script" path="res://vat_the/vat_tuong_tac.gd" id="vtt"]
 [ext_resource type="Script" path="res://tro_choi/chong_anh.gd" id="chong"]
+[ext_resource type="Script" path="res://canh/anh_phu.gd" id="anh_phu"]
 [ext_resource type="Texture2D" path="res://models/tu_dung/anh/dau_chan.png" id="chan"]
 
 [ext_resource type="PackedScene" path="res://models/tu_dung/nha_ngoai.glb" id="ngoai"]
@@ -781,6 +782,55 @@ light_color = Color(1, 0.55, 0.25, 1)
 light_energy = 0.35
 light_volumetric_fog_energy = 0.0
 omni_range = 0.9
+
+[node name="ChongLo" type="Node3D" parent="."]
+position = Vector3(-3.2, 0, -2.65)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("chong")
+mo = false
+goc_nguoc = -8.0
+goc_phong = 33.0
+ten_anh = "chong_lo"
+
+[node name="DauChan" type="Decal" parent="ChongLo"]
+size = Vector3(0.36, 0.3, 0.36)
+texture_albedo = ExtResource("chan")
+modulate = Color(0.9, 0.5, 0.2, 1)
+emission_energy = 1.0
+layers = 5
+
+[node name="DenChan" type="OmniLight3D" parent="ChongLo"]
+position = Vector3(0, 0.35, 0)
+light_color = Color(1, 0.55, 0.25, 1)
+light_energy = 0.35
+light_volumetric_fog_energy = 0.0
+omni_range = 0.9
+
+[node name="ChongLau" type="Node3D" parent="."]
+position = Vector3(-3.3, 3.2, -7.0)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("chong")
+mo = false
+goc_nguoc = -4.0
+goc_phong = 34.0
+ten_anh = "chong_lau"
+
+[node name="DauChan" type="Decal" parent="ChongLau"]
+size = Vector3(0.36, 0.3, 0.36)
+texture_albedo = ExtResource("chan")
+modulate = Color(0.9, 0.5, 0.2, 1)
+emission_energy = 1.0
+layers = 5
+
+[node name="DenChan" type="OmniLight3D" parent="ChongLau"]
+position = Vector3(0, 0.35, 0)
+light_color = Color(1, 0.55, 0.25, 1)
+light_energy = 0.35
+light_volumetric_fog_energy = 0.0
+omni_range = 0.9
+
+[node name="AnhPhu" type="Node3D" parent="."]
+script = ExtResource("anh_phu")
 
 [node name="DenPin" type="SpotLight3D" parent="."]
 position = Vector3(0.16, -0.18, 0)

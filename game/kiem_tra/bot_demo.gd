@@ -9,6 +9,7 @@ extends SceneTree
 ##   la          từng chuyện lạ trong nhà (chuyen_la.gd)
 ##   hu          đồ vật hù: chuột, nồi, châu rụng, ghế, bóng, hơi thở, tiếng vu vơ (hu_vat.gd)
 ##   luc_nha     như trên nhưng lão săn thật: đo xem né lão lục nhà mất bao lâu, bị bắt mấy lần
+##   phu         đổi chế độ máy ảnh, chụp đủ 12 ảnh phụ, hai tấm Chồng ảnh sau (lão lên lầu), sổ tay, lưu và đọc lại
 ##   menu        chơi tiếp và chơi lại từ phòng trọ
 ## godot --headless --fixed-fps 60 --path game -s res://kiem_tra/bot_demo.gd -- <kịch bản> [thư mục ảnh]
 
@@ -20,6 +21,7 @@ class Tay:
 		ra.huong = y.huong
 		ra.giu_may = y.giu_may
 		ra.chup = y.chup
+		ra.doi_che_do = y.doi_che_do
 		ra.lay_net = y.lay_net
 		ra.dung = y.dung
 		ra.giu_dung = y.giu_dung
@@ -27,6 +29,7 @@ class Tay:
 		ra.bat_den = y.bat_den
 		y.bat_den = false
 		y.chup = false
+		y.doi_che_do = false
 		y.dung = false
 		y.lay_net = 0
 
@@ -118,6 +121,9 @@ func _chay() -> void:
 		"la", "hu":
 			await _vao([&"d_chong", &"d_bat", &"d_khoa", &"d_giay_1", &"d_giay_2"], NhaOngLam.CHO_BAT_DAU)
 			await call("_" + ten)
+		"phu":
+			await _vao([&"d_chong", &"d_bat", &"d_khoa"], NhaOngLam.CHO_BAT_DAU)
+			await _phu()
 		"menu":
 			await _menu()
 	TienTrinh.xoa_tep()
@@ -837,6 +843,123 @@ func _menu() -> void:
 	_kt(not current_scene.gd._bang.visible and current_scene._bat_dau and not SoTay.co(&"bc01"), "choi lai tu dau thi vao thang, so trong")
 
 
+## Chỗ đứng chụp từng ảnh phụ.
+const DUNG_PHU: Dictionary[StringName, Vector3] = {
+	&"a_lich": Vector3(-4.76, 0, -1.8), &"a_giay": Vector3(-1.2, 0, -1.0), &"a_bat": Vector3(-3.6, 0, -11.0), &"a_kho": Vector3(1.05, 3.2, -6.55),
+	&"a_ket": Vector3(-5.2, 3.2, -8.5), &"a_giuong": Vector3(-2.5, 3.2, -9.6), &"p_giuong": Vector3(-1.4, 3.2, -8.5), &"p_keo": Vector3(-1.0, 0, -5.4),
+	&"p_tay": Vector3(-3.9, 0, -10.75), &"p_ung": Vector3(-1.1, 0, -8.3),
+}
+
+
+func _dat_nguoi(cho: Vector3, nhin: Vector3) -> void:
+	_nguoi.global_position = cho + Vector3.UP * 0.05
+	_nguoi.velocity = Vector3.ZERO
+	_nguoi.reset_physics_interpolation()
+	await _cho(0.15)
+	_nhin(nhin)
+
+
+func _phu() -> void:
+	var k := _c.kich
+	var may := _nguoi.may
+	await _toi_doan(KichBanDemo.Doan.SAN, 5)
+	k.set_physics_process(false)  # lão đứng ngoài, chỉ thử máy ảnh
+	k.lao.xuat_hien(false)
+	_kt(not may.phoi_dem and not may.khoa_che_do, "vao doan san: Chup thuong, doi duoc")
+	await _dat_nguoi(DUNG_PHU[&"p_keo"], Vector3(-1, 0.1, -7.6))
+	_tay.y.doi_che_do = true
+	await _cho(0.1)
+	_kt(may.phoi_dem, "bam Q doi sang Phoi dem")
+	_tay.y.giu_may = true
+	await _cho(0.5)
+	var pin := SoTay.pin
+	_tay.y.chup = true
+	await _cho(0.8)
+	var toi := may.phan_phoi
+	_tay.y.huong = Vector2(0.3, 0)
+	await _cho(0.3)
+	_tay.y.huong = Vector2.ZERO
+	_kt(toi > 0.3 and may.phan_phoi < toi and is_equal_approx(SoTay.pin, pin) and _c.gd.khung._bao.text == tr("bao_rung_tay"), "dong day thi lui lai, khong mat pin")
+	_tay.y.giu_may = false
+	await _cho(0.3)
+	_kt(may.phan_phoi == 0.0 and SoTay.anh_phu.is_empty(), "ha may giua chung thi thoi")
+	for ma in DUNG_PHU:
+		await _mot_phu(ma, DUNG_PHU[ma])
+	# Hai tấm Chồng ảnh còn lại
+	for cap: Array in [[1, &"p_bong"], [2, &"p_mu"]]:
+		var ch := _c.cac_chong[cap[0]]
+		may.dat_che_do(true)
+		SoTay.pin = 1.0
+		await _dat_nguoi(ch.global_position + ch.global_basis * Vector3(-0.6 if cap[0] == 1 else 0.3, 0, 0.5), ch.global_position + ch.global_basis * Vector3(0, 1.2, -3))
+		if cap[0] == 2:  # lão có mặt dưới nhà
+			k.giay_lao_len = 1.0
+			k.lao.xuat_hien(true, KichBanDemo.TUYEN[0], 0.0)
+			k.nao.set_physics_process(true)
+			k.nao.bat_dau(0)
+		_tay.y.giu_may = true
+		await _cho(0.6)
+		_kt(ch.dang_lam, "%s: vao tro" % ch.name)
+		await _anh("p%d_lech" % cap[0])
+		_kt(await _khop_theo_chi_dan(ch), "%s: khop" % ch.name)
+		await _cho(0.3)
+		await _anh("p%d_khop" % cap[0])
+		_tay.y.chup = true
+		_kt(await _doi(func() -> bool: return SoTay.co(cap[1]), 4), "%s: phoi dem chup duoc" % ch.name)
+		_tay.y.giu_may = false
+		await _cho(0.3)
+	_kt(k._da_len and k._lao_tren, "dang chong tren lau thi lao di len")
+	_kt(await _doi(func() -> bool: return k.lao.global_position.y > 2.6 or k._dang_bat, 14), "lao len toi lau that")
+	_kt(SoTay.anh_phu.size() == 12 and SoTay.pin_du == 4 and SoTay.bang_chung.size() == 1, "du 12 anh phu, duoc 4 vien pin, khong tinh la bang chung")
+	var so := _c.gd.so_tay
+	SoTay.chua_xem.assign([&"p_mu"])
+	so.mo()
+	_kt(so._doi * 2 <= so._trang_phu_dau() + 1 and so._doi * 2 + 1 >= so._trang_phu_dau() + 1 and SoTay.chua_xem.is_empty(), "mo so dung trang anh phu")
+	await _anh("so_phu")
+	so.lat(-1)
+	await _anh("so_phu_truoc")
+	so.visible = false
+	var d: Variant = JSON.parse_string(JSON.stringify(SoTay.xuat()))
+	_kt(SoTay.nhap(d) and SoTay.anh_phu.size() == 12, "luu va doc lai anh phu")
+	d["anh_phu"] = ["bay_ba"]
+	_kt(not SoTay.nhap(d) and SoTay.anh_phu.size() == 12, "ma la thi khong nhan")
+
+
+func _mot_phu(ma: StringName, cho: Vector3) -> void:
+	var may := _nguoi.may
+	var phoi := String(ma).begins_with("p_")
+	may.dat_che_do(phoi)
+	SoTay.pin = 1.0
+	await _dat_nguoi(cho, AnhPhu.CHO[ma][0])
+	_tay.y.giu_may = true
+	await _cho(0.6)
+	await _anh(String(ma))
+	_tay.y.chup = true
+	var duoc := await _doi(func() -> bool: return SoTay.co(ma), 3.5 if phoi else 0.8)
+	var tim := may._tim(MayAnh.khung(root.get_visible_rect().size))
+	_kt(duoc and is_equal_approx(SoTay.pin, 1.0 - (3.0 if phoi else 1.0) / 12.0), "chup %s (ket qua %d, cach %.1f m)" % [ma, tim[0], tim[2]])
+	_tay.y.giu_may = false
+	await _cho(0.2)
+
+
+## Chỉ làm theo mũi tên và vòng tròn trên màn hình.
+func _khop_theo_chi_dan(ch: ChongAnh) -> bool:
+	var kh := _c.gd.khung
+	for _i in 60 * 30:
+		if ch.xong:
+			break
+		_tay.y.huong = Vector2.ZERO
+		if kh.mui_ten != Vector2.ZERO:
+			_tay.y.huong = Vector2(kh.mui_ten.x, -kh.mui_ten.y).normalized() * 0.7
+		elif kh.vong != Vector2.INF:
+			var lech := kh.vong - kh.size * 0.5
+			if lech.length() > 90.0:
+				_nguoi.rotation.y -= signf(lech.x) * minf(0.012, absf(lech.x) * 0.0004)
+				_nguoi.dau.rotation.x -= signf(lech.y) * minf(0.012, absf(lech.y) * 0.0004)
+		await physics_frame
+	_tay.y.huong = Vector2.ZERO
+	return ch.xong
+
+
 func _cho_canh(ten: String) -> void:
 	for _i in 600:
 		await process_frame
@@ -896,6 +1019,7 @@ func _chong_anh() -> void:
 	_kt(_c.get_node(^"DauTay").visible and _c.get_node(^"TraiChay").visible, "khop thi hien dau tay trong trai chay")
 	await _anh("4_dau_tay")
 	_kt(may.co_bang_chung and not may.khoa_chup, "dau tay nam trong khung, bam la chup duoc")
+	_kt(may.phoi_dem and not may.khoa_che_do, "doan chong anh tu doi sang Phoi dem")
 	# Hạ máy, bước lùi rồi giơ lại: máy tự lấy nét, vẫn chụp được
 	_tay.y.giu_may = false
 	await _cho(0.4)
@@ -905,7 +1029,7 @@ func _chong_anh() -> void:
 	_tay.y.giu_may = true
 	await _cho(0.5)
 	_tay.y.chup = true
-	await _cho(1.0)
+	await _cho(3.0)
 	_kt(SoTay.co(&"bc01"), "chup duoc bang chung 1")
 	await _anh("5_da_chup")
 	_tay.y.giu_may = false

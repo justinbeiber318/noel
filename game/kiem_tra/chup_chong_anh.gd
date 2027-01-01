@@ -1,5 +1,5 @@
 extends SceneTree
-## Chụp tấm ảnh cũ cho trò Chồng ảnh, từ đúng chỗ đặt nút ChongAnh. Dựng lại nhà thì chạy lại, rồi --import.
+## Chụp tấm ảnh cũ cho trò Chồng ảnh, từ đúng chỗ đặt ba nút ChongAnh, ChongLo, ChongLau. Dựng lại nhà thì chạy lại, rồi --import.
 ## godot --path game --resolution 1920x1080 -s res://kiem_tra/chup_chong_anh.gd
 
 
@@ -22,7 +22,12 @@ func _chay() -> void:
 	c._moi_truong.volumetric_fog_density = 0.015
 	for ten: String in ["Khoi", "Tro", "TanLua"]:
 		c.get_node("TraiChay/" + ten).visible = false
-	var n := c.chong
+	for n in c.cac_chong:
+		await _mot_tam(c, n)
+	quit()
+
+
+func _mot_tam(c: NhaOngLam, n: ChongAnh) -> void:
 	c.nguoi.global_transform = n.global_transform
 	c.nguoi.dau.position.y = c.nguoi.mat_dung
 	c.nguoi.dau.rotation.x = deg_to_rad(n.goc_nguoc)
@@ -37,5 +42,4 @@ func _chay() -> void:
 	var k := MayAnh.khung(co)
 	tam = tam.get_region(Rect2i(Vector2i(k.position * co), Vector2i(k.size * co)))
 	tam.resize(1200, 800, Image.INTERPOLATE_LANCZOS)
-	tam.save_jpg("res://models/tu_dung/anh/chong_cau_thang.jpg", 0.9)
-	quit()
+	tam.save_jpg(ChongAnh.TEP % n.ten_anh, 0.9)

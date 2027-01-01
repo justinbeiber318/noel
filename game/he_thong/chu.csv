@@ -84,6 +84,9 @@ c1_57_ha,Ổ này còn mới. Chìa chắc vẫn trong nhà.,This lock is newer.
 c1_59_ha,Chăn hất tung. Như có người vừa vùng dậy.,The blanket's thrown back. Like someone just jumped out of bed.
 c1_60_ha,"Không có! …Ồn quá, nó nghe thấy mất.",Not here! …Too loud. It must have heard that.
 c1_61_ha,Bếp lò nguội ngắt.,The stove is stone cold.
+c1_62_ha,Có đứa trẻ… đứng ngay cạnh lò sưởi.,There was a child… standing right by the fireplace.
+c1_63_ha,Cái mũ đó… cái bao đó… Là lão.,That hat… that sack… It's him.
+c1_64_ha,"Nó đang lên. Nhanh, một tấm thôi…","It's coming up. Quick, just one shot…"
 c2_01_ha,Hải. Thám tử tư.,Hải. Private detective.
 c2_02_ha,Có người tìm tới đây trước mình.,Someone came here before me.
 c2_03_ha,Sếp nói dối.,My boss lied.
@@ -164,6 +167,9 @@ bao_nhat_pin,Pin máy ảnh. Còn dùng được.,Camera batteries. Still good.
 bao_bang_chung,Đã thêm vào sổ tay,Added to notebook
 bao_so_doi,Sổ tay vừa thay đổi,Your notes have changed
 bao_mat_gio,20 phút đã trôi qua,20 minutes have passed
+bao_rung_tay,Rung tay. Giữ yên.,Shaky. Hold still.
+bao_anh_phu,Ảnh phụ %d/%d,Extra photo %d/%d
+bao_them_pin,Thêm một viên pin,+1 battery
 so_cho_minh,Cho mình,For me
 so_vien_phi,Viện phí,Hospital
 so_thuoc,Thuốc của mẹ,Mom's medicine
@@ -173,6 +179,8 @@ so_anh_may,Ảnh trong máy,On the camera
 so_trong,Chưa có gì.,Nothing yet.
 so_lat_trang,[A] [D] Lật trang   ·   [Tab] Gấp sổ,[A] [D] Turn page   ·   [Tab] Close
 so_dong_dau,24/12 – bài Ban Mai,Dec 24 – the Ban Mai story
+so_phu_1,Căn nhà bây giờ,The house now
+so_phu_2,"Trại trẻ, năm 2006","The orphanage, 2006"
 bai_1,Chợ phiên cuối năm: những điều chưa kể,The Year-End Market: Untold Stories
 bai_2,Người giữ nghề làm chuông đồng,The Last Bronze Bell Maker
 bai_3,Vì sao cây thông trước ủy ban bị nghiêng?,Why Is the Town Hall Pine Leaning?
@@ -252,6 +260,8 @@ hd_giu_e,[Giữ E],[Hold E]
 hd_ra_tu,[E]  Ra khỏi tủ,[E]  Leave the closet
 hd_gap_lai,[E]  Gấp lại,[E]  Close
 hd_tron_tu,Trốn vào tủ,Hide in the closet
+hd_phoi,Bấm [Chuột trái] rồi giữ yên tay,"Press [Left mouse], then hold still"
+hd_doi_phoi,Bấm [Q] đổi sang Phơi đêm,Press [Q] to switch to Night exposure
 giay_chu_phan,Ông bảo đợi ông. Nghe ba tiếng chuông mới được ra.,He told us to wait for him. Don't come out until you hear three bells.
 giay_bua,"Xin ông ráng đợi, sẽ có người tới.",Please hold on. Someone will come.
 giay_ong_pha,"Ta nói, không ai nghe. Ta không cứu được ông ấy. Ta chỉ xin ông ấy đợi.","I spoke, and no one listened. I could not save him. I only asked him to wait."
@@ -330,9 +340,9 @@ mt_bam_me,Mẹ vừa gửi tin thoại,Mom sent a voice message
 ca_viec,"Đứng vào dấu chân sáng trước cầu thang, nhìn lên cầu thang rồi giữ [Chuột phải]","Stand on the glowing footprints, face the stairs and hold [Right mouse]"
 ca_di,Đi theo mũi tên tới dấu chân sáng,Follow the arrow to the glowing footprints
 ca_ngam,"Rê chuột, đưa chấm giữa vào vòng tròn",Move the mouse to bring the dot into the circle
-ca_viec_chup,"Giữ [Chuột phải], bấm [Chuột trái] để chụp dấu tay trên bậc thang","Hold [Right mouse], press [Left mouse] to photograph the handprints on the stairs"
+ca_viec_chup,"Giữ [Chuột phải], bấm [Chuột trái] rồi giữ yên để chụp dấu tay trên bậc thang","Hold [Right mouse], press [Left mouse] and hold still to photograph the handprints on the stairs"
 ca_giu,Giữ yên…,Hold still…
-ca_khop,Khớp rồi. [Chuột trái] Chụp,It lines up. [Left mouse] Take the photo
+ca_khop,"Khớp rồi. [Chuột trái] chụp, rồi giữ yên tay","It lines up. Press [Left mouse], then hold still"
 d_vao_nha,Vào nhà xem thử,Take a look inside the house
 d_flash,"Tối quá. Giữ [Chuột phải] giơ máy về phía hành lang, bấm [Chuột trái] cho đèn flash loé lên","Too dark. Hold [Right mouse] toward the hallway, press [Left mouse] to fire the flash"
 d_tron,Có người trong nhà. Tìm tủ mà trốn!,Someone's in the house. Find a closet and hide!
@@ -362,3 +372,17 @@ d_bo_giay,Gợi ý: tiếng gõ ở kệ giày ngoài sảnh,Hint: the knocking 
 d_khoc,Có tiếng khóc ở phòng cuối hành lang. Tới xem,Someone is crying in the room at the end of the hall. Go and look
 d_goi_3b,Gợi ý: tờ giấy cạnh gầm giường trong phòng ngủ,Hint: the note by the bed in the bedroom
 d_bo_giuong,Gợi ý: tiếng gõ dưới gầm giường phòng ngủ trên lầu,Hint: the knocking is under the bed in the upstairs bedroom
+ma_thuong,Chụp thường,Flash
+ma_phoi,Phơi đêm,Night exposure
+a_lich,"Lịch dừng ở tháng 12, năm năm trước.","The calendar stops in December, five years ago."
+a_giay,Ba chiếc giày. Chiếc lẻ là của ai?,Three shoes. Whose is the odd one?
+a_bat,Chín cái bát. Ông ở một mình.,Nine bowls. He lived alone.
+a_kho,Đóng đinh từ bên ngoài.,Nailed shut from the outside.
+a_ket,Két sắt. Còn khóa.,A safe. Still locked.
+a_giuong,Chăn hất tung. Bị lôi đi giữa đêm?,Blanket thrown back. Dragged off in the night?
+p_giuong,Giường tầng trẻ con. Cả một dãy.,Children's bunk beds. A whole row.
+p_keo,"Vệt kéo bao, từ phòng cuối ra cửa.",Something dragged from the end room to the door.
+p_tay,Dấu tay trẻ con. Thấp lắm.,A child's handprints. So low down.
+p_ung,Vết ủng đứng trước cửa phòng bọn trẻ.,"Boot prints, right outside the children's door."
+p_bong,Một đứa trẻ nép cạnh lò sưởi.,"A child, pressed up against the fireplace."
+p_mu,Lão đã ở đây. Từ năm 2006.,It was here. Back in 2006.

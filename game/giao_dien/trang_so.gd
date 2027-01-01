@@ -33,7 +33,11 @@ func _ready() -> void:
 func mo() -> void:
 	_doi = 0
 	if not SoTay.chua_xem.is_empty():
-		_doi = _doi_cua(SoTay.bang_chung.keys().find(SoTay.chua_xem[0]))
+		var ma := SoTay.chua_xem[0]
+		if ma in SoTay.MA_PHU:
+			_doi = floori((_trang_phu_dau() + floori(SoTay.MA_PHU.find(ma) / 6.0)) / 2.0)
+		else:
+			_doi = _doi_cua(SoTay.bang_chung.keys().find(ma))
 	visible = true
 	_ve()
 
@@ -61,7 +65,12 @@ func lat(buoc: int) -> void:
 
 ## Trang 0 là chi tiêu, trang 1 trở đi mỗi trang hai bằng chứng, trang cuối là ảnh trong máy.
 func _so_trang() -> int:
-	return 2 + maxi(1, ceili(SoTay.bang_chung.size() / 2.0))
+	return _trang_phu_dau() + 1 + (2 if not SoTay.anh_phu.is_empty() else 0)
+
+
+## Trang đầu của ảnh phụ. Chưa có tấm nào thì chưa có hai trang này.
+func _trang_phu_dau() -> int:
+	return 1 + maxi(1, ceili(SoTay.bang_chung.size() / 2.0))
 
 
 func _so_doi() -> int:
@@ -99,8 +108,10 @@ func _ve() -> void:
 		var so_trang := _doi * 2 + ben
 		if so_trang == 0:
 			_trang_chi(trang)
-		elif so_trang < _so_trang() - 1:
+		elif so_trang < _trang_phu_dau():
 			_trang_bang_chung(trang, so_trang - 1)
+		elif so_trang < _so_trang() - 1:
+			_trang_phu(trang, so_trang - _trang_phu_dau())
 		elif so_trang == _so_trang() - 1:
 			_trang_anh(trang)
 	var gay := TextureRect.new()  # bóng ở gáy sổ
@@ -182,6 +193,27 @@ func _mot_bang_chung(trang: Control, ma: StringName, cho: Vector2) -> void:
 			moi.visible_ratio = 0.0
 			create_tween().tween_property(moi, "visible_ratio", 1.0, 1.6).set_delay(0.6)
 	SoTay.chua_xem.erase(ma)
+
+
+## Sáu ô mỗi trang: trang đầu là nhà bây giờ, trang sau là trại năm 2006. Ô chưa chụp thì để trống.
+func _trang_phu(trang: Control, nua: int) -> void:
+	_chu(trang, "%s   %d/%d" % [tr("so_phu_1" if nua == 0 else "so_phu_2"), SoTay.MA_PHU.slice(nua * 6, nua * 6 + 6).filter(SoTay.co).size(), 6], Vector2(100, 40), 36)
+	for i in 6:
+		var ma := SoTay.MA_PHU[nua * 6 + i]
+		var cho := Vector2(94 + (i % 2) * 318, 112 + floori(i / 2.0) * 262)
+		if not ma in SoTay.anh_phu:
+			var o := ReferenceRect.new()
+			o.editor_only = false
+			o.border_color = Color(MUC, 0.28)
+			o.border_width = 2.0
+			o.position = cho + Vector2(8, 8)
+			o.size = Vector2(240, 160)
+			trang.add_child(o)
+			_chu(trang, "?", cho + Vector2(118, 54), 48, Color(MUC, 0.35), 60)
+			continue
+		_dan_anh(trang, SoTay.anh.get(ma), cho, Vector2(240, 160), 0.014 * (1 if i % 3 == 0 else -1))
+		_chu(trang, tr(ma), cho + Vector2(4, 178), 24, MUC, 290)
+		SoTay.chua_xem.erase(ma)
 
 
 func _trang_anh(trang: Control) -> void:

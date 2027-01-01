@@ -19,6 +19,8 @@ var chup := false
 ## Số nấc vặn nét: dương ra xa, âm lại gần.
 var lay_net: int = 0
 var mo_so := false
+## Đổi Chụp thường và Phơi đêm.
+var doi_che_do := false
 
 
 func xoa() -> void:
@@ -33,3 +35,4 @@ func xoa() -> void:
 	chup = false
 	lay_net = 0
 	mo_so = false
+	doi_che_do = false

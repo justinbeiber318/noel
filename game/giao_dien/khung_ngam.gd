@@ -59,8 +59,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_gio_bao -= delta
 	_bao.modulate.a = clampf(_gio_bao * 2.0, 0.0, 1.0)
-	_huong_dan.visible = may != null and may.dang_giu and (SoTay.bang_chung.size() < 2 or _dan != "")
-	_huong_dan.text = tr(_dan if _dan != "" else ("hd_ngam_tu" if may != null and may.tu_net else "hd_ngam"))
+	_huong_dan.visible = may != null and may.dang_giu and not may._dang_phoi and (SoTay.bang_chung.size() + SoTay.anh_phu.size() < 3 or _dan != "")
+	_huong_dan.text = tr(_dan if _dan != "" else ("hd_phoi" if may != null and may.hai_che_do and may.phoi_dem else ("hd_ngam_tu" if may != null and may.tu_net else "hd_ngam")))
 	queue_redraw()
 
 
@@ -134,7 +134,21 @@ func _draw() -> void:
 		_ve_vong(giua)
 	if not may.tu_net and not may.khoa_chup:
 		_thuoc_net(Vector2(o.end.x - 84, giua.y), o.size.y * 0.5)
+	if may.phan_phoi > 0.0:
+		draw_arc(giua, 64.0, 0.0, TAU, 64, Color(0, 0, 0, 0.5), 9.0, true)
+		draw_arc(giua, 64.0, -PI * 0.5, -PI * 0.5 + TAU * may.phan_phoi, 64, MAU_NET, 6.0, true)
+	if may.hai_che_do:
+		_che_do(o.position + Vector2(46, 70))
 	_pin(Vector2(o.end.x - 128, o.position.y + 44))
+
+
+## Tên chế độ đang dùng ở góc trái, kèm phím đổi nếu đổi được.
+func _che_do(cho: Vector2) -> void:
+	var phong := get_theme_default_font()
+	var ten := tr("ma_phoi" if may.phoi_dem else "ma_thuong").to_upper()
+	draw_string(phong, cho, ten, HORIZONTAL_ALIGNMENT_LEFT, -1, 24, MAU_NET if may.phoi_dem else MAU)
+	if not may.khoa_che_do:
+		draw_string(phong, cho + Vector2(0, 30), "[Q] " + tr("ma_thuong" if may.phoi_dem else "ma_phoi"), HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color(MAU, 0.65))
 
 
 func _ve_mui_ten(giua: Vector2) -> void:

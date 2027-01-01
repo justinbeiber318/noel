@@ -8,7 +8,10 @@ extends Node3D
 signal doi(dang_lam: bool)
 signal khop
 
-@export var anh: Texture2D = preload("res://models/tu_dung/anh/chong_cau_thang.jpg")
+const TEP := "res://models/tu_dung/anh/%s.jpg"
+
+## Tên ảnh cũ trong models/tu_dung/anh.
+@export var ten_anh := "chong_cau_thang"
 @export var goc_nguoc: float = -7.0
 @export var goc_phong: float = 37.0
 @export_group("Vùng chơi")
@@ -29,6 +32,9 @@ signal khop
 ## Lâu quá hoặc bấm sai 5 lần thì cho lệch gấp đôi.
 @export var giay_de: float = 30.0
 
+## Tắt thì chưa chơi được: chưa tới lúc.
+@export var mo := true
+
 var dang_lam := false
 var xong := false
 var _nguoi: NguoiChoi
@@ -48,7 +54,7 @@ func gan(nguoi: NguoiChoi, khung: KhungNgam) -> void:
 	var vl := ShaderMaterial.new()
 	vl.shader = preload("res://tro_choi/anh_cu.gdshader")
 	_lop.material = vl
-	_lop.texture = anh
+	_lop.texture = load(TEP % ten_anh)
 	_lop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_lop.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_lop.show_behind_parent = true
@@ -151,7 +157,7 @@ func _tat_chi_duong() -> void:
 
 
 func _trong_vung() -> bool:
-	if not _nguoi.may.dang_giu:
+	if not mo or not _nguoi.may.thay_cu():
 		return false
 	var toi := (_nguoi.global_position - global_position) * Vector3(1, 0, 1)
 	var h := -_nguoi.global_basis.z
@@ -193,6 +199,8 @@ func _xong() -> void:
 
 ## Chụp khi chưa khớp: nhấp nháy lớp ảnh, tính là một lần sai.
 func _bam_som() -> void:
+	if not dang_lam:
+		return
 	_so_sai += 1
 	AmThanh.phat(self, "het_pin", -22.0)
 	_lop.modulate = Color(1.0, 0.5, 0.4)

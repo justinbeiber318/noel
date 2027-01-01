@@ -49,6 +49,8 @@ const CHO_BONG: Array[Vector3] = [Vector3(-1.0, 0, -3.4), Vector3(-1.0, 0, -8.6)
 @export var tam_nghe_tim: float = 9.0
 ## Đi hết ngần này vòng thì lão đổi tầng: tầng trệt, tầng hai.
 @export var so_vong: Array[int] = [3, 2]
+## Bắt đầu chồng ảnh trên lầu được ngần này giây thì lão đi lên.
+@export var giay_lao_len: float = 4.0
 @export var giay_khoc: float = 17.0
 @export var tam_khoc: float = 8.0
 
@@ -67,6 +69,7 @@ var _tu_ghe: ChoTron
 var _luc_lac_luc: int = -5000
 var _lao_tren := false
 var _vua_co_chia := false
+var _da_len := false
 var _cho_khoc: float = 0.0
 var _cho_ra := Vector3.ZERO
 var _xich := Node3D.new()
@@ -96,6 +99,9 @@ var _tim := AudioStreamPlayer.new()
 
 func _ready() -> void:
 	add_child(_canh_bat)
+	($"../ChongLau" as ChongAnh).doi.connect(func(lam: bool) -> void:
+		if lam:
+			_lao_len())
 	for cap: Array in [[_nen, "nen_cang"], [_gio_loa, "gio"], [_tim, "tim"]]:
 		var loa: AudioStreamPlayer = cap[0]
 		loa.stream = AmThanh.lay_lap(cap[1])
@@ -150,12 +156,39 @@ func bat_dau() -> void:
 func _sang(moi: Doan) -> void:
 	doan = moi
 	_gio = 0.0
+	_dat_may(moi)
 	sang_doan.emit(moi)
 	match moi:
 		Doan.KHOC: _khoc()
 		Doan.CHUONG: _chuong()
 		Doan.TRON: _tron()
 		Doan.TRE: _phong_tre()
+
+
+## Chế độ máy ảnh theo đoạn. Bóng lão chỉ có trong ảnh flash, nên lúc đó khoá ở Chụp thường.
+func _dat_may(moi: Doan) -> void:
+	var may := nguoi.may
+	if moi == Doan.CHONG_ANH:
+		may.dat_che_do(true)
+	elif moi != Doan.KHOC and moi != Doan.TRE:
+		may.dat_che_do(false)
+	may.khoa_che_do = moi in [Doan.CONG, Doan.CHUONG, Doan.TRON, Doan.BAT]
+	for c: ChongAnh in nha.cac_chong.slice(1):
+		c.mo = moi in [Doan.KHOC, Doan.SAN]
+
+
+## Tấm ảnh cuối, trên lầu: đang chồng thì lão từ dưới nhà đi lên. Chỉ một lần.
+func _lao_len() -> void:
+	if _da_len or doan != Doan.SAN or not lao.hoat_dong or nao.trang_thai == NaoAI.TrangThai.DUOI:
+		return
+	_da_len = true
+	await _cho(giay_lao_len)
+	if doan != Doan.SAN or not lao.hoat_dong or _dang_bat or chia.bo.dang_choi or nao.trang_thai == NaoAI.TrangThai.DUOI:
+		return
+	_dat_tang(true)
+	AmThanh.phat_tai(nha, "luc_lac_dai", Vector3(1.5, 1.6, -3.2), 3.0, 8.0)
+	nao.lao_toi(Vector3(-2.6, 3.2, -7.0))
+	gd.thoai("c1_64_ha")
 
 
 func _tha() -> void:
@@ -295,7 +328,7 @@ func _physics_process(delta: float) -> void:
 
 # ---------- Chồng ảnh xong ----------
 func _da_chup(kq: BangChung.KetQua, ma: StringName, tam: Image) -> void:
-	if doan == Doan.SAN:
+	if doan == Doan.SAN and not nguoi.may.phoi_dem:
 		chia.chup_flash()
 	if _co_bong:
 		_xong_tam_bong(tam)
@@ -363,7 +396,7 @@ func _tat_den_pin() -> void:
 
 ## Lão chỉ có mặt trong tấm ảnh: hiện đúng lúc màn trập mở rồi mất.
 func _sap_chup() -> void:
-	if not _cho_bong:
+	if not _cho_bong or nguoi.may.phoi_dem:
 		return
 	var mat := nguoi.mat
 	for cho: Vector3 in CHO_BONG:

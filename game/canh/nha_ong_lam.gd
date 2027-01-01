@@ -23,6 +23,9 @@ var _qua_ong_kinh := false
 @onready var _lanh: Node3D = $NhaBayGio
 @onready var _chay: Node3D = $TraiChay
 @onready var chong: ChongAnh = $ChongAnh
+## Ba tấm ảnh cũ: cầu thang (bắt buộc), lò sưởi, hành lang trên lầu (lão lên lúc đang chồng).
+@onready var cac_chong: Array[ChongAnh] = [$ChongAnh, $ChongLo, $ChongLau]
+@onready var anh_phu: AnhPhu = $AnhPhu
 @onready var kich: KichBanDemo = $KichBan
 @onready var _vo_nha: Array[Node] = [$Ngoai/mai, $Ngoai/vo_nha]
 @onready var _den_pin: SpotLight3D = $DenPin
@@ -43,10 +46,20 @@ func _ready() -> void:
 	nguoi.muon_mo_so.connect(gd.mo_so)
 	gd.gan_may(nguoi.may)
 	nguoi.may.tu_net = true
+	nguoi.may.hai_che_do = true
+	nguoi.may.khoa_che_do = true  # mở khoá theo đoạn, xem KichBanDemo._dat_may
 	nguoi.may.doi_giu.connect(_doi_ong_kinh)
-	chong.gan(nguoi, gd.khung)
-	chong.doi.connect(_doi_ong_kinh.unbind(1))
+	nguoi.may.doi_che_do.connect(func(_phoi: bool) -> void:
+		gd.khung.chi_dan("")
+		_doi_ong_kinh())
+	for c in cac_chong:
+		c.gan(nguoi, gd.khung)
+		c.doi.connect(_doi_ong_kinh.unbind(1))
 	chong.khop.connect(_chong_khop)
+	$ChongLo.khop.connect(_khop_phu.bind(&"p_bong"))
+	$ChongLau.khop.connect(_khop_phu.bind(&"p_mu"))
+	$ChongLo.xong = SoTay.co(&"p_bong")
+	$ChongLau.xong = SoTay.co(&"p_mu")
 	$DauTay.visible = false
 	$Trang.light_volumetric_fog_energy = 0.5
 	_cam_den_pin()
@@ -86,8 +99,11 @@ func _tiep_tuc() -> void:
 ## Vào trong hay ra ngoài: đổi tiếng vang, tiếng chân và sương.
 func _process(delta: float) -> void:
 	gd.suc(nguoi.suc / nguoi.suc_toi_da)
-	$ChongAnh/DauChan.visible = not chong.xong
-	$ChongAnh/DenChan.visible = not chong.xong
+	for c in cac_chong:
+		c.get_node(^"DauChan").visible = c.mo and not c.xong
+		c.get_node(^"DenChan").visible = c.mo and not c.xong
+	if nguoi.may.dang_giu and not nguoi.may.phoi_dem and kich.doan == KichBanDemo.Doan.CHONG_ANH:
+		gd.khung.chi_dan("hd_doi_phoi")
 	gd.trong_tu(nguoi.dang_tron())
 	var trong := nguoi.global_position.z < 0.0
 	if trong != trong_nha:
@@ -123,11 +139,12 @@ func _cam_den_pin() -> void:
 
 ## Đang chồng ảnh thì ống kính vẫn thấy nhà bây giờ, ảnh cũ là lớp mờ đè lên.
 func _doi_ong_kinh(_co := false) -> void:
-	var giu: bool = nguoi.may.dang_giu
-	_nhin_qua_ong_kinh(giu and not chong.dang_lam)
+	var giu: bool = nguoi.may.thay_cu()
+	var lam := cac_chong.any(func(c: ChongAnh) -> bool: return c.dang_lam)
+	_nhin_qua_ong_kinh(giu and not lam)
 	if chong.dang_lam and _noi_mot_lan("chong_anh"):
 		gd.thoai("c1_12_ha")
-	elif giu and not chong.dang_lam and _noi_mot_lan("ong_kinh"):
+	elif giu and not lam and _noi_mot_lan("ong_kinh"):
 		gd.thoai("c1_10_ha")
 
 
@@ -139,6 +156,16 @@ func _chong_khop() -> void:
 	nguoi.rung(0.35, 0.5)
 	await get_tree().create_timer(0.8, false).timeout
 	gd.thoai("c1_13_ha")
+
+
+## Hai tấm sau không bắt buộc: khớp thì trên tường cháy hiện ra hình người.
+func _khop_phu(ma: StringName) -> void:
+	anh_phu.hien(ma, true)
+	gd.khung.chop()
+	AmThanh.phat(self, "bo_hong", -10.0)
+	nguoi.rung(0.35, 0.5)
+	await get_tree().create_timer(0.6, false).timeout
+	gd.thoai("c1_62_ha" if ma == &"p_bong" else "c1_63_ha")
 
 
 func _nhin_qua_ong_kinh(co: bool) -> void:

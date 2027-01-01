@@ -5,7 +5,7 @@ extends Node
 const PHIM: Dictionary[StringName, Array] = {
 	&"tien": [KEY_W, KEY_UP], &"lui": [KEY_S, KEY_DOWN], &"trai": [KEY_A, KEY_LEFT], &"phai": [KEY_D, KEY_RIGHT],
 	&"chay": [KEY_SHIFT], &"cui": [KEY_CTRL, KEY_C], &"ron_ren": [KEY_ALT], &"dung": [KEY_E], &"den": [KEY_F],
-	&"so_tay": [KEY_TAB], &"net_gan": [KEY_Z], &"net_xa": [KEY_X],
+	&"so_tay": [KEY_TAB], &"net_gan": [KEY_Z], &"net_xa": [KEY_X], &"doi_che_do": [KEY_Q],
 }
 const CHUOT: Dictionary[StringName, MouseButton] = {&"giu_may": MOUSE_BUTTON_RIGHT, &"chup": MOUSE_BUTTON_LEFT}
 
@@ -14,6 +14,7 @@ var _vua_dung := false
 var _vua_den := false
 var _vua_chup := false
 var _vua_so := false
+var _vua_doi := false
 var _net: int = 0
 
 
@@ -45,6 +46,8 @@ func _unhandled_input(su_kien: InputEvent) -> void:
 		_vua_chup = true
 	elif su_kien.is_action_pressed(&"so_tay"):
 		_vua_so = true
+	elif su_kien.is_action_pressed(&"doi_che_do"):
+		_vua_doi = true
 	elif su_kien.is_action_pressed(&"net_gan", true):
 		_net -= 1
 	elif su_kien.is_action_pressed(&"net_xa", true):
@@ -68,9 +71,11 @@ func cap_nhat(y: YDinh) -> void:
 	y.chup = _vua_chup
 	y.lay_net = _net
 	y.mo_so = _vua_so
+	y.doi_che_do = _vua_doi
 	_chuot = Vector2.ZERO
 	_vua_dung = false
 	_vua_den = false
 	_vua_chup = false
 	_vua_so = false
+	_vua_doi = false
 	_net = 0

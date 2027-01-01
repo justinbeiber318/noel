@@ -87,6 +87,8 @@ func _chay() -> void:
 	for ten: String in DIEM:
 		_kt(await _di(nguoi, ban_do, DIEM[ten]), "di bo toi " + ten)
 	await _vong_trong_nha(c, nguoi)
+	nguoi.may.khoa_che_do = false
+	nguoi.may.dat_che_do(true)
 	_tay.giu = true
 	for _i in 20:
 		await physics_frame
