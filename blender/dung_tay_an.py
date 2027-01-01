@@ -172,6 +172,9 @@ d = {"tro": (60, 78, 36, -4), "giua": (66, 80, 40, 0), "ap": (70, 80, 40, 3), "u
 DANG["lua"] = tim_cai(d, lambda M: (M["tro1"] @ KHOP["tro"][1].lerp(KHOP["tro"][2], .5)) + LEN * .022 + LONG * .016 + SAU * .002)
 DANG["chap"] = {"tro": (-9, -7, -5, -16), "giua": (-10, -8, -6, -5), "ap": (-9, -8, -6, 4), "ut": (-7, -6, -5, 17), "cai": (-4, -24, 0, 2, 2)}
 
+d = {"tro": (52, 74, 34, -3), "giua": (60, 80, 40, 0), "ap": (66, 82, 42, 2), "ut": (70, 80, 42, 5)}  # nắm hờ để dụi mắt
+DANG["dui"] = tim_cai(d, lambda M: (M["tro1"] @ KHOP["tro"][1].lerp(KHOP["tro"][2], .6)) + LEN * .009 + LONG * .016)
+
 canh = bpy.context.scene
 
 
@@ -297,6 +300,10 @@ xuat("tay_huong", DANG["huong"], TAM_H, (PHAI, SAU, LEN), False, {"mo": {"tro": 
 M = be(DANG["lua"])
 TAM_L = (M["tro1"] @ KHOP["tro"][1].lerp(KHOP["tro"][2], .6) + M["ut1"] @ KHOP["ut"][1].lerp(KHOP["ut"][2], .6)) / 2 + LONG * .0050 + SAU * .004
 xuat("tay_lua", DANG["lua"], TAM_L, (PHAI, SAU, LEN), True, {"bam": {**DANG["lua"], "cai": tuple(np.array(DANG["lua"]["cai"]) + np.array([4, 3, 0, 9, 16]))}})
+M = be(DANG["dui"])
+TAM_D = M["tro1"] @ KHOP["tro"][1].lerp(KHOP["tro"][2], .3)
+xuat("tay_dui_trai", DANG["dui"], TAM_D, (PHAI, SAU, LEN), False)
+xuat("tay_dui_phai", DANG["dui"], TAM_D, (PHAI, SAU, LEN), True)
 # Chắp tay: lòng bàn tay áp vào mặt phẳng giữa, ngón hướng lên
 NGON = (KHOP["giua"][3] - CO)
 NGON = (NGON - LONG * NGON.dot(LONG)).normalized()

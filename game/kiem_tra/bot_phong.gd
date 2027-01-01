@@ -308,8 +308,8 @@ func _thap_huong(c: PhongTro) -> void:
 	await _cho(0.5)
 	await _anh("t3_c_mieng")
 	_kt(await _doi(func() -> bool: return c.gd._phu_de.text == tr("c0_28_ha"), 6) and h.anh_dang == 0, "gia vo da yen, anh bo nhu cu")
-	await _cho(1.0)
-	await _anh("t3_d_yen")
+	_kt(await _doi(func() -> bool: return c._tay_huong._dui[0].visible, 3), "dua tay len dui mat")
+	_kt(await _doi(func() -> bool: return (c._mi.material as ShaderMaterial).get_shader_parameter(&"mo") < 0.02, 2), "dui thi mat nham lai")
 	_kt(await _doi(func() -> bool: return c._mat.get_child_count() == 5, 6) and c.gd._phu_de.text == "", "dang noi do thi bi chop, mat va hai tay")
 	await process_frame
 	await _anh("t3_d_lao_0")

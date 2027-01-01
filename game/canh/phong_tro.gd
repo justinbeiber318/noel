@@ -466,9 +466,10 @@ func _thap_huong() -> void:
 	AmThanh.phat(self, "tim", -8.0)
 	await _dua_mat(TRUOC_BAN_THO + Vector3(0, -0.03, 0), -0.24, 0.0, PI * 0.5, 1.5)  # cúi nhìn bát hương
 	gd.thoai("c0_28_ha")
-	await _cho(1.5)
-	await _dua_mat(TRUOC_BAN_THO, -0.1, 0.0, PI * 0.5, 0.7)
-	# Đang nói dở thì bị chộp
+	await _cho(0.7)
+	_dua_mat(TRUOC_BAN_THO, -0.1, 0.0, PI * 0.5, 0.7)
+	await _dui_mat()
+	# Đang nói dở, vừa bỏ tay khỏi mắt thì bị chộp
 	gd.cat_thoai()
 	$TiengHem.volume_db = -60.0
 	var am := linear_to_db(maxf(0.001, CaiDat.am_luong_hu))
@@ -514,6 +515,35 @@ func _thap_huong() -> void:
 	da_thap = true
 	create_tween().tween_property($TiengHem, "volume_db", hem, 6.0)
 	gd.viec(tr("pt_viec_cua"))
+
+
+## Không tin vào mắt mình: dụi mắt, hé ra nhìn thì ảnh bố vẫn thế, dụi thêm cái nữa rồi mở mắt.
+func _dui_mat() -> void:
+	var mi: ShaderMaterial = _mi.material
+	mi.set_shader_parameter(&"mo", 1.0)
+	mi.set_shader_parameter(&"nhoe", 0.0)
+	_mi.visible = true
+	_tay_huong.dua_len_mat(0.7)
+	AmThanh.phat(self, "vai", -12.0)
+	await _cho(0.5)
+	_nhay_mi(0.0, 2.5, 0.28)  # tay tới sát mắt mới nhắm
+	await _cho(0.22)
+	_tay_huong.dui(2.0, 0.95)
+	await _cho(0.55)
+	await _nhay_mi(0.3, 3.0, 0.2)
+	await _nhay_mi(0.0, 3.5, 0.2)
+	AmThanh.phat(self, "vai", -14.0)
+	await _tay_huong.dui(1.0, 0.5)
+	_tay_huong.bo_tay(0.3)
+	await _nhay_mi(0.85, 1.2, 0.3)
+	_nhay_mi(1.0, 0.0, 0.12).connect(func() -> void: _mi.visible = false)
+
+
+func _nhay_mi(mo: float, nhoe: float, giay: float) -> Signal:
+	var t := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+	t.tween_property(_mi.material, "shader_parameter/mo", mo, giay)
+	t.tween_property(_mi.material, "shader_parameter/nhoe", nhoe, giay)
+	return t.finished
 
 
 ## Khung dựng lên, mặt kính soi thấy An và căn phòng. Đèn chớp: cuối phòng có kẻ đội mũ đỏ. Chớp nữa: hắn đã ở sát vai.

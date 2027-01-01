@@ -16,6 +16,7 @@ var _bo := Node3D.new()
 var _tay: Node3D  # tay trái
 var _lua: Node3D  # tay phải
 var _chap: Node3D
+var _dui: Array[Node3D] = []  # hai nắm tay dụi mắt, trái rồi phải
 var _mo: MeshInstance3D
 var _bam: MeshInstance3D
 var _nen: Array[Node3D] = []
@@ -32,7 +33,11 @@ func _ready() -> void:
 	_bo.add_child(_tay)
 	_bo.add_child(_chap)
 	add_child(_lua)
-	for x: Array in [["tay_huong", _tay], ["tay_lua", _lua], ["bat_lua", _lua], ["tay_chap_trai", _chap], ["tay_chap_phai", _chap]]:
+	for i in 2:
+		_dui.append(Node3D.new())
+		_dui[i].visible = false
+		add_child(_dui[i])
+	for x: Array in [["tay_huong", _tay], ["tay_lua", _lua], ["bat_lua", _lua], ["tay_chap_trai", _chap], ["tay_chap_phai", _chap], ["tay_dui_trai", _dui[0]], ["tay_dui_phai", _dui[1]]]:
 		var n := hinh.find_child(x[0], true, false) as Node3D
 		n.owner = null
 		n.get_parent().remove_child(n)
@@ -187,3 +192,40 @@ func cam() -> void:
 	await t.finished
 	visible = false
 	_nen_goc.clear()
+
+
+## Chỗ nắm tay dụi mắt. phe: -1 tay trái, 1 tay phải. gan: 0 còn dưới khung hình, 1 áp vào mắt. xoay: vòng dụi (radian).
+func _cho_dui(phe: float, gan: float, xoay: float) -> Transform3D:
+	var cho := Vector3(0.10 * phe, -0.26, -0.27).lerp(Vector3(0.040 * phe, 0.004, -0.13), gan)
+	cho += Vector3(cos(xoay) * phe, sin(xoay), 0) * 0.011 * gan
+	var goc := Vector3(lerpf(0.9, 1.25, gan), 0.0, (0.55 + 0.10 * sin(xoay)) * phe)
+	return Transform3D(Basis.from_euler(Vector3(0, 0, goc.z)) * Basis.from_euler(Vector3(goc.x, 0, 0)), cho)
+
+
+func _dat_dui(gan: float, xoay: float) -> void:
+	for i in 2:
+		_dui[i].transform = _cho_dui(-1.0 if i == 0 else 1.0, gan, xoay + 0.5 * i)  # hai tay không đều tăm tắp
+
+
+## Đưa hai nắm tay lên mắt.
+func dua_len_mat(giay: float) -> void:
+	visible = true
+	_tay.visible = false
+	_chap.visible = false
+	_lua.visible = false
+	_dat_dui(0.0, 0.0)
+	for n in _dui:
+		n.visible = true
+	await create_tween().set_trans(Tween.TRANS_SINE).tween_method(_dat_dui.bind(0.0), 0.0, 1.0, giay).finished
+
+
+## Dụi: nắm tay day tròn trên mắt.
+func dui(vong: float, giay: float) -> void:
+	await create_tween().tween_method(func(x: float) -> void: _dat_dui(1.0, x), 0.0, TAU * vong, giay).finished
+
+
+func bo_tay(giay: float) -> void:
+	await create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN).tween_method(_dat_dui.bind(0.0), 1.0, 0.0, giay).finished
+	for n in _dui:
+		n.visible = false
+	visible = false
