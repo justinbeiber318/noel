@@ -96,8 +96,8 @@ def chu_sap(anh, x, y, chu, co, mau):
     anh.paste(Image.new("RGB", anh.size, mau), (0, 0), ImageChops.multiply(lop, hat))
 
 
-for i, (c, m) in enumerate((("Bác Lâm giấu dễ quá.", 0), ("Em lấy chìa rồi.", 0), ("Úp mặt vào lò", 1), ("đếm tới mười.", 1), ("Tìm được thì em trả.", 0), ("BO", 2))):
-    chu_sap(a, 40 if i < 5 else 430, 100 + i * 84, c, 50 if i < 5 else 74, SAP[m])
+for i, (c, m) in enumerate((("Bác Lâm giấu dễ quá.", 0), ("Em lấy chìa rồi.", 0), ("Lò tắt rồi, em hết sợ.", 0), ("Úp mặt vào lò", 1), ("đếm tới mười.", 1), ("Tìm được thì em trả.", 0), ("BO", 2))):
+    chu_sap(a, 40 if i < 6 else 430, 88 + i * 76, c, 48 if i < 6 else 70, SAP[m])
 luu(a, "bo_thach", .8, (("ngang", .5),))
 
 # 5. Dấu tay tro của Bo: lấy hình bàn tay than có sẵn, đổi sang màu sáng để nhuộm trong game

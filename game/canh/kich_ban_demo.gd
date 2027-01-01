@@ -356,8 +356,8 @@ func _tron() -> void:
 	_buoc_tron = 0
 	_tu_ghe = null
 	gd.viec(tr("d_tron"))
-	AmThanh.phat_tai(nha, "chuong_3", CUOI_HANH_LANG + Vector3.UP * 1.4, 6.0, 7.0)
-	AmThanh.phat_tai(nha, "luc_lac_dai", CUOI_HANH_LANG + Vector3.UP, 0.0, 6.0)
+	# Chỉ lục lạc, không có chuông: chuông trong game luôn hai tiếng rồi ngừng, tiếng thứ ba là bí mật tới cuối truyện
+	AmThanh.phat_tai(nha, "luc_lac_dai", CUOI_HANH_LANG + Vector3.UP, 5.0, 7.0)
 	await _cho(giay_chay_tron)
 	if doan != Doan.TRON or _dang_bat:
 		return
