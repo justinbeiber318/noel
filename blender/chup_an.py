@@ -1,7 +1,10 @@
 """Hạ An nhìn vào kính khung ảnh thờ: dựng từ mẫu người CC0 (Human Base Meshes, Blender Studio), chụp bằng Cycles, nền trong suốt.
 Người trong ảnh không có thật. Dùng ở game/canh/kinh_soi.gd. Ra an_soi/00.png…: cùng một người quay đầu dần, GOC_DAU độ mỗi ảnh; mắt liếc đi trước, đầu theo sau.
-blender -b --factory-startup -P blender/chup_an.py -- [thu | chan | le]   (chan, le: chia đôi số ảnh cho hai lượt chạy)
+Biểu cảm: an_soi/<tên>_00.png…, chỉ chụp ô vuông quanh mặt (O_MAT) vì tóc và áo không đổi.
+blender -b --factory-startup -P blender/chup_an.py -- [thu <thư mục>]   (thu: bản nhanh hai góc ra thư mục thử)
+Phải chụp hết trong một lượt: mỗi lượt tóc mọc hơi khác, ghép ảnh hai lượt là tóc nhảy.
 """
+import heapq
 import math
 import random
 import sys
@@ -14,11 +17,13 @@ from mathutils import Matrix
 from mathutils import Vector as V
 from mathutils import noise
 from mathutils.bvhtree import BVHTree
+from mathutils.kdtree import KDTree
 
-THU = sys.argv[-1] == "thu"
+KIEU = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+THU = "thu" in KIEU
 GOC_DAU = list(range(-35, 66, 5))  # độ; dương là quay về vai trái cô, nơi lão đứng. kinh_soi.gd dùng lại
 GOC = Path(__file__).resolve().parents[1]
-RA = GOC / "game/models/tu_dung/anh"
+RA = Path(KIEU[-1]) if THU else GOC / "game/models/tu_dung/anh/an_soi"
 random.seed(5)
 rng = np.random.default_rng(5)
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -398,20 +403,212 @@ def quay(X, do):
     return np.stack([x * np.cos(a_) - y * np.sin(a_) + TRUC[0], x * np.sin(a_) + y * np.cos(a_) + TRUC[1], X[:, 2]], 1)
 
 
-(RA / "an_soi").mkdir(exist_ok=True)
-for so, do in enumerate(GOC_DAU):
-    if THU and do not in (0, 15, 60) or sys.argv[-1] == "chan" and so % 2 or sys.argv[-1] == "le" and so % 2 == 0:
-        continue
+# ---------- Biểu cảm: nắn da theo từng cơ, mày và mi bám theo da ----------
+DA0 = goc_luoi[nguoi]
+KE = np.array([e.vertices[:] for e in nguoi.data.edges])
+DEM = np.bincount(KE.ravel(), minlength=len(DA0))
+
+
+def muot(w, lan):
+    """Làm mượt dọc theo mặt da: môi trên và môi dưới chạm nhau nhưng không dính nhau."""
+    for _ in range(lan):
+        t = np.zeros_like(w)
+        np.add.at(t, KE[:, 0], w[KE[:, 1]])
+        np.add.at(t, KE[:, 1], w[KE[:, 0]])
+        w = .4 * w + .6 * t / DEM
+    return w
+
+
+def bac(x, a_, c):
+    t = np.clip((x - a_) / (c - a_), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def vung(tam, s, doi=True):
+    """Quầng mềm quanh một điểm; doi: cả hai bên mặt."""
+    X = np.stack([np.abs(DA0[:, 0]) if doi else DA0[:, 0], DA0[:, 1], DA0[:, 2]], 1)
+    return np.exp(-((X - np.array(tam)) ** 2).sum(1) / (2 * s * s))
+
+
+AX = np.abs(DA0[:, 0])
+PHIA = np.sign(DA0[:, 0])
+KHE = 1.4668 - .0012 * (AX / .022) ** 2  # đường khép môi
+
+
+def duong_da(goc_):
+    """Khoảng cách đi dọc mặt da từ một nhóm đỉnh."""
+    xa = np.full(len(DA0), .09)
+    hang = [(0., int(i)) for i in goc_]
+    xa[goc_] = 0
+    while hang:
+        d_, i = heapq.heappop(hang)
+        if d_ > xa[i]:
+            continue
+        for j, l_ in BEN[i]:
+            if d_ + l_ < xa[j]:
+                xa[j] = d_ + l_
+                heapq.heappush(hang, (d_ + l_, j))
+    return xa
+
+
+BEN = [[] for _ in DA0]
+for (i, j), l_ in zip(KE.tolist(), np.linalg.norm(DA0[KE[:, 0]] - DA0[KE[:, 1]], axis=1).tolist()):
+    BEN[i].append((j, l_))
+    BEN[j].append((i, l_))
+NGOAI = (DA0[:, 1] < -.130) & (AX < .021)
+# Gần môi trên hay môi dưới hơn, đo dọc da: hai môi chạm nhau ngoài không khí vẫn tách được, cả mặt trong khoang miệng
+lech_moi = duong_da(np.nonzero(NGOAI & (np.abs(DA0[:, 2] - KHE - .0125) < .0009))[0]) - duong_da(np.nonzero(NGOAI & (np.abs(DA0[:, 2] - KHE + .0125) < .0009))[0])
+HAM = bac(lech_moi / (.0012 + .034 * np.clip((AX - .004) / .030, 0, 1) ** 1.7), -1, 1) * bac(DA0[:, 2], 1.506, 1.472) * bac(DA0[:, 1], -.030, -.085) * bac(DA0[:, 2], 1.395, 1.425)
+HAM = muot(HAM, 6)
+MEP = .0245
+
+MI_MAT = []  # khe mắt đo bằng tia chiếu thẳng: mỗi mắt (x, trên, dưới)
+for ten, tam in MAT.items():
+    d = bpy.data.objects[ten].data
+    cay_m = BVHTree.FromPolygons([v.co.copy() for v in d.vertices], [tuple(f.vertices) for f in d.polygons])
+
+    def ho_mat(x, z):
+        a_, c = (q.ray_cast(V((x, -.3, z)), V((0, 1, 0)))[0] for q in (cay_m, CAY))
+        return a_ is not None and (c is None or a_.y < c.y)
+
+    ds = []
+    for x in np.arange(tam.x - .017, tam.x + .017, .0005):
+        ho_ = [z for z in np.arange(tam.z - .011, tam.z + .011, .0002) if ho_mat(x, z)]
+        if len(ho_) > 3:
+            ds.append((x, max(ho_), min(ho_)))
+    MI_MAT.append((tam, np.array(ds)))
+    print("KHE MAT", ten, "rong %.1f mm, cao %.1f mm" % ((ds[-1][0] - ds[0][0]) * 1000, max(a_[1] - a_[2] for a_ in ds) * 1000))
+
+
+def mi_mat(X, nham, mo, duoi):
+    """nham: 0..1 khép mi trên; mo: mét, trợn lên; duoi: mét, mi dưới hạ xuống (âm là nheo lên)."""
+    X = X.copy()
+    for tam, ds in MI_MAT:
+        x = np.clip(DA0[:, 0], ds[0, 0], ds[-1, 0])
+        tren, day = np.interp(x, ds[:, 0], ds[:, 1]), np.interp(x, ds[:, 0], ds[:, 2])
+        canh_ = 1 - bac(np.abs(DA0[:, 0] - x), 0, .005)
+        gan = canh_ * bac(DA0[:, 1], tam.y + .006, tam.y - .001) * (DA0[:, 1] < tam.y + .006)
+        giua_ = (tren + day) / 2
+        la_tren = muot((DA0[:, 2] > giua_).astype(float), 2)
+        cong = np.clip((tren - day) / .008, 0, 1)
+        dz = la_tren * (-nham * (tren - day + .0004) + mo * cong) * (1 - bac(DA0[:, 2] - tren, .0010, .0125))
+        dz += (1 - la_tren) * (nham * .0006 - duoi * cong) * (1 - bac(day - DA0[:, 2], .0005, .0100))
+        dz = muot(dz * gan, 2)
+        y, z = DA0[:, 1] - tam.y, DA0[:, 2] - tam.z
+        bk = np.sqrt(y * y + z * z)
+        z2 = np.clip(z + dz, -bk * .98, bk * .98)
+        y2 = -np.sqrt(np.maximum(bk * bk - z2 * z2, 1e-9))
+        doi_ = (np.abs(dz) > 1e-6) & (y < 0)
+        X[:, 2] += np.where(doi_, z2 - z, 0)
+        X[:, 1] += np.where(doi_, (y2 - y) * np.clip(1.15 - bk / .030, 0, 1), 0) - np.abs(dz) * .04
+    return X
+
+
+def bieu_cam(nham=0., mo=0., duoi=0., may_trong=0., may_ngoai=0., chau=0., ham=0., mep_xuong=0., mep_ngang=0., mim=0.):
+    """Độ dời của từng đỉnh da. Đơn vị mét, ham là độ."""
+    X = mi_mat(DA0, nham, mo, duoi)
+    D = X - DA0
+    t, n_, c = vung((.014, -.136, MZ + .021), .0105), vung((.044, -.122, MZ + .022), .012), vung((.030, -.132, MZ + .025), .011)
+    D[:, 2] += may_trong * t + may_ngoai * n_ + (may_trong + may_ngoai) * .32 * c
+    D[:, 0] -= PHIA * chau * t * bac(AX, 0, .010)
+    D[:, 1] -= chau * .5 * t
+    D[:, 2] += may_trong * .35 * vung((.010, -.135, MZ + .045), .015)
+    a_ = np.radians(ham) * HAM  # hàm xoay quanh khớp trước tai
+    y, z = DA0[:, 1] + .035, DA0[:, 2] - 1.500
+    D[:, 1] += y * np.cos(a_) - z * np.sin(a_) - y
+    D[:, 2] += y * np.sin(a_) + z * np.cos(a_) - z
+    m = vung((MEP, -.138, 1.4652), .0085)
+    D[:, 2] -= mep_xuong * m
+    D[:, 0] += PHIA * mep_ngang * m
+    D[:, 2] += ham * .00010 * vung((0, -.156, 1.472), .009, False)  # há miệng thì môi trên nhích lên
+    D[:, 1] += mim * vung((0, -.157, 1.4665), .009, False)
+    return D
+
+
+BIEU_CAM = {
+    "nham": ({"nham": 1.}, 0, 0),
+    "lo": ({"mo": .0011, "may_trong": .0048, "may_ngoai": -.0008, "chau": .0030, "ham": 1.2, "mep_xuong": .0020, "mep_ngang": -.0006, "mim": .0010}, 0, 0),
+    "so": ({"mo": .0027, "duoi": .0007, "may_trong": .0070, "may_ngoai": .0012, "chau": .0030, "ham": 7., "mep_xuong": .0022, "mep_ngang": .0014}, 0, 0),
+    "buon": ({"nham": .34, "duoi": -.0006, "may_trong": .0044, "may_ngoai": -.0014, "chau": .0016, "mep_xuong": .0024, "mim": .0006}, -.0016, 0),
+}
+BIEU_CAM["buon_noi"] = ({**BIEU_CAM["buon"][0], "ham": 3.2, "mep_xuong": .0018}, -.0016, 0)
+
+# Trong miệng tối và đỏ; một hàng răng trên
+lop_mau = nguoi.data.color_attributes["Mau"]
+for i in np.nonzero((AX < .030) & (DA0[:, 2] > 1.435) & (DA0[:, 2] < 1.495) & (DA0[:, 1] < -.06))[0]:
+    p = DA0[i]
+    vt = CAY.ray_cast(V((p[0], -.3, p[2])), V((0, 1, 0)))[0]
+    if vt:
+        sau = max(0, min(1, (p[1] - vt.y - .0045) / .006))
+        if sau > 0:
+            m = V(lop_mau.data[i].color[:3]).lerp(V((.10, .018, .016)), sau)
+            lop_mau.data[i].color = (*m, 1)
+vl_rang, _ = vl("rang", (.62, .55, .44), .22, Subsurface_Weight=.1, Subsurface_Scale=.002)
+RANG = []
+x = 0.
+for rong, cao_r in ((.0082, .0098), (.0064, .0088), (.0072, .0095), (.0066, .0082), (.0064, .0076)):
+    for phe in (-1, 1):
+        xr = (x + rong / 2)
+        bpy.ops.mesh.primitive_cube_add(size=1)
+        o = bpy.context.object
+        o.scale = (rong * .97, .0034, cao_r)
+        bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+        q = o.modifiers.new("v", "BEVEL")
+        q.width, q.segments = .0014, 4
+        o.data.shade_smooth()
+        o.data.materials.append(vl_rang)
+        goc_r = math.asin(min(.95, xr / .027))
+        cho_r = Matrix.Translation((phe * .027 * math.sin(goc_r), -.1445 + .027 * (1 - math.cos(goc_r)), 1.4668 + cao_r / 2)) @ Matrix.Rotation(phe * goc_r, 4, "Z")
+        RANG.append((o, cho_r))
+    x += rong * .97
+
+CAY_DINH = KDTree(len(DA0))
+for i, p in enumerate(DA0):
+    CAY_DINH.insert(V(p), i)
+CAY_DINH.balance()
+BAM = {}  # sợi mày, sợi mi theo đỉnh da gần gốc nhất
+for o, X in goc_toc.items():
+    if o.name in ("may", "mi"):
+        BAM[o] = np.repeat([CAY_DINH.find(V(p))[1] for p in X.reshape(-1, 5, 3)[:, 0]], 5)
+
+
+def dat(do, D=None, ngang=0., doc=0.):
+    """Đặt đầu quay do độ, da dời D, mắt nhìn lệch thêm (ngang, dọc)."""
     for o, X in goc_luoi.items():
-        o.data.vertices.foreach_set("co", quay(X, do).astype(np.float32).ravel())
+        o.data.vertices.foreach_set("co", quay(X + D if D is not None and o == nguoi else X, do).astype(np.float32).ravel())
         o.data.update()
     for o, X in goc_toc.items():
+        if D is not None and o in BAM:
+            X = X + D[BAM[o]]
         o.data.attributes["position"].data.foreach_set("vector", quay(X, do).astype(np.float32).ravel())
         o.data.update_tag()
+    M = Matrix.Translation((TRUC[0], TRUC[1], 0)) @ Matrix.Rotation(math.radians(do), 4, "Z") @ Matrix.Translation((-TRUC[0], -TRUC[1], 0))
     liec = .0046 * max(-1, min(1, do / 15)) * (1 - .45 * max(0, (abs(do) - 20) / 45))
     for (o_, tam), ten in zip(TRONG, MAT):
-        o = bpy.data.objects[ten]
-        o.matrix_world = Matrix.Translation((TRUC[0], TRUC[1], 0)) @ Matrix.Rotation(math.radians(do), 4, "Z") @ Matrix.Translation((-TRUC[0], -TRUC[1], 0))
-        o_.default_value = (tam.x + liec, 0, tam.z)
-    canh.render.filepath = str(RA / "an_soi" / f"{so:02d}.png")
+        bpy.data.objects[ten].matrix_world = M
+        o_.default_value = (tam.x + liec + ngang, 0, tam.z + doc)
+    for o, cho_r in RANG:
+        o.matrix_world = M @ cho_r
+
+
+def chup(ten, o_mat):
+    canh.render.use_border = canh.render.use_crop_to_border = o_mat
+    if o_mat:
+        x0, y0, x1, y1 = O_MAT
+        canh.render.border_min_x, canh.render.border_max_x = x0 / 768, x1 / 768
+        canh.render.border_min_y, canh.render.border_max_y = 1 - y1 / 768, 1 - y0 / 768
+    canh.render.filepath = str(RA / f"{ten}.png")
     bpy.ops.render.render(write_still=True)
+
+
+O_MAT = (192, 90, 576, 474)  # điểm ảnh, gốc trên bên trái; an_soi.gdshader dùng lại
+RA.mkdir(exist_ok=True)
+NET = {ten: (bieu_cam(**x[0]), *x[1:]) for ten, x in BIEU_CAM.items()}
+for so, do in enumerate(GOC_DAU):
+    if THU and do not in (0, 25):
+        continue
+    dat(do)
+    chup(f"{so:02d}", THU)
+    for ten, (D, doc, ngang) in NET.items():
+        dat(do, D, ngang, doc)
+        chup(f"{ten}_{so:02d}", True)

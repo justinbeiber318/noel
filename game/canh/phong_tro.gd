@@ -416,6 +416,8 @@ func _thap_huong() -> void:
 	# Lần một: khấn xong thì tắt
 	await _cham_huong(true)
 	gd.thoai("c0_08_ha")
+	huong.kinh.net(&"buon", 1.0)
+	huong.kinh.noi(GiaoDien.giay_thoai("c0_08_ha") - 0.5)
 	await _tay_huong.vai(_vai)
 	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_mat, "position:x", TRUOC_BAN_THO.x - 0.12, 1.2)  # rướn tới cắm hương
 	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_mat, "rotation:x", -0.24, 1.2)
@@ -423,6 +425,7 @@ func _thap_huong() -> void:
 	await _dua_mat(TRUOC_BAN_THO, -0.12, 0.0, PI * 0.5, 0.8)
 	await _cho(0.6)
 	await huong.tat()
+	huong.kinh.net(&"lo", 0.5, 0.7)
 	await _cho(0.7)
 	await gd.thoai("c0_25_ha")
 	await _ngo(1.85, -0.02, 0.9)  # cửa sổ vẫn đóng, không có gió
@@ -502,16 +505,24 @@ func _thap_huong() -> void:
 	await _doi_bam()
 	gd.nhac("")
 	huong.kinh.dat_ro(huong.kinh.ro_bong, 1.6)
+	huong.kinh.net(&"lo", 0.1)  # vừa bị một cú, mặt còn chưa hoàn hồn
 	AmThanh.phat_tai(self, "vai", $BanTho.global_position, -8.0)
 	_dua_mat(TRUOC_BAN_THO, -0.12, 0.0, PI * 0.5, 1.9)
 	await huong.dung_khung()
 	AmThanh.phat_tai(self, "go_ket", $BanTho.global_position, -18.0)
 	await _co_nguoi_sau(ca_phong)
-	huong.sam(ca_phong, 1.0, 2.5)
+	# Còn nhìn mình trong kính mà nói, rồi phòng mới sáng lại
+	huong.kinh.net(&"buon", 1.2)
+	huong.kinh.noi(GiaoDien.giay_thoai("c0_10_ha") - 0.6)
 	await gd.thoai("c0_10_ha")
+	huong.sam(ca_phong, 1.0, 2.5)
+	huong.kinh.dat_ro(huong.kinh.ro, 3.0)
+	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_mat, "fov", 46.0, 2.0)
+	huong.kinh.noi(GiaoDien.giay_thoai("c0_11_ha") - 0.6)
 	await gd.thoai("c0_11_ha")
 	huong.con_mot_nen()  # không ai nhắc, ai quay lại nhìn thì thấy
 	huong.kinh.tat()
+	$Bui.visible = true
 	da_thap = true
 	create_tween().tween_property($TiengHem, "volume_db", hem, 6.0)
 	gd.viec(tr("pt_viec_cua"))
@@ -560,6 +571,8 @@ func _co_nguoi_sau(ca_phong: Array[Light3D]) -> void:
 		await _cho(0.2)
 		kinh.dat_lao(cho[0], cho[1])
 		kinh.quay_dau(9.0 if cho[0] == CHO_GAN else 0.0)  # mới chỉ liếc mắt
+		if cho[0] == CHO_GAN:
+			kinh.net(&"so", 0.35, 0.5)  # nhận ra, mắt mở to dần
 		huong.sam(ca_phong, 0.13, 0.06)
 		if cho[0] == CHO_GAN:
 			AmThanh.phat_tai(self, "luc_lac_1", _mat.global_position + Vector3(0.6, -0.2, -0.3), 0.0, 2.0)
@@ -567,6 +580,7 @@ func _co_nguoi_sau(ca_phong: Array[Light3D]) -> void:
 		await _cho(cho[2])
 	# Đầu từ từ xoay về phía hắn, trong kính cũng thấy; rồi quay phắt hẳn ra sau
 	kinh.quay_dau(32.0)
+	kinh.net(&"so", 0.45)
 	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_mat, "rotation:y", PI * 0.5 + 0.09, 0.75)
 	await _cho(0.75)
 	create_tween().tween_property(_mat, "fov", 62.0, 0.3)
@@ -577,10 +591,13 @@ func _co_nguoi_sau(ca_phong: Array[Light3D]) -> void:
 	await _cho(1.7)
 	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_mat, "fov", 30.0, 1.2)
 	await _dua_mat(TRUOC_BAN_THO, -0.1, 0.0, PI * 0.5, 1.2)
-	await _cho(1.0)
-	$Bui.visible = true
-	kinh.dat_ro(kinh.ro, 2.0)
-	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_mat, "fov", 46.0, 1.4)
+	# Chỉ còn mình trong kính: mặt vẫn hoảng, chớp mắt mấy cái rồi mới dịu
+	await _cho(0.5)
+	kinh.net(&"lo", 0.9)
+	kinh.chop_mat()
+	await _cho(0.38)
+	kinh.chop_mat()
+	await _cho(0.9)
 
 
 ## Rung máy quay đang mượn, quanh góc nhìn lúc gọi. giay 0: rung mãi tới lần gọi sau.

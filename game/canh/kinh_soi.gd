@@ -7,6 +7,9 @@ const LOP := 1 << 19
 ## Ảnh An quay đầu: mỗi ảnh cách nhau BUOC độ, từ GOC_DAU (blender/chup_an.py). Dương là quay về vai trái, phía lão đứng.
 const AN := "res://models/tu_dung/anh/an_soi/%02d.png"
 const SO_ANH := 21
+## Nét mặt An, mỗi nét cũng đủ các góc đầu. nham: nhắm mắt; buon_noi: buồn, miệng đang mở để nói.
+const NET := "res://models/tu_dung/anh/an_soi/%s_%02d.png"
+const CAC_NET: Array[StringName] = [&"lo", &"so", &"buon", &"buon_noi", &"nham"]
 const GOC_DAU := -35.0
 const BUOC := 5.0
 const AN_RONG := 0.6  # mét, bằng RONG trong chup_an.py; mắt cao hơn tâm ảnh 0,1
@@ -31,6 +34,14 @@ var _vl_an := ShaderMaterial.new()
 var _anh_an: Array[Texture2D] = []
 var goc_dau: float = 0.0  # độ, đang hiện trong kính
 var _them: float = 0.0
+var net_mat: StringName = &""  # nét đang hiện; rỗng là bình thường
+var _anh_net := {}  # tên nét -> mảng ảnh theo góc
+var _lop: Array[StringName] = [&"lo", &"lo", &"buon_noi", &"nham"]  # bốn lớp của an_soi.gdshader
+var _muc := Vector4.ZERO
+var _t_net: Tween
+var _noi_con: float = 0.0
+var _cho_chop: float = 2.0  # giây tới lần chớp mắt sau
+var _luc_chop: float = -1.0  # đang chớp được bao lâu, âm là không
 var _tho: float = 0.0
 var _lao: LaoKhang
 var _den := OmniLight3D.new()
@@ -71,6 +82,11 @@ func _dung_an() -> void:
 	_vl_an.shader = preload("res://vat_lieu/an_soi.gdshader")
 	for i in SO_ANH:
 		_anh_an.append(load(AN % i) as Texture2D)
+	for ten in CAC_NET:
+		var ds: Array[Texture2D] = []
+		for i in SO_ANH:
+			ds.append(load(NET % [ten, i]) as Texture2D)
+		_anh_net[ten] = ds
 	_an.material_override = _vl_an
 	_an.rotation.y = -PI * 0.5  # mặt nhìn về bàn thờ
 	_an.layers = LOP
@@ -90,6 +106,50 @@ func _dat_goc(do: float) -> void:
 	_vl_an.set_shader_parameter(&"tu", _anh_an[int(x)])
 	_vl_an.set_shader_parameter(&"sang", _anh_an[int(x) + 1])
 	_vl_an.set_shader_parameter(&"k", smoothstep(0.25, 0.75, fposmod(x, 1.0)))
+	_vl_an.set_shader_parameter(&"net_tu", _lop.map(func(ten: StringName) -> Texture2D: return _anh_net[ten][int(x)]))
+	_vl_an.set_shader_parameter(&"net_sang", _lop.map(func(ten: StringName) -> Texture2D: return _anh_net[ten][int(x) + 1]))
+
+
+## Đổi nét mặt An trong ngần này giây. ten rỗng: về bình thường. muc: 0..1, rõ tới đâu.
+func net(ten: StringName, giay: float, muc := 1.0) -> void:
+	net_mat = ten
+	if _t_net:
+		_t_net.kill()
+	if ten != &"" and ten != _lop[1]:  # nét đang có lùi xuống lớp dưới, nét mới hiện dần lên trên
+		_lop[0] = _lop[1]
+		_lop[1] = ten
+		_muc.x = _muc.y
+		_muc.y = 0.0
+	_t_net = create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+	_t_net.tween_property(self, "_muc:x", 0.0, giay)
+	_t_net.tween_property(self, "_muc:y", muc if ten != &"" else 0.0, giay)
+
+
+## Miệng mấp máy trong ngần này giây (đi với nét buon).
+func noi(giay: float) -> void:
+	_noi_con = giay
+
+
+func chop_mat() -> void:
+	_luc_chop = 0.0
+
+
+func _song_mat(delta: float) -> void:
+	_noi_con = maxf(0.0, _noi_con - delta)
+	var mieng := clampf(0.45 + 0.5 * sin(_tho * 24.0) + 0.35 * sin(_tho * 9.7 + 1.0), 0.0, 1.0) * minf(1.0, _noi_con * 5.0)
+	_muc.z = lerpf(_muc.z, mieng, 1.0 - exp(-delta * 22.0))
+	_cho_chop -= delta
+	if _cho_chop <= 0.0:
+		_cho_chop = randf_range(2.2, 5.0)
+		if net_mat != &"so":  # đang sợ thì không dám chớp
+			chop_mat()
+	if _luc_chop >= 0.0:
+		_luc_chop += delta
+		_muc.w = smoothstep(0.0, 0.07, _luc_chop) * (1.0 - smoothstep(0.11, 0.24, _luc_chop))
+		if _luc_chop > 0.24:
+			_luc_chop = -1.0
+			_muc.w = 0.0
+	_vl_an.set_shader_parameter(&"muc", _muc)
 
 
 func bat(khung: Node3D, mat: Camera3D) -> void:
@@ -161,6 +221,7 @@ func _process(delta: float) -> void:
 	_hinh.size = Vector2i(get_viewport().get_visible_rect().size * 0.6)
 	_tho += delta
 	_an.global_position = _mat.global_position + Vector3(0.0, -0.1 + sin(_tho * 1.6) * 0.0012, 0)
+	_song_mat(delta)
 	_an.rotation.x = sin(_tho * 0.45) * 0.012
 	_vl_an.set_shader_parameter(&"sang_to", lerpf(0.42, 0.95, clampf(_may.environment.ambient_light_energy / _nen_goc, 0.0, 1.0)))
 	# Đầu trong kính theo hướng nhìn của An, trễ một chút; đứng yên cũng không bất động
