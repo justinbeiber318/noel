@@ -9,10 +9,10 @@ enum Doan { CONG, CHONG_ANH, CHUONG, TRON, BAT, SAN, TRE, HET }
 
 const CUOI_HANH_LANG := Vector3(-1.0, 0, -12.2)
 ## Lão tuần tra: cuối hành lang, phòng ăn, đứng trước lò sưởi, sảnh, rồi vòng lại hành lang.
-## Lúc lão ở phòng ăn và phòng khách là lúc lẻn qua hành lang được.
+## Lão đứng canh cuối hành lang đủ lâu để người nấp ở sảnh kịp qua lò sưởi. Lúc lão ở phòng ăn và phòng khách là lúc lẻn qua hành lang được.
 const TUYEN: Array[Vector3] = [Vector3(-1.0, 0, -12.2), Vector3(-1.0, 0, -8.7), Vector3(-2.9, 0, -8.6), Vector3(-5.8, 0, -7.0), Vector3(-4.95, 0, -5.3),
 	Vector3(-6.1, 0, -3.2), Vector3(-3.0, 0, -2.9), Vector3(-0.6, 0, -3.4), Vector3(-1.0, 0, -7.0)]
-const DUNG_MOC: Array[float] = [1.5, 0.0, 0.0, 1.5, 0.0, 5.0, 0.0, 1.0, 0.0]
+const DUNG_MOC: Array[float] = [6.0, 0.0, 0.0, 1.5, 0.0, 5.0, 0.0, 1.0, 0.0]
 ## Chỗ lão có thể đứng trong tấm ảnh, ưu tiên cuối hành lang.
 const CHO_BONG: Array[Vector3] = [Vector3(-1.0, 0, -8.6), Vector3(-1.0, 0, -7.4), Vector3(-1.0, 0, -11.0)]
 
@@ -31,12 +31,17 @@ const CHO_BONG: Array[Vector3] = [Vector3(-1.0, 0, -8.6), Vector3(-1.0, 0, -7.4)
 @export_group("Săn thật")
 @export var giay_mo_cua: float = 1.6
 @export var tieng_mo_cua: float = 5.0
+## Người chơi vừa vào nhà thì lão còn nấn ná trong phòng ăn ngần này giây, đủ để nhìn quanh và nấp.
+@export var giay_nan_na: float = 7.0
 @export var tam_nghe_tim: float = 9.0
 
 var doan := Doan.CONG
 var _cho_bong := false
 var _co_bong := false
 var _gio: float = 0.0
+## Từ lần cuối tìm thêm được gì, để biết lúc nào nên gợi ý.
+var _gio_tim: float = 0.0
+var _da_goi := false
 var _dang_bat := false
 var _im := false
 var _cua_truoc_mo := false
@@ -54,6 +59,7 @@ var _tim := AudioStreamPlayer.new()
 @onready var lao: LaoKhang = $"../Lao"
 @onready var nao: NaoAI = $"../Lao/NaoAI"
 @onready var tranh: TranhNa = $"../NhaBayGio/TranhNa"
+@onready var chia: TimChia = $"../NhaBayGio/TimChia"
 @onready var _cua: Node3D = $"../CuaTre"
 @onready var _vat_cua: VatTuongTac = $"../MoCuaTre"
 @onready var _cua_truoc: Node3D = $"../CuaTruoc"
@@ -80,6 +86,7 @@ func _ready() -> void:
 	_vat_cua.da_dung.connect(func(_v: VatTuongTac, _n: NguoiChoi) -> void: _dung_cua())
 	_vat_cua_truoc.loi_nhac = tr("d_mo_cua")
 	_vat_cua_truoc.da_dung.connect(func(_v: VatTuongTac, _n: NguoiChoi) -> void: _thu_cua_truoc())
+	chia.tien_them.connect(_viec_san)
 	_dat_cua_tre(false)
 
 
@@ -226,6 +233,11 @@ func _physics_process(delta: float) -> void:
 		Doan.SAN:
 			if not _dang_bat and not lao.hoat_dong and nha.trong_nha and nguoi.global_position.z < -0.6:
 				_tha_lao()
+			if nha.trong_nha and TienTrinh.roi(&"d_khoa") and not TienTrinh.roi(&"d_chia"):
+				_gio_tim += delta
+				if _gio_tim > chia.giay_goi_y and not _da_goi:
+					_da_goi = true
+					gd.viec(tr(chia.goi_y()), true)
 			if _cua_dang_mo() and _trong_phong_tre():
 				_sang(Doan.TRE)
 
@@ -477,6 +489,7 @@ func _tinh_day(lan_dau: bool) -> void:
 	dat_cua_truoc(true)
 	_vat_cua.cho_dung(true)
 	_vat_cua.giu_giay = giay_mo_cua
+	chia.cap_nhat()
 	tranh.dat(0.0)
 	$"../TrangPhongTre/Hat".light_energy = 0.0
 	nguoi.dat_cho(TienTrinh.tai_lai())
@@ -491,7 +504,19 @@ func _tinh_day(lan_dau: bool) -> void:
 	if lan_dau:
 		await gd.thoai("c1_07_ha")
 		await gd.thoai("c1_16_ha")
-	gd.viec(tr("d_san"))
+	_viec_san()
+
+
+## Việc đang phải làm: tới phòng cuối, tìm chìa, hay mang chìa về. Tìm thêm được gì thì tính lại giờ gợi ý.
+func _viec_san() -> void:
+	_gio_tim = 0.0
+	_da_goi = false
+	if TienTrinh.roi(&"d_chia"):
+		gd.viec(tr("d_co_chia"), true)
+	elif TienTrinh.roi(&"d_khoa"):
+		gd.viec(tr("d_viec_chia"), true)
+	else:
+		gd.viec(tr("d_san"))
 
 
 # ---------- Săn thật ----------
@@ -501,9 +526,9 @@ func _tha_lao() -> void:
 	var cho := TUYEN[moc]
 	lao.xuat_hien(true, cho, PI)
 	nao.set_physics_process(true)
-	nao.bat_dau(moc + 1)
+	nao.bat_dau(moc, giay_nan_na)
 	AmThanh.phat_tai(nha, "chuong_1", cho + Vector3.UP * 1.4, 2.0, 6.0)
-	if TienTrinh.so_lan_bi_bat == 0:
+	if TienTrinh.so_lan_bi_bat == 0 and not TienTrinh.roi(&"d_khoa"):
 		await _cho(2.5)
 		if doan == Doan.SAN and lao.hoat_dong:
 			gd.viec(tr("d_ron_ren"))
@@ -538,6 +563,16 @@ func _dung_cua() -> void:
 		AmThanh.phat_tai(nha, "xich", _vat_cua.global_position, -16.0)
 		gd.thoai("c1_17_ha")
 		return
+	if not TienTrinh.roi(&"d_chia"):
+		AmThanh.phat_tai(nha, "xich", _vat_cua.global_position, -14.0)
+		nguoi.bao_tieng(tieng_mo_cua)
+		gd.thoai("c1_25_ha")
+		if not TienTrinh.roi(&"d_khoa"):
+			TienTrinh.dat(&"d_khoa")
+			TienTrinh.luu(Transform3D(Basis.IDENTITY, NhaOngLam.CHO_BAT_DAU))
+			_viec_san()
+		return
+	AmThanh.phat(self, "kim_loai", -14.0)
 	_vat_cua.cho_dung(false)
 	AmThanh.phat_tai(nha, "cua", _vat_cua.global_position, -4.0)
 	nguoi.bao_tieng(tieng_mo_cua)
@@ -547,6 +582,7 @@ func _dung_cua() -> void:
 
 # ---------- Phòng trẻ em và màn kết ----------
 func _phong_tre() -> void:
+	gd.viec("")
 	nao.set_physics_process(false)
 	var co_duoi := lao.hoat_dong and lao.global_position.distance_to(nguoi.global_position) < 9.0
 	lao.xuat_hien(false)

@@ -69,9 +69,10 @@ func _ready() -> void:
 	add_to_group(&"nghe_tieng")
 
 
-func bat_dau(moc: int) -> void:
+## nan_na: đứng thêm ngần này giây ở mốc đầu rồi mới đi.
+func bat_dau(moc: int, nan_na := 0.0) -> void:
 	_moc = moc
-	_cho_moc = 0.0
+	_cho_moc = -nan_na
 	_nghi_ngo = 0.0
 	_tu_mat_dau = 99.0
 	_tu_nghi = null

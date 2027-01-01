@@ -44,6 +44,15 @@ c1_21_ha,Ơ… đèn pin?,Huh… my flashlight?
 c1_22_ha,Ơ… cửa tự mở?,Huh… did that door just open?
 c1_23_ha,Gió à? …Chụp vài tấm rồi về.,"The wind? …A few photos, then I'm gone."
 c1_24_ha,Khóa rồi. Chụp cái hòm thư trước đã.,Locked. I'll get a shot of the mailbox first.
+c1_25_ha,Khóa rồi. Ổ này còn mới… Chìa chắc vẫn trong nhà.,Locked. This lock is newer… The key must still be in the house.
+c1_26_ha,Phòng cuối… có tiếng cười?,Laughter… in the room at the end?
+c1_27_ha,Ở một mình. Vậy ai bày hai cái bát?,He lived alone. So who set out two bowls?
+c1_28_ha,Tờ này… lúc nãy làm gì có.,This note… it wasn't here before.
+c1_29_ha,“Chúng” là ai?,Who are “they”?
+c1_30_ha,Đây rồi. Lạnh ngắt.,Got it. Ice cold.
+c1_31_ha,Ba chiếc giày. Chiếc thứ ba của ai?,Three shoes. Whose is the third?
+c1_32_ha,Cây thông khô quắt. Năm năm rồi chưa ai dọn.,A dried-up tree. Five years and nobody cleared it away.
+c1_33_ha,Ghế đổ. Đứng dậy vội lắm.,A chair knocked over. Someone got up in a hurry.
 c2_01_ha,Hải. Thám tử tư.,Hải. Private detective.
 c2_02_ha,Có người tìm tới đây trước mình.,Someone came here before me.
 c2_03_ha,Sếp nói dối.,My boss lied.
@@ -259,3 +268,11 @@ d_mo_cua,Mở cửa,Open the door
 d_het,Hết bản demo,End of demo
 d_het_chu,Cảm ơn bạn đã chơi thử. Đêm 24 mới chỉ bắt đầu.,Thanks for playing. The night of the 24th has only just begun.
 d_chup_thu,"Chụp hòm thư bên lối vào: giữ [Chuột phải], bấm [Chuột trái]","Photograph the mailbox by the path: hold [Right mouse], press [Left mouse]"
+d_viec_chia,Tìm chìa khóa phòng cuối hành lang,Find the key to the room at the end of the hall
+d_goi_1,Ông chủ nhà chắc có ghi lại. Tìm ở bàn nước phòng khách,The owner must have kept notes. Try the low table in the living room
+d_goi_2,Chìa từng cất trong áo khoác treo ở sảnh,The key used to be in the coat hanging in the entrance hall
+d_goi_3,Chìa từng nằm giữa bàn ăn. Qua phòng ăn xem,The key once turned up on the dining table. Check the dining room
+d_goi_4,Chỗ trẻ con không dám lại gần: lò sưởi,The one place the children won't go near: the fireplace
+d_co_chia,Có chìa rồi. Quay lại phòng cuối hành lang,You have the key. Go back to the room at the end of the hall
+d_tho_tay,Thò tay vào miệng lò,Reach into the fireplace
+d_luc_ao,Lục túi áo,Search the pockets

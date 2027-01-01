@@ -202,12 +202,14 @@ dem-24/
 ```
 
 ## Đang ở đâu
-- **Đang làm bản demo (mốc 1.2b)**, xem bước D1–D7 ở `10_TIEN_DO_VA_DEMO.md`. D1–D6 đã làm, **chờ người làm game chơi và nghe duyệt**
+- **Đang làm bản demo (mốc 1.2b)**, xem bước D1–D7 ở `10_TIEN_DO_VA_DEMO.md`. D1–D6 và D6b số 1 (lục nhà tìm chìa) đã làm, **chờ người làm game chơi và nghe duyệt**
 - Bấm chạy là vào `game/canh/phong_tro.tscn`, ra cửa thì sang `game/canh/nha_ong_lam.tscn`, chơi tới màn "Hết bản demo". Chương 1 truyện cũ vẫn còn ở `chuong_1.tscn`, mở riêng
 - Mạch truyện của demo: `game/canh/kich_ban_demo.gd` (mỗi lúc một đoạn, đổi qua `_sang()`). Đường tuần tra và chỗ lão đứng lại là `TUYEN`, `DUNG_MOC` trong đó. Cảnh vồ dùng chung: `game/canh/canh_bat.gd`
 - Dựng nhà: `blender/dung_nha_ong_lam.py` (trong nhà), `blender/dung_ngoai_nha.py` (mái, sân, cổng, xe). Phòng trọ: `blender/dung_phong_tro.py`. Tranh của Na: `cong_cu/tao_anh_na.py`
 - Demo lưu ở `user://demo.json`: sau bằng chứng 1, và mỗi lần tỉnh dậy ở cổng. Giọng thu xong bỏ vào `game/am_thanh/voice/<mã>.wav` là tự phát
-- **Việc tiếp theo:** nghe duyệt âm thanh mới (D6), rồi D7: người ngoài chơi thử, đo GTX 1660, đóng gói Windows
+- **Việc tiếp theo:** duyệt đoạn lục nhà tìm chìa, rồi D6b số 2 (trốn tìm với Bo), 3 (thắp hương cho bố), 4 (chuyện lạ trong nhà), sau đó D7: người ngoài chơi thử, đo GTX 1660, đóng gói Windows
+- Lục nhà tìm chìa: `game/canh/tim_chia.gd` (thứ tự, chỗ để, lời), giấy vẽ bằng `cong_cu/tao_anh_lam.py`. Lão đứng canh cuối hành lang 6 giây và nấn ná 7 giây lúc người chơi mới vào (`DUNG_MOC`, `giay_nan_na`): giảm là khó hơn hẳn
+- **Luật giữ bí mật (đã chốt 01/01/2027):** chỉ khi giải gần hết bằng chứng người chơi mới nhận ra sự thật. Trước đó, mọi giấy tờ, lời thoại, câu đố thêm vào chỉ được làm lão đáng ngờ hơn, không gợi ý lão là người tốt.
 - Bàn thờ bố: `blender/dung_ban_tho.py` dựng, `cong_cu/tao_anh_tho.py` vẽ men sứ, gỗ chạm và làm cũ ảnh, `blender/chup_anh_bo.py` chụp chân dung bố (người không có thật). Giấy tờ: `cong_cu/tao_anh_phong.py giay`, bản phóng to ở `game/models/tu_dung/anh/giay/`; thêm tờ mới thì vẽ ở đó rồi thêm một dòng vào `XEM` trong `phong_tro.gd`
 - Đồ trong phòng trọ là mô hình Poly Haven: tải bằng `cong_cu/tai_poly_haven.py`, đặt bằng `blender/do_tai_ve.py`
 - **Cập nhật:** 01/01/2027
@@ -234,3 +236,4 @@ dem-24/
 | 01/01/2027 | Chụp ảnh dễ hơn (mũi tên, vòng tròn, máy tự lấy nét và tự phóng). Phòng trọ dựng lại bằng mô hình và texture quét, vải mô phỏng. Chụp hòm thư thì cửa tự mở, vào thì sập | Mới thử bằng bot. Lời `c1_22`–`c1_24` là mặc định. Phòng trọ khoảng 66 vạn tam giác, chưa đo trên GTX 1660 |
 | 01/01/2027 | Bàn thờ bố dựng lại chi tiết: kệ chạm sen mây, bát hương vẽ rồng, ảnh thờ, lọ cúc, đèn quả nhót, mâm quả. Bấm vào giấy tờ thì phóng to đọc được, thêm báo cũ và tờ lịch. Laptop mở lại được nhiều lần, xem lại tin cũ và nghe lại tin của mẹ | Chờ người làm game duyệt. Chữ trên giấy tờ mới có tiếng Việt. Chưa đo trên GTX 1660 |
 | 01/01/2027 | D6: thay âm thanh tổng hợp bằng bản thu thật CC0 (gió, lửa, cửa, chuông, xích, bước chân, hơi thở, hù, hẻm ban ngày…). Thêm tiếng chân trên sàn gỗ cho Hạ An và lão, tiếng công tắc đèn pin, chặn đỉnh cho khỏi vỡ tiếng | Mới kiểm bằng phổ và đo độ to, **chưa ai nghe duyệt**. Tiếng "suỵt" vẫn là tổng hợp, chờ thu giọng |
+| 01/01/2027 | D6b số 1: phòng trẻ em bị khóa, lục nhà tìm chìa trong lúc né lão. Lão nấn ná lâu hơn lúc người chơi mới vào và ở cuối hành lang | Bot biết sẵn chỗ giấu mất khoảng 195 giây, bị bắt 2 lần; chưa có người chơi thử. Chuyện ông Lâm khóa phòng cuối và lời `c1_25`–`c1_33` là mặc định. Chữ trên giấy mới có tiếng Việt |

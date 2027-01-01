@@ -3,6 +3,8 @@
 > **Lộ toàn bộ cốt truyện.** Tên nhân vật chính đã chốt là Hạ An; các tên khác còn tạm. 
 > Bản 4: ba kết thúc (vòng lặp, bịa chuyện, sự thật), sếp Quân hách dịch, mọi mini game đều bắt buộc, thời lượng 60–90 phút.
 
+> **Luật giữ bí mật (đã chốt 01/01/2027):** chỉ khi giải gần hết bằng chứng người chơi mới nhận ra sự thật. Trước đó, mọi giấy tờ, lời thoại, câu đố thêm vào chỉ được làm lão đáng ngờ hơn, không gợi ý lão là người tốt.
+
 ## 1. Ý chính
 Người chơi sợ một ông già Noel suốt cả game, rồi nhận ra ông không phải kẻ sát nhân: ông đánh cô vì tưởng cô là người của trại.
 **Quy tắc viết:** mọi thứ đáng sợ phải có nghĩa thứ hai, và nghĩa đó đúng ngay từ đầu. Người chơi lại lần hai phải thấy manh mối luôn ở đó.

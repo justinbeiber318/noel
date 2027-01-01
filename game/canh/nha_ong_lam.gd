@@ -62,6 +62,8 @@ func _ready() -> void:
 		gd.dong_bang()
 		get_tree().change_scene_to_file(PHONG_TRO))
 	for vat: VatTuongTac in $NhaBayGio/XemDuoc.get_children():
+		if vat.name == &"KhoiLo":  # miệng lò do tim_chia.gd lo
+			continue
 		vat.da_dung.connect(func(v: VatTuongTac, _n: NguoiChoi) -> void: gd.thoai(v.ma))
 	nguoi.dat_cho(Transform3D(Basis.IDENTITY, CHO_BAT_DAU))
 	nguoi.khoa = true

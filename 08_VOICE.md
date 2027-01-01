@@ -13,7 +13,7 @@
 ## 2. Vai
 | Vai | Giọng | Tính cách | Số câu |
 |---|---|---|---|
-| **Hạ An** | Nữ, 27, giọng Bắc | Trầm vừa, mệt, thông minh. Không ngọt, không diễn. Đầu game mỉa, giữa game run, cuối game dịu | 52 |
+| **Hạ An** | Nữ, 27, giọng Bắc | Trầm vừa, mệt, thông minh. Không ngọt, không diễn. Đầu game mỉa, giữa game run, cuối game dịu | 70 |
 | **Mẹ** | Nữ, khoảng 55, giọng Bắc | Ấm, yếu hơi, luôn cố vui. Không rên rỉ | 10 |
 | **Sếp Quân** | Nam, khoảng 50, giọng Bắc | Hách dịch mà không quát. Coi mọi chuyện là món hàng. Chỉ có tiếng ở cuộc gọi cuối | 5 |
 | **Hải** | Nam, khoảng 30, giọng Bắc | Thám tử tư. Chỉ có một câu, trong phim, thở dốc | 1 |
@@ -23,7 +23,7 @@
 | **Giám đốc** | Nam, khoảng 60, giọng Bắc | Lịch sự, đều đều. Càng nhẹ càng đáng sợ | 3 |
 | **Bọn trẻ** | Trẻ em hoặc người lớn giả giọng | Hồn nhiên, vui | 2 |
 
-Tổng: **88 câu**. Hai vai nên thu người thật trước nhất: Mẹ và Hạ An.
+Tổng: **97 câu**. Hai vai nên thu người thật trước nhất: Mẹ và Hạ An.
 
 ## 3. Toàn bộ lời thoại
 Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`.
@@ -80,6 +80,15 @@ Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`
 | `c1_22_ha` | Hạ An | Ơ… cửa tự mở? | Ngơ ngác | Vừa chụp hòm thư xong, nói khẽ |
 | `c1_23_ha` | Hạ An | Gió à? …Chụp vài tấm rồi về. | Giật mình, rồi tự trấn an | Cửa vừa sập sau lưng |
 | `c1_24_ha` | Hạ An | Khóa rồi. Chụp cái hòm thư trước đã. | Bình thường | Thử mở cửa khi chưa chụp hòm thư |
+| `c1_25_ha` | Hạ An | Khóa rồi. Ổ này còn mới… Chìa chắc vẫn trong nhà. | Nghi ngờ | Lay cửa phòng cuối, bị khóa |
+| `c1_26_ha` | Hạ An | Phòng cuối… có tiếng cười? | Ngờ vực | Vừa đọc trang nhật ký |
+| `c1_27_ha` | Hạ An | Ở một mình. Vậy ai bày hai cái bát? | Lạnh gáy | Vừa đọc mẩu giấy trong túi áo |
+| `c1_28_ha` | Hạ An | Tờ này… lúc nãy làm gì có. | Hoang mang | Thấy tờ giấy trên bàn ăn |
+| `c1_29_ha` | Hạ An | “Chúng” là ai? | Sợ, nói khẽ | Vừa đọc tờ giấy đó |
+| `c1_30_ha` | Hạ An | Đây rồi. Lạnh ngắt. | Thở ra | Lấy được chìa trong lò sưởi |
+| `c1_31_ha` | Hạ An | Ba chiếc giày. Chiếc thứ ba của ai? | Thắc mắc | Nhìn mấy chiếc giày ở sảnh |
+| `c1_32_ha` | Hạ An | Cây thông khô quắt. Năm năm rồi chưa ai dọn. | Bình thường | Nhìn cây thông khô |
+| `c1_33_ha` | Hạ An | Ghế đổ. Đứng dậy vội lắm. | Suy đoán | Nhìn ghế đổ ở phòng khách |
 
 ### Chương 2
 | Mã | Ai | Lời | Cảm xúc | Cách đọc |

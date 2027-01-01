@@ -25,6 +25,7 @@
 [ext_resource type="PackedScene" path="res://nhan_vat/lao_khang_song.tscn" id="lao"]
 [ext_resource type="Script" path="res://canh/kich_ban_demo.gd" id="kich"]
 [ext_resource type="Script" path="res://tro_choi/tranh_na.gd" id="tranh"]
+[ext_resource type="Script" path="res://canh/tim_chia.gd" id="tim_chia"]
 [ext_resource type="Texture2D" path="res://models/tu_dung/anh/bien_lam.png" id="bien"]
 
 [sub_resource type="Environment" id="moi_truong"]
@@ -346,6 +347,9 @@ mesh = SubResource("mai_tre")
 
 [node name="TranhNa" type="Node3D" parent="NhaBayGio"]
 script = ExtResource("tranh")
+
+[node name="TimChia" type="Node3D" parent="NhaBayGio"]
+script = ExtResource("tim_chia")
 
 [node name="Bui" type="GPUParticles3D" parent="NhaBayGio"]
 position = Vector3(-3, 1.4, -5)

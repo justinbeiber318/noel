@@ -1,0 +1,76 @@
+"""Vẽ ba tờ giấy của ông Lâm trong nhà (lục nhà tìm chìa, bản demo). Cần Pillow, numpy. Chạy: python cong_cu/tao_anh_lam.py"""
+import random
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFilter
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from ve_giay import K, RA, Ve, cu, f, to  # noqa: E402
+
+random.seed(2021)
+MUC = (44, 46, 58)
+
+
+def viet(anh, x, y, chu, co, mau=MUC, nghieng=.16):
+    """Một dòng chữ tay, ngả sang phải, từng chữ hơi lệch dòng."""
+    lop = Image.new("L", anh.size, 0)
+    d, px = ImageDraw.Draw(lop), x * K
+    ft = f(co, True)
+    for tu in chu.split(" "):
+        d.text((px, (y + random.uniform(-1.6, 1.6)) * K), tu, font=ft, fill=random.randint(205, 250), anchor="ls")
+        px += ft.getlength(tu + " ") * random.uniform(.98, 1.05)
+    lop = lop.transform(lop.size, Image.AFFINE, (1, nghieng, -nghieng * y * K, 0, 1, 0), Image.BICUBIC)
+    anh.paste(Image.new("RGB", anh.size, mau), (0, 0), lop)
+
+
+def ke(anh, y0, y1, buoc, le=0):
+    d = Ve(anh)
+    for y in range(y0, y1, buoc):
+        d.line((0, y, anh.width // K, y), fill=(178, 192, 206), width=1)
+    if le:
+        d.line((le, 0, le, anh.height // K), fill=(214, 150, 146), width=2)
+
+
+def luu(anh, ten, *a, **k):
+    cu(anh, *a, **k).save(RA / f"giay/{ten}.jpg", quality=92)
+
+
+# 1. Nhật ký xây nhà, trên bàn nước phòng khách
+a = to(700, 940, (236, 231, 212))
+ke(a, 96, 940, 42, 78)
+viet(a, 96, 78, "Nhật ký xây nhà, 2021", 50)
+y = 138
+for ngay, dong in (
+    ("12/3", ("Dọn nền trại cũ. Cầu thang đá với ống", "khói còn chắc, giữ lại, đỡ tiền.")),
+    ("2/4", ("Đào móng nhặt được cái chìa khóa cũ.", "Thử hết các cửa, không khớp cái nào.")),
+    ("20/8", ("Xong nhà. Kê hai cái giường nhỏ ở phòng", "cuối, để dành hai cháu về chơi Tết.")),
+    ("3/11", ("Phòng cuối không có ai. Mà đêm nào", "cũng nghe tiếng trẻ con cười.")),
+    ("9/12", ("Thay ổ khóa phòng đó. Khóa luôn.", "Chìa cất trong áo khoác ngoài sảnh.")),
+):
+    viet(a, 8, y - 4, ngay, 33, (150, 46, 40))
+    for c in dong:
+        viet(a, 96, y - 4, c, 37)
+        y += 42
+    y += 42
+luu(a, "lam_nhat_ky", .5, (("doc", .03),))
+
+# 2. Mẩu giấy trong túi áo khoác: tờ xé từ cùng cuốn sổ
+a = to(620, 560, (236, 231, 212))
+ke(a, 70, 560, 48)
+for i, c in enumerate(("13/12. Chìa không còn trong áo.", "Tìm cả ngày. Tối xuống dọn cơm,", "thấy nó nằm giữa bàn ăn.", "", "Bên cạnh ai đã bày sẵn hai cái bát.", "", "Tôi ở đây có một mình.")):
+    viet(a, 44, 114 + i * 48, c, 41 if i < 6 else 46)
+luu(a, "lam_tui_ao", .7, (("ngang", .5), ("doc", .5)))
+
+# 3. Tờ giấy tự hiện trên bàn ăn
+a = to(620, 700, (232, 226, 206))
+ke(a, 70, 700, 48)
+for i, c in enumerate(("23/12. Chúng lại lấy chìa đi chơi.", "Giấu chỗ nào chúng cũng tìm ra.", "", "Chỉ có một chỗ chúng không bao giờ", "dám lại gần. Chúng sợ lửa.", "", "Đêm qua lại hai tiếng chuông. Rồi có", "người đi ngoài hành lang, nặng lắm.", "", "Mai tôi xuống xã hỏi cho ra chuyện.")):
+    viet(a, 36, 114 + i * 48, c, 38)
+m = Image.new("L", a.size, 0)  # mấy vệt muội than, cỡ ngón tay trẻ con
+d = ImageDraw.Draw(m)
+for k, (x, yy) in enumerate(((462, 614), (492, 596), (522, 594), (550, 608))):
+    d.ellipse([v * K for v in (x - 11, yy - 15, x + 11, yy + 15)], fill=150)
+    d.ellipse([v * K for v in (x - 6, yy + 34, x + 10, yy + 60)], fill=70)
+a.paste(Image.new("RGB", a.size, (40, 36, 34)), (0, 0), m.filter(ImageFilter.GaussianBlur(5 * K)))
+luu(a, "lam_ban_an", .55, (("ngang", .5),))

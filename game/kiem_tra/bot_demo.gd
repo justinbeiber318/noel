@@ -5,6 +5,8 @@ extends SceneTree
 ##   khong_tron  không chụp, không trốn: vẫn phải qua được
 ##   ngoi_li     trốn rồi ngồi lì trong tủ
 ##   san         từ cổng: bị bắt thật một lần, rồi lẻn tới phòng trẻ em, xem hết tranh, tới màn kết
+##   chia        lão đứng ngoài: cửa phòng cuối khóa, đọc ba tờ giấy, thò tay vào lò lấy chìa, mở cửa; gợi ý, lưu giữa chừng
+##   luc_nha     như trên nhưng lão săn thật: đo xem né lão lục nhà mất bao lâu, bị bắt mấy lần
 ##   menu        chơi tiếp và chơi lại từ phòng trọ
 ## godot --headless --fixed-fps 60 --path game -s res://kiem_tra/bot_demo.gd -- <kịch bản> [thư mục ảnh]
 
@@ -100,8 +102,11 @@ func _chay() -> void:
 			await _vao([&"d_chong"], Vector3(0.9, 0.05, -0.9))
 			await call("_" + ten)
 		"san":
-			await _vao([&"d_chong", &"d_bat"], NhaOngLam.CHO_BAT_DAU)
+			await _vao([&"d_chong", &"d_bat", &"d_khoa", &"d_chia"], NhaOngLam.CHO_BAT_DAU)
 			await _san()
+		"chia", "luc_nha":
+			await _vao([&"d_chong", &"d_bat"], NhaOngLam.CHO_BAT_DAU)
+			await call("_" + ten)
 		"menu":
 			await _menu()
 	TienTrinh.xoa_tep()
@@ -283,6 +288,172 @@ func _san() -> void:
 	_kt(await _doi(func() -> bool: return _c.gd._bang.visible, 12), "hien bang het ban demo")
 	await _anh("h_het")
 	_kt(not FileAccess.file_exists(TienTrinh.tep), "xong thi xoa ban luu")
+
+
+# ---------- Lục nhà tìm chìa ----------
+## Chỗ đứng và chỗ nhìn của từng việc.
+const LUC: Array[Array] = [
+	[&"d_khoa", Vector3(-0.75, 0, -9.95), Vector3(-0.15, 1.05, -9.95)],
+	[&"d_giay_1", Vector3(-5.95, 0, -1.95), Vector3(-5.4, 0.46, -1.95)],
+	[&"d_giay_2", Vector3(-1.3, 0, -0.9), Vector3(-1.96, 1.0, -0.9)],
+	[&"d_giay_3", Vector3(-3.35, 0, -8.25), Vector3(-4.6, 0.76, -8.22)],
+	[&"d_chia", Vector3(-6.05, 0, -3.1), Vector3(-6.9, 0.6, -3.1)],
+]
+
+
+## Nhìn rồi bấm (giữ) phím dùng; có giấy thì cất. Trả về true nếu cờ đã đạt.
+func _luc(viec: Array, ten_anh := "") -> bool:
+	_nhin(viec[2])
+	await _cho(0.15)
+	if ten_anh != "":
+		await _anh(ten_anh)
+	_tay.y.dung = true
+	_tay.y.giu_dung = true
+	await _doi(func() -> bool: return _c.gd.dang_doc or TienTrinh.roi(viec[0]) or _c.kich._dang_bat, 3.5)
+	_tay.y.giu_dung = false
+	if _c.gd.dang_doc:
+		if ten_anh != "":
+			await _cho(0.6)
+			await _anh(ten_anh + "_doc")
+		_c.gd._dong_giay()
+		await _cho(0.2)
+	return TienTrinh.roi(viec[0])
+
+
+func _chia() -> void:
+	var k := _c.kich
+	k.set_physics_process(false)  # lão không ra
+	_kt(not _c.gd._viec.text.is_empty() and not k.chia._giay[2].visible, "chua co to giay tren ban an")
+	for i in LUC.size():
+		_kt(await _di(LUC[i][1], 20), "di toi %s" % LUC[i][0])
+		if i == 1:
+			_nhin(LUC[4][2])
+			_kt(k.chia.goi_y() == "d_goi_1" and not k.chia._tho_duoc(), "chua doc thi chua tho tay vao lo duoc")
+		_kt(await _luc(LUC[i], "k%d" % i), "xong %s" % LUC[i][0])
+		if i == 0:
+			_kt(_c.gd._viec.text == tr("d_viec_chia") and not k._cua_dang_mo(), "cua khoa, viec la tim chia")
+		if i == 2:
+			_kt(k.chia._giay[2].visible, "doc giay trong ao xong thi tren ban an co to giay")
+	_kt(k.chia._vung.all(func(v: VatTuongTac) -> bool: return v.loi_nhac in ["Cầm lên xem", "Lục túi áo"]), "loi nhac tieng Viet")
+	_kt(_c.gd._viec.text == tr("d_co_chia"), "co chia thi quay lai phong cuoi")
+	_kt(FileAccess.get_file_as_string(TienTrinh.tep).contains("d_chia"), "chia da ghi vao ban luu")
+	for x: Array in TimChia.XEM:
+		_nhin(x[1])
+	k.set_physics_process(true)
+	k.lao.hoat_dong = true  # coi như đã ra, để không thả thêm
+	k.nao.set_physics_process(false)
+	await _di(LUC[0][1], 20)
+	_nhin(LUC[0][2])
+	await _cho(0.2)
+	_tay.y.giu_dung = true
+	_kt(await _doi(func() -> bool: return k._cua_dang_mo(), 4), "co chia thi mo duoc cua")
+	_tay.y.giu_dung = false
+	_nguoi.rotation.y = -PI / 2
+	_tay.y.huong = Vector2(0, 1)
+	_kt(await _toi_doan(KichBanDemo.Doan.TRE, 4), "vao phong tre em")
+	_tay.y.huong = Vector2.ZERO
+
+
+## Né lão mà lục: lão ở xa và không thấy thì đi tiếp, gần thì chui tủ.
+func _luc_nha() -> void:
+	var k := _c.kich
+	var luc := Engine.get_physics_frames()
+	_tay.y.bat_den = true
+	var moc := 0
+	var da: Array[StringName] = []
+	k.nao.doi_trang_thai.connect(func(moi: NaoAI.TrangThai) -> void:
+		if moi in [NaoAI.TrangThai.DUOI, NaoAI.TrangThai.KIEM_TRA]:
+			print("  %4d s lao %s tai %s, nguoi %s ron=%s tron=%s" % [(Engine.get_physics_frames() - luc) / 60, NaoAI.TrangThai.keys()[moi], k.lao.global_position.snappedf(0.1), _nguoi.global_position.snappedf(0.1), _tay.y.ron_ren, _nguoi.dang_tron()]))
+	while (Engine.get_physics_frames() - luc) < 60 * 420 and not TienTrinh.roi(&"d_chia"):
+		for viec: Array in LUC:
+			if TienTrinh.roi(viec[0]) and not viec[0] in da:
+				da.append(viec[0])
+				print("  %4d s xong %s" % [(Engine.get_physics_frames() - luc) / 60, viec[0]])
+		if Engine.get_physics_frames() - luc > moc:
+			moc += 60 * 20
+			print("  %4d s nguoi %s tron=%s khoa=%s, lao %s %s" % [(Engine.get_physics_frames() - luc) / 60, _nguoi.global_position.snappedf(0.1), _nguoi.dang_tron(), _nguoi.khoa, k.lao.global_position.snappedf(0.1), NaoAI.TrangThai.keys()[k.nao.trang_thai]])
+		if k._dang_bat or _nguoi.khoa:
+			await _cho(0.5)
+			continue
+		for viec: Array in LUC:
+			if TienTrinh.roi(viec[0]) or viec[0] == &"d_giay_3" and not TienTrinh.roi(&"d_giay_2") or viec[0] == &"d_chia" and not TienTrinh.roi(&"d_giay_3"):
+				continue
+			if _nguoi.den_sang:  # đèn sáng thì lão thấy từ 15 m
+				_tay.y.bat_den = true
+			if k.lao.hoat_dong and not _di_duoc(viec[0]):
+				if not _nguoi.dang_tron():
+					await _chui_tu()
+				break
+			if await _len_toi(viec[1]):
+				await _luc(viec)
+			break
+		await physics_frame
+	var giay := (Engine.get_physics_frames() - luc) / 60
+	_kt(TienTrinh.roi(&"d_chia"), "ne lao luc nha tim duoc chia: %d giay, bi bat %d lan" % [giay, TienTrinh.so_lan_bi_bat])
+
+
+## Như người chơi nghe tiếng chân: lão đang ở phòng khác và quay lưng thì mới ra.
+func _di_duoc(viec: StringName) -> bool:
+	var k := _c.kich
+	if k.nao.trang_thai != NaoAI.TrangThai.TUAN_TRA:
+		return false
+	var p := k.lao.global_position
+	if viec in [&"d_khoa", &"d_giay_3"]:
+		return p.x < -4.0 and p.z > -4.5
+	return k.nao._moc % k.TUYEN.size() == 0 and p.z < -5.5  # vừa qua sảnh, đang đi về cuối hành lang
+
+
+func _len_toi(toi: Vector3) -> bool:
+	var k := _c.kich
+	if _nguoi.dang_tron():
+		if k.lao.hoat_dong and (k.lao.global_position.distance_to(_nguoi.global_position) < 4.0 or k.nao.trang_thai in [NaoAI.TrangThai.DUOI, NaoAI.TrangThai.TIM]):
+			await _cho(0.5)
+			return false
+		_tay.y.dung = true
+		await _cho(0.3)
+	_tay.y.ron_ren = true
+	var duong := NavigationServer3D.map_get_path(_nguoi.get_world_3d().navigation_map, _nguoi.global_position, toi, true)
+	duong.append(toi)
+	var i := 0
+	var vang := not k.lao.hoat_dong
+	for _k in 60 * 30:
+		if vang and k.lao.hoat_dong:  # lão vừa xuất hiện: nấp đã
+			_tay.y.huong = Vector2.ZERO
+			await _chui_tu()
+			return false
+		if i >= duong.size():
+			_tay.y.huong = Vector2.ZERO
+			return true
+		if k._dang_bat or _nguoi.khoa:
+			break
+		if k.lao.hoat_dong and k.lao.global_position.distance_to(_nguoi.global_position) < 2.5:
+			_tay.y.huong = Vector2.ZERO
+			await _chui_tu()
+			return false
+		var lech := (duong[i] - _nguoi.global_position) * Vector3(1, 0, 1)
+		if lech.length() < 0.15:
+			i += 1
+			continue
+		_nguoi.rotation.y = atan2(-lech.x, -lech.z)
+		_nguoi.dau.rotation.x = 0.0
+		_tay.y.huong = Vector2(0, 1)
+		await physics_frame
+	_tay.y.huong = Vector2.ZERO
+	return false
+
+
+func _chui_tu() -> void:
+	var tot: ChoTron
+	for ten: String in ["TuSanh", "TuPhongKhach", "TuPhongAn"]:
+		var tu: ChoTron = _c.get_node("NhaBayGio/" + ten)
+		if tot == null or tu.global_position.distance_to(_nguoi.global_position) < tot.global_position.distance_to(_nguoi.global_position):
+			tot = tu
+	_tay.y.ron_ren = false
+	await _di(tot.vi_tri_ra(), 5)
+	_nhin(tot.global_position + Vector3.UP)
+	await _cho(0.1)
+	_tay.y.dung = true
+	await _cho(0.3)
 
 
 ## Một lượt lẻn như người chơi: tắt đèn, rón rén vào tủ sảnh, đợi lão qua phòng khách rồi mới ra hành lang mở cửa.
