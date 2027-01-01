@@ -113,6 +113,7 @@ Mỗi đứa giữ một mảnh ký ức của đêm đó. Muốn có thì phả
 | Bị bắt, đau thật, tỉnh dậy sau cửa trước | Ông tưởng cô là người của trại nên ra tay, rồi kéo cô ra cửa để đuổi đi |
 | Cửa trước kẹt cứng, bị nhốt trong nhà | Tí khóa cửa, vì ngoài cổng có người đang đợi |
 | Pin mất mỗi lần bị bắt | Bo lấy trộm để chơi |
+| Người cháy đen bò trong nhà, tưởng là nạn nhân của lão (chốt 02/01/2027) | Chính là ông Khang đêm 2006, đang cố bò lên lấy chìa hầm. Cái chuông bên hông là chuông của lão |
 | Hai người từng ở đây đều biến mất | Không ai mất trong nhà. Họ mất **ngoài cổng** |
 | Hương trên bàn thờ bố tắt rồi bùng cháy | Bố báo rằng có người đang đợi |
 

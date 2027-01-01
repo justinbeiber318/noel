@@ -258,7 +258,8 @@ func _thay_dau_ung() -> void:
 	gd.thoai("c1_43_ha")
 
 
-## Hai bàn tay vỗ vào kính từ ngoài sân, để lại dấu đỏ. Im một lúc, rồi khuôn mặt cháy dập vào giữa.
+## Hai bàn tay vỗ vào kính từ ngoài sân, để lại dấu đỏ. Im một lúc, đèn pin tắt: trong kính có bóng người cháy
+## ngay sau lưng An, mỗi lần chớp một gần. An quay phắt lại thì không có ai. Nó ở trong nhà, không phải ngoài sân.
 func _vo_kinh() -> void:
 	var gan := 0 if nguoi.global_position.distance_to(KINH[0]) < nguoi.global_position.distance_to(KINH[1]) else 1
 	var manh := linear_to_db(maxf(0.001, CaiDat.am_luong_hu))
@@ -270,18 +271,38 @@ func _vo_kinh() -> void:
 	gd.thoai("c1_44_ha")
 	await _cho(1.5)
 	var b := kich.nha.bong_ma
-	var cho := KINH[gan] + Vector3(0.16, -0.08, 0.02)
-	b.hien_dau(cho + Vector3(0, 0, 0.3), cho + Vector3(0, -0.05, -2), 0.15)
-	b.dau.scale = Vector3.ONE * 1.35  # dí sát kính nên trông to, ngực khuất dưới bậu cửa
-	b.roi(cho + Vector3(0.35, -0.3, -0.45), 1.1, 1.3)
-	var t := create_tween()
-	t.tween_property(b.dau, "global_position", cho, 0.07)
-	await t.finished
-	AmThanh.phat_tai(self, "vo_kinh", cho, manh + 5.0, 6.0)
-	AmThanh.phat(self, "gao_bo", manh - 5.0)
-	nguoi.rung(0.9, 0.6)
-	await _cho(0.75)
+	var giua := KINH[gan] + Vector3(0.26, 0.02, 0.0)  # lệch khỏi dấu tay
+	var den_cu := nguoi.den_sang
+	nguoi.khoa = true
+	CanhBat.quay_mat_ve(nguoi, giua, 0.35)
+	AmThanh.phat(self, "den_chap", -8.0)
+	nguoi.dat_den(false)
+	await _cho(0.9)
+	# Bóng trong kính là hình đặt phía ngoài, đúng hướng mắt nhìn qua ô cửa
+	var mat := nguoi.mat.global_position
+	var huong := (giua - mat).normalized()
+	for xa: float in [1.5, 0.8, 0.3]:
+		b.vl.set_shader_parameter(&"sang", 9.0)
+		b.vl.set_shader_parameter(&"mat_sang", 0.7)
+		b.hien_dau(giua + huong * xa + Vector3.DOWN * 0.04, mat, 0.12)
+		b.dau.scale = Vector3.ONE * (1.9 if xa < 0.5 else 1.4)
+		b.roi(giua + huong * (xa - 0.22) + Vector3(0.12, 0.3, 0.02), 1.3, 0.75)  # tầm ngắn, không hắt vào rèm
+		AmThanh.phat_tai(self, "tho_lao", nguoi.mat.to_global(Vector3(0.1, 0, 0.4)), -2.0, 1.2)
+		await _cho(0.75 if xa > 0.5 else 0.55)
+		if xa > 0.5:
+			b.tat()
+			await _cho(0.3)
+	AmThanh.phat(self, "gao_bo", manh - 4.0)
+	nguoi.rung(1.0, 0.5)
+	await _cho(0.3)
+	CanhBat.quay_mat_ve(nguoi, mat - huong * 2.0 + Vector3.DOWN * 0.15, 0.24)
+	await _cho(0.12)
 	b.tat()
+	await _cho(0.5)
+	nguoi.dat_den(den_cu)
+	await _cho(0.9)
+	nguoi.khoa = false
+	gd.thoai("c1_78_ha")
 
 
 ## Cửa phòng trẻ em bị đập từ bên trong, rồi im, rồi có tiếng nín cười sau cánh cửa.

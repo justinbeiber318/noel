@@ -99,6 +99,7 @@ c1_74_ha,Ghê quá… Nó bám vào mặt mình…,God… It was on my face…
 c1_75_ha,Không có ai. …Không có ai cả.,Nobody. …There's nobody there.
 c1_76_ha,Cái gì… cái gì vừa bò theo mình?,What… what was crawling after me?
 c1_77_ha,"Ăn trộm, đốt nhà, rồi chạy xuống trượt chân ngã… Mà sao người lại hướng lên trên nhỉ?","Robbed the place, torched it, slipped running down… So why is he facing up the stairs?"
+c1_78_ha,Không phải ngoài sân… Nó ở ngay sau lưng mình.,It wasn't outside… It was right behind me.
 c2_01_ha,Hải. Thám tử tư.,Hải. Private detective.
 c2_02_ha,Có người lên đây trước mình rồi.,Someone came up here before me.
 c2_03_ha,Sếp nói dối mình.,My boss lied to me.
@@ -406,7 +407,7 @@ a_ket,"Lão ngồi thu lu sau két, nhìn thẳng vào mình.","It's crouched be
 a_giuong,Lão đang cúi xuống giường ông Lâm.,It's leaning over Lâm's bed.
 p_giuong,"Cả dãy trẻ con đứng cạnh giường, nhìn mình.","A row of children by the beds, looking at me."
 p_keo,Có người cháy đen bò trên vệt kéo.,"Someone burned black, crawling on the drag marks."
-p_tay,Trong vách toàn mặt người há miệng.,"Faces in the wall, mouths wide open."
+p_tay,Có khuôn mặt há miệng trồi ra từ vách.,"A face pushing out of the wall, mouth wide open."
 p_ung,"Trong ảnh, lão đứng ngay trên vết ủng.","In the photo, it stands right in the boot prints."
 p_bong,Có đứa trẻ nép cạnh lò sưởi.,"A child, pressed up against the fireplace."
 p_mu,Lão ở đây từ hồi năm 2006 rồi.,It's been here since 2006.

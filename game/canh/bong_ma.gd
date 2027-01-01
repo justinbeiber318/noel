@@ -48,6 +48,8 @@ func tat() -> void:
 	bo.visible = false
 	_den.visible = false
 	vl.set_shader_parameter(&"cat", -10.0)
+	vl.set_shader_parameter(&"sang", 1.0)
+	vl.set_shader_parameter(&"mat_sang", 0.16)
 
 
 ## cui: gập cả người về trước (radian). vo: dáng đang vồ. nhin: chỗ mắt hướng tới.

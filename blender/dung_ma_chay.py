@@ -1,6 +1,6 @@
 """Người cháy đen: nửa người trên (ma_dau) và cả người đang bò lết (ma_bo). Dùng ở game/canh/bong_ma.gd.
 Đầu nắn từ mẫu người CC0 (Human Base Meshes, Blender Studio), không phải người thật. Da vẽ bằng vat_lieu/da_chay_den.gdshader.
-Màu đỉnh: đỏ = hốc tối, lục = con ngươi, lam = răng.
+Màu đỉnh: đỏ = hốc tối, lục = con ngươi, lam = răng, lục và lam cùng lúc = chuông đồng.
 blender -b --factory-startup -P blender/dung_ma_chay.py
 """
 import math
@@ -204,8 +204,40 @@ for v, nm in zip(than.data.vertices, [v.normal.copy() for v in than.data.vertice
     tay = min(1, max(0, (vai[1].y + .05 - p.y) / .2)) if p.y < vai[1].y else 0
     v.co += nm * (.0035 * noise.fractal(p * 34, 1, 2, 4) + .016 * (1 - .8 * tay) * noise.fractal(p * 9, 1, 2, 2))
 to_mau(than, np.zeros((len(than.data.vertices), 3)))
+# Dây buộc ngang lưng và cái chuông trâu, như chuông lão đeo: manh mối hai người là một, đừng bỏ
+deo = []
+
+
+def them_deo(mau):
+    bpy.ops.object.shade_smooth()
+    to_mau(C.object, np.tile(mau, (len(C.object.data.vertices), 1)))
+    deo.append(C.object)
+
+
+bpy.ops.mesh.primitive_torus_add(major_radius=1, minor_radius=.055, major_segments=40, minor_segments=8, location=(.015, .37, .125), rotation=(math.pi / 2, 0, 0))
+C.object.scale = (.116, .114, .116)
+bpy.ops.object.transform_apply(scale=True, rotation=True)
+them_deo([.25, 0, 0])
+vong = [(.004, .072), (.022, .068), (.034, .056), (.039, .035), (.043, .005), (.049, -.025), (.058, -.048), (.061, -.056), (.055, -.056), (.042, -.02), (.03, .03)]
+SO, TO = 24, 1.3
+dinh = [(r * TO * math.cos(math.tau * i / SO), r * TO * math.sin(math.tau * i / SO), z * TO) for r, z in vong for i in range(SO)]
+matf = [(k * SO + i, k * SO + (i + 1) % SO, (k + 1) * SO + (i + 1) % SO, (k + 1) * SO + i) for k in range(len(vong) - 1) for i in range(SO)]
+luoi = bpy.data.meshes.new("chuong")
+luoi.from_pydata(dinh, [], matf)
+vc = bpy.data.objects.new("chuong", luoi)
+C.collection.objects.link(vc)
+chon(vc)
+# Rơi xuống cạnh hông, miệng chuông xuôi về phía chân
+vc.matrix_world = Matrix.Translation((.222, .50, .105)) @ Matrix.Rotation(math.radians(82), 4, "X") @ Matrix.Rotation(math.radians(-8), 4, "Y")
+bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+them_deo([0, 1, 1])
+a, b = Vector((.10, .375, .19)), Vector((.217, .412, .115))  # dây treo
+bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=.006, depth=(b - a).length, location=(a + b) / 2, rotation=(b - a).to_track_quat("Z", "Y").to_euler())
+them_deo([.25, 0, 0])
 chon(bo)
 than.select_set(True)
+for o in deo:
+    o.select_set(True)
 bpy.ops.object.join()
 
 for o, so in ((dau, 26000), (bo, 42000)):

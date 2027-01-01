@@ -75,7 +75,7 @@ func _dung_lao() -> void:
 		lao.dang.cap_nhat(1.0 / 60.0)
 
 
-## Mặt người há miệng trồi ra từ vách cháy trong bếp, cùng màu với vách.
+## Một khuôn mặt há miệng trồi ra từ vách cháy trong bếp, to hơn người thật. Chỉ một: cả trại chỉ có một người lớn chết cháy.
 func _dung_mat_vach() -> void:
 	var goc := BongMa.HINH.instantiate()
 	var mau := BongMa.lay(goc, "ma_dau")
@@ -84,15 +84,12 @@ func _dung_mat_vach() -> void:
 	vl.shader = preload("res://vat_lieu/da_chay_den.gdshader")
 	vl.set_shader_parameter(&"mat_sang", 0.0)
 	vl.set_shader_parameter(&"lot_da", 0.0)
-	vl.set_shader_parameter(&"sang", 3.0)
+	vl.set_shader_parameter(&"sang", 1.9)
 	vl.set_shader_parameter(&"cat", -0.135)
 	mau.material_override = vl
-	for o: Array in [[0.0, 1.3, 0.0, 1.05], [0.44, 1.02, 0.35, 0.92], [-0.38, 1.66, -0.3, 0.98]]:
-		var m: MeshInstance3D = mau.duplicate()
-		_nut[&"p_tay"].add_child(m)
-		m.top_level = true
-		m.transform = Transform3D(Basis.from_euler(Vector3(-0.1, -PI / 2.0, o[2])).scaled_local(Vector3.ONE * o[3]), Vector3(-1.93, o[1], -10.75 + o[0]))
-	mau.free()
+	_nut[&"p_tay"].add_child(mau)
+	mau.top_level = true
+	mau.transform = Transform3D(Basis.from_euler(Vector3(-0.1, -PI / 2.0, 0.12)).scaled_local(Vector3.ONE * 2.3), Vector3(-1.95, 1.42, -10.75))
 
 
 func hien(ma: StringName, co: bool) -> void:

@@ -27,6 +27,8 @@
 
 **Vì sao An lên lầu:** ổ khóa phòng cuối mới thay, nên chìa do chủ nhà giữ. Tầng trệt không có phòng ngủ nào, nên An đoán phòng chủ nhà ở trên lầu. Trong phòng làm việc có nhật ký ghi chỗ cất chìa.
 
+**Người cháy đen** (ảnh cầu thang, vệt kéo, vách bếp, cửa kính, bò theo lên thang) là **ông Khang trong đêm 2006**. Demo không nói ra, người chơi sẽ tưởng là nạn nhân của lão. Bên hông có cái chuông giống chuông lão đeo, không ai nhắc tới.
+
 **Hết demo, người chơi phải tin rằng:** lão là quỷ, lão bắt trẻ con nhét vào bao. Chưa ai được nghi ngờ điều đó.
 
 ---
@@ -222,7 +224,7 @@ Những đoạn cần đúng một chế độ (chụp hòm thư, flash thấy l
 |---|---|---|---|
 | Lịch tường | Trong ảnh có cái mặt treo ngược cạnh tờ lịch. | Giường tầng trên nền trại cũ | Cả dãy trẻ con đứng cạnh giường, nhìn mình. |
 | Kệ giày | Bóng trẻ con đổ lên kệ. Sau lưng mình có ai đâu? | Vệt kéo ở hành lang | Có người cháy đen bò trên vệt kéo. |
-| Chồng bát trong bếp | Chín cái bát, và một khuôn mặt cháy đen. | Vách bếp | Trong vách toàn mặt người há miệng. |
+| Chồng bát trong bếp | Chín cái bát, và một khuôn mặt cháy đen. | Vách bếp | Có khuôn mặt há miệng trồi ra từ vách. |
 | Cửa phòng kho | Có mặt người chen ra giữa hai tấm ván. | Vết ủng | Trong ảnh, lão đứng ngay trên vết ủng. |
 | Két sắt | Lão ngồi thu lu sau két, nhìn thẳng vào mình. | Đứa trẻ cạnh lò sưởi | Có đứa trẻ nép cạnh lò sưởi. |
 | Giường ông Lâm | Lão đang cúi xuống giường ông Lâm. | Lão cuối hành lang lầu | Lão ở đây từ hồi năm 2006 rồi. |
@@ -381,7 +383,7 @@ Phải lên xuống cầu thang **ba lượt**. Mỗi lần An tìm thêm đư�
 |---|---|---|
 | 🟡 Lại gần cái tủ vừa nấp | Vết ủng dính tuyết dẫn tới đúng cái tủ | Vết ủng… đi thẳng tới cái tủ mình vừa trốn. |
 | 🟡 Ở tầng trệt gần phòng cuối, chưa có chìa | Lại nghe tiếng khóc | |
-| 🔴 Đã đọc nhật ký, ở gần cửa sổ phòng khách | Hai bàn tay vỗ vào kính từ ngoài sân, để lại dấu đỏ. Im một lúc, rồi một khuôn mặt cháy đen dập vào kính | Ai… ai ngoài đấy? |
+| 🔴 Đã đọc nhật ký, ở gần cửa sổ phòng khách | Hai bàn tay vỗ vào kính từ ngoài sân, để lại dấu đỏ. Im một lúc, đèn pin tắt: trong kính có bóng người cháy ngay sau lưng An, mỗi lần hiện một gần. An quay phắt lại thì không có ai | Ai… ai ngoài đấy? / Không phải ngoài sân… Nó ở ngay sau lưng mình. |
 | 🟡 Đã đọc nhật ký, lại gần phòng cuối | Cửa bị đập từ bên trong, rồi có tiếng nín cười | Vừa khóc xong mà… sao lại cười? |
 | 🟡 Đã lục túi áo, lại gần cây thông | Cây thông tự sáng đèn rồi tắt | Nhà này làm gì còn điện… |
 | 🔴 Bước vào phòng ăn | Cái nồi trên tủ bếp tự rơi xuống sàn | |
@@ -459,5 +461,5 @@ Bức cuối: người áo đỏ, cái bao, mấy cái đầu trẻ con thò ra.
 ## Còn chờ duyệt
 - Bị bắt thì tỉnh trong sảnh thay vì ở cổng, và ảnh hưởng của nó tới bản chính thức (`07_KICH_BAN.md`, mục 3 và 6).
 - Lời ghi của 12 ảnh phụ.
-- Lời mặc định: `c0_24`–`c0_28`, các câu `c1_25`–`c1_77` chưa có trong kịch bản gốc, tin của sếp `sep_q*`, và các tờ giấy trong nhà ông Lâm.
+- Lời mặc định: `c0_24`–`c0_28`, các câu `c1_25`–`c1_78` chưa có trong kịch bản gốc, tin của sếp `sep_q*`, và các tờ giấy trong nhà ông Lâm.
 - Tiếng trẻ con khóc và tiếng cào gỗ là **tiếng máy tạo, dùng tạm**, cần giọng thu thật.

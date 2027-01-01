@@ -603,9 +603,10 @@ func _la() -> void:
 		_kt(await _doi(func() -> bool: return _c.gd._phu_de.text == tr(x[4]), 8), "co loi: %s" % x[0])
 		await _anh("la_%s" % x[0])
 		if x[0] == &"kinh":
-			_kt(await _doi(func() -> bool: return _c.bong_ma.dau.visible, 6), "mat chay dap vao kinh")
-			await _cho(0.3)
+			_kt(await _doi(func() -> bool: return _c.bong_ma.dau.visible, 6), "bong nguoi chay trong kinh")
+			await _cho(2.3)
 			await _anh("la_kinh_mat")
+			_kt(await _doi(func() -> bool: return _c.gd._phu_de.text == tr("c1_78_ha"), 6) and not _nguoi.khoa and not _c.bong_ma.dau.visible and _nguoi.den_sang, "quay lai khong co ai, den sang, di tiep duoc")
 			await _cho(1.5)
 			l._nghi = 1.5  # rời chỗ này rồi mới tới chuyện sau
 		await _cho(1.0)

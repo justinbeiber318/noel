@@ -136,6 +136,7 @@ Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`
 | `c1_75_ha` | Hạ An | Không có ai. …Không có ai cả. | Tự nhủ, run | Lão biến mất ở hành lang |
 | `c1_76_ha` | Hạ An | Cái gì… cái gì vừa bò theo mình? | Hoảng, hụt hơi | Người cháy bò theo lên thang |
 | `c1_77_ha` | Hạ An | Ăn trộm, đốt nhà, rồi chạy xuống trượt chân ngã… Mà sao người lại hướng lên trên nhỉ? | Lẩm bẩm, thấy lạ | Vừa hạ máy sau bằng chứng 1, bỏ lửng |
+| `c1_78_ha` | Hạ An | Không phải ngoài sân… Nó ở ngay sau lưng mình. | Thì thào, lạnh người | Vừa quay lại từ cửa kính, không thấy ai |
 
 ### Chương 2
 | Mã | Ai | Lời | Cảm xúc | Cách đọc |
