@@ -131,14 +131,14 @@ func _di(toi: Vector3, giay := 12.0) -> bool:
 ## Đứng giữa sảnh làm ồn cho lão tới vồ, rồi cất lão đi để bot lục nhà.
 func _bi_duoi() -> void:
 	var k := _c.kich
-	await _di(Vector3(-0.6, 0, -2.0), 16)
+	await _di(Vector3(-0.5, 0, -3.6), 16)
 	for _i in 60:
 		if k._dang_bat:
 			break
 		_nguoi.bao_tieng(12.0)
 		await _cho(1.0)
 	_kt(k._dang_bat, "lam on thi bi bat")
-	_kt(await _doi(func() -> bool: return not k._dang_bat and not _nguoi.khoa, 40), "ve cong di duoc")
+	_kt(await _doi(func() -> bool: return not k._dang_bat and not _nguoi.khoa, 40), "tinh day di duoc")
 	k.lao.hoat_dong = false
 	k.nao.set_physics_process(false)
 
@@ -172,15 +172,32 @@ func _them() -> void:
 	print("--- anh phu tang tret")
 	for ma: StringName in [&"p_keo", &"p_ung", &"p_tay", &"a_bat"]:
 		await _phu_di(ma)
+	print("--- nhat pin")
+	for v: VatTuongTac in [_c.pin_nhat.vat[3], _c.pin_nhat.vat[0]]:
+		var duong := NavigationServer3D.map_get_path(_nguoi.get_world_3d().navigation_map, _nguoi.global_position, v.global_position, true)
+		await _di(duong[-1], 30)
+		_nhin(v.global_position)
+		await _cho(0.6)
+		_tay.y.dung = true
+		await _cho(3.0)
+		_kt(TienTrinh.roi(v.ma), "nhat %s" % v.ma)
+	print("--- ba kieu chuot")
+	await _chuot()
 	var hp: HoangPhe = _c.get_node(^"NhaBayGio/HoangPhe")
 	_kt(hp.da_tuot, "vai trum ghe da tuot")
 	_kt(await _di(Vector3(-3.6, 0, -3.2), 30), "quay lai phong khach")
 	_nhin(HoangPhe.GHE + Vector3.UP * 0.6)
 	await _cho(2.5)
 	await _chong(1, &"p_bong")
+	print("--- an gian khi tron tim, hai lan")
+	await _an_gian()
+	print("--- len thang, co thu bo theo")
+	await _bo_theo()
 	print("--- anh phu tren lau")
 	for ma: StringName in [&"a_kho", &"a_ket", &"p_giuong", &"a_giuong"]:
 		await _phu_di(ma)
+	print("--- lao toi gan theo den chop")
+	await _lao_toi()
 	print("--- chong anh cuoi, lao len lau")
 	TienTrinh.so_lan_bi_bat = KichBanDemo.LAN_KET_GIO - 1  # như đã bị bắt ba lần
 	k.lao.xuat_hien(true, KichBanDemo.TUYEN[0], 0.0)
@@ -196,9 +213,72 @@ func _them() -> void:
 	print("--- bi bat hai lan, dien thoai ket o 23:59")
 	await _bi_vo()
 	await _cho(2.0)
-	await _di(Vector3(-0.6, 0, -2.0), 16)
+	await _di(Vector3(-0.5, 0, -3.6), 16)
 	await _bi_vo()
 	await _cho(4.0)
+
+
+func _hu_vat() -> HuVat:
+	var h: HuVat = _c.get_node(^"NhaBayGio/HuVat")
+	(_c.get_node(^"NhaBayGio/ChuyenLa") as ChuyenLa)._nghi = 0.0
+	return h
+
+
+func _chuot() -> void:
+	for x: Array in [[Vector3(-4.2, 0, -6.9), Vector3(-6.6, 0.6, -6.9)], [Vector3(-1.0, 0, -7.4), Vector3(-1.0, 0.7, -12.9)], [Vector3(-4.6, 0, -3.3), Vector3(-7.0, 1.2, -3.3)]]:
+		var h := _hu_vat()
+		var lan: int = h.da.get(&"chuot", 0)
+		if lan >= 3:
+			return
+		await _di(x[0], 30)
+		_nhin(x[1])
+		await _cho(0.6)
+		_hu_vat()._cho_chuot = 0.0
+		_kt(await _doi(func() -> bool: return h.da.get(&"chuot", 0) > lan, 5), "chuot lan %d" % (lan + 1))
+		await _cho(6.0)
+
+
+func _an_gian() -> void:
+	var bo := _c.kich.chia.bo
+	for lan: int in [1, 2]:
+		await _di(LUC[6][1], 30)
+		_nhin(LUC[6][2])
+		await _cho(0.8)
+		bo.bat_dau()
+		await _doi(func() -> bool: return bo._dem == 4, 12)
+		bo.ti_hi()
+		_kt(await _doi(func() -> bool: return not _nguoi.khoa, 12), "an gian lan %d: bi hu" % lan)
+		await _cho(2.5)
+	_c.gd.viec("")
+
+
+func _bo_theo() -> void:
+	var h := _hu_vat()
+	h.da.erase(&"bo")
+	await _di(Vector3(1.6, 0, -1.2), 30)
+	_hu_vat()
+	_nhin(Vector3(1.6, 3.0, -6.0))
+	await _cho(0.5)
+	_tay.y.huong = Vector2(0, 1)
+	_kt(await _doi(func() -> bool: return h.da.has(&"bo"), 6), "co thu bo theo")
+	await _cho(1.0)
+	_tay.y.huong = Vector2.ZERO
+	await _cho(0.8)
+	_nhin(Vector3(1.6, 0.6, -1.9))
+	await _cho(5.0)
+
+
+func _lao_toi() -> void:
+	TienTrinh.dat(&"d_giay_2")
+	var h := _hu_vat()
+	h.da[&"bong"] = 1
+	h.da[&"gay"] = 1
+	h.da.erase(&"dan_toi")
+	await _di(Vector3(-1.0, 0, -8.3), 40)
+	_hu_vat()
+	_nhin(Vector3(-1.0, 1.3, -12.9))
+	_kt(await _doi(func() -> bool: return h.da.has(&"dan_toi"), 6), "den chop")
+	await _cho(5.0)
 
 
 ## Làm ồn tới khi bị vồ, rồi đợi tỉnh dậy và xem xong điện thoại.
@@ -234,7 +314,7 @@ func _phu_di(ma: StringName) -> void:
 	await _gio_may(String(ma).begins_with("p_"))
 	_tay.y.chup = true
 	_kt(await _doi(func() -> bool: return SoTay.co(ma), 4), "chup %s" % ma)
-	await _cho(1.6)
+	await _cho(5.0 if ma in AnhMa.CO else 1.6)  # tấm ảnh có ma phóng to giữa màn hình
 	_tay.y.giu_may = false
 	await _cho(0.4)
 

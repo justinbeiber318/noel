@@ -29,8 +29,8 @@ Mục tiêu: người chơi hiểu máy ảnh thấy được quá khứ, bị l
 | 2 | Chụp hòm thư, cửa tự mở, bước vào thì cửa sập lại. Vào sảnh và phòng khách: bụi, cây thông khô, lịch cũ, tên Lâm. Quả châu đỏ tự lăn ra sảnh, tiếng ủng trên trần | 3–4 |
 | 3 | Giơ máy ảnh: trong ống kính là trại cháy đen. Mini game Chồng ảnh, lấy bằng chứng 1 | 2–3 |
 | 4 | Hai tiếng chuông. Flash thấy lão cuối hành lang. Trốn tủ, có tiếng "Suỵt" | 2 |
-| 5 | Bị bắt lần đầu theo sắp đặt, tỉnh dậy ở cổng | 1 |
-| 6 | Quay lại nhà, lão săn thật. Phòng trẻ em bị khóa: lục nhà tìm chìa trong lúc né lão (nhật ký ở phòng khách, mẩu giấy trong túi áo, tờ giấy tự hiện trên bàn ăn, rồi miệng lò sưởi). Trong lò chỉ có giấy của Bo: úp mặt đếm tới mười, lần theo tiếng gõ qua ba chỗ, chìa nằm trong chiếc giày thứ ba. Lẻn qua hành lang mở cửa. Dọc đường có bốn chuyện lạ: lối ủng dẫn tới cái tủ vừa nấp, bàn tay vỗ kính, cửa bị đập từ bên trong, cây thông tự sáng đèn | 11–16 |
+| 5 | Bị bắt lần đầu theo sắp đặt, tỉnh dậy trên sàn sảnh, cửa trước kẹt | 1 |
+| 6 | Bị nhốt trong nhà, lão săn thật. Phòng trẻ em bị khóa: lục nhà tìm chìa trong lúc né lão (nhật ký ở phòng khách, mẩu giấy trong túi áo, tờ giấy tự hiện trên bàn ăn, rồi miệng lò sưởi). Trong lò chỉ có giấy của Bo: úp mặt đếm tới mười, lần theo tiếng gõ qua ba chỗ, chìa nằm trong chiếc giày thứ ba. Lẻn qua hành lang mở cửa. Dọc đường có bốn chuyện lạ: lối ủng dẫn tới cái tủ vừa nấp, bàn tay vỗ kính, cửa bị đập từ bên trong, cây thông tự sáng đèn | 11–16 |
 | 7 | Tranh của Na tự hiện: người áo đỏ nhét trẻ con vào bao. Hai tiếng chuông sau lưng, màn hình tắt, hiện tên game | 1 |
 
 **Không có trong demo:** đường đèo, phần còn lại của chương 2, chương 3–6, chín mini game còn lại, lồng tiếng đầy đủ.

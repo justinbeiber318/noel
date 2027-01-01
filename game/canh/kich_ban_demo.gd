@@ -17,7 +17,7 @@ const DUNG_MOC: Array[float] = [6.0, 0.0, 0.0, 1.5, 1.5, 0.0, 5.0, 0.0, 1.0, 0.0
 const TUYEN_TREN: Array[Vector3] = [Vector3(-6.6, 3.2, -7.0), Vector3(-4.55, 3.2, -9.0), Vector3(-4.6, 3.2, -12.05), Vector3(-2.75, 3.2, -12.0), Vector3(-1.5, 3.2, -9.0), Vector3(-1.45, 3.2, -7.0), Vector3(1.6, 3.2, -7.0)]
 const DUNG_TREN: Array[float] = [3.0, 1.5, 2.0, 2.5, 0.0, 1.0, 3.0]
 const TIENG_KHOC := Vector3(1.9, 0.8, -10.6)
-## Tin của sếp mỗi lần An tỉnh ở cổng, theo số lần bị bắt. Lần đầu (cảnh sắp đặt) An thử cầu cứu mà tin không đi.
+## Tin của sếp mỗi lần An tỉnh dậy sau cửa trước, theo số lần bị bắt. Lần đầu (cảnh sắp đặt) An thử cầu cứu mà tin không đi.
 const TIN_SEP: Array[Array] = [
 	[["toi", "sep_q0a"], ["toi", "sep_q0b"], ["chon", "sep_q_an"], ["hong"]],
 	[["toi", "sep_q1a"], ["toi", "sep_q1b"]],
@@ -48,6 +48,8 @@ const CHO_BONG: Array[Vector3] = [Vector3(-1.0, 0, -3.4), Vector3(-1.0, 0, -8.6)
 ## Người chơi vừa vào nhà thì lão còn nấn ná trong phòng ăn ngần này giây, đủ để nhìn quanh và nấp.
 @export var giay_nan_na: float = 7.0
 @export var tam_nghe_tim: float = 9.0
+## Vừa tỉnh dậy: lão chưa ra cho tới khi An đi khỏi chỗ nằm, hoặc hết ngần này giây.
+@export var giay_yen: float = 9.0
 ## Đi hết ngần này vòng thì lão đổi tầng: tầng trệt, tầng hai.
 @export var so_vong: Array[int] = [3, 2]
 ## Bắt đầu chồng ảnh trên lầu được ngần này giây thì lão đi lên.
@@ -73,7 +75,8 @@ var _vua_co_chia := false
 var _da_len := false
 var _cho_khoc: float = 0.0
 var _cho_ra := Vector3.ZERO
-var _xich := Node3D.new()
+var _vet_lan := Decal.new()
+var _gio_yen: float = 0.0
 var _loa_khoc := AudioStreamPlayer3D.new()
 var _canh_bat := CanhBat.new()
 var _nen := AudioStreamPlayer.new()
@@ -92,7 +95,6 @@ var _tim := AudioStreamPlayer.new()
 @onready var _cua_truoc: Node3D = $"../CuaTruoc"
 @onready var _vat_kho: VatTuongTac = $"../MoCuaKho"
 @onready var _vat_cua_truoc: VatTuongTac = $"../MoCuaTruoc"
-@onready var _vat_cong: VatTuongTac = $"../NhaBayGio/XemDuoc/CongSat"
 @onready var _chup_thu: BangChung = $"../ChupThu"
 @onready var _anh_mat: OmniLight3D = $"../AnhMat"
 @onready var _den_xe: SpotLight3D = $"../DenXe"
@@ -114,7 +116,7 @@ func _ready() -> void:
 	_loa_khoc.unit_size = 5.0
 	_loa_khoc.position = TIENG_KHOC
 	nha.add_child.call_deferred(_loa_khoc)
-	_dung_xich()
+	_dung_vet_lan()
 	lao.san_go = true
 	_dat_tang(false)
 	nao.set_physics_process(false)
@@ -259,7 +261,7 @@ func _qua_cua() -> bool:
 	return nha.trong_nha and nguoi.global_position.z < -0.6 and toi.length() > 1.75
 
 
-## Cửa sập và kẹt cứng. Lần nào vào nhà cũng vậy, không thì người chơi chạy ngược ra sân được.
+## Cửa sập và kẹt cứng, từ đây tới hết demo không mở lại: bị bắt cũng tỉnh dậy trong nhà.
 func _dong_sap() -> void:
 	_cua_truoc_mo = false
 	var t := create_tween()
@@ -315,9 +317,11 @@ func _physics_process(delta: float) -> void:
 				_khoc_tiep(delta)
 			if lao.hoat_dong and nao._moc >= nao.tuyen.size() * so_vong[1 if _lao_tren else 0]:
 				_dat_tang(not _lao_tren)
-			if _cua_truoc_mo and not nguoi.khoa and _qua_cua():
-				_dong_sap()
-			if not _dang_bat and not lao.hoat_dong and not chia.bo.dang_choi and nha.trong_nha and nguoi.global_position.z < -0.6:
+			if not nguoi.khoa:
+				_gio_yen -= delta
+				if nguoi.global_position.distance_to(NhaOngLam.CHO_TINH) > 1.8:
+					_gio_yen = 0.0
+			if not _dang_bat and not nguoi.khoa and _gio_yen <= 0.0 and not lao.hoat_dong and not chia.bo.dang_choi:
 				_tha_lao()
 			if nha.trong_nha and TienTrinh.roi(&"d_khoa") and not TienTrinh.roi(&"d_chia") and not chia.bo.dang_choi:
 				_gio_tim += delta
@@ -584,7 +588,7 @@ func _bi_bat() -> void:
 	_dang_bat = false
 	if sap_dat:
 		TienTrinh.dat(&"d_bat")
-	TienTrinh.luu(Transform3D(Basis.IDENTITY, NhaOngLam.CHO_BAT_DAU))
+	TienTrinh.luu(NhaOngLam.cho_tinh())
 	if not sap_dat and TienTrinh.so_lan_bi_bat < LAN_KET_GIO:
 		await gd.dong_chu("bao_mat_gio", 1.6)
 	await _tinh_day(sap_dat)
@@ -596,7 +600,7 @@ func _mat_pin() -> void:
 	SoTay.pin_du = maxi(0, SoTay.pin_du - 1)
 
 
-## Tỉnh dậy bên cổng. lan_dau: vừa qua cảnh sắp đặt. co_tin: rút điện thoại ra, tin của sếp; chơi tiếp từ bản lưu thì không.
+## Tỉnh dậy trên sàn, sát cửa trước đã kẹt: lão lôi An ra tới đó rồi bỏ lại. lan_dau: vừa qua cảnh sắp đặt. co_tin: rút điện thoại ra, tin của sếp; chơi tiếp từ bản lưu thì không.
 func _tinh_day(lan_dau: bool, co_tin := true) -> void:
 	_im = false
 	_cho_bong = false
@@ -604,18 +608,19 @@ func _tinh_day(lan_dau: bool, co_tin := true) -> void:
 	lao.xuat_hien(false)
 	_vua_co_chia = false
 	_loa_khoc.stop()
-	_xich.visible = true
-	_vat_cong.ma = &"c1_51_ha"
+	_vet_lan.visible = true
 	_dat_cua_tre(false)
-	dat_cua_truoc(true)
+	dat_cua_truoc(false)
 	_vat_cua.cho_dung(true)
 	_vat_cua.giu_giay = giay_mo_cua
 	chia.bo.dung_lai()
 	chia.cap_nhat()
 	tranh.dat(0.0)
 	$"../TrangPhongTre/Hat".light_energy = 0.0
-	nguoi.dat_cho(TienTrinh.tai_lai())
-	nguoi.dau.position.y = 0.35  # nằm dưới tuyết rồi nhổm dậy
+	nha.bong_ma.tat()
+	TienTrinh.tai_lai()
+	nguoi.dat_cho(NhaOngLam.cho_tinh())
+	nguoi.dau.position.y = 0.35  # nằm trên sàn rồi nhổm dậy
 	nguoi.dau.rotation.x = 0.5
 	nguoi.co_den = true
 	nguoi.dat_den(true)
@@ -624,12 +629,85 @@ func _tinh_day(lan_dau: bool, co_tin := true) -> void:
 	await gd.man_den(0.0, 2.0)
 	if lan_dau:
 		await gd.thoai("c1_07_ha")
+		await _dap_cua_truoc()
 	if co_tin:
 		await _xem_dien_thoai(lan_dau)
+		if TienTrinh.so_lan_bi_bat == 1 and not lan_dau:
+			await gd.thoai("c1_69_ha")
+	_gio_yen = giay_yen
 	_tha()
+	_viec_san()
 	if lan_dau:
 		await gd.thoai("c1_16_ha")
-	_viec_san()
+		await gd.thoai("c1_67_ha")
+
+
+## An lao vào đập cửa, giật nắm: không nhúc nhích. Người chơi phải thấy là không ra được.
+func _dap_cua_truoc() -> void:
+	CanhBat.quay_mat_ve(nguoi, _vat_cua_truoc.global_position + Vector3.UP * 0.2, 0.5)
+	create_tween().tween_property(nguoi, "global_position:z", -0.75, 0.7).set_trans(Tween.TRANS_SINE)
+	await _cho(0.75)
+	for giay: float in [0.42, 0.3, 0.3, 0.55]:
+		AmThanh.phat_tai(nha, "dap_cua", _vat_cua_truoc.global_position, 3.0, 5.0, 0.06)
+		nguoi.rung(0.35, 0.22)
+		var t := create_tween()
+		t.tween_property(_cua_truoc, "rotation:y", 0.014, 0.03)
+		t.tween_property(_cua_truoc, "rotation:y", 0.0, 0.1)
+		await _cho(giay)
+	AmThanh.phat_tai(nha, "xich", _vat_cua_truoc.global_position, -8.0)
+	await gd.thoai("c1_68_ha")
+
+
+## Bo bắt quả tang ăn gian lúc đang úp mặt. Màn hình đang đen. Lần ba thì bị bắt thật: trả về true.
+func hu_an_gian(lan: int) -> bool:
+	var goc := nguoi.rotation.y
+	var ngua := nguoi.dau.rotation.x
+	var manh := linear_to_db(maxf(0.001, CaiDat.am_luong_hu))
+	var b := nha.bong_ma
+	if lan >= 3:
+		await gd.thoai("c1_70_tre")
+		lao.global_position = nguoi.global_position + nguoi.global_basis.z * 1.2
+		gd.man_den(0.0, 0.05)
+		nguoi.khoa = false
+		_bi_bat()
+		return true
+	nguoi.dat_den(true)
+	if lan == 1:
+		# Trước mặt không có gì. Rồi có hơi thở, quay lại: lão cúi sát mặt
+		await gd.man_den(0.0, 0.3)
+		await _cho(0.9)
+		AmThanh.phat_tai(nha, "tho_lao", nguoi.mat.global_position + nguoi.global_basis.z * 0.5, 4.0, 1.5)
+		await _cho(1.1)
+		var sau := nguoi.global_basis.z
+		var cho := nguoi.global_position + sau * 1.0
+		b.hien_lao(cho - Vector3.UP * 0.16, atan2(-sau.x, -sau.z), 0.16, true, nguoi.mat.global_position)
+		b.roi(nguoi.mat.global_position + sau * 0.3 - Vector3.UP * 0.3, 0.7, 1.8)
+		CanhBat.quay_mat_ve(nguoi, cho + Vector3.UP * 1.66, 0.22)
+		await _cho(0.16)
+		AmThanh.phat(self, "hu", manh)
+		nguoi.rung(1.2, 0.6)
+		await _cho(0.6)
+	else:
+		# Mở mắt ra là nó đã ở ngay đấy
+		nguoi.rotation.y = goc + PI
+		nguoi.dau.rotation.x = 0.0
+		var truoc := -nguoi.global_basis.z
+		var mat := nguoi.mat.global_position
+		b.roi(mat + Vector3.UP * 0.2, 0.45, 1.5)
+		b.hien_dau(mat + truoc * 0.52, mat)
+		await gd.man_den(0.0, 0.05)
+		AmThanh.phat(self, "gao_bo", manh)
+		nguoi.rung(1.6, 0.7)
+		var t := create_tween()
+		t.tween_method(func(xa: float) -> void: b.hien_dau(mat + truoc * xa - Vector3.UP * 0.02, mat, sin(xa * 60.0) * 0.12), 0.52, 0.2, 0.5).set_ease(Tween.EASE_IN)
+		await t.finished
+	await gd.man_den(1.0, 0.03)
+	b.tat()
+	nguoi.rotation.y = goc
+	nguoi.dau.rotation.x = ngua
+	await _cho(0.9)
+	await gd.man_den(0.0, 0.4)
+	return false
 
 
 ## Giờ trên điện thoại sau ngần này lần bị bắt. Demo không qua nửa đêm: từ lần thứ tư kẹt ở 23:59, bản chính thức mới sang 0:00.
@@ -654,36 +732,15 @@ func _xem_dien_thoai(lan_dau: bool) -> void:
 		await gd.thoai("c1_66_ha")
 
 
-## Dây xích quấn cổng sắt: lúc An vào thì chưa có.
-func _dung_xich() -> void:
-	var vl := StandardMaterial3D.new()
-	vl.albedo_color = Color(0.2, 0.19, 0.18)
-	vl.metallic = 0.85
-	vl.roughness = 0.55
-	var vong := TorusMesh.new()
-	vong.inner_radius = 0.013
-	vong.outer_radius = 0.025
-	vong.rings = 14
-	vong.ring_segments = 7
-	for hang in 3:
-		for i in 19:
-			var k := i / 18.0
-			var m := MeshInstance3D.new()
-			m.mesh = vong
-			m.material_override = vl
-			m.position = Vector3(lerpf(-0.34, 0.34, k), 1.12 - 0.13 * hang - 0.07 * sin(k * PI) + (0.1 * k if hang == 1 else 0.0), 0)
-			m.rotation = Vector3(PI / 2.0 if i % 2 == 0 else 0.0, PI / 2.0, 0)
-			_xich.add_child(m)
-	var khoa := MeshInstance3D.new()
-	var hop := BoxMesh.new()
-	hop.size = Vector3(0.075, 0.09, 0.032)
-	khoa.mesh = hop
-	khoa.material_override = vl
-	khoa.position = Vector3(0.02, 0.78, -0.03)
-	_xich.add_child(khoa)
-	_xich.position = Vector3(0, 0, 8.6)
-	_xich.visible = false
-	nha.add_child.call_deferred(_xich)
+## Vệt máu kéo lê từ hành lang ra tới chỗ An nằm.
+func _dung_vet_lan() -> void:
+	_vet_lan.texture_albedo = load("res://models/tu_dung/anh/vet_keo.png")
+	_vet_lan.size = Vector3(0.95, 0.3, 4.9)
+	_vet_lan.modulate = Color(0.34, 0.03, 0.022)
+	_vet_lan.position = Vector3(-0.45, 0, -3.75)
+	_vet_lan.rotation.y = -0.2
+	_vet_lan.visible = false
+	$"../NhaBayGio".add_child.call_deferred(_vet_lan)
 
 
 ## Việc đang phải làm: tới phòng cuối, tìm chìa, hay mang chìa về. Tìm thêm được gì thì tính lại giờ gợi ý.
@@ -695,7 +752,7 @@ func _viec_san() -> void:
 	elif TienTrinh.roi(&"d_giay_4"):
 		gd.viec(tr("d_viec_dem"), true)
 	elif TienTrinh.roi(&"d_khoa"):
-		gd.viec(tr("d_viec_chia"), true)
+		gd.viec(tr("d_viec_chia" if TienTrinh.roi(&"d_giay_1") else "d_viec_lau"), true)
 		if TienTrinh.so_lan_bi_bat == 0 and not TienTrinh.roi(&"d_giay_1"):
 			_gio_tim = chia.giay_goi_y * 0.5  # chưa biết bắt đầu từ đâu thì gợi ý sớm hơn
 	else:
@@ -792,7 +849,7 @@ func _dung_cua() -> void:
 		gd.thoai("c1_57_ha")
 		if not TienTrinh.roi(&"d_khoa"):
 			TienTrinh.dat(&"d_khoa")
-			TienTrinh.luu(Transform3D(Basis.IDENTITY, NhaOngLam.CHO_BAT_DAU))
+			TienTrinh.luu(NhaOngLam.cho_tinh())
 			_viec_san()
 		return
 	AmThanh.phat(self, "kim_loai", -14.0)

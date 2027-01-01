@@ -3,8 +3,13 @@ extends Node3D
 ## Nhà ông Lâm và sân trước. Giơ máy ảnh thì nhà bây giờ đổi thành trại trẻ cháy đen (07_KICH_BAN, chương 1).
 ## Mạch truyện của bản demo nằm ở nút KichBan (kich_ban_demo.gd). Đoạn trước đó, sáng 24/12, ở phong_tro.tscn.
 
-## Trong cổng, mặt quay vào nhà. Bị bắt cũng tỉnh dậy ở đây.
+## Trong cổng, mặt quay vào nhà.
 const CHO_BAT_DAU := Vector3(0.1, 0.05, 7.5)
+## Bị bắt thì tỉnh dậy ở đây: trên sàn sảnh, mặt quay ra cửa trước đã kẹt.
+const CHO_TINH := Vector3(0.05, 0.05, -1.5)
+## Cửa sổ tầng trệt: [giữa, rộng, cao, cửa nằm trên tường ngang]
+const CUA_SO: Array[Array] = [[Vector3(-5.8, 1.55, -0.13), 1.2, 1.3, true], [Vector3(-3.7, 1.55, -0.13), 1.2, 1.3, true], [Vector3(-7.37, 1.6, -8.3), 1.2, 1.2, false],
+	[Vector3(-1.0, 1.6, -12.87), 0.8, 1.2, true], [Vector3(1.85, 1.55, -12.07), 1.2, 1.2, true], [Vector3(-5.3, 1.53, -12.87), 1.2, 1.15, true], [Vector3(3.67, 1.83, -7.15), 0.6, 0.65, false]]
 
 const PHONG_TRO := "res://canh/phong_tro.tscn"
 
@@ -15,6 +20,9 @@ const PHONG_TRO := "res://canh/phong_tro.tscn"
 static var tu_phong_tro := false
 
 var trong_nha := false
+var bong_ma := BongMa.new()
+var anh_ma := AnhMa.new()
+var pin_nhat := PinNhat.new()
 var _da_noi: Dictionary[String, bool] = {}
 var _qua_ong_kinh := false
 
@@ -33,6 +41,10 @@ var _qua_ong_kinh := false
 
 
 func _ready() -> void:
+	add_child(bong_ma)
+	add_child(anh_ma)
+	$NhaBayGio.add_child(pin_nhat)
+	_dung_song_sat()
 	TienTrinh.dung_ban_demo()
 	if not tu_phong_tro:
 		TienTrinh.lam_moi(Transform3D(Basis.IDENTITY, CHO_BAT_DAU))
@@ -85,6 +97,38 @@ func _ready() -> void:
 		_tiep_tuc()
 	else:
 		gd.mo_bang(tr("ui_ten_game").to_upper(), tr("ui_canh_bao"), tr("ui_vao_nha"), false)
+
+
+static func cho_tinh() -> Transform3D:
+	return Transform3D(Basis(Vector3.UP, PI), CHO_TINH)
+
+
+## Song sắt gỉ ở mọi cửa sổ tầng trệt: không trèo ra được.
+func _dung_song_sat() -> void:
+	var vl := StandardMaterial3D.new()
+	vl.albedo_color = Color(0.085, 0.06, 0.048)
+	vl.metallic = 0.5
+	vl.roughness = 0.85
+	for c: Array in CUA_SO:
+		var goc := Node3D.new()
+		goc.position = c[0]
+		goc.rotation.y = 0.0 if c[3] else PI / 2.0
+		$NhaBayGio.add_child(goc)
+		var so := roundi(c[1] / 0.13)
+		for i in range(1, so):
+			_thanh(goc, vl, Vector3(-c[1] * 0.5 + c[1] * i / so, 0, 0), Vector3(0.014, c[2], 0.014))
+		for k: float in [-0.3, 0.3]:
+			_thanh(goc, vl, Vector3(0, c[2] * k, 0), Vector3(c[1], 0.03, 0.008))
+
+
+func _thanh(goc: Node3D, vl: Material, cho: Vector3, co: Vector3) -> void:
+	var m := MeshInstance3D.new()
+	var hop := BoxMesh.new()
+	hop.size = co
+	m.mesh = hop
+	m.material_override = vl
+	m.position = cho
+	goc.add_child(m)
 
 
 ## Nút đầu bảng: lần đầu là bắt đầu chơi, các lần sau là chơi tiếp.

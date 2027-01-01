@@ -1,13 +1,15 @@
 extends SceneTree
 ## Chơi bản demo từ cổng tới màn kết. Các kịch bản:
 ##   dau         cổng, vào nhà, chồng ảnh, chụp dấu tay, tới hai tiếng chuông
-##   tron        từ bản lưu: chuông, chụp flash thấy lão, trốn tủ, bị bắt sắp đặt, tỉnh dậy ở cổng
+##   tron        từ bản lưu: chuông, chụp flash thấy lão, trốn tủ, bị bắt sắp đặt, tỉnh dậy trong nhà
 ##   khong_tron  không chụp, không trốn: vẫn phải qua được
 ##   ngoi_li     trốn rồi ngồi lì trong tủ
-##   san         từ cổng: bị bắt thật một lần, rồi lẻn tới phòng trẻ em, xem hết tranh, tới màn kết
+##   san         từ sảnh: bị bắt thật một lần, rồi lẻn tới phòng trẻ em, xem hết tranh, tới màn kết
 ##   chia        lão đứng ngoài: cửa phòng cuối khóa, đọc ba tờ giấy, thò tay vào lò, trốn tìm với Bo lấy chìa, mở cửa; gợi ý, lưu giữa chừng
 ##   la          từng chuyện lạ trong nhà (chuyen_la.gd)
-##   hu          đồ vật hù: chuột, nồi, châu rụng, ghế, bóng, hơi thở, tiếng vu vơ (hu_vat.gd)
+##   hu          đồ vật hù: nồi, châu rụng, ghế, bóng, hơi thở (hu_vat.gd)
+##   hu_ma       ba kiểu chuột, lão tới gần theo đèn chớp, người cháy bò theo cầu thang, tiếng vu vơ
+##   gian        ăn gian khi úp mặt đếm: hai lần hù, lần ba bị bắt; nhặt pin chữ H
 ##   luc_nha     như trên nhưng lão săn thật: đo xem né lão lục nhà mất bao lâu, bị bắt mấy lần
 ##   kinh_di     gương phòng tắm, ghế trùm vải xoay theo người rồi vải tuột
 ##   phu         đổi chế độ máy ảnh, chụp đủ 12 ảnh phụ, hai tấm Chồng ảnh sau (lão lên lầu), sổ tay, lưu và đọc lại
@@ -121,7 +123,10 @@ func _chay() -> void:
 			await call("_" + ten)
 		"cung_duong":
 			await _cung_duong()
-		"la", "hu":
+		"gian":
+			await _vao([&"d_chong", &"d_bat", &"d_khoa", &"d_giay_1", &"d_giay_2", &"d_ung", &"d_giay_3", &"d_giay_4"], NhaOngLam.CHO_BAT_DAU)
+			await _gian()
+		"la", "hu", "hu_ma":
 			await _vao([&"d_chong", &"d_bat", &"d_khoa", &"d_giay_1", &"d_giay_2"], NhaOngLam.CHO_BAT_DAU)
 			await call("_" + ten)
 		"kinh_di":
@@ -282,8 +287,9 @@ func _bi_bat_sap_dat() -> void:
 	await _anh("d_bi_vo")
 	_kt(await _toi_doan(KichBanDemo.Doan.SAN, 12) and await _doi(func() -> bool: return not _nguoi.khoa, 30), "tinh day va di duoc")
 	_kt(_luot_dt > 0, "rut dien thoai xem tin cua sep")
-	_kt(k._xich.visible and k._vat_cong.ma == &"c1_51_ha", "cong bi xich")
-	_kt(_nguoi.global_position.distance_to(NhaOngLam.CHO_BAT_DAU) < 0.5 and _nguoi.den_sang, "tinh day o cong, den pin sang")
+	_kt(k._vet_lan.visible and not k._cua_truoc_mo and is_zero_approx(k._cua_truoc.rotation.y), "co vet keo le, cua truoc van ket")
+	_kt(_nguoi.global_position.distance_to(NhaOngLam.CHO_TINH) < 1.0 and _c.trong_nha and _nguoi.den_sang, "tinh day trong nha, den pin sang")
+	_kt(_c.gd._viec.text == tr("d_viec_lau") or not TienTrinh.roi(&"d_khoa"), "viec noi ro: len lau tim phong chu nha")
 	_kt(_c.gd._nhac.text == "", "khong con loi nhac ra khoi tu")
 	_kt(TienTrinh.so_lan_bi_bat == 0 and SoTay.pin > 0.8 and SoTay.co(&"bc01") and TienTrinh.roi(&"d_bat"), "lan sap dat: khong mat gi, da luu")
 	await _cho(1.5)
@@ -309,11 +315,11 @@ func _ngoi_li() -> void:
 
 func _san() -> void:
 	var k := _c.kich
-	_kt(k.doan == KichBanDemo.Doan.SAN and _nguoi.global_position.z > 6.5, "choi tiep o cong")
-	await _di(Vector3(-0.6, 0, -2.0), 14)
-	_kt(k.lao.hoat_dong and k.nao.is_physics_processing(), "vao nha thi lao ra san")
-	await _cho(0.4)
-	_kt(not k._cua_truoc_mo and is_zero_approx(k._cua_truoc.rotation.y), "sau khi bi bat, vao nha thi cua truoc van sap lai")
+	_kt(k.doan == KichBanDemo.Doan.SAN and _nguoi.global_position.distance_to(NhaOngLam.CHO_TINH) < 0.5, "choi tiep trong nha du ban luu cu ghi o cong")
+	_kt(not k.lao.hoat_dong, "vua tinh thi lao chua ra")
+	_kt(not k._cua_truoc_mo and is_zero_approx(k._cua_truoc.rotation.y), "cua truoc dong kin")
+	await _di(Vector3(-0.4, 0, -3.5), 14)
+	_kt(await _doi(func() -> bool: return k.lao.hoat_dong and k.nao.is_physics_processing(), 1), "di khoi cho nam thi lao ra san")
 	_kt(k.lao.global_position.distance_to(_nguoi.global_position) > 4.0, "lao khong hien ngay canh")
 	# Đứng ầm ĩ giữa sảnh cho lão bắt
 	var giay := 0
@@ -322,9 +328,9 @@ func _san() -> void:
 		_nguoi.bao_tieng(12.0)
 		await _cho(1.0)
 	_kt(k._dang_bat, "dung giua sanh lam on thi bi bat sau %d s" % giay)
-	_kt(await _doi(func() -> bool: return not k._dang_bat and not _nguoi.khoa, 14), "ve cong di duoc")
-	_kt(TienTrinh.so_lan_bi_bat == 1 and SoTay.pin < 0.2 and _nguoi.global_position.z > 6.5, "mat vien pin, tinh lan bat")
-	_kt(k._cua_truoc_mo and k._cua_truoc.rotation.y > 1.0, "tinh o cong thi cua lai mo")
+	_kt(await _doi(func() -> bool: return not k._dang_bat and not _nguoi.khoa, 20), "tinh day di duoc")
+	_kt(TienTrinh.so_lan_bi_bat == 1 and SoTay.pin < 0.2 and _nguoi.global_position.distance_to(NhaOngLam.CHO_TINH) < 1.0, "mat vien pin, tinh lan bat")
+	_kt(not k._cua_truoc_mo and is_zero_approx(k._cua_truoc.rotation.y), "bi bat xong cua truoc van ket")
 	_kt(range(7).map(KichBanDemo.gio) == ["22:40", "23:00", "23:20", "23:40", "23:59", "23:59", "23:59"], "dem demo khong qua nua dem")
 	# Lẻn tới phòng trẻ em: chờ lão ở xa hành lang rồi mới đi
 	var lan := 0
@@ -348,6 +354,50 @@ func _san() -> void:
 	_kt(await _doi(func() -> bool: return _c.gd._bang.visible, 12), "hien bang het ban demo")
 	await _anh("h_het")
 	_kt(not FileAccess.file_exists(TienTrinh.tep), "xong thi xoa ban luu")
+
+
+## Mở mắt sớm ba lần liền, rồi nhặt pin.
+func _gian() -> void:
+	var k := _c.kich
+	var bo := k.chia.bo
+	var b := _c.bong_ma
+	k.giay_yen = INF
+	k._gio_yen = INF
+	await _cho(1.5)
+	for lan in [1, 2, 3]:
+		await _dat_nguoi(LUC[6][1], LUC[6][2])
+		await _cho(0.3)
+		print("  nham %s khoa %s nao %s" % [_nguoi._dang_nham, _nguoi.khoa, k.nao.trang_thai])
+		_tay.y.dung = true
+		_kt(await _doi(func() -> bool: return bo.buoc == BoTronTim.Buoc.DEM and bo._dem == 3, 8), "dem lan %d" % lan)
+		bo.ti_hi()
+		if lan == 3:
+			_kt(await _doi(func() -> bool: return k._dang_bat, 6), "an gian lan ba thi bi bat that")
+			_kt(await _doi(func() -> bool: return not k._dang_bat and not _nguoi.khoa, 30) and TienTrinh.so_lan_bi_bat == 1 and not bo.dang_choi, "tinh day, tinh mot lan bi bat")
+			break
+		_kt(await _doi(func() -> bool: return b.lao.visible if lan == 1 else b.dau.visible, 5), "lan %d: co thu hien ra" % lan)
+		await _cho(0.3)
+		await _anh("gian_%d" % lan)
+		_kt(bo.dang_choi and not k.lao.hoat_dong, "dang hu thi lao that khong ra")
+		_kt(await _doi(func() -> bool: return not _nguoi.khoa, 6) and not b.lao.visible and not b.dau.visible and TienTrinh.so_lan_bi_bat == 0, "lan %d: hu xong thi mat, chua bi bat" % lan)
+		await _cho(1.0)
+	k.set_physics_process(false)
+	k.lao.xuat_hien(false)
+	SoTay.pin = 1.0
+	var du := SoTay.pin_du
+	for v in _c.pin_nhat.vat:
+		var duong := NavigationServer3D.map_get_path(_nguoi.get_world_3d().navigation_map, _nguoi.global_position, v.global_position, true)
+		_kt(await _di(duong[-1], 30), "di toi %s" % v.ma)
+		_nhin(v.global_position)
+		await _cho(0.3)
+		_kt(_nguoi._dang_nham == v, "%s nham trung, cach %.1f m" % [v.ma, _nguoi.mat.global_position.distance_to(v.global_position)])
+		await _anh(String(v.ma))
+		_tay.y.dung = true
+		await _cho(0.3)
+		du += 1
+		_kt(TienTrinh.roi(v.ma) and not v.visible and SoTay.pin_du == du, "nhat %s" % v.ma)
+	TienTrinh.tai_lai()
+	_kt(TienTrinh.roi(&"d_pin_5"), "ve diem luu thi pin da nhat khong moc lai")
 
 
 # ---------- Lục nhà tìm chìa ----------
@@ -380,8 +430,7 @@ func _choi_bo(ky := false) -> bool:
 		await _anh("b0_dem")
 		bo.ti_hi()
 		_tay.y.dung = true  # chính phím mở mắt, không được tính là đếm lại
-		await _cho(0.4)
-		_kt(bo.buoc == BoTronTim.Buoc.NGHI and not _nguoi.khoa, "mo mat som thi phai dem lai")
+		_kt(await _doi(func() -> bool: return bo.buoc == BoTronTim.Buoc.NGHI and not _nguoi.khoa, 9), "mo mat som thi bi hu roi phai dem lai")
 		await _cho(1.0)
 		_kt(not bo.dang_choi and _c.gd._viec.text == tr("d_viec_dem"), "nhac quay lai dem")
 		_nhin(LUC[6][2])
@@ -482,7 +531,7 @@ func _chia() -> void:
 			_kt(k.chia.goi_y() == "d_goi_1" and not k.chia._tho_duoc(), "chua doc thi chua tho tay vao lo duoc")
 		_kt(await _luc(LUC[i], "k%d" % i), "xong %s" % LUC[i][0])
 		if i == 0:
-			_kt(_c.gd._viec.text == tr("d_viec_chia") and not k._cua_dang_mo(), "cua khoa, viec la tim chia")
+			_kt(_c.gd._viec.text == tr("d_viec_lau") and not k._cua_dang_mo(), "cua khoa, viec la len lau tim")
 		if i == 2:
 			_kt(not k.chia._giay[2].visible and k.chia.goi_y() == "d_goi_3", "chua chup flash thi chua thay to giay")
 			await _di(Vector3(-2.75, 3.2, -12.3), 24)
@@ -547,8 +596,16 @@ func _la() -> void:
 		_kt(await _doi(func() -> bool: return l.da.has(x[0]), 12), "xay ra: %s" % x[0])
 		if x[0] == &"cua":
 			await _cho(0.1)
+		if x[0] == &"kinh":
+			l._nghi = 10.0  # đứng đây cũng gần cây thông, chưa cho đèn sáng
 		_kt(await _doi(func() -> bool: return _c.gd._phu_de.text == tr(x[4]), 8), "co loi: %s" % x[0])
 		await _anh("la_%s" % x[0])
+		if x[0] == &"kinh":
+			_kt(await _doi(func() -> bool: return _c.bong_ma.dau.visible, 6), "mat chay dap vao kinh")
+			await _cho(0.3)
+			await _anh("la_kinh_mat")
+			await _cho(1.5)
+			l._nghi = 1.5  # rời chỗ này rồi mới tới chuyện sau
 		await _cho(1.0)
 	await _doi(func() -> bool: return not l._den.visible, 8)
 	_kt(not l._den.visible and is_zero_approx(l._den.light_energy), "xong thi den cay thong tat")
@@ -574,6 +631,7 @@ func _hu() -> void:
 	h.giay_cach = 0.0
 	h._cho_chuot = INF
 	h._cho_tieng = INF
+	h.da[&"dan_toi"] = 1  # thử riêng ở hu_ma
 	k.set_physics_process(false)  # lão không ra
 	var toi := func(cho: Vector3, nhin: Vector3) -> void:
 		_nguoi.dat_cho(Transform3D(Basis.IDENTITY, cho))
@@ -584,7 +642,7 @@ func _hu() -> void:
 	k.nao.trang_thai = NaoAI.TrangThai.DUOI
 	toi.call(Vector3(-4.2, 0.05, -2.8), Vector3(-3.0, 1.0, -4.5))
 	await _cho(1.5)
-	_kt(h.da.is_empty(), "lao dang duoi thi khong hu")
+	_kt(h.da.size() == 1, "lao dang duoi thi khong hu")
 	k.nao.trang_thai = NaoAI.TrangThai.TUAN_TRA
 	k.lao.hoat_dong = false
 	for ten: StringName in [&"ghe", &"rung", &"noi", &"bong", &"gay"]:
@@ -623,29 +681,82 @@ func _hu() -> void:
 			&"gay":
 				await _cho(1.2)
 				_kt(not _nguoi.den_sang, "den tat")
+				_kt(await _doi(func() -> bool: return _c.bong_ma.dau.visible, 3), "den sang lai thi mat chay ngay truoc mat")
+				await _cho(0.15)
+				await _anh("hu_gay")
 				await _cho(2.2)
 				_kt(_nguoi.den_sang and _nguoi.co_den, "den sang lai, dung duoc")
 		await _cho(1.5)
-	# Chuột ở ba chỗ khác nhau
-	var lan := 0
-	for x: Array in [[Vector3(-1.0, 0.05, -6.8), Vector3(-1.0, 0.2, -11.0)], [Vector3(-4.2, 0.05, -6.9), Vector3(-6.6, 0.2, -6.9)], [Vector3(-1.0, 0.05, -7.4), Vector3(-1.0, 0.5, -12.9)]]:
-		toi.call(x[0], x[1])
-		h._cho_chuot = 0.0
-		lan += 1
-		_kt(await _doi(func() -> bool: return h.da.get(&"chuot", 0) == lan, 3), "chuot chay lan %d" % lan)
-		var gan := func() -> bool: return h._chuot.visible and h._chuot.global_position.distance_to(h._duong_cu) < (0.15 if lan < 3 else 1.5)
-		await _doi(gan, 4)
-		await _anh("hu_chuot_%d" % lan)
-		if lan == 2:
-			await _cho(0.7)
-			await _anh("hu_chuot_nhin")
-		await _cho(2.6)
-		_kt(not h._chuot.visible, "chuot chui vao vach")
-	h._cho_chuot = 0.0
-	toi.call(Vector3(-4.6, 0.05, -3.0), Vector3(-7.0, 0.2, -3.0))
-	await _cho(1.0)
-	_kt(h.da[&"chuot"] == 3, "chuot chi ra ba lan")
+
+
+func _hu_ma() -> void:
+	var k := _c.kich
+	var l: ChuyenLa = _c.get_node(^"NhaBayGio/ChuyenLa")
+	var h: HuVat = _c.get_node(^"NhaBayGio/HuVat")
+	l.set_physics_process(false)
+	l._nghi = 0.0
+	h.giay_cach = 0.0
 	h._cho_chuot = INF
+	h._cho_tieng = INF
+	k.set_physics_process(false)  # lão không ra
+	var toi := func(cho: Vector3, nhin: Vector3) -> void:
+		_nguoi.dat_cho(Transform3D(Basis.IDENTITY, cho))
+		_nhin(nhin)
+		_nguoi.dat_den(true)
+		l._nghi = 0.0
+	k.lao.xuat_hien(false)
+	var b := _c.bong_ma
+	# Ba kiểu chuột: đứng nhìn, cả đàn, rơi vào mặt
+	for x: Array in [[Vector3(-4.2, 0.05, -6.9), Vector3(-6.6, 0.2, -6.9)], [Vector3(-1.0, 0.05, -7.4), Vector3(-1.0, 0.5, -12.9)], [Vector3(-4.6, 0.05, -3.0), Vector3(-7.0, 1.2, -3.0)]]:
+		toi.call(x[0], x[1])
+		await _cho(0.1)
+		l._nghi = 0.0
+		h._cho_chuot = 0.0
+		var lan: int = h.da.get(&"chuot", 0) + 1
+		_kt(await _doi(func() -> bool: return h.da.get(&"chuot", 0) == lan, 3), "chuot lan %d" % lan)
+		match lan:
+			1: await _doi(func() -> bool: return h._chuot.visible and h._chuot.global_position.distance_to(h._duong_cu) < 0.05, 4)
+			2:
+				await _doi(func() -> bool: return h._dan.filter(func(c: Node3D) -> bool: return c.visible).size() > 9, 4)
+				await _anh("ma_dan_0")
+				_kt(h._dan.filter(func(c: Node3D) -> bool: return c.visible).size() > 9, "ca dan tran ra")
+				await _cho(0.35)
+			3: await _doi(func() -> bool: return h._dan[0].get_parent() == _nguoi.mat, 3)
+		await _cho(0.3)
+		await _anh("ma_chuot_%d" % lan)
+		await _cho(4.5)
+		_kt(not h._chuot.visible and h._dan.all(func(c: Node3D) -> bool: return not c.visible and c.get_parent() == h), "chuot di het")
+	h._cho_chuot = INF
+	# Lão tới gần theo mỗi lần đèn chớp
+	h.da.erase(&"bo")
+	h.da[&"gay"] = 1
+	h.da[&"bong"] = 1
+	toi.call(Vector3(-1.0, 0.05, -8.2), Vector3(-1.0, 1.4, -12.9))
+	_kt(await _doi(func() -> bool: return h.da.has(&"dan_toi"), 3), "den chop, lao cuoi hanh lang")
+	_kt(await _doi(func() -> bool: return b.lao.visible and _nguoi.den_sang, 3), "thay lao o xa")
+	await _cho(0.2)
+	await _anh("ma_dan_toi_1")
+	_kt(await _doi(func() -> bool: return b._den.visible, 4), "lao sat mat")
+	await _cho(0.12)
+	await _anh("ma_dan_toi_2")
+	await _cho(2.5)
+	_kt(not b.lao.visible and _nguoi.den_sang and _nguoi.co_den, "roi khong co ai, den sang lai")
+	# Người cháy bò theo cầu thang
+	await _cho(2.0)
+	toi.call(Vector3(1.6, 0.05, -1.2), Vector3(1.6, 3.0, -6.0))
+	_tay.y.huong = Vector2(0, 1)
+	_kt(await _doi(func() -> bool: return h.da.has(&"bo"), 6), "len thang thi co thu bo theo")
+	await _cho(1.2)
+	_tay.y.huong = Vector2.ZERO
+	_kt(b.bo.visible, "no o phia sau, cach %.1f m" % b.bo.global_position.distance_to(_nguoi.global_position))
+	_nhin(b.bo.global_position + Vector3.UP * 0.2)
+	await _cho(0.3)
+	await _anh("ma_bo_1")
+	await _doi(func() -> bool: return b._den.visible, 2)
+	await _cho(0.2)
+	await _anh("ma_bo_2")
+	await _cho(2.5)
+	_kt(not b.bo.visible and _nguoi.den_sang, "quay lai nhin thi no chom len roi mat")
 	for i in 6:
 		h._cho_tieng = 0.0
 		l._nghi = 0.0
@@ -913,6 +1024,9 @@ func _kinh_di() -> void:
 	await _anh("k6_vai_tuot")
 
 
+var _ma_anh: Array[StringName] = []
+
+
 func _phu() -> void:
 	var k := _c.kich
 	var may := _nguoi.may
@@ -920,6 +1034,7 @@ func _phu() -> void:
 	k.set_physics_process(false)  # lão đứng ngoài, chỉ thử máy ảnh
 	k.lao.xuat_hien(false)
 	_kt(not may.phoi_dem and not may.khoa_che_do, "vao doan san: Chup thuong, doi duoc")
+	_c.anh_ma.hien_trong_anh.connect(func(ma: StringName) -> void: _ma_anh.append(ma))
 	await _dat_nguoi(DUNG_PHU[&"p_keo"], Vector3(-1, 0.1, -7.6))
 	_tay.y.doi_che_do = true
 	await _cho(0.1)
@@ -963,7 +1078,8 @@ func _phu() -> void:
 		await _cho(0.3)
 	_kt(k._da_len and k._lao_tren, "dang chong tren lau thi lao di len")
 	_kt(await _doi(func() -> bool: return k.lao.global_position.y > 2.6 or k._dang_bat, 14), "lao len toi lau that")
-	_kt(SoTay.anh_phu.size() == 12 and SoTay.pin_du == 4 and SoTay.bang_chung.size() == 1, "du 12 anh phu, duoc 4 vien pin, khong tinh la bang chung")
+	_kt(SoTay.anh_phu.size() == 12 and SoTay.pin_du == 0 and SoTay.bang_chung.size() == 1, "du 12 anh phu, khong duoc thuong pin, khong tinh la bang chung")
+	_kt(_ma_anh.size() == 9 and _c.anh_ma.dang_hien == &"" and not _c.anh_ma.bong.lao.visible and not _c.anh_ma.bong.dau.visible and not _c.anh_ma.bong.bo.visible, "9 tam co thu chi hien trong anh, chup xong thi mat: %s" % [_ma_anh])
 	var so := _c.gd.so_tay
 	SoTay.chua_xem.assign([&"p_mu"])
 	so.mo()
@@ -990,6 +1106,9 @@ func _mot_phu(ma: StringName, cho: Vector3) -> void:
 	_tay.y.chup = true
 	var duoc := await _doi(func() -> bool: return SoTay.co(ma), 3.5 if phoi else 0.8)
 	var tim := may._tim(MayAnh.khung(root.get_visible_rect().size))
+	if _ma_anh.has(ma):
+		await _cho(0.5)
+		await _anh("t_" + String(ma))
 	_kt(duoc and is_equal_approx(SoTay.pin, 1.0 - (3.0 if phoi else 1.0) / 12.0), "chup %s (ket qua %d, cach %.1f m)" % [ma, tim[0], tim[2]])
 	_tay.y.giu_may = false
 	await _cho(0.2)

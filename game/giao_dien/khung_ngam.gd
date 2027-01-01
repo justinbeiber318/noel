@@ -74,7 +74,8 @@ func bao(khoa: String) -> void:
 
 
 ## Cho xem tấm vừa chụp ở góc màn hình trong số giây cho trước.
-func xem_tam(anh: Image, giay: float) -> void:
+## to: phóng to ra giữa màn hình, cho tấm có thứ phải nhìn kỹ.
+func xem_tam(anh: Image, giay: float, to := false) -> void:
 	if anh == null:
 		return
 	_hinh.texture = ImageTexture.create_from_image(anh)
@@ -82,7 +83,8 @@ func xem_tam(anh: Image, giay: float) -> void:
 	_tam.reset_size()
 	_tam.pivot_offset = _tam.size * 0.5
 	_tam.rotation = randf_range(-0.04, 0.02)
-	var cho := size - _tam.size - Vector2(56, 60)
+	_tam.scale = Vector2.ONE * (minf(size.y * 0.62 / _tam.size.y, size.x * 0.6 / _tam.size.x) if to else 1.0)
+	var cho := (size - _tam.size) * 0.5 - Vector2(0, size.y * 0.05) if to else size - _tam.size - Vector2(56, 60)
 	_tam.position = cho + Vector2(0, 60)
 	_tam.modulate.a = 0.0
 	if _hien_tam:

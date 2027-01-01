@@ -68,7 +68,7 @@ Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`
 | `c1_04_ha` | Hạ An | Tiếng chuông…? | Giật mình | Nín thở sau đó |
 | `c1_05_ha` | Hạ An | Ban nãy… có ai đứng đấy đâu. | Hoảng, thì thầm | Khi xem lại ảnh |
 | `c1_06_ha` | Hạ An | Viện phí… tiền phòng… tiền thuốc… | Sợ tột độ | Thì thào theo nhịp thở, trong tủ |
-| `c1_07_ha` | Hạ An | Lão lôi mình ra tận đây… Không giết, mà lại thả ra. Lão còn muốn săn tiếp. | Kiệt sức, rồi hiểu ra và sợ hơn | Tỉnh ở cổng lần đầu |
+| `c1_07_ha` | Hạ An | Lão lôi mình ra tận đây… Không giết. Lão còn muốn săn tiếp. | Kiệt sức, rồi hiểu ra và sợ hơn | Tỉnh trong sảnh lần đầu |
 | `c1_08_tre` | Bọn trẻ | Suỵt. | Rủ rê | Một bé thì thầm sát tai, như đang chơi trốn. Không ma quái |
 | `c1_09_ha` | Hạ An | Tháng 12… năm 2021. Năm năm rồi. | Chững lại | Nhìn tờ lịch trên tường |
 | `c1_10_ha` | Hạ An | Nhìn qua máy thì… sao lại cháy hết thế này? | Không tin nổi | Thì thầm, lần đầu thấy trại cháy |
@@ -77,7 +77,7 @@ Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`
 | `c1_13_ha` | Hạ An | Dấu tay… toàn muội than. | Rợn | Chậm, tách hai câu |
 | `c1_14_ha` | Hạ An | Xe chết máy rồi. Giờ đi bộ xuống núi thì chết rét mất. | Bực, mệt | Nhìn xe qua cổng |
 | `c1_15_ha` | Hạ An | Lâm. Chắc là tên chủ nhà. | Bình thường | Đọc tên trên hòm thư |
-| `c1_16_ha` | Hạ An | Còn đứa bé trong phòng kia nữa. Lão nhốt nó. Phải tìm được chìa khóa đã. | Run nhưng quyết | Cất điện thoại xong |
+| `c1_16_ha` | Hạ An | Không ra được. Còn đứa bé ở phòng cuối nữa… Phải tìm chìa khóa phòng đó đã. | Run nhưng quyết | Cất điện thoại xong |
 | `c1_17_ha` | Hạ An | Kẹt cứng rồi. | Thử sức | Đẩy cửa không được |
 | `c1_18_ha` | Hạ An | Lão… không vào được à? | Nín thở | Lão đập cửa rồi im |
 | `c1_19_ha` | Hạ An | Khoan đã… Mấy bức tranh đang tự hiện ra. | Sững sờ | Tranh đang tự hiện trên tường |
@@ -112,7 +112,6 @@ Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`
 | `c1_48_ha` | Hạ An | Làm gì có gió… | Khẽ, nghi ngờ | Châu thông rụng cả loạt |
 | `c1_49_ha` | Hạ An | Ai… ai vừa thở sau lưng mình? | Hoảng, run | Đèn pin sáng lại |
 | `c1_50_ha` | Hạ An | Dừng rồi. Cứ như có người vừa đứng dậy. | Lạnh gáy | Ghế bập bênh dừng phắt |
-| `c1_51_ha` | Hạ An | Ai xích cổng thế này? Lúc mình vào có đâu… | Hoang mang | Lay cổng sau khi bị bắt |
 | `c1_52_ha` | Hạ An | Dưới gối không có. Tối quá… bật flash chụp thử xem. | Nói khẽ | Xem dưới gối ông Lâm |
 | `c1_54_ha` | Hạ An | Đóng đinh kín mít. …Bên trong có tiếng cào. | Dừng giữa câu để nghe | Xem cửa phòng kho |
 | `c1_55_ha` | Hạ An | Tin của sếp thì nhận được, mà tin mình gửi lại không đi. Là sao? | Tuyệt vọng, bực | Gửi cầu cứu không được |
@@ -126,6 +125,16 @@ Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`
 | `c1_64_ha` | Hạ An | Lão đang lên. Nhanh, một tấm nữa thôi… | Thì thầm gấp | Lão lên lầu lúc An đang ngắm |
 | `c1_65_ha` | Hạ An | Nó… vừa quay đầu. Mình có quay đâu. | Run, hụt hơi | Sau cú hù ở gương phòng tắm |
 | `c1_66_ha` | Hạ An | Vẫn 23:59? Lúc nãy cũng thế mà… | Ngờ ngợ, rợn | Lần bị bắt thứ năm trong demo, giờ vẫn kẹt |
+| `c1_67_ha` | Hạ An | Ổ khóa ấy mới thay, chắc là ông chủ nhà. Phòng ông ấy ở trên lầu, lên đấy tìm xem. | Tự trấn an, tính toán | Ngay sau c1_16, lý do lên lầu |
+| `c1_68_ha` | Hạ An | Mở ra! …Kẹt cứng. Cửa sổ thì toàn song sắt. Mình bị nhốt rồi. | Hét, rồi hụt hẫng | Đập cửa trước lần đầu |
+| `c1_69_ha` | Hạ An | Nắp máy ảnh bật tung ra… Viên pin đâu mất rồi? | Hoang mang | Lần đầu mất pin |
+| `c1_70_tre` | Bo | Chơi ăn gian là bị bắt đấy. | Lạnh tanh, không cười | Ăn gian lần ba |
+| `c1_71_ha` | Hạ An | Trong ảnh có… Nhưng trước mặt mình có gì đâu? | Rợn, nói chậm | Tấm ảnh có ma đầu tiên |
+| `c1_72_ha` | Hạ An | Pin máy ảnh, còn mới. Dán chữ H… Có ai lên đây trước mình à? | Ngạc nhiên | Nhặt viên pin đầu |
+| `c1_73_ha` | Hạ An | Chúng nó đang chạy trốn cái gì thế…? | Thở gấp | Đàn chuột chạy qua |
+| `c1_74_ha` | Hạ An | Ghê quá… Nó bám vào mặt mình… | Ghê tởm, suýt khóc | Chuột rơi vào mặt |
+| `c1_75_ha` | Hạ An | Không có ai. …Không có ai cả. | Tự nhủ, run | Lão biến mất ở hành lang |
+| `c1_76_ha` | Hạ An | Cái gì… cái gì vừa bò theo mình? | Hoảng, hụt hơi | Người cháy bò theo lên thang |
 
 ### Chương 2
 | Mã | Ai | Lời | Cảm xúc | Cách đọc |
@@ -143,7 +152,7 @@ Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`
 | `c2_11_tre` | Bọn trẻ | Chưa sáng đâu, chị đừng lo. | Trấn an | Khi người chơi chưa mất mạng nào |
 | `c2_12_ha` | Hạ An | Sắp sáng rồi. | Gấp | Từ lần bị bắt thứ tư |
 | `c2_13_ha` | Hạ An | Vẫn 0 giờ à? Hay điện thoại hỏng rồi? | Ngờ ngợ | Chưa bị bắt lần nào, giờ đứng im |
-| `c2_14_ha` | Hạ An | Chỉ nhắn được cho mỗi sếp. Còn lại không số nào gọi được. | Ngờ vực | Có sóng ở cổng, chỉ liên lạc được với sếp |
+| `c2_14_ha` | Hạ An | Chỉ nhắn được cho mỗi sếp. Còn lại không số nào gọi được. | Ngờ vực | Có sóng ở cửa sổ sảnh, chỉ liên lạc được với sếp |
 
 ### Chương 3
 | Mã | Ai | Lời | Cảm xúc | Cách đọc |

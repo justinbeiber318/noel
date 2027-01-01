@@ -264,4 +264,5 @@ Bản lưu giấy phép Poly Haven: `blender/giay_phep/poly_haven_license.txt`. 
 - Tường mốc: `am_moc` trong `chay.gdshader`. Gỗ ngoài trời: `cu` trong `phu_tuyet.gdshader`.
 - Mạng nhện, vết cào, vết loang, gương nứt, ảnh gia đình mất mặt: vẽ bằng `cong_cu/tao_hoang_phe.py`, đặt ở `game/canh/hoang_phe.gd`.
 - Ghế trùm vải: `blender/dung_trum_vai.py` (mô phỏng vải rơi).
+- Người cháy (nửa thân và dáng bò): `blender/dung_ma_chay.py`, nặn từ mẫu đầu CC0 đã có ở `blender/nguon/dau_nguoi/`; da cháy là `game/vat_lieu/da_chay_den.gdshader`.
 - Dựng lại nhà hay đổi vật liệu thì chụp lại ảnh Chồng ảnh, lệnh ở `06_CHECK_BUG.md`.

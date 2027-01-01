@@ -9,8 +9,6 @@ const BAT_BUOC := MA_HOP_LE
 ## Ảnh phụ trong nhà ông Lâm (canh/anh_phu.gd). Không tính vào mười bằng chứng. a_: chụp thường, p_: phơi đêm.
 const MA_PHU: Array[StringName] = [&"a_lich", &"a_giay", &"a_bat", &"a_kho", &"a_ket", &"a_giuong",
 	&"p_giuong", &"p_keo", &"p_tay", &"p_ung", &"p_bong", &"p_mu"]
-## Cứ ngần này ảnh phụ thì được một viên pin.
-const PHU_MOI_PIN: int = 3
 const PIN_DU_TOI_DA: int = 9
 const ANH_TAM_TOI_DA: int = 6
 
@@ -46,8 +44,6 @@ static func them(ma: StringName, tam: Image) -> bool:
 		return false
 	if ma in MA_PHU:
 		anh_phu.append(ma)
-		if anh_phu.size() % PHU_MOI_PIN == 0:
-			pin_du = mini(PIN_DU_TOI_DA, pin_du + 1)
 	else:
 		bang_chung[ma] = not co_chu(ma, false)
 	chua_xem.append(ma)

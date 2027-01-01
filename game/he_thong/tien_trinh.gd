@@ -3,7 +3,7 @@ extends RefCounted
 ## Tiến trình cốt truyện: các cờ đã đạt và điểm lưu, ghi ra file để tắt game mở lại vẫn chơi tiếp được.
 
 const PHIEN_BAN: int = 1
-const CO_HOP_LE: Array[StringName] = [&"so", &"den", &"dau", &"chia", &"cua", &"trong_nha", &"pin", &"d_chong", &"d_bat", &"d_khoa", &"d_giay_1", &"d_giay_2", &"d_ung", &"d_giay_3", &"d_giay_4", &"d_chia"]
+const CO_HOP_LE: Array[StringName] = [&"so", &"den", &"dau", &"chia", &"cua", &"trong_nha", &"pin", &"d_chong", &"d_bat", &"d_khoa", &"d_giay_1", &"d_giay_2", &"d_ung", &"d_giay_3", &"d_giay_4", &"d_chia", &"d_pin_1", &"d_pin_2", &"d_pin_3", &"d_pin_4", &"d_pin_5"]
 const TEP_CU := "user://tien_trinh.json"
 const TEP_DEMO := "user://demo.json"
 
@@ -27,6 +27,11 @@ static func dat(ten: StringName) -> void:
 
 static func roi(ten: StringName) -> bool:
 	return _co.has(ten)
+
+
+## Thứ đã nhặt thì mất luôn, kể cả khi quay về điểm lưu trước đó.
+static func them_vao_luu(ten: StringName) -> void:
+	_luu_co[ten] = true
 
 
 static func luu(cho: Transform3D) -> void:

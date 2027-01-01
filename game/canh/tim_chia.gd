@@ -210,7 +210,7 @@ func _dat(co: StringName) -> void:
 	if TienTrinh.roi(co):
 		return
 	TienTrinh.dat(co)
-	TienTrinh.luu(Transform3D(Basis.IDENTITY, NhaOngLam.CHO_BAT_DAU))
+	TienTrinh.luu(NhaOngLam.cho_tinh())
 	cap_nhat()
 	tien_them.emit()
 

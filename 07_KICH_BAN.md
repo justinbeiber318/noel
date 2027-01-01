@@ -72,7 +72,7 @@ Không ai trong game khen cô mạnh mẽ hay than hộ cô. Người chơi tự
 | Sao sếp chọn Hạ An? | Đang túng, sẽ viết đúng thứ được bảo. Nếu có biến mất cũng ít người hỏi |
 
 ### Bi kịch thật của ông Khang
-Với người lạ ông ra tay đuổi, vì tưởng là người của trại. Đuổi được rồi, ông bế họ tới **sát cổng, vẫn trong rào** (hồn không ra khỏi rào), nghĩ rằng ra khỏi nhà là an toàn. **Ông đã vô tình trao ông Lâm và Hải cho chính kẻ giết mình.** Tới chương 5, khi thấy đèn xe, ông mới hiểu, và lần đầu tiên ông kéo người **vào** thay vì đẩy ra.
+Với người lạ ông ra tay đuổi, vì tưởng là người của trại. Đuổi được rồi, ông bế họ tới **sát cổng, vẫn trong rào** (hồn không ra khỏi rào), nghĩ rằng ra khỏi nhà là an toàn. **Ông đã vô tình trao ông Lâm và Hải cho chính kẻ giết mình.** **Với Hạ An thì ông không đưa ra được (mặc định, 02/01/2027):** ông kéo cô tới tận cửa trước, nhưng Tí khóa cửa, không cho ra. Cô tỉnh dậy trên sàn sảnh, tưởng bị nhốt để săn tiếp. Thật ra bọn trẻ đã thấy ông Lâm và Hải ra khỏi cửa rồi mất, nên lần này giữ cô lại. Tới chương 5, khi thấy đèn xe, ông mới hiểu, và lần đầu tiên ông kéo người **vào** thay vì đẩy ra.
 
 ### Luật của bùa
 - Hồn không ra khỏi hàng rào khu đất. Chòi ông Phả nằm ngoài rào nên là chỗ an toàn.
@@ -110,7 +110,9 @@ Mỗi đứa giữ một mảnh ký ức của đêm đó. Muốn có thì phả
 | Bùa chôn bốn góc, dân bảo để nhốt quỷ | Xin ông ráng đợi |
 | Ông nổi giận khi tới gần hầm | Bọn trẻ ở dưới đó |
 | Tiếng cười, cửa tự khóa, đồ tự rơi | Bọn trẻ đang chơi, hoặc đang trốn |
-| Bị bắt, đau thật, tỉnh dậy bên cổng | Ông tưởng cô là người của trại nên ra tay, rồi đem bỏ ở cổng để đuổi đi |
+| Bị bắt, đau thật, tỉnh dậy sau cửa trước | Ông tưởng cô là người của trại nên ra tay, rồi kéo cô ra cửa để đuổi đi |
+| Cửa trước kẹt cứng, bị nhốt trong nhà | Tí khóa cửa, vì ngoài cổng có người đang đợi |
+| Pin mất mỗi lần bị bắt | Bo lấy trộm để chơi |
 | Hai người từng ở đây đều biến mất | Không ai mất trong nhà. Họ mất **ngoài cổng** |
 | Hương trên bàn thờ bố tắt rồi bùng cháy | Bố báo rằng có người đang đợi |
 
@@ -206,7 +208,7 @@ Bảng dưới là số phút của bản 4 cũ, **chưa tính** phòng mới v�
 | **Tổng** | | **62–90** | **11** | |
 
 - **Giờ trong truyện không theo đồng hồ thật.** Từ chặng 7, giờ chỉ nhảy khi bị bắt. Đọc chậm, chơi chậm không bị phạt.
-- **Bị bắt:** có máu, tỉnh dậy sát cổng, mất viên pin đang dùng và **giờ trong truyện** (trong demo 20 phút, từ chặng 7 là 1 tiếng). Bằng chứng đã có thì giữ nguyên. Lần bị bắt sắp đặt ở chương 1 không tính.
+- **Bị bắt:** có máu, tỉnh dậy trên sàn sảnh sau cửa trước, mất viên pin đang dùng và **giờ trong truyện** (trong demo 20 phút, từ chặng 7 là 1 tiếng). Bằng chứng đã có thì giữ nguyên. Lần bị bắt sắp đặt ở chương 1 không tính.
 - **Sáu mạng cho cả đêm (chốt 01/01/2027). Giờ chính là mạng.** Không có thanh máu, trái tim hay con số nào trên màn hình. Chặng 7 bắt đầu lúc 0:00, mỗi lần bị bắt giờ nhảy thêm 1 tiếng. Lần thứ 6 là 6:00, trời sáng, vào kết "Vòng lặp".
   - **Người chơi biết bằng cách nào:** điện thoại An rút ra mỗi lần tỉnh dậy, và giờ ghi ở góc trang sổ tay.
   - **Dạy hạn chót:** đầu chặng 7, tiếng trẻ con thì thầm: *"Trời sáng là bọn em đi mất đấy."* Không nói vì sao.
@@ -219,7 +221,7 @@ Bảng dưới là số phút của bản 4 cũ, **chưa tính** phòng mới v�
   - **Chưa bị bắt thì giờ đứng im ở 0:00.** An để ý: *"Vẫn 0 giờ à? Hay điện thoại hỏng rồi?"* Đêm 24 ở đây không trôi như ngoài kia.
   - Mở được hầm rồi thì không mất mạng nữa. **Ra khỏi hầm là 5:00 với mọi người chơi**, dù trước đó mất mấy mạng, để nối vào chương 5 và trời sáng.
   - Sau kết "Vòng lặp" chơi tiếp từ chặng 9 (két của ông Lâm) với 3 mạng, tức là đồng hồ chỉ 3:00, không phải chơi lại cả game.
-- **Mỗi lần bị bắt, An rút điện thoại ra** ở cổng: sếp đang giục bài, mỗi lần gắt hơn. Tin sếp tới được, tin An gửi thì không đi.
+- **Mỗi lần bị bắt, An rút điện thoại ra** ngay trên sàn sảnh: sếp đang giục bài, mỗi lần gắt hơn. Tin sếp tới được, tin An gửi thì không đi.
 - **Muốn sang chương sau phải lấy đủ bằng chứng của chương này.** Sổ tay luôn cho biết còn thiếu gì.
 - Bản đồ nhỏ, đi từ đầu này tới đầu kia dưới 1 phút, để thời gian dành cho sợ và chơi, không phải đi bộ.
 
@@ -252,14 +254,14 @@ Thời lượng cả 16 chặng ước đoán khoảng 3 giờ, **chưa đo**. D
 3. **Chồng ảnh** *(mini game 1)*. Thấy dấu tay than trên cầu thang đá *(bằng chứng 1)*. Cô ghi: "Ngã khi bỏ chạy."
 4. **Hai tiếng chuông.** Xa, rồi gần, rồi im bặt. Chụp flash: ông già Noel đứng cuối hành lang. Nhìn lại, không có ai.
 5. **Trốn trong tủ.** Đôi ủng và bao tải kéo qua khe cửa. Ngay bên cạnh cô, một tiếng trẻ con thì thầm: "Suỵt."
-6. **Bị bắt lần đầu.** Đoạn này sắp đặt sẵn để dạy luật: máu bắn lên mắt, tỉnh dậy bên cổng. Không có dấu hiệu nào cho thấy ông tốt.
+6. **Bị bắt lần đầu.** Đoạn này sắp đặt sẵn để dạy luật: máu bắn lên mắt, tỉnh dậy trên sàn sảnh, cửa trước kẹt cứng. Không có dấu hiệu nào cho thấy ông tốt.
 
 ### Chương 2 – Hai người mất tích
 1. **Tìm hiểu ông Lâm.** Nhật ký xây nhà: giữ cầu thang và ống khói cũ, nhặt được chìa khóa "không khớp cửa nào", treo ở phòng làm việc.
 2. **Danh thiếp:** "Hải – Thám tử tư". Pin dán chữ "H". Ghi chú: *"Có xe đậu ngoài cổng từ chiều. Mình không ra được nữa. Phải giấu hết lại đây."*
 3. **Na** *(mini game 2)*. Tranh hiện trên tường phòng trẻ em. Lần đầu nhìn: người áo đỏ bắt cóc trẻ con. Thấy quà đổ dưới sàn *(bằng chứng 3)*.
 4. **Bài báo bị xé** trong áo khoác của Hải *(mini game 3, bằng chứng 6)*. Thiếu mảnh có tên người viết.
-5. **Có sóng ở cổng, nhưng chỉ nhắn được cho mỗi sếp.**
+5. **Có sóng ở cửa sổ sảnh, nhưng chỉ nhắn được cho mỗi sếp.**
    > **Hạ An:** Chỉ nhắn được cho mỗi sếp. Còn lại không số nào gọi được.
 
    Sếp nhắn:

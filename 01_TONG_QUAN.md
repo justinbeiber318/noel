@@ -60,11 +60,11 @@ Căn nhà là **nhà ông Lâm xây mới trên nền trại cũ**; trại cháy
 **Máy ảnh và sổ tay (các con số là mặc định):**
 - Giữ chuột phải để giơ máy, chuột trái chụp. Máy **tự lấy nét** (sửa sau khi người làm game chơi thử thấy khó; muốn lấy nét tay bằng cuộn chuột thì tắt `tu_net` trong `may_anh.gd`). Đang ngắm thì đi chậm, không chạy được; tiếng màn trập lão nghe trong 6 m.
 - Chỉ ảnh đủ gần, đúng nét, không bị che mới vào sổ. Bằng chứng lưu ngay, bị bắt không mất.
-- Mỗi viên pin chụp 12 tấm. Hết pin thì ủ 20 giây chụp được thêm một tấm, để không bao giờ kẹt.
+- Pin chỉ nhặt được trong nhà (năm viên dán chữ H, của Hải), chụp ảnh không được thưởng pin. Mỗi viên pin chụp 12 tấm. Hết pin thì ủ 20 giây chụp được thêm một tấm, để không bao giờ kẹt.
 - Tab mở sổ, game dừng. Ghi chú đổi nghĩa thì dòng cũ bị gạch, dòng mới viết ra bên dưới.
 - Chỉnh ở `may_anh.gd`; bằng chứng là node `bang_chung.gd`, dữ liệu ở `so_tay.gd`.
 
-**Bị bắt (đã chốt 31/12/2026):** Lão Khang vồ tới dí mặt nạ sát mắt, máu bắn lên màn hình, camera rung, tối đen, rồi tỉnh dậy dưới cổng, giữ nguyên đồ và bằng chứng **(mặc định)**. **Có máu là đúng truyện:** lão tưởng An là người của trại nên ra tay thật. Cảnh vồ dài khoảng 1,2 giây; độ rung và âm lượng tiếng hù chỉnh được trong tùy chọn. Tự lưu khi giải xong câu đố hoặc vào khu mới.
+**Bị bắt (đã chốt 31/12/2026):** Lão Khang vồ tới dí mặt nạ sát mắt, máu bắn lên màn hình, camera rung, tối đen, rồi tỉnh dậy trên sàn sảnh, cửa trước vẫn kẹt (đổi 02/01/2027, trước là dưới cổng), giữ nguyên đồ và bằng chứng **(mặc định)**. **Có máu là đúng truyện:** lão tưởng An là người của trại nên ra tay thật. Cảnh vồ dài khoảng 1,2 giây; độ rung và âm lượng tiếng hù chỉnh được trong tùy chọn. Tự lưu khi giải xong câu đố hoặc vào khu mới.
 
 ## Lão Khang
 Áo đỏ cháy sém, mặt nạ Noel bằng gỗ nứt, kéo bao tải. Không nói, chỉ có tiếng chuông. Trong cốt truyện chỉ dùng chuông, đuổi và bắt; lão vô tội nên **không đặt bẫy**. Các kỹ năng ghi "Co-op" để sau.
@@ -210,7 +210,7 @@ dem-24/
 - Dựng nhà: `blender/dung_nha_ong_lam.py` (trong nhà), `blender/dung_ngoai_nha.py` (mái, sân, cổng, xe). Phòng trọ: `blender/dung_phong_tro.py`. Tranh của Na: `cong_cu/tao_anh_na.py`
 - Title Screen, poster và icon dùng chung một cảnh, một mặt nạ, một logo. Đổi cảnh thì chạy lại: `cong_cu/tao_logo.py` (chữ), `cong_cu/tao_bong_tre.py` (bóng trên tuyết), `cong_cu/chup_poster.gd` (chụp), `cong_cu/ghep_poster.py` (ra `quang_ba/`, icon, màn chờ), rồi `--import`
 - **Hai thứ tiếng:** lần đầu mở thì theo ngôn ngữ của máy (`theo_may()` trong `cai_dat.gd`), không phải tiếng Việt thì hiện tiếng Anh; người chơi đổi ở Title Screen thì nhớ lựa chọn đó. Giấy tờ giữ chữ Việt, chơi tiếng Anh thì bản dịch hiện bên cạnh: thêm tờ mới phải thêm dòng `giay_to_<tên ảnh>` trong CSV. **Khi lên Steam:** gắn GodotSteam rồi lấy ngôn ngữ người chơi chọn trong Steam (`getCurrentGameLanguage`) thay cho ngôn ngữ máy. `chuong_1` cũ chưa có tiếng Anh
-- Demo lưu ở `user://demo.json`: sau bằng chứng 1, và mỗi lần tỉnh dậy ở cổng. Giọng thu xong bỏ vào `game/am_thanh/voice/<mã>.wav` là tự phát
+- Demo lưu ở `user://demo.json`: sau bằng chứng 1, và mỗi lần tỉnh dậy trong sảnh. Giọng thu xong bỏ vào `game/am_thanh/voice/<mã>.wav` là tự phát
 - **Việc tiếp theo:** người làm game chơi duyệt D6c (đã làm đủ), sau đó D7: người ngoài chơi thử, đo GTX 1660, đóng gói Windows
 - Lão lên lầu: hai vòng `TUYEN` (trệt) và `TUYEN_TREN` trong `kich_ban_demo.gd`, đổi bằng `_dat_tang()`: mỗi lần An tìm thêm được gì, hoặc đi hết `so_vong` vòng. Đồ phòng mới: `blender/dung_do_nha.py`. Tin sếp mỗi lần bị bắt: `TIN_SEP`
 - **Số mạng bản chính thức (chốt 01/01/2027): 6**, hiện bằng giờ trong truyện, không có trái tim hay con số trên màn hình. Chi tiết ở `07_KICH_BAN.md` mục 6, chưa làm vào game. Demo không giới hạn
@@ -221,11 +221,13 @@ dem-24/
 - Ảnh ma của bố: `cong_cu/tao_anh_ma.py` (mắt đen, chảy máu, há miệng, bóng mũ đỏ trong kính). Cú lao ra là `lao_ra()` trong `thap_huong.gd`, rung máy quay là `_rung_mat()` trong `phong_tro.gd`, theo mức rung và âm lượng tiếng hù trong tùy chọn
 - Chuyện lạ trong nhà: `game/canh/chuyen_la.gd`, điều kiện từng chuyện ở `_physics_process()`. Mỗi chuyện một lần, cách nhau ít nhất `giay_cach` giây, không xảy ra khi lão đang đuổi hoặc đang chơi với Bo
 - Đồ vật hù (chuột, nồi rơi, châu rụng, ghế bập bênh, bóng chạy, hơi thở, tiếng vu vơ): `game/canh/hu_vat.gd`, chung giờ nghỉ với `chuyen_la.gd`. Mô hình: `blender/dung_do_hu.py`; bóng: `cong_cu/tao_bong_chay.py`. Lão không nghe các tiếng này
+- Hình ma: `game/canh/bong_ma.gd` (lão giả, mặt cháy, người cháy bò), mô hình từ `blender/dung_ma_chay.py`. Ma chỉ có trong ảnh: `game/canh/anh_ma.gd`, danh sách `CO`. Pin nhặt: `game/canh/pin_nhat.gd`. Ăn gian khi đếm: `hu_an_gian()` trong `kich_ban_demo.gd`
+- **Không cho ra khỏi nhà:** cửa trước kẹt từ lúc bước vào, song sắt cửa sổ dựng ở `_dung_song_sat()`, chỗ tỉnh dậy là `CHO_TINH`, cả hai trong `nha_ong_lam.gd`. Chương 5 cần ra hòm thư thì nhớ cho Tí mở cửa
 - Trốn tìm với Bo: `game/canh/bo_tron_tim.gd` (chỗ trốn `CHO`, thứ tự `TRON`, nhịp gõ). Lão bị cất đi trong lúc chơi, tiếng ủng chỉ để nghe; đúng luật kịch bản mục 6, **không báo cho người chơi biết**. Chương 3 dùng lại trò này để đưa hợp đồng, nhớ đổi chỗ trốn
 - **Luật giữ bí mật (đã chốt 01/01/2027):** chỉ khi giải gần hết bằng chứng người chơi mới nhận ra sự thật. Trước đó, mọi giấy tờ, lời thoại, câu đố thêm vào chỉ được làm lão đáng ngờ hơn, không gợi ý lão là người tốt.
 - Bàn thờ bố: `blender/dung_ban_tho.py` dựng, `cong_cu/tao_anh_tho.py` vẽ men sứ, gỗ chạm và làm cũ ảnh, `blender/chup_anh_bo.py` chụp chân dung bố (người không có thật). Giấy tờ: `cong_cu/tao_anh_phong.py giay`, bản phóng to ở `game/models/tu_dung/anh/giay/`; thêm tờ mới thì vẽ ở đó rồi thêm một dòng vào `XEM` trong `phong_tro.gd`
 - Đồ trong phòng trọ là mô hình Poly Haven: tải bằng `cong_cu/tai_poly_haven.py`, đặt bằng `blender/do_tai_ve.py`
-- **Cập nhật:** 01/01/2027
+- **Cập nhật:** 02/01/2027
 
 | Ngày | Đã xong | Còn dở, lưu ý |
 |---|---|---|
@@ -266,3 +268,4 @@ dem-24/
 | 01/01/2027 | D6c số 1–3: nhà hai tầng thêm bếp, phòng tắm, hành lang trên, phòng làm việc, phòng ngủ, cửa phòng kho đóng đinh. Lão tuần tra cả hai tầng. Tiếng trẻ khóc làm lý do ở lại; chuỗi tìm chìa phải lên xuống ba lượt; vết ủng chỉ hiện khi chụp flash; bếp lò là chỗ sai; cổng bị xích; mỗi lần bị bắt An rút điện thoại thấy tin sếp. Chuông luôn đúng một cặp | Mới thử bằng bot (né lão lục nhà 245 giây, bị bắt 2 lần). Người làm game duyệt kịch bản, **chưa chơi duyệt**. Tiếng khóc tổng hợp, chờ giọng thu. Nhà thêm khoảng 35 vạn tam giác, chưa đo trên GTX 1660 |
 | 01/01/2027 | D6c số 4–6: máy ảnh Chụp thường và Phơi đêm, 12 ảnh phụ, ba tấm Chồng ảnh, lão lên lầu lúc đang chụp. Đồ đạc trong nhà cũ nát như nhà bỏ hoang; gương phòng tắm soi được và hù, ghế trùm vải xoay theo người | Mới thử bằng bot (17 bài đạt, đi trọn demo). GPU 7–8 ms ở 1080p trên RTX 3060 Laptop, chưa đo GTX 1660. Chưa người chơi nào duyệt độ sợ |
 | 01/01/2027 | Rà mốc thời gian và viết lại lời thoại, giấy tờ, ghi chú bằng chứng cho tự nhiên (cả Việt lẫn Anh). Thêm màn chữ 20:00 lên đường; demo kẹt ở 23:59 từ lần bị bắt thứ tư; chuông ở cảnh thắp hương thành hai tiếng; số tiền trong sổ tay khớp với phiếu viện phí và giấy tiền phòng. Kịch bản: 0:00 đứng im khi chưa bị bắt, ra khỏi hầm là 5:00, Hải tới từ 22/12 | Mới thử bằng bot. Người làm game đọc duyệt lời mới; bản tiếng Anh chưa có người bản ngữ đọc |
+| 02/01/2027 | Sửa theo 7 góp ý sau khi xem bot chơi: bị bắt thì tỉnh trong sảnh, cửa kẹt và cửa sổ có song nên không ra được; nói rõ vì sao lên lầu; ăn gian khi đếm bị hù ba mức; pin chỉ nhặt được (chữ H); 11 ảnh có ma chỉ hiện trong ảnh; chuột ba mức; thêm người cháy bò theo lên thang, lão tới gần theo đèn chớp, mặt cháy dập vào kính | Mới thử bằng bot, **chưa ai chơi duyệt**, chưa biết có quá nhiều cú hù không. Chưa đo lại trên GTX 1660. Lời `c1_67`–`c1_76` và lý do Tí khóa cửa là mặc định |

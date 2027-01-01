@@ -54,10 +54,13 @@ var _dem: int = 0
 ## Mỗi lần đổi bước thì tăng, để các chuỗi tiếng đang chạy dở tự ngừng.
 var _luot_chay: int = 0
 var _ban_chay := false
+## Mở mắt sớm mấy lần rồi.
+var _so_gian: int = 0
 var _tho := AudioStreamPlayer3D.new()
 
 @onready var nguoi: NguoiChoi = $"../../NguoiChoi"
 @onready var gd: GiaoDien = $"../../GiaoDien"
+@onready var kich: KichBanDemo = $"../../KichBan"
 
 
 func _ready() -> void:
@@ -189,12 +192,21 @@ func _unhandled_input(su_kien: InputEvent) -> void:
 		ti_hi()
 
 
-## Mở mắt sớm: sau lưng không có ai, Bo bắt đếm lại.
+## Mở mắt sớm là ăn gian, mỗi lần một nặng: lão sau lưng, mặt cháy trước mặt, lần ba thì bị bắt thật. Xong phải đếm lại từ đầu.
 func ti_hi() -> void:
 	if buoc != Buoc.DEM:
 		return
-	_mo_mat()
 	_doi_buoc(Buoc.NGHI)
+	_so_gian += 1
+	_tho.stop()
+	gd.nhac("")
+	gd.noi("")
+	if await kich.hu_an_gian(_so_gian):
+		_so_gian = 0
+		dang_choi = false
+		return
+	gd.hien_tam(true)
+	nguoi.khoa = false
 	_cuoi(CHO[TRON[0]][0], 3, 4.0)
 	gd.noi("")
 	gd.thoai("c1_36_tre")

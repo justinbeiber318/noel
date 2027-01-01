@@ -238,7 +238,7 @@ func _da_chup(kq: BangChung.KetQua, ma: StringName, tam: Image) -> void:
 		BangChung.KetQua.CHE: "bao_bi_che", BangChung.KetQua.CO_ROI: "bao_co_roi"}.get(kq, "")
 	if kq == BangChung.KetQua.DUOC and ma in SoTay.MA_PHU:
 		var so := SoTay.anh_phu.size()
-		khung.bao(tr("bao_anh_phu") % [so, SoTay.MA_PHU.size()] + ("   ·   " + tr("bao_them_pin") if so % SoTay.PHU_MOI_PIN == 0 else ""))
+		khung.bao(tr("bao_anh_phu") % [so, SoTay.MA_PHU.size()])
 	elif khoa != "" and (kq != BangChung.KetQua.DUOC or SoTay.co(ma)):
 		khung.bao(khoa)
 	elif SoTay.pin < 0.26 and SoTay.pin_du == 0:
