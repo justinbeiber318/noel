@@ -20,12 +20,12 @@ Tính cho người chơi lần đầu, có đọc giấy tờ, bị bắt 2–4 
 - Xem đủ ba kết: thêm khoảng 15–60 phút, tùy chỗ lưu trước lựa chọn cuối và số chương phải chơi lại cho kết C.
 - Muốn giữ dưới 90 phút thì chương 3 là chỗ nên cắt trước.
 
-## 2. Bản demo: "Căn nhà không cháy" (ước lượng 23–35 phút)
+## 2. Bản demo: "Căn nhà không cháy" (ước lượng 24–37 phút)
 Mục tiêu: người chơi hiểu máy ảnh thấy được quá khứ, bị lão đuổi thật, và ra về vẫn tin lão là quỷ.
 
 | # | Cảnh | Phút |
 |---|---|---|
-| 1 | 11:07 sáng, phòng trọ của Hạ An: tỉnh dậy vì chuông, ngồi vào laptop đọc tin sếp, nghe tin thoại của mẹ, lấy máy ảnh rồi đi. 22:00, xe chết máy trước cổng. So ảnh đống tro với căn nhà nguyên vẹn. Hiện tên game | 4–5 |
+| 1 | 11:07 sáng, phòng trọ của Hạ An: tỉnh dậy vì chuông, ngồi vào laptop đọc tin sếp, nghe tin thoại của mẹ, lấy máy ảnh, thắp hương cho bố (hai lần tắt, lần ba bùng cháy, khung ảnh đổ úp) rồi đi. 22:00, xe chết máy trước cổng. So ảnh đống tro với căn nhà nguyên vẹn. Hiện tên game | 5–7 |
 | 2 | Chụp hòm thư, cửa tự mở, bước vào thì cửa sập lại. Vào sảnh và phòng khách: bụi, cây thông khô, lịch cũ, tên Lâm | 3–4 |
 | 3 | Giơ máy ảnh: trong ống kính là trại cháy đen. Mini game Chồng ảnh, lấy bằng chứng 1 | 2–3 |
 | 4 | Hai tiếng chuông. Flash thấy lão cuối hành lang. Trốn tủ, có tiếng "Suỵt" | 2 |
@@ -33,7 +33,7 @@ Mục tiêu: người chơi hiểu máy ảnh thấy được quá khứ, bị l
 | 6 | Quay lại nhà, lão săn thật. Phòng trẻ em bị khóa: lục nhà tìm chìa trong lúc né lão (nhật ký ở phòng khách, mẩu giấy trong túi áo, tờ giấy tự hiện trên bàn ăn, rồi miệng lò sưởi). Trong lò chỉ có giấy của Bo: úp mặt đếm tới mười, lần theo tiếng gõ qua ba chỗ, chìa nằm trong chiếc giày thứ ba. Lẻn qua hành lang mở cửa | 11–16 |
 | 7 | Tranh của Na tự hiện: người áo đỏ nhét trẻ con vào bao. Hai tiếng chuông sau lưng, màn hình tắt, hiện tên game | 1 |
 
-**Không có trong demo:** nhà Hạ An, bàn thờ, đường đèo, phần còn lại của chương 2, chương 3–6, mười mini game còn lại, lồng tiếng đầy đủ.
+**Không có trong demo:** đường đèo, phần còn lại của chương 2, chương 3–6, chín mini game còn lại, lồng tiếng đầy đủ.
 
 **Luật giữ bí mật (đã chốt 01/01/2027):** chỉ khi giải gần hết bằng chứng người chơi mới nhận ra sự thật. Trước đó, mọi giấy tờ, lời thoại, câu đố thêm vào chỉ được làm lão đáng ngờ hơn, không gợi ý lão là người tốt.
 
@@ -60,7 +60,7 @@ Mục tiêu: người chơi hiểu máy ảnh thấy được quá khứ, bị l
 | D4 **(đã làm, chờ duyệt)** | Chuông, lão cuối hành lang, trốn tủ, bị bắt sắp đặt | Chạy trọn không kẹt |
 | D5 **(đã làm, chờ duyệt)** | Đoạn săn thật, phòng trẻ em, tranh của Na, màn kết demo | Chơi từ đầu tới cuối |
 | D6 **(đã làm, chờ nghe duyệt)** | Mặt trước nhà, cổng, xe; thay âm thanh tạm | Nghe và nhìn duyệt xong |
-| D6b | Làm demo dày hơn, mỗi phiên một việc: (1) lục nhà tìm chìa **(đã làm, chờ duyệt)**; (2) trốn tìm với Bo, Bo giữ chìa **(đã làm, chờ duyệt)**; (3) thắp hương cho bố trước khi đi; (4) chuyện lạ rải rác trong nhà | Người làm game thấy demo đủ dày |
+| D6b | Làm demo dày hơn, mỗi phiên một việc: (1) lục nhà tìm chìa **(đã làm, chờ duyệt)**; (2) trốn tìm với Bo, Bo giữ chìa **(đã làm, chờ duyệt)**; (3) thắp hương cho bố trước khi đi **(đã làm, chờ duyệt)**; (4) chuyện lạ rải rác trong nhà | Người làm game thấy demo đủ dày |
 | D7 | Người ngoài chơi thử, đo GTX 1660, đóng gói bản Windows | 3 người chơi hết, không lỗi Chặn |
 
 ### Sau demo

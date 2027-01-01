@@ -206,12 +206,15 @@ def khung_quanh(w, h, day_, d):
     return [(A + Y * sy * w + TR * z + RA * d, (Y * sy + TR * st)) for sy, z, st in ((-1, day_, -1), (1, day_, -1), (1, day_ + h, 1), (-1, day_ + h, 1))]
 
 
+ban = p
+p = khung = Luoi("khung_anh_bo")  # vật riêng: trong game nó đổ úp xuống
 phao(khung_quanh(.1075, .287, .034, 0), True, cong([(0, .001), (.001, .006), (.004, .008), (.007, .007), (.010, .011), (.017, .017), (.023, .016), (.027, .010), (.0275, .002), (.0275, -.012)], 3), "p_son_den", DEN, RA, RA)
 phao(khung_quanh(.1075, .287, .034, 0), True, cong([(-.0005, .002), (.0015, .0068), (.0045, .0084)], 3), "p_vang", VANG, RA, RA)
 mat_luoi(p, lambda s, t: (A + Y * (s - .5) * .27 + TR * (.012 + .33 * t) - RA * .010, (.16, .12, .10, 0), (s, t)), [0, 1], [0, 1], "p_son_den", -RA)
 mat_luoi(p, lambda s, t: (A + Y * (s - .5) * .216 + TR * (.033 + .289 * t) + RA * .0005, (.86, .83, .74, 0), (s, t)), [0, 1], [0, 1], "p_nham", RA)  # giấy bồi
 mat_luoi(p, lambda s, t: (A + Y * (s - .5) * .195 + TR * (.0475 + .26 * t) + RA * .0010, (1, 1, 1, 0), (s, t)), [0, 1], [0, 1], "p_anh_bo", RA)
 mat_luoi(p, lambda s, t: (A + Y * (s - .5) * .216 + TR * (.033 + .289 * t) + RA * .0042, (1, 1, 1, 0), (s, t)), [0, 1], [0, 1], "p_kinh_anh", RA)
+p = ban
 
 # ==================== Gấm lót và bát hương ====================
 BX = .232
@@ -233,6 +236,7 @@ mat_luoi(p, lambda r, u: (V((BX + .0615 * r * math.cos(u * math.tau), .0615 * r 
                           (*[(.62 + .22 * nhieu((r * math.cos(u * math.tau) * 7, r * math.sin(u * math.tau) * 7, 3), 1)) * m for m in (1, .96, .90)], 0), (r * .3, u)), [i / 26 for i in range(1, 27)], day(72), "p_nham", Z)
 mat_luoi(p, lambda r, u: (V((BX + .003 * r * math.cos(u * math.tau), .003 * r * math.sin(u * math.tau), .003 + tro(0, 0))), (.6, .57, .53, 0), (0, 0)), [0, 1], day(8), "p_nham", Z)
 CHAN = (.60, .07, .10)
+p = chan = Luoi("chan_huong")  # vật riêng: trong game cháy rụi để khung ảnh úp xuống được
 for i in range(46):  # chân hương cũ, đỏ bạc màu, đầu cháy sém
     r, g = .046 * math.sqrt(random.random()), random.uniform(0, math.tau)
     x, y = r * math.cos(g), r * math.sin(g)
@@ -248,6 +252,7 @@ for k, (x, y, dai, tan) in enumerate(((.004, -.030, .104, .034), (-.014, .030, .
     ong([a + n * .060, a + n * dai * .8, a + n * dai], .0021, "p_nham", lambda t: (.40, .25, .14) if t < .6 else (.12, .09, .08), 8)
     ph = (Y * (-1) ** k + X * .4).normalized()
     ong([a + n * (dai + tan * (t / 9) * (1 - .45 * (t / 9) ** 2)) + ph * tan * .55 * (t / 9) ** 2.2 for t in range(10)], .0019, "p_nham", (.52, .49, .45), 8, lambda t: 1 - .35 * t)
+p = ban
 for _ in range(60):  # tàn rơi trên gấm và mặt kệ
     g, r = random.uniform(0, math.tau), random.uniform(.062, .15)
     q = V((BX + r * math.cos(g) * .7, r * math.sin(g), .0042 if abs(r * math.sin(g)) < .145 and r * math.cos(g) * .7 < .1 else .0012))
@@ -459,4 +464,4 @@ mat_luoi(p, lambda s, t: (V((.012, (s - .5) * .62, .50 + 1.0 * t)), (1, 1, 1, 0)
 
 vat = p.tao()
 print("TAM_GIAC ban tho", sum(len(f.vertices) - 2 for f in vat.data.polygons))
-xuat("ban_tho", [vat])
+xuat("ban_tho", [vat, khung.tao(), chan.tao()])

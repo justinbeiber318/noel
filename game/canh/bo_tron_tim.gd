@@ -27,6 +27,8 @@ const SO_DEM := 10
 ## Gần hơn mức này thì gõ dồn hết cỡ, xa hơn mức kia thì thưa hết cỡ (mét đường đi).
 @export var tam_gan: float = 1.3
 @export var tam_xa: float = 11.0
+## Cứ ngần này giây lại nghe cười khúc khích ở chỗ trốn.
+@export var giay_cuoi: float = 7.5
 @export_group("Gợi ý")
 @export var giay_goi_y: float = 40.0
 @export var so_lan_hut: int = 3
@@ -42,6 +44,7 @@ var _vung: Dictionary[StringName, VatTuongTac] = {}
 var _dau: Dictionary[StringName, Decal] = {}
 var _gio_go: float = 0.0
 var _gio_tim: float = 0.0
+var _gio_cuoi: float = 0.0
 var _gio_lao: float = 0.0
 var _hut: int = 0
 var _dem: int = 0
@@ -95,6 +98,7 @@ func _doi_buoc(moi: Buoc) -> void:
 	_luot_chay += 1
 	_gio_go = 1.2
 	_gio_tim = 0.0
+	_gio_cuoi = giay_cuoi * 0.6
 	_gio_lao = giay_lao_qua * 0.6
 	for vat: VatTuongTac in _vung.values():
 		vat.loi_nhac = tr("d_tim_o_day")
@@ -150,6 +154,9 @@ func bat_dau() -> void:
 func _tieng_luc_dem(so: int) -> void:
 	if so == 1:
 		_chan_chay(nguoi.global_position, CHO[TRON[0]][0])
+		_cuoi(_sau_lung(1.6) + Vector3.UP * 0.9, 1)
+	elif so == 3:
+		_cuoi(CHO[TRON[0]][0], 2)
 	elif so == 4:
 		AmThanh.phat_tai(self, "luc_lac_1", _sau_lung(6.0), 0.0, 5.0)
 	elif so >= 5 and so <= 8:
@@ -185,7 +192,7 @@ func ti_hi() -> void:
 		return
 	_mo_mat()
 	_doi_buoc(Buoc.NGHI)
-	AmThanh.phat_tai(self, "cuoi_tre", CHO[TRON[0]][0], 2.0, 6.0, 0.0, AmThanh.KENH_TUONG)
+	_cuoi(CHO[TRON[0]][0], 3, 4.0)
 	gd.noi("")
 	gd.thoai("c1_36_tre")
 	gd.viec(tr("d_viec_dem"), true)
@@ -207,6 +214,11 @@ func _physics_process(delta: float) -> void:
 	_gio_go -= delta
 	_gio_tim += delta
 	_gio_lao -= delta
+	_gio_cuoi -= delta
+	if _gio_cuoi <= 0.0:
+		_gio_cuoi = giay_cuoi * randf_range(0.75, 1.35)
+		var cho: Vector3 = CHO[cho_tron()][0]
+		_cuoi(cho, 0 if _duong_toi(cho) < 2.4 else randi_range(1, 4))
 	if _gio_go <= 0.0:
 		_go()
 	if _gio_lao <= 0.0:
@@ -218,6 +230,11 @@ func _physics_process(delta: float) -> void:
 
 func cho_tron() -> StringName:
 	return TRON[mini(luot, TRON.size() - 1)]
+
+
+## so 0: nín cười, khe khẽ ngay cạnh.
+func _cuoi(cho: Vector3, so: int, db := 1.0) -> void:
+	AmThanh.phat_tai(self, "cuoi_gan" if so == 0 else "cuoi_%d" % so, cho, db, 5.0, 0.03, AmThanh.KENH if _thoang(cho) else AmThanh.KENH_TUONG)
 
 
 func _go() -> void:
@@ -266,7 +283,7 @@ func _tim(ma: StringName) -> void:
 	if ma != cho_tron():
 		_hut += 1
 		AmThanh.phat_tai(self, "go_ket", CHO[ma][0], -6.0)
-		AmThanh.phat_tai(self, "cuoi_tre", CHO[cho_tron()][0], 0.0, 6.0, 0.04, AmThanh.KENH_TUONG)
+		_cuoi(CHO[cho_tron()][0], 4, 3.0)
 		gd.thoai("c1_38_ha")
 		if _hut >= so_lan_hut:
 			_goi_y()
@@ -280,12 +297,14 @@ func _tim(ma: StringName) -> void:
 	_ban_chay = true
 	luot += 1
 	gd.viec(tr("d_viec_bo"), true)
-	AmThanh.phat_tai(self, "cuoi_tre", CHO[ma][0], 5.0, 5.0)
+	_cuoi(CHO[ma][0], 1 if luot == 1 else 3, 5.0)
 	nguoi.rung(0.12, 0.25)
 	gd.thoai("c1_39_ha" if luot == 1 else "c1_40_ha")
 	await _chan_chay(CHO[ma][0], CHO[cho_tron()][0])
+	_cuoi(CHO[cho_tron()][0], 2)
 	_ban_chay = false
-	_gio_go = 0.8
+	_gio_go = 1.0
+	_gio_cuoi = giay_cuoi
 
 
 func _het() -> void:
@@ -294,7 +313,13 @@ func _het() -> void:
 	gd.viec("")
 	tim_thay_het.emit()
 	# Một quãng lặng, rồi kịch bản mới thả lão ra lại
-	await _cho(4.5)
+	await _cho(1.9)
+	if lan == _luot_chay:  # thua rồi vẫn cười, ngay sau gáy
+		AmThanh.phat_tai(self, "cuoi_gan", nguoi.mat.to_global(Vector3(0.25, -0.25, 0.5)), 6.0, 1.5)
+	await _cho(2.2)
+	if lan == _luot_chay:
+		AmThanh.phat_tai(self, "cuoi_tre", Vector3(-1.0, 1.0, -11.5), 3.0, 7.0, 0.0, AmThanh.KENH_TUONG)
+	await _cho(1.6)
 	if lan == _luot_chay:
 		dang_choi = false
 

@@ -21,6 +21,10 @@ c0_19_ha,Phóng viên trẻ triển vọng. Triển vọng bốn năm rồi.,Pro
 c0_20_ha,Khăn mẹ đan dở. Mẹ bảo ra viện sẽ đan nốt.,Mom's scarf. She says she'll finish it when she's out.
 c0_21_ha,Mì tối qua. Chưa kịp ăn đã nguội.,Last night's noodles. Went cold before I got to them.
 c0_22_ha,Phải mang máy ảnh theo đã.,I need my camera first.
+c0_24_ha,Trước khi đi con thắp hương cho bố.,"I will light incense for you before I go, Dad."
+c0_25_ha,Ơ… tắt rồi.,Oh… it went out.
+c0_26_ha,Con đi đây.,I am going now.
+c0_27_ha,Chưa thắp hương cho bố.,I have not lit incense for Dad yet.
 c1_01_ha,"Ma. Được, miễn là có lượt đọc.","A ghost. Fine, as long as it gets views."
 c1_03_ha,Mùi khói. Hai mươi năm rồi mà…,Smoke. After twenty years…
 c1_04_ha,Chuông?,A bell?
@@ -245,6 +249,10 @@ pt_ra_cua,Ra ngoài,Go out
 pt_xem,Xem,Look
 pt_thap,Chắp tay,Pay respects
 pt_doc,Cầm lên xem,Pick up and read
+pt_cham,[Giữ E] Châm hương,[Hold E] Light the incense
+pt_dung_anh,[E] Dựng lại khung ảnh,[E] Set the photo upright
+pt_viec_huong,Thắp hương cho bố rồi đi.,"Light incense for Dad, then go."
+pt_viec_cua,Ra cửa.,Head out the door.
 mt_trang,Quản lý bài viết,My articles
 mt_tac_gia,Phóng viên: Hạ An,Reporter: Hạ An
 mt_bai,Bài,Title

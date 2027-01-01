@@ -13,7 +13,7 @@
 ## 2. Vai
 | Vai | Giọng | Tính cách | Số câu |
 |---|---|---|---|
-| **Hạ An** | Nữ, 27, giọng Bắc | Trầm vừa, mệt, thông minh. Không ngọt, không diễn. Đầu game mỉa, giữa game run, cuối game dịu | 78 |
+| **Hạ An** | Nữ, 27, giọng Bắc | Trầm vừa, mệt, thông minh. Không ngọt, không diễn. Đầu game mỉa, giữa game run, cuối game dịu | 82 |
 | **Mẹ** | Nữ, khoảng 55, giọng Bắc | Ấm, yếu hơi, luôn cố vui. Không rên rỉ | 10 |
 | **Sếp Quân** | Nam, khoảng 50, giọng Bắc | Hách dịch mà không quát. Coi mọi chuyện là món hàng. Chỉ có tiếng ở cuộc gọi cuối | 5 |
 | **Hải** | Nam, khoảng 30, giọng Bắc | Thám tử tư. Chỉ có một câu, trong phim, thở dốc | 1 |
@@ -23,7 +23,7 @@
 | **Giám đốc** | Nam, khoảng 60, giọng Bắc | Lịch sự, đều đều. Càng nhẹ càng đáng sợ | 3 |
 | **Bọn trẻ** | Trẻ em hoặc người lớn giả giọng | Hồn nhiên, vui | 3 |
 
-Tổng: **106 câu**. Hai vai nên thu người thật trước nhất: Mẹ và Hạ An.
+Tổng: **110 câu**. Hai vai nên thu người thật trước nhất: Mẹ và Hạ An.
 
 ## 3. Toàn bộ lời thoại
 Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`.
@@ -53,6 +53,10 @@ Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`
 | `c0_20_ha` | Hạ An | Khăn mẹ đan dở. Mẹ bảo ra viện sẽ đan nốt. | Nhớ mẹ | Nhỏ dần |
 | `c0_21_ha` | Hạ An | Mì tối qua. Chưa kịp ăn đã nguội. | Dửng dưng | Nói với chính mình |
 | `c0_22_ha` | Hạ An | Phải mang máy ảnh theo đã. | Nhắc mình | Ngắn, nhanh |
+| `c0_24_ha` | Hạ An | Trước khi đi con thắp hương cho bố. | Dịu | Xem bàn thờ khi chưa lấy máy ảnh |
+| `c0_25_ha` | Hạ An | Ơ… tắt rồi. | Hơi ngạc nhiên | Hương tắt lần một |
+| `c0_26_ha` | Hạ An | Con đi đây. | Khẽ | Xem lại bàn thờ sau khi đã thắp hương |
+| `c0_27_ha` | Hạ An | Chưa thắp hương cho bố. | Nhắc mình | Định ra cửa khi chưa thắp hương |
 
 ### Chương 1
 | Mã | Ai | Lời | Cảm xúc | Cách đọc |

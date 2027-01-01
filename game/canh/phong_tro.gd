@@ -34,11 +34,15 @@ const SEP: Array = [
 ]
 const ME: Array = [["thoai", ["c0_01_me", "c0_02_me", "c0_03_me", "c0_04_me"]]]
 
+## Giữ phím bao lâu thì châm xong ba nén hương.
+@export var giay_cham: float = 1.5
+
 ## Bỏ qua bảng đầu khi vừa bấm chơi lại.
 static var vao_thang := false
 
 var dang_ngoi := false
 var co_may := false
+var da_thap := false
 var may_tinh := MayTinh.new()
 var _bam := false
 var _da_doc := false  # đã đọc hết tin trên laptop
@@ -49,6 +53,7 @@ var _mi := ColorRect.new()
 var _nguc: float = 0.0
 
 @onready var nguoi: NguoiChoi = $NguoiChoi
+@onready var huong: ThapHuong = $BanTho/ThapHuong
 @onready var gd: GiaoDien = $GiaoDien
 @onready var _khung: SubViewport = $Khung
 @onready var _man: MeshInstance3D = $Laptop/Man
@@ -286,7 +291,7 @@ func _them_vat(x: Array) -> void:
 	var vat := VatTuongTac.new()
 	vat.name = x[0]
 	vat.ma = x[0]
-	vat.loi_nhac = tr("pt_thap" if x[0] == BAN_THO else "pt_doc" if x.size() > 3 else "pt_xem")
+	vat.loi_nhac = tr("pt_doc" if x.size() > 3 else "pt_xem")
 	var hinh := CollisionShape3D.new()
 	var hop := BoxShape3D.new()
 	hop.size = x[2]
@@ -299,7 +304,7 @@ func _them_vat(x: Array) -> void:
 
 func _xem(x: Array) -> void:
 	if x[0] == BAN_THO:
-		_thap_huong()
+		_ban_tho()
 		return
 	if String(x[0]).begins_with("c0"):
 		gd.thoai(x[0])
@@ -313,23 +318,107 @@ func _xem(x: Array) -> void:
 		nguoi.khoa = false
 
 
-## Đứng sát lại trước bàn thờ, cúi đầu, nói với bố một câu.
-func _thap_huong() -> void:
+## Ghé sát bàn thờ. Lấy máy ảnh rồi thì thắp hương cho bố trước khi đi (kịch bản mục 5, cảnh 4).
+func _ban_tho() -> void:
 	_muon_mat()
 	var cho := _mat.global_position
 	var goc := _mat.rotation
 	var fov := _mat.fov
 	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_mat, "fov", 46.0, 1.6)
 	await _dua_mat(TRUOC_BAN_THO, -0.12, 0.0, PI * 0.5, 1.6)
-	await get_tree().create_timer(0.7, false).timeout
-	gd.thoai(BAN_THO)
-	await _dua_mat(TRUOC_BAN_THO + Vector3(0, -0.05, 0), -0.3, 0.0, PI * 0.5, 1.0)
-	await get_tree().create_timer(0.5, false).timeout
-	await _dua_mat(TRUOC_BAN_THO, -0.12, 0.0, PI * 0.5, 1.1)
-	await get_tree().create_timer(1.0, false).timeout
+	if co_may and not da_thap:
+		await _thap_huong()
+	else:
+		gd.thoai("c0_26_ha" if da_thap else "c0_24_ha")
+		await _cho(2.6)
 	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_mat, "fov", fov, 1.0)
 	await _dua_mat(cho, goc.x, goc.z, goc.y, 1.0)
 	_ve_nguoi()
+
+
+func _cho(giay: float) -> void:
+	await get_tree().create_timer(giay, false).timeout
+
+
+## Giữ phím để châm; buông ra giữa chừng thì châm lại từ đầu.
+func _cham_huong() -> void:
+	gd.nhac(tr("pt_cham"))
+	var da := 0.0
+	while da < giay_cham:
+		await get_tree().process_frame
+		var dang := Input.is_action_pressed(&"dung")
+		if dang and da == 0.0:
+			AmThanh.phat_tai(self, "quet_diem", huong.global_position, -8.0)
+		da = da + get_process_delta_time() if dang else 0.0
+		gd.giu(da / giay_cham)
+		huong.cham(da / giay_cham)
+	gd.giu(0.0)
+	gd.nhac("")
+	huong.chay_deu()
+
+
+func _cui_dau() -> void:
+	await _dua_mat(TRUOC_BAN_THO + Vector3(0, -0.05, 0), -0.3, 0.0, PI * 0.5, 1.0)
+	await _cho(0.5)
+	await _dua_mat(TRUOC_BAN_THO, -0.12, 0.0, PI * 0.5, 1.1)
+
+
+func _thap_huong() -> void:
+	var den_tho: Array[Light3D] = [$BanTho/DenTrai, $BanTho/DenPhai]
+	var ca_phong: Array[Light3D] = [$MatTroi, $TroiCuaSo, $HatLai, $BanTho/HatVao, $BanTho/DenTrai, $BanTho/DenPhai]
+	var hem: float = $TiengHem.volume_db
+	gd.viec("")
+	huong.cam_huong()
+	# Lần một: khấn xong thì tắt
+	await _cham_huong()
+	await _cho(0.6)
+	gd.thoai("c0_08_ha")
+	await _cui_dau()
+	await _cho(0.5)
+	await huong.tat()
+	await _cho(0.7)
+	await gd.thoai("c0_25_ha")
+	# Lần hai: lại tắt, đèn thờ chập chờn
+	await _cham_huong()
+	await _cho(1.5)
+	create_tween().tween_property($TiengHem, "volume_db", hem - 14.0, 2.5)
+	AmThanh.phat_tai(self, "den_chap", $BanTho.global_position, -10.0)
+	huong.tat(0.16)
+	await huong.chap_cho(den_tho)
+	await gd.thoai("c0_09_ha")
+	# Lần ba: im hẳn, rồi chân hương bùng cháy
+	await _cham_huong()
+	create_tween().tween_property($TiengHem, "volume_db", -60.0, 1.4)
+	await _cho(2.6)
+	AmThanh.phat_tai(self, "bung_lua", $BanTho.global_position + Vector3(0.2, 0.2, 0), 2.0)
+	await huong.bung_chay(1.15)
+	huong.sam(ca_phong, 0.1, 0.05)
+	await _cho(0.35)
+	huong.do_khung()
+	await _cho(0.27)
+	AmThanh.phat_tai(self, "khung_do", $BanTho.global_position + Vector3(0.2, 0.1, 0), 3.0)
+	await _cho(0.8)
+	huong.sam(ca_phong, 1.0, 2.2)
+	await _cho(0.9)
+	await _dua_mat(TRUOC_BAN_THO + Vector3(-0.2, 0.2, 0), -0.5, 0.0, PI * 0.5, 1.6)  # rướn lại nhìn khung ảnh úp
+	await _cho(0.8)
+	# Rất xa, một tiếng chuông
+	AmThanh.phat_tai(self, "chuong_1", Vector3(6, 3, 30), 0.0, 9.0, 0.0, AmThanh.KENH_TUONG)
+	await _cho(3.0)
+	gd.nhac(tr("pt_dung_anh"))
+	await _doi_bam()
+	gd.nhac("")
+	AmThanh.phat_tai(self, "vai", $BanTho.global_position, -8.0)
+	_dua_mat(TRUOC_BAN_THO, -0.12, 0.0, PI * 0.5, 1.9)
+	await huong.dung_khung()
+	AmThanh.phat_tai(self, "go_ket", $BanTho.global_position, -18.0)
+	await _cho(0.5)
+	await gd.thoai("c0_10_ha")
+	await gd.thoai("c0_11_ha")
+	huong.con_mot_nen()  # không ai nhắc, ai quay lại nhìn thì thấy
+	da_thap = true
+	create_tween().tween_property($TiengHem, "volume_db", hem, 6.0)
+	gd.viec(tr("pt_viec_cua"))
 
 
 func _lay_may() -> void:
@@ -338,12 +427,17 @@ func _lay_may() -> void:
 	_vat_may.cho_dung(false)
 	nguoi.co_may = true
 	AmThanh.phat(self, "nac_net", -10.0)
-	gd.viec(tr("hd_may_anh"))
+	$XemDuoc.get_node(BAN_THO).loi_nhac = tr("hd_cham_huong")
+	gd.viec(tr("pt_viec_huong"), true)
+	gd.noi(tr("hd_may_anh"), 7.0)
 
 
 func _ra_cua() -> void:
 	if not co_may:
 		gd.thoai("c0_22_ha")
+		return
+	if not da_thap:
+		gd.thoai("c0_27_ha")
 		return
 	_cua.cho_dung(false)
 	nguoi.khoa = true

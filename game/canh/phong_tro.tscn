@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://models/tu_dung/phong_tro.glb" id="phong"]
 [ext_resource type="PackedScene" path="res://models/tu_dung/phong_tro_va_cham.glb" id="vc"]
 [ext_resource type="PackedScene" path="res://models/tu_dung/ban_tho.glb" id="tho"]
+[ext_resource type="Script" path="res://canh/thap_huong.gd" id="thap_huong"]
 [ext_resource type="PackedScene" path="res://models/tu_dung/may_anh_han.glb" id="may"]
 [ext_resource type="Script" path="res://vat_the/gan_vat_lieu.gd" id="gan"]
 [ext_resource type="Script" path="res://vat_the/vat_tuong_tac.gd" id="vtt"]
@@ -115,6 +116,9 @@ tu_tim = true
 position = Vector3(0, 1.4, -1.62)
 script = ExtResource("gan")
 tu_tim = true
+
+[node name="ThapHuong" type="Node3D" parent="BanTho"]
+script = ExtResource("thap_huong")
 
 [node name="DenTrai" type="OmniLight3D" parent="BanTho"]
 position = Vector3(0.24, 0.18, 0.176)

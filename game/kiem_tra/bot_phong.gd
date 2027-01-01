@@ -1,6 +1,6 @@
 extends SceneTree
 ## Kiểm mở đầu ở phòng trọ bằng phím và chuột thật: dậy, đọc tin trên laptop, lấy máy ảnh, ra cửa, sang nhà ông Lâm.
-## godot --headless --fixed-fps 60 --path game -s res://kiem_tra/bot_phong.gd -- [thư mục ảnh] [canh: chỉ chụp phòng]
+## godot --headless --fixed-fps 60 --path game -s res://kiem_tra/bot_phong.gd -- [thư mục ảnh] [canh: chỉ chụp phòng] [huong: chỉ cảnh thắp hương]
 
 class Tay:
 	extends Node
@@ -133,6 +133,19 @@ func _chay() -> void:
 	c.add_child(_tay)
 	nguoi.dieu_khien = _tay
 	_kt(paused, "mo man thi hien bang")
+	if "huong" in _tham_so:  # chỉ cảnh thắp hương
+		paused = false
+		c.gd.dong_bang()
+		c._bat_dau = true
+		c.gd.man_den(0.0, 0.1)
+		c._da_doc = true
+		c._ve_nguoi()
+		nguoi.dat_cho(Transform3D(Basis.IDENTITY, Vector3(1.4, 0.02, -1.8)))
+		c._lay_may()
+		await _thap_huong(c)
+		print("XONG huong loi=%d" % _loi)
+		quit(1 if _loi else 0)
+		return
 	c.gd._nut.pressed.emit()
 	await _cho(3.4)
 	await _anh("a_he_mat")
@@ -200,6 +213,10 @@ func _chay() -> void:
 	await _di(nguoi, [Vector3(1.4, 0, -1.8), Vector3(1.2, 0, -3.1)])
 	_kt(await _dung(nguoi, c._vat_may) and c.co_may, "lay duoc may anh")
 	await _di(nguoi, [Vector3(1.2, 0, -1.6), Vector3(0.8, 0, -0.7)])
+	await _dung(nguoi, c._cua)
+	_kt(not nguoi.khoa and not c.da_thap, "chua thap huong thi chua ra duoc")
+	await _thap_huong(c)
+	await _di(nguoi, [Vector3(1.2, 0, -1.6), Vector3(0.8, 0, -0.7)])
 	_kt(await _dung(nguoi, c._cua), "nham trung cua")
 	_kt(await _doi(func() -> bool: return current_scene is NhaOngLam, 6), "ra cua thi sang nha ong Lam")
 	var nha := current_scene as NhaOngLam
@@ -236,6 +253,59 @@ func _xem(c: PhongTro, ma: String) -> void:
 		await _cho(2.2)
 		await _anh("l_ban_tho")
 		_kt(await _doi(func() -> bool: return not nguoi.khoa and nguoi.mat.current, 8), "xong thi tra lai nguoi choi")
+
+
+func _giu(phim: Key, nhan: bool) -> void:
+	var p := InputEventKey.new()
+	p.physical_keycode = phim
+	p.keycode = phim
+	p.pressed = nhan
+	Input.parse_input_event(p)
+	await process_frame
+
+
+## Ba lần châm bằng phím thật: tắt, lại tắt, bùng cháy; khung ảnh đổ rồi dựng lại.
+func _thap_huong(c: PhongTro) -> void:
+	var nguoi := c.nguoi
+	var h := c.huong
+	var luc := Engine.get_process_frames()
+	await _di(nguoi, [Vector3(1.4, 0, -1.8), Vector3(1.0, 0, -1.7)])
+	_kt(await _dung(nguoi, c.get_node("XemDuoc/" + PhongTro.BAN_THO)), "toi ban tho thap huong")
+	for lan in 3:
+		_kt(await _doi(func() -> bool: return c.gd._nhac.text == tr("pt_cham"), 20), "lan %d: nhac giu phim cham huong" % (lan + 1))
+		if lan == 0:  # buông giữa chừng
+			await _giu(KEY_E, true)
+			await _cho(0.6)
+			await _giu(KEY_E, false)
+			await _cho(0.3)
+			_kt(c.gd._nhac.text == tr("pt_cham") and not h._khoi[0].emitting, "buong ra som thi chua chay")
+		await _giu(KEY_E, true)
+		await _cho(1.1)
+		if lan == 0:
+			await _anh("t1_cham")
+		await _doi(func() -> bool: return h._khoi[0].emitting, 3)
+		await _giu(KEY_E, false)
+		_kt(h._dom.all(func(v: StandardMaterial3D) -> bool: return v.emission_energy_multiplier > 1.0), "lan %d: ba nen deu do" % (lan + 1))
+		if lan < 2:
+			await _cho(1.6 if lan == 0 else 1.2)
+			await _anh("t2_khoi_%d" % lan)
+			_kt(await _doi(func() -> bool: return h._dom.all(func(v: StandardMaterial3D) -> bool: return v.emission_energy_multiplier < 0.01), 12), "lan %d: huong tat" % (lan + 1))
+	_kt(await _doi(func() -> bool: return h.do_lua > 0.8, 6), "lan 3: bung chay")
+	await _cho(0.5)
+	await _anh("t3_bung")
+	_kt(await _doi(h.khung_dang_nga, 4), "khung anh do")
+	await _doi(func() -> bool: return c.gd._nhac.text == tr("pt_dung_anh"), 10)
+	await _anh("t4_do")
+	_kt(await _doi(func() -> bool: return c.gd._nhac.text == tr("pt_dung_anh"), 10), "nhac dung lai khung")
+	await _phim(KEY_E)
+	await _cho(2.6)
+	await _anh("t5_dung")
+	_kt(await _doi(func() -> bool: return not nguoi.khoa, 20) and not h.khung_dang_nga() and c.da_thap, "dung khung xong, di tiep duoc")
+	_kt(h._dom.filter(func(v: StandardMaterial3D) -> bool: return v.emission_energy_multiplier > 1.0).size() == 1, "chi con mot nen do")
+	_kt(h._bong_den == null or is_equal_approx(h._bong_den.emission_energy_multiplier, h._bong_goc), "den tho sang lai nhu cu")
+	await _cho(0.5)
+	await _anh("t6_mot_nen")
+	print("  thap huong het %.0f giay" % ((Engine.get_process_frames() - luc) / 60.0))
 
 
 func _xem_lai_may(c: PhongTro, lan: int) -> void:

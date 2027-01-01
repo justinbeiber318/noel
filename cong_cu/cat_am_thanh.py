@@ -34,6 +34,8 @@ DOAN = {
     "vai_a": ("R26-10", 4.8, 5.4), "vai_b": ("R26-10", 5.9, 6.5), "vai_c": ("R26-10", 7.7, 8.3), "vai_d": ("R18-14", 10.85, 13.0),
     "tho": ("R15-30", 38.4, 47.5), "u": ("WINDDsgn_Eerie_wind_with", 1, 21), "ngan": ("WINDDsgn_Eerie_wind_mainly", 5, 25), "ren": ("METLMvmt", 36, 44),
     "xe_xa": ("AMBTraf", 26, 48), "chim": ("R01-24", 1.4, 21.8), "ga": ("R01-73", 5.35, 7.7), "cho": ("R29-56", 8.3, 9.8), "tre": ("R29-44", 0.5, 22),
+    "cuoi_a": ("VOXChld_Young", 7.5, 8.5), "cuoi_b": ("VOXChld_Young", 11.3, 12.25), "cuoi_c": ("VOXChld_Young", 13.75, 14.95), "cuoi_d": ("VOXChld_Young", 15.95, 17.0),
+    "cuoi_e": ("VOXChld_Young", 6.2, 6.95), "cuoi_f": ("VOXChld_Young", 18.5, 19.15), "cuoi_g": ("VOXChld_Young", 9.7, 10.3), "cuoi_h": ("R16-05", 12.3, 13.75),
     "but": ("R09-64", 0.95, 2.95), "tac_a": ("MECHClik", 10.44, 10.8), "tac_b": ("MECHClik", 12.6, 13.0), "tac_c": ("MECHClik", 15.69, 16.2), "tac_d": ("MECHClik", 8.13, 8.4), "tac_e": ("MECHClik", 6.42, 6.7),
     "bat_a": ("MECHSwtch", 1.52, 1.9), "bat_b": ("MECHSwtch", 2.25, 2.65), "bat_c": ("MECHSwtch", 3.8, 4.2),
 }
@@ -147,8 +149,16 @@ def dung():
     ghi("go_tuong", mep(vang(nang(dinh1(coc), 420, 6, .8), .35, .18), .001, .15), -19)
     for so, d in enumerate("bde", 1):
         ghi(f"buoc_tre_{so}", mep(sat(giong(khu_xi(lay("van_" + d), bot=12), 1.5))[:int(.2 * SR)], .003, .08), -25)
-    cuoi = mep(giong(khu_xi(lay("tre")[int(3.2 * SR):int(5.2 * SR)], bot=10), 1.06), .08, .5)
-    ghi("cuoi_tre", mep(vang(cao(dinh1(cuoi), 350), 1.6, .5), .05, .8), -22)
+    # Cười khúc khích: một đứa, hạ giọng chút xíu cho lạ tai, đuôi vang dài như ở phòng trống
+    c = {d: mep(dinh1(giong(cao(lay("cuoi_" + d), 180), .96)), .012, .06) for d in "abcdefgh"}
+    for so, lop in enumerate((((c["c"], 0, 1.0),), ((c["a"], 0, 1.0), (c["e"], 1.35, .6)), ((c["d"], 0, 1.0),), ((c["b"], 0, 1.0), (c["g"], 1.2, .7))), 1):
+        ghi(f"cuoi_{so}", mep(vang(tron(2.1 if so % 2 == 0 else 1.3, *lop), 1.5, .32, so), .005, .7), -19)
+    ghi("cuoi_gan", mep(vang(tron(1.7, (c["f"], 0, .8), (c["e"], .8, .7)), .5, .1), .005, .3), -22)  # nín cười, sát bên tai
+    ghi("cuoi_tre", mep(vang(thap(c["h"], 4200), 2.2, .6), .02, 1.0), -21)  # cả bọn, vọng từ xa
+
+    # ---- Bàn thờ: hương bùng cháy, khung ảnh đổ úp ----
+    ghi("bung_lua", mep(tron(1.7, (dinh1(giong(khu_xi(lay("diem"), bot=8), .6)), 0, 1.0), (dinh1(giong(cao(lay("lua"), 70)[:int(1.6 * SR)], .8)), .1, .6)), .004, .5), -19)
+    ghi("khung_do", mep(vang(tron(.8, (dinh1(sat(giong(lay("van_c"), .72))), 0, 1.0), (dinh1(sat(giong(lay("van_e"), .8))), .17, .35), (dinh1(lay("leng_keng")), .01, .12)), .4, .15), .001, .3), -18)
 
     # ---- Người ----
     tim = thap(dan(mep(lay("tim"), 0.01, 0.15), 0.95), 700)
