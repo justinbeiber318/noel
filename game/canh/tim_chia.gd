@@ -1,10 +1,12 @@
 class_name TimChia
 extends Node3D
 ## Lục nhà tìm chìa phòng cuối hành lang (bản demo, đoạn săn thật): nhật ký ở phòng khách, mẩu giấy trong túi áo, tờ giấy tự hiện
-## trên bàn ăn, rồi miệng lò sưởi. Giấy nằm dưới NhaBayGio nên qua ống kính thì không thấy. Ảnh giấy: cong_cu/tao_anh_lam.py.
+## trên bàn ăn, rồi miệng lò sưởi, ở đó chỉ có tờ giấy của Bo: chơi trốn tìm xong (bo_tron_tim.gd) mới có chìa. Giấy nằm dưới NhaBayGio nên qua ống kính thì không thấy. Ảnh giấy: cong_cu/tao_anh_lam.py.
 
 signal co_chia
 signal tien_them
+## Úp mặt đếm: kịch bản cất lão đi.
+signal bat_dau_choi
 
 const GIAY := "res://models/tu_dung/anh/giay/%s.jpg"
 ## cờ, ảnh, lời trước khi đọc, lời sau khi đọc, chỗ, góc xoay (độ), cỡ tờ giấy, lời nhắc.
@@ -13,6 +15,8 @@ const TO: Array[Array] = [
 	[&"d_giay_2", "lam_tui_ao", "", "c1_27_ha", Vector3(-1.955, 1.02, -0.88), Vector3(-6, 90, 8), Vector2(0.12, 0.108), "d_luc_ao"],
 	[&"d_giay_3", "lam_ban_an", "c1_28_ha", "c1_29_ha", Vector3(-4.6, 0.757, -8.22), Vector3(-90, -12, 0), Vector2(0.19, 0.215), "pt_doc"],
 ]
+## Tờ giấy trong lò: cờ, ảnh, lời trước, lời sau.
+const TO_BO: Array = [&"d_giay_4", "bo_thach", "", "c1_34_ha"]
 ## Xem thêm cho biết: mã lời, chỗ, cỡ vùng bấm.
 const XEM: Array[Array] = [
 	["c1_31_ha", Vector3(-1.95, 0.7, -0.97), Vector3(0.34, 0.24, 0.6)],
@@ -23,8 +27,6 @@ const XEM: Array[Array] = [
 ## Mãi chưa tìm ra bước kế thì ngần này giây sau hiện gợi ý.
 @export var giay_goi_y: float = 55.0
 @export var giay_tho_tay: float = 2.4
-## Muội rơi khi thò tay vào lò: tiếng vang xa bao nhiêu mét.
-@export var tieng_lo: float = 8.0
 
 var _giay: Array[Node3D] = []
 var _vung: Array[VatTuongTac] = []
@@ -33,6 +35,8 @@ var _dang_xem := false
 
 @onready var nguoi: NguoiChoi = $"../../NguoiChoi"
 @onready var gd: GiaoDien = $"../../GiaoDien"
+@onready var bo: BoTronTim = $"../BoTronTim"
+@onready var _nao: NaoAI = $"../../Lao/NaoAI"
 @onready var _lo: VatTuongTac = $"../XemDuoc/KhoiLo"
 
 
@@ -45,6 +49,7 @@ func _ready() -> void:
 		_them.append(vat)
 		vat.da_dung.connect(func(v: VatTuongTac, _n: NguoiChoi) -> void: gd.thoai(v.ma))
 	_lo.da_dung.connect(func(_v: VatTuongTac, _n: NguoiChoi) -> void: _dung_lo())
+	bo.tim_thay_het.connect(_thay_bo)
 	cap_nhat.call_deferred()  # đợi GiaoDien chọn xong ngôn ngữ
 
 
@@ -90,16 +95,22 @@ func cap_nhat() -> void:
 	_giay[2].visible = co_to_3
 	_vung[2].cho_dung(co_to_3)
 	var tho := _tho_duoc()
-	_lo.loi_nhac = tr("d_tho_tay" if tho else "pt_xem")
+	_lo.loi_nhac = tr("d_tho_tay" if tho else ("d_up_mat" if _dem_duoc() else "pt_xem"))
 	_lo.giu_giay = giay_tho_tay if tho else 0.0
 
 
 func _tho_duoc() -> bool:
-	return TienTrinh.roi(&"d_giay_3") and not TienTrinh.roi(&"d_chia")
+	return TienTrinh.roi(&"d_giay_3") and not TienTrinh.roi(&"d_giay_4") and not TienTrinh.roi(&"d_chia")
+
+
+func _dem_duoc() -> bool:
+	return TienTrinh.roi(&"d_giay_4") and not TienTrinh.roi(&"d_chia")
 
 
 ## Mã gợi ý cho bước còn thiếu.
 func goi_y() -> String:
+	if TienTrinh.roi(&"d_giay_4"):
+		return "d_goi_5"
 	if TienTrinh.roi(&"d_giay_3"):
 		return "d_goi_4"
 	if TienTrinh.roi(&"d_giay_2"):
@@ -137,12 +148,24 @@ func _dat(co: StringName) -> void:
 
 
 func _dung_lo() -> void:
-	if not _tho_duoc():
+	if _tho_duoc():
+		AmThanh.phat_tai(self, "bo_hong", _lo.global_position, 0.0, 4.0)
+		_doc(TO_BO)
+	elif _dem_duoc() and not bo.dang_choi:
+		# Lão đang đuổi tới nơi thì không nhắm mắt được
+		if _nao.is_physics_processing() and _nao.trang_thai in [NaoAI.TrangThai.DUOI, NaoAI.TrangThai.VONG, NaoAI.TrangThai.BAT]:
+			gd.thoai("c1_41_ha")
+			return
+		bat_dau_choi.emit()
+		bo.bat_dau()
+	elif not bo.dang_choi:
 		gd.thoai(_lo.ma)
-		return
-	_dat(&"d_chia")
+
+
+## Chìa nằm trong chiếc giày thứ ba ngoài sảnh.
+func _thay_bo() -> void:
 	AmThanh.phat(self, "kim_loai", -8.0)
-	AmThanh.phat_tai(self, "bo_hong", _lo.global_position, 0.0, 4.0)
-	nguoi.bao_tieng(tieng_lo)
-	gd.thoai("c1_30_ha")
+	_dat(&"d_chia")
 	co_chia.emit()
+	await gd.thoai("c1_42_ha")
+	gd.thoai("c1_30_ha")

@@ -53,6 +53,15 @@ c1_30_ha,Đây rồi. Lạnh ngắt.,Got it. Ice cold.
 c1_31_ha,Ba chiếc giày. Chiếc thứ ba của ai?,Three shoes. Whose is the third?
 c1_32_ha,Cây thông khô quắt. Năm năm rồi chưa ai dọn.,A dried-up tree. Five years and nobody cleared it away.
 c1_33_ha,Ghế đổ. Đứng dậy vội lắm.,A chair knocked over. Someone got up in a hurry.
+c1_34_ha,Bo… là ai? Nhà này làm gì có trẻ con.,Bo… who is that? There are no children in this house.
+c1_35_ha,Một… hai… ba… bốn… năm… sáu… bảy… tám… chín… mười.,One… two… three… four… five… six… seven… eight… nine… ten.
+c1_36_tre,Ăn gian! Đếm lại đi.,Cheater! Count again.
+c1_37_ha,Không có ai. …Tiếng gõ ở đâu vậy?,Nobody there. …Where is that knocking?
+c1_38_ha,Không có.,Nothing here.
+c1_39_ha,Vừa ở đây mà. Nó chạy rồi.,It was just here. It ran.
+c1_40_ha,Lại chạy. Nó đang nhử mình.,It ran again. It is luring me.
+c1_41_ha,"Không, không phải lúc này!","No, not now!"
+c1_42_ha,Trong chiếc giày thứ ba.,Inside the third shoe.
 c2_01_ha,Hải. Thám tử tư.,Hải. Private detective.
 c2_02_ha,Có người tìm tới đây trước mình.,Someone came here before me.
 c2_03_ha,Sếp nói dối.,My boss lied.
@@ -276,3 +285,12 @@ d_goi_4,Chỗ trẻ con không dám lại gần: lò sưởi,The one place the c
 d_co_chia,Có chìa rồi. Quay lại phòng cuối hành lang,You have the key. Go back to the room at the end of the hall
 d_tho_tay,Thò tay vào miệng lò,Reach into the fireplace
 d_luc_ao,Lục túi áo,Search the pockets
+d_up_mat,"Úp mặt, đếm tới mười","Cover your eyes, count to ten"
+d_mo_mat,Mở mắt,Open your eyes
+d_tim_o_day,Tìm ở đây,Look here
+d_viec_dem,"Quay lại lò sưởi, úp mặt đếm tới mười","Go back to the fireplace, cover your eyes and count to ten"
+d_viec_bo,Lần theo tiếng gõ: càng dồn là càng gần,"Follow the knocking: the faster, the closer"
+d_goi_5,Gợi ý: úp mặt vào miệng lò sưởi,Hint: cover your eyes at the fireplace
+d_bo_ban_an,Gợi ý: tiếng gõ dưới bàn ăn,Hint: the knocking is under the dining table
+d_bo_cay_thong,Gợi ý: tiếng gõ sau cây thông khô,Hint: the knocking is behind the dried-up tree
+d_bo_giay,Gợi ý: tiếng gõ ở kệ giày ngoài sảnh,Hint: the knocking is at the shoe rack in the hall

@@ -13,7 +13,7 @@
 ## 2. Vai
 | Vai | Giọng | Tính cách | Số câu |
 |---|---|---|---|
-| **Hạ An** | Nữ, 27, giọng Bắc | Trầm vừa, mệt, thông minh. Không ngọt, không diễn. Đầu game mỉa, giữa game run, cuối game dịu | 70 |
+| **Hạ An** | Nữ, 27, giọng Bắc | Trầm vừa, mệt, thông minh. Không ngọt, không diễn. Đầu game mỉa, giữa game run, cuối game dịu | 78 |
 | **Mẹ** | Nữ, khoảng 55, giọng Bắc | Ấm, yếu hơi, luôn cố vui. Không rên rỉ | 10 |
 | **Sếp Quân** | Nam, khoảng 50, giọng Bắc | Hách dịch mà không quát. Coi mọi chuyện là món hàng. Chỉ có tiếng ở cuộc gọi cuối | 5 |
 | **Hải** | Nam, khoảng 30, giọng Bắc | Thám tử tư. Chỉ có một câu, trong phim, thở dốc | 1 |
@@ -21,9 +21,9 @@
 | **Bà cụ** | Nữ, khoảng 75 | Khàn, chậm, giọng quê miền Bắc | 2 |
 | **Radio** | Bất kỳ | Giọng phát thanh viên | 1 |
 | **Giám đốc** | Nam, khoảng 60, giọng Bắc | Lịch sự, đều đều. Càng nhẹ càng đáng sợ | 3 |
-| **Bọn trẻ** | Trẻ em hoặc người lớn giả giọng | Hồn nhiên, vui | 2 |
+| **Bọn trẻ** | Trẻ em hoặc người lớn giả giọng | Hồn nhiên, vui | 3 |
 
-Tổng: **97 câu**. Hai vai nên thu người thật trước nhất: Mẹ và Hạ An.
+Tổng: **106 câu**. Hai vai nên thu người thật trước nhất: Mẹ và Hạ An.
 
 ## 3. Toàn bộ lời thoại
 Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`.
@@ -89,6 +89,15 @@ Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`
 | `c1_31_ha` | Hạ An | Ba chiếc giày. Chiếc thứ ba của ai? | Thắc mắc | Nhìn mấy chiếc giày ở sảnh |
 | `c1_32_ha` | Hạ An | Cây thông khô quắt. Năm năm rồi chưa ai dọn. | Bình thường | Nhìn cây thông khô |
 | `c1_33_ha` | Hạ An | Ghế đổ. Đứng dậy vội lắm. | Suy đoán | Nhìn ghế đổ ở phòng khách |
+| `c1_34_ha` | Hạ An | Bo… là ai? Nhà này làm gì có trẻ con. | Bối rối, hơi sợ | Vừa đọc giấy sáp màu trong lò |
+| `c1_35_ha` | Hạ An | Một… hai… ba… bốn… năm… sáu… bảy… tám… chín… mười. | Run, càng về cuối càng khẽ | Nhắm mắt đếm, mỗi số cách nhau 1,25 giây, thu liền một câu |
+| `c1_36_tre` | Bọn trẻ | Ăn gian! Đếm lại đi. | Nghịch, khoái chí | Bo, khi cô mở mắt sớm. Không ma quái |
+| `c1_37_ha` | Hạ An | Không có ai. …Tiếng gõ ở đâu vậy? | Thở phào rồi dè chừng | Mở mắt, sau lưng không có ai |
+| `c1_38_ha` | Hạ An | Không có. | Nói khẽ | Tìm nhầm chỗ |
+| `c1_39_ha` | Hạ An | Vừa ở đây mà. Nó chạy rồi. | Giật mình | Tìm đúng chỗ thứ nhất |
+| `c1_40_ha` | Hạ An | Lại chạy. Nó đang nhử mình. | Bực lẫn sợ | Tìm đúng chỗ thứ hai |
+| `c1_41_ha` | Hạ An | Không, không phải lúc này! | Hoảng | Bấm đếm khi lão đang đuổi |
+| `c1_42_ha` | Hạ An | Trong chiếc giày thứ ba. | Rùng mình | Thấy chìa trong giày, nói liền trước `c1_30_ha` |
 
 ### Chương 2
 | Mã | Ai | Lời | Cảm xúc | Cách đọc |

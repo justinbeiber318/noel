@@ -142,6 +142,14 @@ def dung():
     bo = tron(3.0, (thap(dinh1(lay("sap_nha")), 1500)[:int(2.4 * SR)], 0, 0.9), (dinh1(lay("vun")), 0.5, 0.6))
     ghi("bo_hong", mep(vang(bo, 0.8, 0.25), 0.02, 1.2)[:int(3.2 * SR)], -18)
 
+    # ---- Bọn trẻ: gõ tường, chân chạy nhỏ, tiếng đùa vọng xa ----
+    coc = mep(sat(giong(khu_xi(lay("van_b"), bot=12), 1.22))[:int(.16 * SR)], .001, .08)
+    ghi("go_tuong", mep(vang(nang(dinh1(coc), 420, 6, .8), .35, .18), .001, .15), -19)
+    for so, d in enumerate("bde", 1):
+        ghi(f"buoc_tre_{so}", mep(sat(giong(khu_xi(lay("van_" + d), bot=12), 1.5))[:int(.2 * SR)], .003, .08), -25)
+    cuoi = mep(giong(khu_xi(lay("tre")[int(3.2 * SR):int(5.2 * SR)], bot=10), 1.06), .08, .5)
+    ghi("cuoi_tre", mep(vang(cao(dinh1(cuoi), 350), 1.6, .5), .05, .8), -22)
+
     # ---- Người ----
     tim = thap(dan(mep(lay("tim"), 0.01, 0.15), 0.95), 700)
     ghi("tim", nang(tim, 75, 6, 0.8), -30)

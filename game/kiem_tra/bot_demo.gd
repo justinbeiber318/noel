@@ -5,7 +5,7 @@ extends SceneTree
 ##   khong_tron  không chụp, không trốn: vẫn phải qua được
 ##   ngoi_li     trốn rồi ngồi lì trong tủ
 ##   san         từ cổng: bị bắt thật một lần, rồi lẻn tới phòng trẻ em, xem hết tranh, tới màn kết
-##   chia        lão đứng ngoài: cửa phòng cuối khóa, đọc ba tờ giấy, thò tay vào lò lấy chìa, mở cửa; gợi ý, lưu giữa chừng
+##   chia        lão đứng ngoài: cửa phòng cuối khóa, đọc ba tờ giấy, thò tay vào lò, trốn tìm với Bo lấy chìa, mở cửa; gợi ý, lưu giữa chừng
 ##   luc_nha     như trên nhưng lão săn thật: đo xem né lão lục nhà mất bao lâu, bị bắt mấy lần
 ##   menu        chơi tiếp và chơi lại từ phòng trọ
 ## godot --headless --fixed-fps 60 --path game -s res://kiem_tra/bot_demo.gd -- <kịch bản> [thư mục ảnh]
@@ -297,12 +297,72 @@ const LUC: Array[Array] = [
 	[&"d_giay_1", Vector3(-5.95, 0, -1.95), Vector3(-5.4, 0.46, -1.95)],
 	[&"d_giay_2", Vector3(-1.3, 0, -0.9), Vector3(-1.96, 1.0, -0.9)],
 	[&"d_giay_3", Vector3(-3.35, 0, -8.25), Vector3(-4.6, 0.76, -8.22)],
+	[&"d_giay_4", Vector3(-6.05, 0, -3.1), Vector3(-6.9, 0.6, -3.1)],
 	[&"d_chia", Vector3(-6.05, 0, -3.1), Vector3(-6.9, 0.6, -3.1)],
 ]
+## Chỗ đứng để tìm Bo.
+const DUNG_BO: Dictionary[StringName, Vector3] = {&"ban_an": Vector3(-3.3, 0, -8.3), &"cay_thong": Vector3(-3.9, 0, -4.3), &"giay": Vector3(-1.3, 0, -0.95), &"ke_sach": Vector3(-3.5, 0, -5.3)}
+
+
+## Đang đứng ở lò: úp mặt đếm rồi tìm đủ ba chỗ. ky: kiểm kỹ cả mở mắt sớm, tìm hụt, nhịp gõ.
+func _choi_bo(ky := false) -> bool:
+	var k := _c.kich
+	var bo := k.chia.bo
+	_nhin(LUC[5][2])
+	await _cho(0.2)
+	_tay.y.dung = true
+	if not await _doi(func() -> bool: return bo.buoc == BoTronTim.Buoc.DEM, 1):
+		return false
+	if ky:
+		await _doi(func() -> bool: return bo._dem == 6, 12)
+		_kt(_nguoi.khoa and _c.gd._man.color.a > 0.95 and not k.lao.hoat_dong, "dang dem thi toi den, lao khong co mat")
+		await _anh("b0_dem")
+		bo.ti_hi()
+		_tay.y.dung = true  # chính phím mở mắt, không được tính là đếm lại
+		await _cho(0.4)
+		_kt(bo.buoc == BoTronTim.Buoc.NGHI and not _nguoi.khoa, "mo mat som thi phai dem lai")
+		await _cho(1.0)
+		_kt(not bo.dang_choi and _c.gd._viec.text == tr("d_viec_dem"), "nhac quay lai dem")
+		_nhin(LUC[5][2])
+		await _cho(0.2)
+		_tay.y.dung = true
+	_kt(await _doi(func() -> bool: return bo.buoc == BoTronTim.Buoc.TIM, 20), "dem du muoi thi mo mat di tim")
+	_kt(not _nguoi.khoa and not k.lao.hoat_dong, "di duoc, lao khong ra trong luc choi")
+	_tay.y.ron_ren = false
+	for i in BoTronTim.TRON.size():
+		await _doi(func() -> bool: return not bo._ban_chay, 12)
+		var ma := BoTronTim.TRON[i]
+		if ky:
+			await _cho(1.6)
+			var xa := bo.nhip_go
+			if i == 0:
+				await _di(DUNG_BO[&"ke_sach"], 15)
+				_nhin(BoTronTim.CHO[&"ke_sach"][0])
+				await _cho(0.2)
+				_tay.y.dung = true
+				await _cho(0.3)
+				_kt(bo._hut == 1 and bo.luot == 0, "tim nham cho thi la tim hut")
+			await _di(DUNG_BO[ma], 20)
+			await _cho(maxf(3.0, xa))
+			_kt(bo.nhip_go < xa * 0.6, "%s: lai gan thi go don hon (%.1f -> %.1f s)" % [ma, xa, bo.nhip_go])
+		else:
+			await _di(DUNG_BO[ma], 20)
+		_nhin(BoTronTim.CHO[ma][0])
+		await _cho(0.2)
+		if ky:
+			await _anh("b%d_%s" % [i + 1, ma])
+		_tay.y.dung = true
+		await _cho(0.3)
+		if ky:
+			_kt(bo._dau[ma].visible, "%s: tim dung, hien dau tay tro" % ma)
+			await _anh("b%d_%s_tay" % [i + 1, ma])
+	return TienTrinh.roi(&"d_chia")
 
 
 ## Nhìn rồi bấm (giữ) phím dùng; có giấy thì cất. Trả về true nếu cờ đã đạt.
 func _luc(viec: Array, ten_anh := "") -> bool:
+	if viec[0] == &"d_chia":
+		return await _choi_bo(ten_anh != "")
 	_nhin(viec[2])
 	await _cho(0.15)
 	if ten_anh != "":
@@ -334,6 +394,7 @@ func _chia() -> void:
 			_kt(_c.gd._viec.text == tr("d_viec_chia") and not k._cua_dang_mo(), "cua khoa, viec la tim chia")
 		if i == 2:
 			_kt(k.chia._giay[2].visible, "doc giay trong ao xong thi tren ban an co to giay")
+	_kt(k.chia.bo.buoc == BoTronTim.Buoc.XONG and k.chia.bo._vung.values().all(func(v: VatTuongTac) -> bool: return v.collision_layer == 0 and v.loi_nhac == "Tìm ở đây"), "choi xong thi het cho tim")
 	_kt(k.chia._vung.all(func(v: VatTuongTac) -> bool: return v.loi_nhac in ["Cầm lên xem", "Lục túi áo"]), "loi nhac tieng Viet")
 	_kt(_c.gd._viec.text == tr("d_co_chia"), "co chia thi quay lai phong cuoi")
 	_kt(FileAccess.get_file_as_string(TienTrinh.tep).contains("d_chia"), "chia da ghi vao ban luu")
@@ -376,7 +437,7 @@ func _luc_nha() -> void:
 			await _cho(0.5)
 			continue
 		for viec: Array in LUC:
-			if TienTrinh.roi(viec[0]) or viec[0] == &"d_giay_3" and not TienTrinh.roi(&"d_giay_2") or viec[0] == &"d_chia" and not TienTrinh.roi(&"d_giay_3"):
+			if TienTrinh.roi(viec[0]) or viec[0] == &"d_giay_3" and not TienTrinh.roi(&"d_giay_2") or viec[0] == &"d_giay_4" and not TienTrinh.roi(&"d_giay_3") or viec[0] == &"d_chia" and not TienTrinh.roi(&"d_giay_4"):
 				continue
 			if _nguoi.den_sang:  # đèn sáng thì lão thấy từ 15 m
 				_tay.y.bat_den = true
@@ -397,6 +458,8 @@ func _di_duoc(viec: StringName) -> bool:
 	var k := _c.kich
 	if k.nao.trang_thai != NaoAI.TrangThai.TUAN_TRA:
 		return false
+	if viec == &"d_chia" and _nguoi.global_position.distance_to(LUC[5][1]) < 1.0:
+		return true  # đang đứng ngay lò thì úp mặt đếm luôn
 	var p := k.lao.global_position
 	if viec in [&"d_khoa", &"d_giay_3"]:
 		return p.x < -4.0 and p.z > -4.5

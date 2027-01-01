@@ -74,3 +74,34 @@ for k, (x, yy) in enumerate(((462, 614), (492, 596), (522, 594), (550, 608))):
     d.ellipse([v * K for v in (x - 6, yy + 34, x + 10, yy + 60)], fill=70)
 a.paste(Image.new("RGB", a.size, (40, 36, 34)), (0, 0), m.filter(ImageFilter.GaussianBlur(5 * K)))
 luu(a, "lam_ban_an", .55, (("ngang", .5),))
+
+# 4. Tờ giấy của Bo trong lò: bìa vở xé, chữ sáp màu xiêu vẹo của đứa trẻ sáu tuổi
+a = to(640, 600, (214, 200, 170))
+SAP = ((38, 62, 132), (176, 34, 28), (36, 100, 50))
+
+
+def chu_sap(anh, x, y, chu, co, mau):
+    lop = Image.new("L", anh.size, 0)
+    px = x * K
+    for k in chu:
+        ft = f(co * random.uniform(.9, 1.14), True)
+        o = Image.new("L", (int(co * K * 1.9),) * 2, 0)
+        ImageDraw.Draw(o).text((co * K * .5, co * K * 1.3), k, font=ft, fill=235, anchor="ls", stroke_width=int(1.3 * K), stroke_fill=225)
+        o = o.rotate(random.uniform(-9, 9), Image.BICUBIC)
+        vt = (int(px - co * K * .5), int((y + random.uniform(-4, 4) - co * 1.3) * K))
+        lop.paste(235, vt, o)
+        px += ft.getlength(k) * 1.1
+    hat = Image.effect_noise(anh.size, 120).filter(ImageFilter.GaussianBlur(1.1)).point(lambda v: max(60, min(255, int((v - 92) * 6))))
+    from PIL import ImageChops
+    anh.paste(Image.new("RGB", anh.size, mau), (0, 0), ImageChops.multiply(lop, hat))
+
+
+for i, (c, m) in enumerate((("Bác Lâm giấu dễ quá.", 0), ("Em lấy chìa rồi.", 0), ("Úp mặt vào lò", 1), ("đếm tới mười.", 1), ("Tìm được thì em trả.", 0), ("BO", 2))):
+    chu_sap(a, 40 if i < 5 else 430, 100 + i * 84, c, 50 if i < 5 else 74, SAP[m])
+luu(a, "bo_thach", .8, (("ngang", .5),))
+
+# 5. Dấu tay tro của Bo: lấy hình bàn tay than có sẵn, đổi sang màu sáng để nhuộm trong game
+t = Image.open(RA / "dau_tay.png").getchannel("A").resize((512, 512), Image.LANCZOS)
+b = Image.new("RGBA", t.size, (255, 255, 255, 0))
+b.putalpha(t.point(lambda v: min(255, int(v * 1.25))))
+b.save(RA / "dau_tay_tro.png")

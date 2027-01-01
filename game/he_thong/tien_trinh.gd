@@ -3,7 +3,7 @@ extends RefCounted
 ## Tiến trình cốt truyện: các cờ đã đạt và điểm lưu, ghi ra file để tắt game mở lại vẫn chơi tiếp được.
 
 const PHIEN_BAN: int = 1
-const CO_HOP_LE: Array[StringName] = [&"so", &"den", &"dau", &"chia", &"cua", &"trong_nha", &"pin", &"d_chong", &"d_bat", &"d_khoa", &"d_giay_1", &"d_giay_2", &"d_giay_3", &"d_chia"]
+const CO_HOP_LE: Array[StringName] = [&"so", &"den", &"dau", &"chia", &"cua", &"trong_nha", &"pin", &"d_chong", &"d_bat", &"d_khoa", &"d_giay_1", &"d_giay_2", &"d_giay_3", &"d_giay_4", &"d_chia"]
 const TEP_CU := "user://tien_trinh.json"
 const TEP_DEMO := "user://demo.json"
 

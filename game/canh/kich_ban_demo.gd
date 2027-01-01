@@ -87,6 +87,7 @@ func _ready() -> void:
 	_vat_cua_truoc.loi_nhac = tr("d_mo_cua")
 	_vat_cua_truoc.da_dung.connect(func(_v: VatTuongTac, _n: NguoiChoi) -> void: _thu_cua_truoc())
 	chia.tien_them.connect(_viec_san)
+	chia.bat_dau_choi.connect(_cat_lao)
 	_dat_cua_tre(false)
 
 
@@ -231,9 +232,9 @@ func _physics_process(delta: float) -> void:
 		Doan.BAT:
 			_cho_ra_tu()
 		Doan.SAN:
-			if not _dang_bat and not lao.hoat_dong and nha.trong_nha and nguoi.global_position.z < -0.6:
+			if not _dang_bat and not lao.hoat_dong and not chia.bo.dang_choi and nha.trong_nha and nguoi.global_position.z < -0.6:
 				_tha_lao()
-			if nha.trong_nha and TienTrinh.roi(&"d_khoa") and not TienTrinh.roi(&"d_chia"):
+			if nha.trong_nha and TienTrinh.roi(&"d_khoa") and not TienTrinh.roi(&"d_chia") and not chia.bo.dang_choi:
 				_gio_tim += delta
 				if _gio_tim > chia.giay_goi_y and not _da_goi:
 					_da_goi = true
@@ -489,6 +490,7 @@ func _tinh_day(lan_dau: bool) -> void:
 	dat_cua_truoc(true)
 	_vat_cua.cho_dung(true)
 	_vat_cua.giu_giay = giay_mo_cua
+	chia.bo.dung_lai()
 	chia.cap_nhat()
 	tranh.dat(0.0)
 	$"../TrangPhongTre/Hat".light_energy = 0.0
@@ -513,6 +515,8 @@ func _viec_san() -> void:
 	_da_goi = false
 	if TienTrinh.roi(&"d_chia"):
 		gd.viec(tr("d_co_chia"), true)
+	elif TienTrinh.roi(&"d_giay_4"):
+		gd.viec(tr("d_viec_dem"), true)
 	elif TienTrinh.roi(&"d_khoa"):
 		gd.viec(tr("d_viec_chia"), true)
 	else:
@@ -520,6 +524,13 @@ func _viec_san() -> void:
 
 
 # ---------- Săn thật ----------
+## Đang chơi với Bo thì lão không bắt ai. Chơi xong lão ra lại qua _tha_lao().
+func _cat_lao() -> void:
+	nao.set_physics_process(false)
+	await _cho(0.4)  # màn hình đã tối, người chơi không thấy lão biến mất
+	lao.xuat_hien(false)
+
+
 func _tha_lao() -> void:
 	# Bắt đầu trong phòng ăn, khuất hẳn cửa trước: người vừa vào có thời gian nhìn quanh và nấp
 	var moc := 2 + TienTrinh.so_lan_bi_bat % 2

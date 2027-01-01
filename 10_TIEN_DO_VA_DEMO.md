@@ -20,7 +20,7 @@ Tính cho người chơi lần đầu, có đọc giấy tờ, bị bắt 2–4 
 - Xem đủ ba kết: thêm khoảng 15–60 phút, tùy chỗ lưu trước lựa chọn cuối và số chương phải chơi lại cho kết C.
 - Muốn giữ dưới 90 phút thì chương 3 là chỗ nên cắt trước.
 
-## 2. Bản demo: "Căn nhà không cháy" (ước lượng 20–30 phút)
+## 2. Bản demo: "Căn nhà không cháy" (ước lượng 23–35 phút)
 Mục tiêu: người chơi hiểu máy ảnh thấy được quá khứ, bị lão đuổi thật, và ra về vẫn tin lão là quỷ.
 
 | # | Cảnh | Phút |
@@ -30,7 +30,7 @@ Mục tiêu: người chơi hiểu máy ảnh thấy được quá khứ, bị l
 | 3 | Giơ máy ảnh: trong ống kính là trại cháy đen. Mini game Chồng ảnh, lấy bằng chứng 1 | 2–3 |
 | 4 | Hai tiếng chuông. Flash thấy lão cuối hành lang. Trốn tủ, có tiếng "Suỵt" | 2 |
 | 5 | Bị bắt lần đầu theo sắp đặt, tỉnh dậy ở cổng | 1 |
-| 6 | Quay lại nhà, lão săn thật. Phòng trẻ em bị khóa: lục nhà tìm chìa trong lúc né lão (nhật ký ở phòng khách, mẩu giấy trong túi áo, tờ giấy tự hiện trên bàn ăn, chìa trong miệng lò sưởi), rồi lẻn qua hành lang mở cửa | 8–12 |
+| 6 | Quay lại nhà, lão săn thật. Phòng trẻ em bị khóa: lục nhà tìm chìa trong lúc né lão (nhật ký ở phòng khách, mẩu giấy trong túi áo, tờ giấy tự hiện trên bàn ăn, rồi miệng lò sưởi). Trong lò chỉ có giấy của Bo: úp mặt đếm tới mười, lần theo tiếng gõ qua ba chỗ, chìa nằm trong chiếc giày thứ ba. Lẻn qua hành lang mở cửa | 11–16 |
 | 7 | Tranh của Na tự hiện: người áo đỏ nhét trẻ con vào bao. Hai tiếng chuông sau lưng, màn hình tắt, hiện tên game | 1 |
 
 **Không có trong demo:** nhà Hạ An, bàn thờ, đường đèo, phần còn lại của chương 2, chương 3–6, mười mini game còn lại, lồng tiếng đầy đủ.
@@ -47,7 +47,7 @@ Mục tiêu: người chơi hiểu máy ảnh thấy được quá khứ, bị l
 | Phần | Xong |
 |---|---|
 | Chương chơi được theo truyện mới | 0/6 |
-| Mini game | 1/11 (Chồng ảnh) |
+| Mini game | 2/11 (Chồng ảnh, Trốn tìm với Bo bản demo) |
 | Bằng chứng đặt đúng chỗ | 1/10 |
 | Kết thúc | 0/3 |
 
@@ -60,7 +60,7 @@ Mục tiêu: người chơi hiểu máy ảnh thấy được quá khứ, bị l
 | D4 **(đã làm, chờ duyệt)** | Chuông, lão cuối hành lang, trốn tủ, bị bắt sắp đặt | Chạy trọn không kẹt |
 | D5 **(đã làm, chờ duyệt)** | Đoạn săn thật, phòng trẻ em, tranh của Na, màn kết demo | Chơi từ đầu tới cuối |
 | D6 **(đã làm, chờ nghe duyệt)** | Mặt trước nhà, cổng, xe; thay âm thanh tạm | Nghe và nhìn duyệt xong |
-| D6b | Làm demo dày hơn, mỗi phiên một việc: (1) lục nhà tìm chìa **(đã làm, chờ duyệt)**; (2) trốn tìm với Bo, Bo giữ chìa; (3) thắp hương cho bố trước khi đi; (4) chuyện lạ rải rác trong nhà | Người làm game thấy demo đủ dày |
+| D6b | Làm demo dày hơn, mỗi phiên một việc: (1) lục nhà tìm chìa **(đã làm, chờ duyệt)**; (2) trốn tìm với Bo, Bo giữ chìa **(đã làm, chờ duyệt)**; (3) thắp hương cho bố trước khi đi; (4) chuyện lạ rải rác trong nhà | Người làm game thấy demo đủ dày |
 | D7 | Người ngoài chơi thử, đo GTX 1660, đóng gói bản Windows | 3 người chơi hết, không lỗi Chặn |
 
 ### Sau demo
