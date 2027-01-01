@@ -4,8 +4,11 @@ extends Node3D
 ## Hạ An và kẻ đội mũ đỏ chỉ máy quay này thấy, nên quay lại thì không có ai.
 
 const LOP := 1 << 19
-const AN := preload("res://models/tu_dung/anh/an_soi.png")
-const AN_LIEC := preload("res://models/tu_dung/anh/an_soi_liec.png")
+## Ảnh An quay đầu: mỗi ảnh cách nhau BUOC độ, từ GOC_DAU (blender/chup_an.py). Dương là quay về vai trái, phía lão đứng.
+const AN := "res://models/tu_dung/anh/an_soi/%02d.png"
+const SO_ANH := 21
+const GOC_DAU := -35.0
+const BUOC := 5.0
 const AN_RONG := 0.6  # mét, bằng RONG trong chup_an.py; mắt cao hơn tâm ảnh 0,1
 ## Giữa mặt kính và hướng kính, theo toạ độ của khung (blender/dung_ban_tho.py).
 const GIUA := Vector3(0.0776, 0.254, 0.0)
@@ -24,7 +27,10 @@ var _mat: Camera3D
 var _may := Camera3D.new()
 var _hinh := SubViewport.new()
 var _an := MeshInstance3D.new()
-var _vl_an := StandardMaterial3D.new()
+var _vl_an := ShaderMaterial.new()
+var _anh_an: Array[Texture2D] = []
+var goc_dau: float = 0.0  # độ, đang hiện trong kính
+var _them: float = 0.0
 var _tho: float = 0.0
 var _lao: LaoKhang
 var _den := OmniLight3D.new()
@@ -62,10 +68,9 @@ func _dung_an() -> void:
 	var the := QuadMesh.new()
 	the.size = Vector2.ONE * AN_RONG
 	_an.mesh = the
-	_vl_an.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	_vl_an.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	_vl_an.albedo_texture = AN
-	_vl_an.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	_vl_an.shader = preload("res://vat_lieu/an_soi.gdshader")
+	for i in SO_ANH:
+		_anh_an.append(load(AN % i) as Texture2D)
 	_an.material_override = _vl_an
 	_an.rotation.y = -PI * 0.5  # mặt nhìn về bàn thờ
 	_an.layers = LOP
@@ -74,9 +79,17 @@ func _dung_an() -> void:
 	add_child(_an)
 
 
-## An liếc ra sau vai, hoặc nhìn thẳng vào kính.
-func liec(co: bool) -> void:
-	_vl_an.albedo_texture = AN_LIEC if co else AN
+## Quay đầu thêm ngần này độ so với hướng máy quay. Tới khoảng 15 độ đầu thì mắt đi trước.
+func quay_dau(do: float) -> void:
+	_them = do
+
+
+func _dat_goc(do: float) -> void:
+	goc_dau = do
+	var x := clampf((do - GOC_DAU) / BUOC, 0.0, SO_ANH - 1.001)
+	_vl_an.set_shader_parameter(&"tu", _anh_an[int(x)])
+	_vl_an.set_shader_parameter(&"sang", _anh_an[int(x) + 1])
+	_vl_an.set_shader_parameter(&"k", smoothstep(0.25, 0.75, fposmod(x, 1.0)))
 
 
 func bat(khung: Node3D, mat: Camera3D) -> void:
@@ -149,8 +162,10 @@ func _process(delta: float) -> void:
 	_tho += delta
 	_an.global_position = _mat.global_position + Vector3(0.0, -0.1 + sin(_tho * 1.6) * 0.0012, 0)
 	_an.rotation.x = sin(_tho * 0.45) * 0.012
-	_vl_an.albedo_color = Color.WHITE * lerpf(0.42, 0.95, clampf(_may.environment.ambient_light_energy / _nen_goc, 0.0, 1.0))
-	_vl_an.albedo_color.a = 1.0
+	_vl_an.set_shader_parameter(&"sang_to", lerpf(0.42, 0.95, clampf(_may.environment.ambient_light_energy / _nen_goc, 0.0, 1.0)))
+	# Đầu trong kính theo hướng nhìn của An, trễ một chút; đứng yên cũng không bất động
+	var huong := rad_to_deg(wrapf(_mat.rotation.y - PI * 0.5, -PI, PI))
+	_dat_goc(lerpf(goc_dau, huong + _them + sin(_tho * 0.7) * 1.6, 1.0 - exp(-delta * 7.0)))
 	var n := (_khung.global_basis * HUONG).normalized()
 	var p := _khung.global_transform * GIUA
 	var g := _mat.global_transform

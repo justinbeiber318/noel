@@ -1,6 +1,6 @@
 """Hạ An nhìn vào kính khung ảnh thờ: dựng từ mẫu người CC0 (Human Base Meshes, Blender Studio), chụp bằng Cycles, nền trong suốt.
-Người trong ảnh không có thật. Dùng ở game/canh/kinh_soi.gd. Ra an_soi.png (nhìn thẳng) và an_soi_liec.png (liếc ra sau vai).
-blender -b --factory-startup -P blender/chup_an.py [-- thu]
+Người trong ảnh không có thật. Dùng ở game/canh/kinh_soi.gd. Ra an_soi/00.png…: cùng một người quay đầu dần, GOC_DAU độ mỗi ảnh; mắt liếc đi trước, đầu theo sau.
+blender -b --factory-startup -P blender/chup_an.py -- [thu | chan | le]   (chan, le: chia đôi số ảnh cho hai lượt chạy)
 """
 import math
 import random
@@ -10,11 +10,13 @@ from pathlib import Path
 import bmesh
 import bpy
 import numpy as np
+from mathutils import Matrix
 from mathutils import Vector as V
 from mathutils import noise
 from mathutils.bvhtree import BVHTree
 
 THU = sys.argv[-1] == "thu"
+GOC_DAU = list(range(-35, 66, 5))  # độ; dương là quay về vai trái cô, nơi lão đứng. kinh_soi.gd dùng lại
 GOC = Path(__file__).resolve().parents[1]
 RA = GOC / "game/models/tu_dung/anh"
 random.seed(5)
@@ -133,7 +135,7 @@ TRONG = []
 for ten, tam in MAT.items():
     m, n = vl(ten, (.6, .5, .45), .05, Coat_Weight=1.0)
     L = m.node_tree.links
-    td = nut(m, "ShaderNodeNewGeometry")
+    td = nut(m, "ShaderNodeTexCoord")
     tach = nut(m, "ShaderNodeVectorMath", operation="MULTIPLY")
     tach.inputs[1].default_value = (1, 0, 1)
     kc = nut(m, "ShaderNodeVectorMath", operation="DISTANCE")
@@ -147,7 +149,7 @@ for ten, tam in MAT.items():
     r.elements[1].color = (.50, .38, .33, 1)
     for vt, c in ((.21, (.002, .002, .002)), (.26, (.060, .024, .010)), (.50, (.035, .013, .006)), (.60, (.006, .004, .003)), (.69, (.56, .49, .45))):
         r.elements.new(vt).color = (*c, 1)
-    L.new(td.outputs["Position"], tach.inputs[0])
+    L.new(td.outputs["Object"], tach.inputs[0])
     L.new(tach.outputs[0], kc.inputs[0])
     L.new(kc.outputs["Value"], nhan.inputs[0])
     L.new(nhan.outputs[0], dai.inputs[0])
@@ -371,14 +373,45 @@ for kieu in ("OPTIX", "CUDA"):
         break
     except TypeError:
         pass
-canh.cycles.samples = 48 if THU else 110
+canh.cycles.samples = 24 if THU else 64
 canh.cycles.use_denoising = True
 canh.render.film_transparent = True
-canh.render.resolution_x = canh.render.resolution_y = 1024
+canh.render.resolution_x = canh.render.resolution_y = 768
 canh.render.image_settings.color_mode = "RGBA"
 canh.view_settings.view_transform = "Standard"
-for ten, lech in (("an_soi", (0, 0)),) if THU else (("an_soi", (0, 0)), ("an_soi_liec", (.0042, .0006))):
-    for o_, tam in TRONG:
-        o_.default_value = (tam.x + lech[0], 0, tam.z + lech[1])
-    canh.render.filepath = str(RA / (ten + ".png"))
+
+# ---------- Quay đầu: cổ vặn dần từ vai lên, vai theo một phần ----------
+TRUC = np.array([0, -.040])
+goc_luoi = {o: np.array([v.co for v in o.data.vertices]) for o in (nguoi, ao)}
+goc_toc = {}
+for o in canh.objects:
+    if o.type == "CURVES":
+        x = np.zeros(len(o.data.attributes["position"].data) * 3, np.float32)
+        o.data.attributes["position"].data.foreach_get("vector", x)
+        goc_toc[o] = x.reshape(-1, 3)
+
+
+def quay(X, do):
+    k = np.clip((X[:, 2] - 1.375) / .095, 0, 1)
+    a_ = math.radians(do) * (.16 + .84 * k * k * (3 - 2 * k))
+    x, y = X[:, 0] - TRUC[0], X[:, 1] - TRUC[1]
+    return np.stack([x * np.cos(a_) - y * np.sin(a_) + TRUC[0], x * np.sin(a_) + y * np.cos(a_) + TRUC[1], X[:, 2]], 1)
+
+
+(RA / "an_soi").mkdir(exist_ok=True)
+for so, do in enumerate(GOC_DAU):
+    if THU and do not in (0, 15, 60) or sys.argv[-1] == "chan" and so % 2 or sys.argv[-1] == "le" and so % 2 == 0:
+        continue
+    for o, X in goc_luoi.items():
+        o.data.vertices.foreach_set("co", quay(X, do).astype(np.float32).ravel())
+        o.data.update()
+    for o, X in goc_toc.items():
+        o.data.attributes["position"].data.foreach_set("vector", quay(X, do).astype(np.float32).ravel())
+        o.data.update_tag()
+    liec = .0046 * max(-1, min(1, do / 15)) * (1 - .45 * max(0, (abs(do) - 20) / 45))
+    for (o_, tam), ten in zip(TRONG, MAT):
+        o = bpy.data.objects[ten]
+        o.matrix_world = Matrix.Translation((TRUC[0], TRUC[1], 0)) @ Matrix.Rotation(math.radians(do), 4, "Z") @ Matrix.Translation((-TRUC[0], -TRUC[1], 0))
+        o_.default_value = (tam.x + liec, 0, tam.z)
+    canh.render.filepath = str(RA / "an_soi" / f"{so:02d}.png")
     bpy.ops.render.render(write_still=True)

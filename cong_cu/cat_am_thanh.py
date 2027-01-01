@@ -132,6 +132,7 @@ def dung():
     ghi("giay", mep(khu_xi(lay("giay"), bot=8)[:int(0.72 * SR)], 0.02, 0.2), -27)
     ghi("vai", mep(tron(1.3, (thap(dinh1(lay("vai_b")), 3500), 0, 0.8), (thap(dinh1(lay("vai_c")), 3000), 0.45, 0.6)), 0.03, 0.3), -27)
     ghi("quet_diem", mep(khu_xi(lay("diem"), bot=8), 0.01, 0.3), -19)
+    ghi("bat_lua", mep(tron(.42, (mep(giong(dinh1(sat(khu_xi(lay("diem"), bot=8))), 1.9)[:int(.11 * SR)], .001, .03), 0, .9), (dinh1(sat(lay("tac_d")))[:int(.06 * SR)], .07, .7), (thap(dinh1(giong(khu_xi(lay("diem"), bot=8), .8))[:int(.3 * SR)], 1800), .09, .35)), .001, .15), -24)
     ghi("cong_tac", mep(sat(lay("tac_d"))[:int(0.2 * SR)], 0.002, 0.08), -25)
     ghi("sap_mau", mep(giong(khu_xi(lay("but"), bot=10), 0.86), 0.02, 0.1), -20)
     bat = [thap(dinh1(sat(lay("bat_" + d))), 5200) for d in "abc"]

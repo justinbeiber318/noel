@@ -209,30 +209,52 @@ func _dinh(i: int) -> Vector3:
 
 
 # ---------- Gọi từ cảnh ----------
-func cam_huong() -> void:
-	for nen in _nen:
-		nen.visible = true
+func cac_nen() -> Array[Node3D]:
+	return _nen
 
 
-## Ngọn bật lửa kề đầu ba nén hương; ti_le là đã châm được bao nhiêu.
-func cham(ti_le: float) -> void:
+## Lửa bật lửa liếm vào đầu ba nén hương; ti_le là đã châm được bao nhiêu, tay lo chỗ đặt bật lửa.
+func cham(ti_le: float, mieng := Vector3.ZERO) -> void:
 	_bat_lua.visible = ti_le > 0.0
 	if ti_le <= 0.0:
 		_anh.light_energy = 0.0
+		for i in 3:
+			_ngon(i, 0.0)
+			_do(i, 0.0)
 		return
-	var i := mini(2, int(ti_le * 3.0))
-	_bat_lua.position = _dinh(i) + Vector3(0.006, -0.012, 0)
-	_bat_lua.scale = Vector3(0.016, 0.042, 1)
-	_anh.position = _bat_lua.position + Vector3(0.03, 0.03, 0)
-	_anh.light_energy = 0.16 + randf() * 0.03
-	for k in 3:
-		if ti_le > (k + 0.7) / 3.0:
-			_do(k, 2.4)
+	_bat_lua.global_position = mieng
+	_bat_lua.scale = Vector3(0.011, 0.034 + 0.003 * sin(Time.get_ticks_msec() * 0.021), 1)
+	_anh.global_position = mieng + Vector3(0.02, 0.03, 0)
+	_anh.light_energy = 0.05 + randf() * 0.012
+	for k in 3:  # lần lượt: sém đỏ, rồi bén thành ngọn nhỏ
+		var da := clampf((ti_le * 3.0 - k) * 1.1, 0.0, 1.0)
+		_do(k, 2.4 * da)
+		_ngon(k, clampf(da * 2.0 - 1.0, 0.0, 1.0))
 
 
-func chay_deu() -> void:
-	cham(0.0)
+## Ngọn lửa nhỏ trên đầu một nén.
+func _ngon(i: int, k: float) -> void:
+	_chay[i].visible = k > 0.02
+	_chay[i].global_position = _nen[i].global_transform * Vector3(0, CAO - 0.003, 0)
+	_chay[i].scale = Vector3(0.0065, 0.021, 1) * (0.35 + 0.65 * k)
+	(_chay[i].material_override as ShaderMaterial).set_shader_parameter(&"manh", k)
+
+
+## Cả ba nén đã bén lửa, còn cháy ngọn: gọi mỗi khung hình tới khi vẩy tắt.
+func giu_ngon() -> void:
+	_bat_lua.visible = false
 	for i in 3:
+		_ngon(i, 1.0)
+	_anh.global_position = _nen[1].global_transform * Vector3(0, CAO + 0.02, 0)
+	_anh.light_energy = 0.04 + randf() * 0.01
+
+
+## Vẩy tắt ngọn: chỉ còn than đỏ và khói.
+func chay_deu() -> void:
+	_bat_lua.visible = false
+	_anh.light_energy = 0.0
+	for i in 3:
+		_ngon(i, 0.0)
 		_do(i, 2.0)
 		_khoi[i].emitting = true
 

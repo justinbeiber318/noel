@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://57kpiatk337s"
-path.bptc="res://.godot/imported/an_soi.png-aa560e5a6bb840b9511ceef486ee7dfc.bptc.ctex"
+uid="uid://sva5yjeny7u3"
+path.bptc="res://.godot/imported/17.png-9497ef6916351ba70f6fbeb05df71fa8.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://models/tu_dung/anh/an_soi.png"
-dest_files=["res://.godot/imported/an_soi.png-aa560e5a6bb840b9511ceef486ee7dfc.bptc.ctex"]
+source_file="res://models/tu_dung/anh/an_soi/17.png"
+dest_files=["res://.godot/imported/17.png-9497ef6916351ba70f6fbeb05df71fa8.bptc.ctex"]
 
 [params]
 

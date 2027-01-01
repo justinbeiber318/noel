@@ -38,7 +38,7 @@ const SEP: Array = [
 const ME: Array = [["thoai", ["c0_01_me", "c0_02_me", "c0_03_me", "c0_04_me"]]]
 
 ## Giữ phím bao lâu thì châm xong ba nén hương.
-@export var giay_cham: float = 1.5
+@export var giay_cham: float = 1.8
 
 ## Bỏ qua bảng đầu khi vừa bấm chơi lại.
 static var vao_thang := false
@@ -57,6 +57,8 @@ var _nguc: float = 0.0
 var _rung: float = 0.0
 var _rung_tat: float = 0.0  # mỗi giây bớt đi ngần này; 0 là giữ nguyên
 var _goc_rung := Vector3.ZERO
+var _tay_huong := TayThapHuong.new()
+var _dang_ngon := false
 
 @onready var nguoi: NguoiChoi = $NguoiChoi
 @onready var huong: ThapHuong = $BanTho/ThapHuong
@@ -78,6 +80,7 @@ func _ready() -> void:
 	_dung_man()
 	_dung_mi_mat()
 	add_child(_mat)
+	_mat.add_child(_tay_huong)
 	for x: Array in XEM:
 		_them_vat(x)
 	nguoi.nham_vao.connect(gd.nham)
@@ -126,6 +129,8 @@ func _process(delta: float) -> void:
 		_mat.h_offset = sin(_nguc * 0.7) * 0.003
 		_mat.v_offset = sin(_nguc * 1.6) * 0.005
 	_lac(delta)
+	if _dang_ngon:
+		huong.giu_ngon()
 
 
 # ---------- Thức dậy ----------
@@ -347,27 +352,58 @@ func _cho(giay: float) -> void:
 	await get_tree().create_timer(giay, false).timeout
 
 
-## Giữ phím để châm; buông ra giữa chừng thì châm lại từ đầu.
-func _cham_huong() -> void:
+## Giữ phím để châm; buông ra giữa chừng thì châm lại từ đầu. Xong thì vẩy hoặc thổi cho tắt ngọn.
+func _cham_huong(dau := false) -> void:
+	if dau:
+		await _tay_huong.lay_huong(huong.cac_nen())
+	else:
+		await _tay_huong.cham_lai()
 	gd.nhac(tr("pt_cham"))
 	var da := 0.0
 	while da < giay_cham:
 		await get_tree().process_frame
 		var dang := Input.is_action_pressed(&"dung")
 		if dang and da == 0.0:
-			AmThanh.phat_tai(self, "quet_diem", huong.global_position, -8.0)
+			AmThanh.phat_tai(self, "bat_lua", _mat.global_position + Vector3(-0.3, -0.1, 0), -6.0)
 		da = da + get_process_delta_time() if dang else 0.0
 		gd.giu(da / giay_cham)
-		huong.cham(da / giay_cham)
+		var mieng := _tay_huong.giu_lua(da / giay_cham)
+		huong.cham(da / giay_cham, mieng)
 	gd.giu(0.0)
 	gd.nhac("")
+	_tay_huong.cat_bat_lua()
+	_dang_ngon = true
+	if dau:
+		await _cho(0.25)
+		AmThanh.phat_tai(self, "vai", _mat.global_position + Vector3(-0.3, -0.1, 0), -2.0)
+		await _tay_huong.vay(_tat_ngon)
+	else:
+		await _cho(0.7)
+		_tat_ngon()
+
+
+func _tat_ngon() -> void:
+	_dang_ngon = false
 	huong.chay_deu()
 
 
-func _cui_dau() -> void:
-	await _dua_mat(TRUOC_BAN_THO + Vector3(0, -0.05, 0), -0.3, 0.0, PI * 0.5, 1.0)
-	await _cho(0.5)
-	await _dua_mat(TRUOC_BAN_THO, -0.12, 0.0, PI * 0.5, 1.1)
+## Một cái vái: cúi đầu rồi ngẩng lên, đi cùng nhịp tay.
+func _vai(giay: float) -> void:
+	var t := create_tween().set_trans(Tween.TRANS_SINE)
+	t.tween_property(_mat, "rotation:x", -0.30, giay * 0.5)
+	t.parallel().tween_property(_mat, "position:y", TRUOC_BAN_THO.y - 0.045, giay * 0.5)
+	t.tween_property(_mat, "rotation:x", -0.13, giay * 0.5)
+	t.parallel().tween_property(_mat, "position:y", TRUOC_BAN_THO.y, giay * 0.5)
+
+
+## Quay đầu nhìn một phía rồi quay lại bàn thờ. lech: radian, dương là sang trái. Bóng trong kính quay theo.
+func _ngo(lech: float, ngang: float, giay_nhin: float) -> void:
+	var t := create_tween().set_trans(Tween.TRANS_SINE)
+	t.tween_property(_mat, "fov", 58.0, 0.7)
+	await _dua_mat(TRUOC_BAN_THO + Vector3(0.05, 0, 0), ngang, 0.02 * signf(lech), PI * 0.5 + lech, 0.85)
+	await _cho(giay_nhin)
+	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_mat, "fov", 46.0, 0.9)
+	await _dua_mat(TRUOC_BAN_THO, -0.12, 0.0, PI * 0.5, 0.95)
 
 
 func _thap_huong() -> void:
@@ -375,17 +411,21 @@ func _thap_huong() -> void:
 	var ca_phong: Array[Light3D] = [$MatTroi, $TroiCuaSo, $HatLai, $BanTho/HatVao, $BanTho/DenTrai, $BanTho/DenPhai]
 	var hem: float = $TiengHem.volume_db
 	gd.viec("")
-	huong.cam_huong()
 	huong.soi_kinh(_mat)
+	$Bui.visible = false  # hạt bụi sát ống kính, phóng to thì thành đốm vuông
 	# Lần một: khấn xong thì tắt
-	await _cham_huong()
-	await _cho(0.6)
+	await _cham_huong(true)
 	gd.thoai("c0_08_ha")
-	await _cui_dau()
-	await _cho(0.5)
+	await _tay_huong.vai(_vai)
+	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_mat, "position:x", TRUOC_BAN_THO.x - 0.12, 1.2)  # rướn tới cắm hương
+	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_mat, "rotation:x", -0.24, 1.2)
+	await _tay_huong.cam()
+	await _dua_mat(TRUOC_BAN_THO, -0.12, 0.0, PI * 0.5, 0.8)
+	await _cho(0.6)
 	await huong.tat()
 	await _cho(0.7)
 	await gd.thoai("c0_25_ha")
+	await _ngo(1.85, -0.02, 0.9)  # cửa sổ vẫn đóng, không có gió
 	# Lần hai: lại tắt, đèn thờ chập chờn
 	await _cham_huong()
 	await _cho(1.5)
@@ -393,7 +433,8 @@ func _thap_huong() -> void:
 	AmThanh.phat_tai(self, "den_chap", $BanTho.global_position, -10.0)
 	huong.tat(0.16)
 	await huong.chap_cho(den_tho)
-	await gd.thoai("c0_09_ha")
+	gd.thoai("c0_09_ha")
+	await _ngo(-1.25, -0.05, 1.1)  # góc bếp tối, không có ai
 	# Lần ba: im hẳn. Bàn thờ bắt đầu rung, mắt bố trong ảnh đen lại
 	await _cham_huong()
 	huong.khoi_mong()
@@ -479,7 +520,6 @@ func _thap_huong() -> void:
 ## Quay phắt lại: không có ai. Nhìn lại kính: chỉ còn An.
 func _co_nguoi_sau(ca_phong: Array[Light3D]) -> void:
 	var kinh := huong.kinh
-	$Bui.visible = false  # hạt bụi sát ống kính, phóng to thì thành đốm vuông
 	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_mat, "fov", 24.0, 1.6)
 	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_mat, "rotation:x", -0.1, 1.6)
 	huong.sam(ca_phong, 0.2, 1.8)  # phòng tối dần thì kính càng soi rõ
@@ -489,17 +529,21 @@ func _co_nguoi_sau(ca_phong: Array[Light3D]) -> void:
 		huong.sam(ca_phong, 0.03, 0.04)
 		await _cho(0.2)
 		kinh.dat_lao(cho[0], cho[1])
-		kinh.liec(cho[0] == CHO_GAN)
+		kinh.quay_dau(9.0 if cho[0] == CHO_GAN else 0.0)  # mới chỉ liếc mắt
 		huong.sam(ca_phong, 0.13, 0.06)
 		if cho[0] == CHO_GAN:
 			AmThanh.phat_tai(self, "luc_lac_1", _mat.global_position + Vector3(0.6, -0.2, -0.3), 0.0, 2.0)
 			_rung_mat(0.35, 0.4)
 		await _cho(cho[2])
+	# Đầu từ từ xoay về phía hắn, trong kính cũng thấy; rồi quay phắt hẳn ra sau
+	kinh.quay_dau(32.0)
+	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_mat, "rotation:y", PI * 0.5 + 0.09, 0.75)
+	await _cho(0.75)
 	create_tween().tween_property(_mat, "fov", 62.0, 0.3)
-	await _dua_mat(TRUOC_BAN_THO, -0.05, 0.0, -PI * 0.5, 0.38)
+	await _dua_mat(TRUOC_BAN_THO, -0.05, 0.0, PI * 1.5, 0.38)
 	_rung_mat(0.25, 0.5)
 	kinh.dat_lao(Vector3.INF)
-	kinh.liec(false)
+	kinh.quay_dau(0.0)
 	await _cho(1.7)
 	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_mat, "fov", 30.0, 1.2)
 	await _dua_mat(TRUOC_BAN_THO, -0.1, 0.0, PI * 0.5, 1.2)
