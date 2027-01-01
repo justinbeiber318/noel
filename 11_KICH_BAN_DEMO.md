@@ -25,7 +25,7 @@
 
 **Vì sao An không bỏ đi:** trong phòng khóa có tiếng trẻ con khóc, An tưởng lão nhốt một đứa trẻ. Và An **không ra được**: cửa trước sập lại là kẹt cứng, mọi cửa sổ tầng trệt có song sắt, tin gửi không đi. Từ lúc bước vào nhà tới hết demo, người chơi không ra ngoài lần nào.
 
-**Vì sao An lên lầu:** ổ khóa phòng cuối mới thay, nên chìa do chủ nhà giữ. Phòng chủ nhà ở trên lầu. Trong phòng làm việc có nhật ký ghi chỗ cất chìa.
+**Vì sao An lên lầu:** ổ khóa phòng cuối mới thay, nên chìa do chủ nhà giữ. Tầng trệt không có phòng ngủ nào, nên An đoán phòng chủ nhà ở trên lầu. Trong phòng làm việc có nhật ký ghi chỗ cất chìa.
 
 **Hết demo, người chơi phải tin rằng:** lão là quỷ, lão bắt trẻ con nhét vào bao. Chưa ai được nghi ngờ điều đó.
 
@@ -239,7 +239,7 @@ Demo không trả lời. Bản chính thức: đó là pin của Hải, thám t�
 
 > **An:** Dấu tay… toàn muội than.
 
-✋ Chụp lại. **Bằng chứng 1** vào sổ tay, ghi: *"Dấu tay than ở cầu thang, có người cháy đang bò xuống. Chắc ngã lúc bỏ chạy."* 🔴 Trong ảnh có người cháy đen đang bò ngược xuống cầu thang. Đây là suy luận sai có chủ ý; câu đúng để dành cho cuối game.
+✋ Chụp lại. **Bằng chứng 1** vào sổ tay, ghi: *"Dấu tay than ở cầu thang, có người cháy gục trên bậc. Chắc ngã lúc bỏ chạy."* 🔴 Trong ảnh có người cháy đen gục trên cầu thang, tay với **lên** trên. An hiểu sai; hướng này là manh mối thật, phải khớp bằng chứng 1 trong `07_KICH_BAN.md`. Đây là suy luận sai có chủ ý; câu đúng để dành cho cuối game.
 
 **Hai tấm Chồng ảnh nữa, không bắt buộc**, mở từ lúc nghe tiếng khóc và trong cả chặng tìm chìa:
 - 🟡 Trước lò sưởi: khớp thì hiện bóng một đứa trẻ.
@@ -302,7 +302,7 @@ An rút điện thoại ra cầu cứu. **22:40.**
 
 > **An:** Tin của sếp thì nhận được, mà tin mình gửi lại không đi. Là sao?
 > **An:** Không ra được. Còn đứa bé ở phòng cuối nữa… Phải tìm chìa khóa phòng đó đã.
-> **An:** Ổ khóa ấy mới thay, chắc là ông chủ nhà. Phòng ông ấy ở trên lầu, lên đấy tìm xem.
+> **An:** Ổ khóa ấy mới thay, chắc là ông chủ nhà. Dưới này không thấy phòng ngủ nào, chắc ở trên lầu.
 
 Việc cần làm hiện: *"Lên lầu, tìm phòng của chủ nhà xem chìa khóa cất ở đâu"*. Đọc nhật ký xong thì đổi thành tìm chìa. Lão chưa ra ngay, người chơi có 9 giây để rời sảnh.
 

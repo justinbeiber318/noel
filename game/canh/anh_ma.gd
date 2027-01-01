@@ -74,8 +74,8 @@ func hien(ma: StringName) -> void:
 	if _hinh.has(ma):
 		_hinh[ma].visible = true
 	match ma:
-		&"bc01":  # bò ngược xuống cầu thang về phía ống kính
-			b.hien_bo(Vector3(1.5, 1.5, -3.75), 0.0, BongMa.DOC)
+		&"bc01":  # gục trên cầu thang, đầu hướng lên: đúng chiều bằng chứng 1 (07_KICH_BAN), đừng quay ngược lại
+			b.hien_bo(Vector3(1.5, 1.3, -3.45), PI, -BongMa.DOC)
 			b.roi(Vector3(1.4, 2.3, -2.5), 1.6, 3.5)
 		&"a_lich":  # treo ngược từ trần xuống, ngay cạnh tờ lịch
 			b.hien_dau(Vector3(-4.4, 1.72, -0.42), mat, PI - 0.1)

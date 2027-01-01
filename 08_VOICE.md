@@ -125,7 +125,7 @@ Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`
 | `c1_64_ha` | Hạ An | Lão đang lên. Nhanh, một tấm nữa thôi… | Thì thầm gấp | Lão lên lầu lúc An đang ngắm |
 | `c1_65_ha` | Hạ An | Nó… vừa quay đầu. Mình có quay đâu. | Run, hụt hơi | Sau cú hù ở gương phòng tắm |
 | `c1_66_ha` | Hạ An | Vẫn 23:59? Lúc nãy cũng thế mà… | Ngờ ngợ, rợn | Lần bị bắt thứ năm trong demo, giờ vẫn kẹt |
-| `c1_67_ha` | Hạ An | Ổ khóa ấy mới thay, chắc là ông chủ nhà. Phòng ông ấy ở trên lầu, lên đấy tìm xem. | Tự trấn an, tính toán | Ngay sau c1_16, lý do lên lầu |
+| `c1_67_ha` | Hạ An | Ổ khóa ấy mới thay, chắc là ông chủ nhà. Dưới này không thấy phòng ngủ nào, chắc ở trên lầu. | Tự trấn an, tính toán | Ngay sau c1_16, lý do lên lầu |
 | `c1_68_ha` | Hạ An | Mở ra! …Kẹt cứng. Cửa sổ thì toàn song sắt. Mình bị nhốt rồi. | Hét, rồi hụt hẫng | Đập cửa trước lần đầu |
 | `c1_69_ha` | Hạ An | Nắp máy ảnh bật tung ra… Viên pin đâu mất rồi? | Hoang mang | Lần đầu mất pin |
 | `c1_70_tre` | Bo | Chơi ăn gian là bị bắt đấy. | Lạnh tanh, không cười | Ăn gian lần ba |
