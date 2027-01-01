@@ -74,7 +74,7 @@ func _lay(goc: Node, ten: String) -> MeshInstance3D:
 	for i in m.mesh.get_surface_count():
 		var vl := "res://vat_lieu/%s.tres" % m.mesh.surface_get_material(i).resource_name
 		if ResourceLoader.exists(vl):
-			m.set_surface_override_material(i, load(vl) as Material)
+			m.set_surface_override_material(i, GanVatLieu.lam_cu(load(vl) as Material, m.mesh.surface_get_material(i).resource_name) if ten != "chuot" else load(vl) as Material)
 	return m
 
 

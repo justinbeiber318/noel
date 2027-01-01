@@ -120,6 +120,10 @@ Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`
 | `c1_59_ha` | Hạ An | Chăn hất tung. Như có người vừa vùng dậy. | Suy đoán | Xem giường ông Lâm |
 | `c1_60_ha` | Hạ An | Không có! …Ồn quá, nó nghe thấy mất. | Hoảng | Thò tay vào bếp lò, chỗ sai |
 | `c1_61_ha` | Hạ An | Bếp lò nguội ngắt. | Bình thường | Xem bếp lò |
+| `c1_62_ha` | Hạ An | Có đứa trẻ… đứng ngay cạnh lò sưởi. | Thì thầm, sững lại | Chồng khớp ảnh ở lò sưởi |
+| `c1_63_ha` | Hạ An | Cái mũ đó… cái bao đó… Là lão. | Sợ, nói nhỏ | Chồng khớp ảnh trên lầu |
+| `c1_64_ha` | Hạ An | Nó đang lên. Nhanh, một tấm thôi… | Thì thầm gấp | Lão lên lầu lúc An đang ngắm |
+| `c1_65_ha` | Hạ An | Nó… vừa quay đầu. Mình đâu có quay. | Run, hụt hơi | Sau cú hù ở gương phòng tắm |
 
 ### Chương 2
 | Mã | Ai | Lời | Cảm xúc | Cách đọc |

@@ -129,7 +129,7 @@ def cat_bo(vat, bo_dinh):
     bm.free()
 
 
-def mo_phong(vat, ghim, vat_can, khung=45, no=.08, gap=.6, chat=8, ap_luc=0.0, cach=.006, tu_cham=False):
+def mo_phong(vat, ghim, vat_can, khung=45, no=.08, gap=.6, chat=8, ap_luc=0.0, cach=.006, tu_cham=False, xa_nhat=1.0):
     """Mô phỏng vải. ghim: hàm p -> 0..1; no: vải rộng thêm bao nhiêu (sinh nếp); gap: độ cứng khi gấp."""
     dau = toa_do(vat)
     w = np.array([ghim(Vector(p)) for p in dau], np.float32)
@@ -170,7 +170,7 @@ def mo_phong(vat, ghim, vat_can, khung=45, no=.08, gap=.6, chat=8, ap_luc=0.0, c
     sc.frame_set(1)
     ra = toa_do(vat)
     lech = np.linalg.norm(ra - dau, axis=1)
-    if not np.isfinite(ra).all() or lech.max() > 1.0:
+    if not np.isfinite(ra).all() or lech.max() > xa_nhat:
         raise RuntimeError(f"Vải {vat.name} bung, lệch tối đa {lech.max():.2f} m")
     print(f"VAI {vat.name}: {len(ra)} đỉnh, lệch tb {lech.mean():.3f}, max {lech.max():.3f}")
     NHO.mkdir(exist_ok=True)

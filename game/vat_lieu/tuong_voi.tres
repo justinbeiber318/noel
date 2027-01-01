@@ -15,3 +15,4 @@ shader_parameter/nhieu = ExtResource("z")
 shader_parameter/do_noi = 0.8
 shader_parameter/sang = 2.0
 shader_parameter/tro = 0.08
+shader_parameter/am_moc = 1.0

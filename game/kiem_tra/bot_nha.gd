@@ -1,6 +1,6 @@
 extends SceneTree
 ## Kiểm nhà ông Lâm: đường đi nối đủ phòng, người đi được thật, ống kính đổi cảnh. Có thư mục thì chỉ chụp ảnh.
-## godot --headless --fixed-fps 60 --path game -s res://kiem_tra/bot_nha.gd -- [thư mục ảnh]
+## godot --headless --fixed-fps 60 --path game -s res://kiem_tra/bot_nha.gd -- [thư mục ảnh] [tên góc...]
 ## Đoạn mở đầu ở phòng trọ thì dùng bot_phong.gd.
 
 class Tay:
@@ -38,6 +38,7 @@ const GOC: Array[Array] = [
 	["l_lam_viec", Vector3(-4.4, 3.2, -8.3), Vector3(-7.2, 3.9, -11.0), false], ["l_lam_viec_2", Vector3(-6.3, 3.2, -11.9), Vector3(-4.3, 4.0, -8.4), false], ["l_lam_viec_chay", Vector3(-4.4, 3.2, -8.3), Vector3(-7.2, 3.9, -11.0), true],
 	["m_ngu", Vector3(-1.5, 3.2, -8.4), Vector3(-2.0, 3.9, -12.5), false], ["m_ngu_2", Vector3(-2.9, 3.2, -12.2), Vector3(-0.8, 4.1, -9.0), false],
 	["m_kho", Vector3(0.2, 3.2, -6.6), Vector3(1.1, 4.3, -7.9), false], ["m_tu_ngoai", Vector3(-6.5, 0, 4.5), Vector3(-3.5, 4.0, -6.0), false],
+	["n_trum", Vector3(-5.2, 0, -2.9), Vector3(-3.15, 0.85, -0.85), false], ["n_trum_gan", Vector3(-3.6, 0, -2.6), Vector3(-3.15, 0.95, -0.85), false], ["n_giay", Vector3(-0.9, 0, -1.3), Vector3(-1.97, 0.7, -1.0), false], ["n_guong", Vector3(1.75, 0, -7.0), Vector3(1.75, 1.55, -8.1), false],
 	["8_lich", Vector3(-4.75, 0, -1.6), Vector3(-4.75, 1.6, 0), false],
 ]
 
@@ -158,10 +159,11 @@ func _chup(c: Node3D, nguoi: NguoiChoi, thu_muc: String) -> void:
 	c.gd.visible = false
 	c.get_node(^"DauTay").visible = true
 	c.kich.tranh.dat(1.0)
+	var chi := OS.get_cmdline_user_args().slice(1)
 	var khung := root.get_viewport_rid()
 	RenderingServer.viewport_set_measure_render_time(khung, true)
 	for g: Array in GOC:
-		if thu_muc.ends_with("moi") and not g[0][0] in "ijklm":
+		if not chi.is_empty() and not g[0] in chi:
 			continue
 		nguoi.dung_khung(true)
 		nguoi.global_position = g[1]

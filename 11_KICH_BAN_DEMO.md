@@ -163,6 +163,8 @@ Thử mở lại cửa: *"Kẹt cứng."*
 ## 3. Căn nhà không cháy
 
 ### 3.1 Nhìn quanh
+Nhà bỏ hoang năm năm: tường ố và mốc đen, mạng nhện ở góc trần, đồ gỗ bạc màu, đồ sắt gỉ, rèm rách, ghế đổ, sách rơi, ảnh gia đình treo xiên bị cào mất mặt. Trên vách có vết cào và những hàng vạch đếm ngày. Sàn bếp, sàn phòng tắm và chăn có vết loang sẫm, không ai giải thích.
+
 | Nếu người chơi | An nói |
 |---|---|
 | Xem lịch tường, dừng ở 23/12/2021, khoanh ngày 24 | Tháng 12… của năm năm trước. |
@@ -192,7 +194,27 @@ Các chuyện này xảy ra được cả ở đây lẫn ở chặng 5, mỗi c
 
 > **An:** Qua ống kính… sao lại cháy hết thế này?
 
-**Hai chế độ máy ảnh (chưa làm):** *Chụp thường* có flash, thấy nhà bây giờ, lóe sáng nên lão dễ thấy. *Phơi đêm* phải giữ yên tay khoảng hai giây, không flash, tốn pin gấp ba, thấy trại năm 2006. Đổi bằng một phím.
+**Hai chế độ máy ảnh**, đổi bằng phím **Q** khi đang giơ máy:
+
+| | Chụp thường | Phơi đêm |
+|---|---|---|
+| Thấy | Căn nhà bây giờ | Trại trẻ năm 2006 |
+| Cách chụp | Bấm là chụp, có flash | Giữ chuột và đứng yên 2 giây |
+| Pin | 1 phần | 3 phần |
+| Lão nghe được | Trong 9 m | Trong 3 m |
+
+Những đoạn cần đúng một chế độ (chụp hòm thư, flash thấy lão) thì game tự chọn và khóa lại.
+
+**Mười hai ảnh phụ, không bắt buộc**, xếp vào hai trang riêng của sổ tay. Cứ ba tấm được thêm một cục pin. Không tính vào 10 bằng chứng.
+
+| Chụp thường | An ghi | Phơi đêm | An ghi |
+|---|---|---|---|
+| Lịch tường | Lịch dừng ở tháng 12, năm năm trước. | Giường tầng trong phòng trẻ em | Giường tầng trẻ con. Cả một dãy. |
+| Kệ giày | Ba chiếc giày. Chiếc lẻ là của ai? | Vệt kéo ở hành lang | Vệt kéo bao, từ phòng cuối ra cửa. |
+| Chồng bát trong bếp | Chín cái bát. Ông ở một mình. | Dấu tay thấp trên vách | Dấu tay trẻ con. Thấp lắm. |
+| Cửa phòng kho | Đóng đinh từ bên ngoài. | Vết ủng | Vết ủng đứng trước cửa phòng bọn trẻ. |
+| Két sắt | Két sắt. Còn khóa. | Đứa trẻ cạnh lò sưởi | Một đứa trẻ nép cạnh lò sưởi. |
+| Giường ông Lâm | Chăn hất tung. Bị lôi đi giữa đêm? | Lão cuối hành lang lầu | Lão đã ở đây. Từ năm 2006. |
 
 ### 3.3 Câu đố Chồng ảnh
 > **An:** Khoan… ảnh cũ với cầu thang này lệch nhau.
@@ -202,6 +224,13 @@ Các chuyện này xảy ra được cả ở đây lẫn ở chặng 5, mỗi c
 > **An:** Dấu tay. Bằng than.
 
 ✋ Chụp lại. **Bằng chứng 1** vào sổ tay, ghi: *"Dấu tay ở cầu thang. Ngã khi bỏ chạy."* Đây là suy luận sai có chủ ý; câu đúng để dành cho cuối game.
+
+**Hai tấm Chồng ảnh nữa, không bắt buộc**, mở từ lúc nghe tiếng khóc và trong cả chặng tìm chìa:
+- 🟡 Trước lò sưởi: khớp thì hiện bóng một đứa trẻ.
+  > **An:** Có đứa trẻ… đứng ngay cạnh lò sưởi.
+- 🔴 Hành lang trên lầu: đang ngắm thì lão ở dưới nhà đi lên. Khớp được thì thấy chính lão, năm 2006, đứng quay lưng cuối hành lang.
+  > **An:** Nó đang lên. Nhanh, một tấm thôi…
+  > **An:** *(khớp xong)* Cái mũ đó… cái bao đó… Là lão.
 
 ### 3.4 Tiếng khóc
 🟡 Từ cuối hành lang vẳng ra tiếng trẻ con khóc nức nở.
@@ -327,6 +356,8 @@ Phải lên xuống cầu thang **ba lượt**. Mỗi lần An tìm thêm đư�
 | 🔴 Bước vào phòng ăn | Cái nồi trên tủ bếp tự rơi xuống sàn | |
 | 🟡 Đã đọc nhật ký, lại gần cây thông | Cây rùng mình, bảy quả châu rụng xuống lăn khắp sàn | Không có gió mà… |
 | 🔴 Đang bật đèn pin | Đèn chớp rồi tắt, có hơi thở sát sau gáy, đèn sáng lại thì không có ai | Ai… Ai vừa thở sau lưng mình? |
+| 🔴 Đứng nhìn gương nứt trong phòng tắm | Bóng An trong gương nhắm mắt, rồi tự quay đầu ra sau. Đèn chớp, lão đứng ngay sau lưng trong gương. Quay lại thì không có ai | Nó… vừa quay đầu. Mình đâu có quay. |
+| 🟡 Chiếc ghế trùm vải ở góc phòng khách | Cứ quay lưng là nó xoay theo người. Đã đọc nhật ký, từng lại gần rồi đi khuất một lúc, quay lại thì tấm vải nằm dưới đất, ghế trống | |
 | 🟡 Cứ 22 đến 40 giây lúc yên | Một tiếng động ở phòng khác: bát vỡ, gỗ kẹt, cửa tủ, tiếng gõ tường, trẻ con chạy trên trần, tiếng cười | |
 
 ### 5.5 Trốn tìm với Bo
@@ -386,5 +417,6 @@ Bức cuối: người áo đỏ, cái bao, mấy cái đầu trẻ con thò ra.
 5. Không có gì gợi ý lão là người tốt.
 
 ## Còn chờ duyệt
-- Lời mặc định: `c0_24`–`c0_28`, các câu `c1_25`–`c1_61` chưa có trong kịch bản gốc, tin của sếp `sep_q*`, và các tờ giấy trong nhà ông Lâm.
+- Lời ghi của 12 ảnh phụ.
+- Lời mặc định: `c0_24`–`c0_28`, các câu `c1_25`–`c1_65` chưa có trong kịch bản gốc, tin của sếp `sep_q*`, và các tờ giấy trong nhà ông Lâm.
 - Tiếng trẻ con khóc và tiếng cào gỗ là **tiếng máy tạo, dùng tạm**, cần giọng thu thật.

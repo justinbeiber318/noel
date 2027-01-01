@@ -396,9 +396,7 @@ for y in (.5, 1.5):
 lanh.van((-2.1, 1.0, 1.65), 1.0, .1, .024, (0, 1, 0), (1, 0, 0), "go_van", GO)
 for y in (.65, .88, 1.11, 1.34):
     lanh.than_go((-2.1, y, 1.65), (-2.0, y, 1.69), .009, vl="sat", sac=(.5, .45, .4), n=6, cong=0, go_ghe=0)
-for k, (y, x) in enumerate(((.8, -1.93), (.96, -1.95), (1.13, -1.97))):  # giày: một đôi người lớn, một chiếc rời
-    lanh.van((x, y, .67), .26, .095, .055, (1, .05 * k, 0), (0, 0, 1), "da_thuoc", (.35, .3, .26), bo=.02, doan=.05)
-    lanh.van((x - .07, y, .715), .1, .085, .07, (1, .05 * k, 0), (0, 0, 1), "da_thuoc", (.35, .3, .26), bo=.02, doan=.05)
+# Giày trên kệ: dung_do_nha.py (do_sanh)
 
 
 def vai_ru(l, goc, rong, dai, h, n, sac, gap=7, sau=.035, vl="vai_rem", eo=0.0):

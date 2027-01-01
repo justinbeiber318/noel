@@ -13,3 +13,4 @@ shader_parameter/anh_phap_tuyen = ExtResource("n")
 shader_parameter/anh_arm = ExtResource("a")
 shader_parameter/nhieu = ExtResource("z")
 shader_parameter/do_noi = 1.5
+shader_parameter/cu = 0.9

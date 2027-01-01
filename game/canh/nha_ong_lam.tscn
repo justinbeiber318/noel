@@ -16,6 +16,8 @@
 [ext_resource type="Script" path="res://vat_the/vat_tuong_tac.gd" id="vtt"]
 [ext_resource type="Script" path="res://tro_choi/chong_anh.gd" id="chong"]
 [ext_resource type="Script" path="res://canh/anh_phu.gd" id="anh_phu"]
+[ext_resource type="Script" path="res://canh/hoang_phe.gd" id="hoang_phe"]
+[ext_resource type="Script" path="res://canh/guong_tam.gd" id="guong_tam"]
 [ext_resource type="Texture2D" path="res://models/tu_dung/anh/dau_chan.png" id="chan"]
 
 [ext_resource type="PackedScene" path="res://models/tu_dung/nha_ngoai.glb" id="ngoai"]
@@ -75,6 +77,7 @@ agent_max_slope = 40.0
 
 [sub_resource type="StandardMaterial3D" id="vl_lich"]
 albedo_texture = ExtResource("lich")
+albedo_color = Color(0.5, 0.42, 0.29, 1)
 roughness = 0.95
 
 [sub_resource type="QuadMesh" id="to_lich"]
@@ -129,7 +132,7 @@ size = Vector3(2.8, 1.9, 0.3)
 [sub_resource type="StandardMaterial3D" id="vl_bien"]
 transparency = 1
 albedo_texture = ExtResource("bien")
-albedo_color = Color(0.8, 0.8, 0.78, 1)
+albedo_color = Color(0.74, 0.71, 0.63, 1)
 roughness = 0.9
 
 [sub_resource type="QuadMesh" id="o_bien"]
@@ -339,6 +342,7 @@ tu_tim = true
 [node name="Hinh" parent="NhaBayGio" instance=ExtResource("lanh")]
 script = ExtResource("gan")
 tu_tim = true
+hoang = true
 khong_do_bong = PackedStringArray("nha_kinh")
 
 [node name="Lich" type="MeshInstance3D" parent="NhaBayGio"]
@@ -374,6 +378,7 @@ mesh = SubResource("mai_tren")
 [node name="Do" parent="NhaBayGio" instance=ExtResource("nha_do")]
 script = ExtResource("gan")
 tu_tim = true
+hoang = true
 
 [node name="Guong" type="MeshInstance3D" parent="NhaBayGio"]
 position = Vector3(1.75, 1.55, -8.1)
@@ -393,6 +398,12 @@ script = ExtResource("chuyen_la")
 
 [node name="HuVat" type="Node3D" parent="NhaBayGio"]
 script = ExtResource("hu_vat")
+
+[node name="GuongTam" type="Node3D" parent="NhaBayGio"]
+script = ExtResource("guong_tam")
+
+[node name="HoangPhe" type="Node3D" parent="NhaBayGio"]
+script = ExtResource("hoang_phe")
 
 [node name="Bui" type="GPUParticles3D" parent="NhaBayGio"]
 position = Vector3(-3, 1.4, -5)
@@ -453,6 +464,7 @@ shape = SubResource("h_cong")
 [node name="Ngoai" parent="." instance=ExtResource("ngoai")]
 script = ExtResource("gan")
 tu_tim = true
+hoang_ten = PackedStringArray("sat")
 
 [node name="BienLam" type="MeshInstance3D" parent="."]
 position = Vector3(1.25, 1.22, 6.243)
@@ -496,6 +508,7 @@ position = Vector3(-0.66, 0, -0.02)
 [node name="Hinh" parent="CuaTruoc" instance=ExtResource("cua_truoc")]
 script = ExtResource("gan")
 tu_tim = true
+hoang = true
 
 [node name="Than" type="StaticBody3D" parent="CuaTruoc" groups=["nguon_duong_di"]]
 position = Vector3(0.67, 1.08, 0)
@@ -517,6 +530,7 @@ position = Vector3(-0.15, 0, -9.5)
 [node name="Hinh" parent="CuaTre" instance=ExtResource("cua_tre")]
 script = ExtResource("gan")
 tu_tim = true
+hoang = true
 
 [node name="Than" type="StaticBody3D" parent="CuaTre" groups=["nguon_duong_di"]]
 position = Vector3(0, 1.05, -0.45)

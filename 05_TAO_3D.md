@@ -257,3 +257,11 @@ Ghi cả mẫu CC0, để sau này chứng minh được.
 | `nguon/thu/tac_a`, `nguon/thu/tac_b`, `nguon/thu/tac_c`, `nguon/thu/tac_d`, `nguon/thu/tac_e`, `nguon/thu/bat_a`, `nguon/thu/bat_b`, `nguon/thu/bat_c` | MECHClik_Metal clicks; several takes_CS_USC; MECHSwtch_Footsteps; turning off several light switches_CS_USC | USC Sound Effect Archive (Internet Archive) | https://archive.org/details/SSE_Library_MECHANICAL | CC0 1.0 | 01/01/2027 | Cắt đoạn, xử lý ở `cong_cu/cat_am_thanh.py` |
 
 Bản lưu giấy phép Poly Haven: `blender/giay_phep/poly_haven_license.txt`. Danh mục được tra qua API của Poly Haven, API này yêu cầu ghi rõ nguồn là Poly Haven.
+
+## Làm cũ đồ trong nhà ông Lâm
+
+- Đồ mới thêm vào nhà **không cần tự làm cũ texture**: nút có `gan_vat_lieu.gd` bật `hoang` thì vật liệu tự đổi sang `game/vat_lieu/hoang.gdshader` (bạc màu, bụi, mốc, gỉ, vệt nước). Chỉ muốn cũ vài vật liệu thì ghi tên vào `hoang_ten`. Tên vật liệu có trong `GI` thì có gỉ sét.
+- Tường mốc: `am_moc` trong `chay.gdshader`. Gỗ ngoài trời: `cu` trong `phu_tuyet.gdshader`.
+- Mạng nhện, vết cào, vết loang, gương nứt, ảnh gia đình mất mặt: vẽ bằng `cong_cu/tao_hoang_phe.py`, đặt ở `game/canh/hoang_phe.gd`.
+- Ghế trùm vải: `blender/dung_trum_vai.py` (mô phỏng vải rơi).
+- Dựng lại nhà hay đổi vật liệu thì chụp lại ảnh Chồng ảnh, lệnh ở `06_CHECK_BUG.md`.

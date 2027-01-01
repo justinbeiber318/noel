@@ -9,6 +9,8 @@ uniform float do_noi : hint_range(0.0, 3.0) = 1.2;
 uniform float nham_them : hint_range(-0.5, 0.5) = 0.0;
 uniform float muc_tuyet : hint_range(0.0, 1.5) = 1.0;
 uniform float sang : hint_range(0.0, 6.0) = 1.0;
+/** Gỗ để ngoài trời lâu năm: bạc xám, vệt nước đen chảy dọc, mốc loang. */
+uniform float cu : hint_range(0.0, 1.0) = 0.0;
 uniform vec3 mau_tuyet : source_color = vec3(0.86, 0.89, 0.93);
 
 varying vec3 vi_tri;
@@ -24,6 +26,13 @@ void fragment() {
 	vec3 arm = texture(anh_arm, UV).rgb;
 	vec3 pt = texture(anh_phap_tuyen, UV).rgb;
 	float n = texture(nhieu, vi_tri.xz * 1.7 + vi_tri.y * 0.6).r * 0.65 + texture(nhieu, vi_tri.xz * 7.0).r * 0.35;
+	if (cu > 0.0) {
+		float doc = texture(nhieu, vec2((vi_tri.x + vi_tri.z) * 2.6, vi_tri.y * 0.22)).r;
+		float loang = texture(nhieu, vec2(vi_tri.x + vi_tri.z, vi_tri.y) * 0.9 + 0.37).r;
+		mau = mix(mau, vec3(dot(mau, vec3(0.3, 0.59, 0.11))) * vec3(1.0, 0.96, 0.88), 0.6 * cu);
+		mau *= 1.0 - cu * 0.75 * smoothstep(0.48, 0.66, doc);
+		mau = mix(mau, mau * vec3(0.3, 0.36, 0.24), cu * smoothstep(0.5, 0.68, loang));
+	}
 	// Chỗ lõm trên vân gỗ giữ tuyết trước
 	float len = phap_tg.y + (n - 0.5) * 0.9 + (0.5 - arm.r) * 0.3;
 	float tuyet = smoothstep(0.62, 0.86, len) * clamp(COLOR.a * muc_tuyet * 1.6 - 0.15, 0.0, 1.0);

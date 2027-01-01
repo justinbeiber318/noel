@@ -20,6 +20,17 @@ const HUONG := Vector3(0.9945, 0.1048, 0.0)
 @export var ro: float = 0.13  # độ rõ thường ngày
 @export var ro_bong: float = 0.75  # độ rõ lúc dựng khung lên, phòng đang tối
 
+## Khung bàn thờ là mặc định; gương phòng tắm (guong_tam.gd) đặt lại.
+var giua := GIUA
+var huong := HUONG
+var xoay_an := -PI * 0.5
+var goc_nhin := PI * 0.5
+var toan_cuc := false
+var an_sang: float = 1.0
+var toi_ro: float = 0.78  # lúc soi rõ, kính che bao nhiêu thứ phía sau
+var nen_them: float = 1.0  # phòng trong kính sáng hơn phòng thật mấy lần
+var loa: float = 0.05  # vệt loá và bụi trên mặt kính
+var _lan_ro: int = 0
 var vat_lieu := ShaderMaterial.new()
 var dang_soi := false
 var _soi: float = 0.0
@@ -88,7 +99,7 @@ func _dung_an() -> void:
 			ds.append(load(NET % [ten, i]) as Texture2D)
 		_anh_net[ten] = ds
 	_an.material_override = _vl_an
-	_an.rotation.y = -PI * 0.5  # mặt nhìn về bàn thờ
+	_an.rotation.y = xoay_an  # mặt nhìn về bàn thờ
 	_an.layers = LOP
 	_an.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_an.visible = false
@@ -183,10 +194,14 @@ func nghi(co: bool) -> void:
 
 
 func dat_ro(muc: float, giay: float) -> void:
-	var toi := 0.78 if muc > ro else 0.12
+	var toi := toi_ro if muc > ro else 0.12
+	_lan_ro += 1
+	var lan := _lan_ro  # gọi chồng nhau thì lần sau cùng thắng
 	var tu := Vector2(_soi, _toi)
 	var t := create_tween()
 	t.tween_method(func(k: Vector2) -> void:
+		if lan != _lan_ro:
+			return
 		_soi = k.x
 		_toi = k.y
 		vat_lieu.set_shader_parameter(&"soi", _soi)
@@ -216,19 +231,19 @@ func co_lao() -> bool:
 func _process(delta: float) -> void:
 	if not dang_soi:
 		return
-	_may.environment.ambient_light_energy = get_world_3d().environment.ambient_light_energy  # phòng tối thì trong kính cũng tối
-	vat_lieu.set_shader_parameter(&"loa", 0.05 * clampf(_may.environment.ambient_light_energy / _nen_goc, 0.12, 1.0))
+	_may.environment.ambient_light_energy = get_world_3d().environment.ambient_light_energy * nen_them  # phòng tối thì trong kính cũng tối
+	vat_lieu.set_shader_parameter(&"loa", loa * clampf(_may.environment.ambient_light_energy / _nen_goc, 0.12, 1.0))
 	_hinh.size = Vector2i(get_viewport().get_visible_rect().size * 0.6)
 	_tho += delta
 	_an.global_position = _mat.global_position + Vector3(0.0, -0.1 + sin(_tho * 1.6) * 0.0012, 0)
 	_song_mat(delta)
 	_an.rotation.x = sin(_tho * 0.45) * 0.012
-	_vl_an.set_shader_parameter(&"sang_to", lerpf(0.42, 0.95, clampf(_may.environment.ambient_light_energy / _nen_goc, 0.0, 1.0)))
+	_vl_an.set_shader_parameter(&"sang_to", an_sang * lerpf(0.42, 0.95, clampf(_may.environment.ambient_light_energy / _nen_goc, 0.0, 1.0)))
 	# Đầu trong kính theo hướng nhìn của An, trễ một chút; đứng yên cũng không bất động
-	var huong := rad_to_deg(wrapf(_mat.rotation.y - PI * 0.5, -PI, PI))
-	_dat_goc(lerpf(goc_dau, huong + _them + sin(_tho * 0.7) * 1.6, 1.0 - exp(-delta * 7.0)))
-	var n := (_khung.global_basis * HUONG).normalized()
-	var p := _khung.global_transform * GIUA
+	var goc := rad_to_deg(wrapf((_mat.global_rotation.y if toan_cuc else _mat.rotation.y) - goc_nhin, -PI, PI))
+	_dat_goc(lerpf(goc_dau, goc + _them + sin(_tho * 0.7) * 1.6, 1.0 - exp(-delta * 7.0)))
+	var n := (_khung.global_basis * huong).normalized()
+	var p := _khung.global_transform * giua
 	var g := _mat.global_transform
 	var cho := g.origin - 2.0 * n * n.dot(g.origin - p)
 	var y := g.basis.y - 2.0 * n * n.dot(g.basis.y)

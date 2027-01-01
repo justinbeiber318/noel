@@ -12,6 +12,11 @@ uniform float than_do : hint_range(0.0, 6.0) = 0.0;
 /** Tro trắng bám trên mặt than. */
 uniform float tro : hint_range(0.0, 1.0) = 0.35;
 
+/** Tường ẩm mốc: chân tường và sát trần đen mốc, vữa ố loang. 0 là sạch. */
+uniform float am_moc : hint_range(0.0, 1.0) = 0.0;
+/** Phòng trẻ em ít mốc hơn, để tranh trên tường còn đọc được: x nhỏ, x lớn, z nhỏ, z lớn, chỉ tầng trệt. */
+uniform vec4 phong_tranh = vec4(-0.1, 3.8, -13.0, -8.3);
+
 varying vec3 vi_tri;
 varying vec3 phap_tg;
 
@@ -31,6 +36,20 @@ void fragment() {
 	chay *= smoothstep(0.02, 0.2, COLOR.a);
 
 	vec3 mau = texture(anh_mau, UV).rgb * COLOR.rgb * sang;
+	if (am_moc > 0.0 && !nam) {
+		float cao = mod(vi_tri.y + 0.02, 3.2);
+		bool tranh = vi_tri.x > phong_tranh.x && vi_tri.x < phong_tranh.y && vi_tri.z > phong_tranh.z && vi_tri.z < phong_tranh.w && vi_tri.y < 3.1;
+		float am = am_moc * (tranh ? 0.35 : 1.0);
+		float lon = texture(nhieu, o * vec2(0.13, 0.09) + 0.53).r;
+		float rong = lon * 0.6 + to * 0.25 + vua * 0.15;
+		mau = mix(mau, mau * vec3(0.5, 0.4, 0.27), smoothstep(0.42, 0.62, rong) * am);  // ố nước
+		float ria = exp(-pow((rong - 0.47) / 0.022, 2.0));
+		mau *= 1.0 - 0.3 * ria * am * smoothstep(0.35, 0.65, vua);
+		float moc = smoothstep(0.58, 0.86, vua * 0.45 + nho * 0.3 + lon * 0.3 + 0.55 * exp(-cao * 2.2) + 0.4 * exp(-(3.0 - cao) * 2.6));
+		mau = mix(mau, mix(vec3(0.012, 0.016, 0.010), vec3(0.04, 0.05, 0.028), nho), moc * 0.9 * am);
+		float chay_doc = smoothstep(0.55, 0.75, texture(nhieu, vec2((vi_tri.x + vi_tri.z) * 1.9, vi_tri.y * 0.06)).r);
+		mau *= 1.0 - 0.5 * chay_doc * am * smoothstep(0.6, 2.6, cao);
+	}
 	vec3 arm = texture(anh_arm, UV).rgb;
 	vec3 pt = texture(anh_phap_tuyen, UV).rgb;
 

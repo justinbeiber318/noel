@@ -9,6 +9,7 @@ extends SceneTree
 ##   la          từng chuyện lạ trong nhà (chuyen_la.gd)
 ##   hu          đồ vật hù: chuột, nồi, châu rụng, ghế, bóng, hơi thở, tiếng vu vơ (hu_vat.gd)
 ##   luc_nha     như trên nhưng lão săn thật: đo xem né lão lục nhà mất bao lâu, bị bắt mấy lần
+##   kinh_di     gương phòng tắm, ghế trùm vải xoay theo người rồi vải tuột
 ##   phu         đổi chế độ máy ảnh, chụp đủ 12 ảnh phụ, hai tấm Chồng ảnh sau (lão lên lầu), sổ tay, lưu và đọc lại
 ##   menu        chơi tiếp và chơi lại từ phòng trọ
 ## godot --headless --fixed-fps 60 --path game -s res://kiem_tra/bot_demo.gd -- <kịch bản> [thư mục ảnh]
@@ -121,6 +122,9 @@ func _chay() -> void:
 		"la", "hu":
 			await _vao([&"d_chong", &"d_bat", &"d_khoa", &"d_giay_1", &"d_giay_2"], NhaOngLam.CHO_BAT_DAU)
 			await call("_" + ten)
+		"kinh_di":
+			await _vao([&"d_chong", &"d_bat", &"d_khoa", &"d_giay_1"], NhaOngLam.CHO_BAT_DAU)
+			await _kinh_di()
 		"phu":
 			await _vao([&"d_chong", &"d_bat", &"d_khoa"], NhaOngLam.CHO_BAT_DAU)
 			await _phu()
@@ -857,6 +861,53 @@ func _dat_nguoi(cho: Vector3, nhin: Vector3) -> void:
 	_nguoi.reset_physics_interpolation()
 	await _cho(0.15)
 	_nhin(nhin)
+
+
+func _kinh_di() -> void:
+	var k := _c.kich
+	await _toi_doan(KichBanDemo.Doan.SAN, 5)
+	k.set_physics_process(false)
+	k.lao.xuat_hien(false)
+	var hp: HoangPhe = _c.get_node(^"NhaBayGio/HoangPhe")
+	var la: ChuyenLa = _c.get_node(^"NhaBayGio/ChuyenLa")
+	la.set_physics_process(false)
+	(_c.get_node(^"NhaBayGio/HuVat") as Node).set_physics_process(false)
+	await _dat_nguoi(Vector3(-5.5, 0, -2.6), HoangPhe.GHE + Vector3.UP)
+	await _cho(0.3)
+	var goc := hp._ghe.rotation.y
+	await _cho(1.5)
+	_kt(is_equal_approx(goc, hp._ghe.rotation.y), "dang nhin thi ghe trum vai dung im")
+	await _anh("k1_ghe")
+	await _dat_nguoi(Vector3(-3.3, 0, -3.4), Vector3(-3.3, 1.5, -9))
+	await _cho(3.5)
+	var toi := _nguoi.global_position - HoangPhe.GHE
+	_kt(absf(angle_difference(hp._ghe.rotation.y, atan2(toi.x, toi.z))) < 0.15, "quay lung thi no xoay theo")
+	_nhin(HoangPhe.GHE + Vector3.UP)
+	await _cho(0.4)
+	await _anh("k2_ghe_xoay")
+	_kt(not hp.da_tuot, "con nhin thi vai con do")
+	var g: GuongTam = _c.get_node(^"NhaBayGio/GuongTam")
+	await _dat_nguoi(Vector3(1.75, 0, -7.1), GuongTam.CHO)
+	await _cho(0.8)
+	_kt(g.dang_soi, "vao phong tam thi guong soi duoc")
+	_kt(g._soi > 0.7 and g._toi > 0.9, "hinh soi ro, khong nhin xuyen ra tuong")
+	await _anh("k3_guong")
+	la._nghi = 0.0
+	_kt(await _doi(func() -> bool: return g.da_hu, 6), "nhin lau thi guong dong")
+	await _cho(1.3)
+	await _anh("k4_nham_mat")
+	_kt(await _doi(func() -> bool: return g.co_lao(), 3), "trong guong co lao sau lung")
+	await _cho(0.4)
+	_kt(g._lao.find_children("*", "GeometryInstance3D", true, false).all(func(m: GeometryInstance3D) -> bool: return m.layers == KinhSoi.LOP), "quay lai thi khong co ai")
+	await _anh("k5_lao")
+	await _cho(3.0)
+	_kt(not g.co_lao() and _nguoi.den_sang, "roi het, den sang lai")
+	_kt(await _doi(func() -> bool: return hp.da_tuot, 14), "di khuat lau thi vai tuot")
+	_kt(not g.da_hu or g._nhin_duoc >= 0.0, "guong chi dong mot lan")
+	await _dat_nguoi(Vector3(-5.5, 0, -2.6), HoangPhe.GHE + Vector3.UP * 0.6)
+	await _cho(0.4)
+	_kt(not g.dang_soi, "ra khoi phong tam thi thoi ve guong")
+	await _anh("k6_vai_tuot")
 
 
 func _phu() -> void:

@@ -35,7 +35,7 @@ def phong(ten, mon, l=None):
     """mon: (mẫu, chỗ, góc quanh trục đứng, phóng, giữ bao nhiêu tam giác, có chặn người không)."""
     vat = []
     for ten_mau, cho, goc, co, giu, chan in mon:
-        o = dat(ten_mau, cho, (0, 0, goc), co, giu=giu)
+        o = dat(ten_mau, cho, goc if isinstance(goc, tuple) else (0, 0, goc), co, giu=giu)
         vat.append(o)
         if chan:
             p = np.array([v.co for v in o.data.vertices]) @ np.array(o.matrix_world.to_3x3()).T + np.array(o.matrix_world.translation)
@@ -73,9 +73,9 @@ for i in range(7):  # củi
     l.than_go((-7.3 + .11 * (i % 4), 11.3, .06 + .1 * (i // 4)), (-7.28 + .11 * (i % 4), 11.75, .06 + .1 * (i // 4)), .05, .045, vl="vo_thong", sac=(.5, .42, .36), n=9)
 phong("do_bep", [
     ("barrel_stove", (-7.05, 10.75, 0), 90, 1, 1, True), ("brass_pot_01", (-7.05, 10.75, .86), 20, 1, 1, False),
-    ("painted_wooden_cabinet", (-2.55, 12.62, 0), 0, 1, 1, True), ("jug_01", (-2.8, 12.6, 1.18), 30, 1, 1, False), ("metal_jug", (-2.35, 12.62, 1.18), 0, 1, 1, False),
-    ("wooden_table_02", (-4.75, 11.35, 0), 0, 1, .5, True), ("wicker_basket_01", (-5.9, 12.72, 0), 10, 1.5, .3, False),
-    ("wooden_bucket_02", (-5.35, 12.6, 0), 0, 1, 1, True), ("rubber_boots", (-7.2, 10.25, 0), 60, 1, .4, False)], l)
+    ("painted_wooden_cabinet", (-2.55, 12.62, 0), 0, 1, 1, True), ("jug_01", (-2.8, 12.6, 1.26), (0, 88, 30), 1, 1, False), ("metal_jug", (-2.35, 12.62, 1.18), 0, 1, 1, False),
+    ("wooden_table_02", (-4.75, 11.35, 0), 0, 1, .5, True), ("wicker_basket_01", (-5.95, 12.45, .2), (68, 0, 24), 1.5, .3, False),
+    ("wooden_bucket_02", (-5.3, 12.45, .15), (96, 0, 35), 1, 1, False), ("rubber_boots", (-7.0, 10.2, .06), (84, 0, 60), 1, .4, False)], l)
 
 # ---------- Phòng tắm ----------
 l = Luoi("tam")
@@ -113,12 +113,12 @@ for (x, z), d, h in (((1.75, 1.2), .56, (1, 0, 0)), ((1.75, 1.9), .56, (1, 0, 0)
 l.tron_xoay((1.05, 6.62, 0), [(.13, 0), (.14, .1), (.12, .2), (.2, .36), (.21, .4), (.17, .4), (.12, .3), (.03, .22)], "gom", SU, 22)
 l.van((1.05, 6.38, .58), .4, .36, .16, (1, 0, 0), (0, 1, 0), "gom", SU[:3], venh=.001, bo=.03)
 hop(.84, 1.26, 6.28, 6.84, 0, .75)
-phong("do_tam", [("plunger", (1.42, 6.45, 0), 0, 1, 1, False), ("painted_wooden_stool", (2.5, 7.9, 0), 20, 1, .6, True), ("wooden_bucket_02", (2.72, 6.55, 0), 40, .8, 1, True)], l)
+phong("do_tam", [("plunger", (1.42, 6.45, 0), 0, 1, 1, False), ("painted_wooden_stool", (2.45, 7.75, .17), (92, 0, 55), 1, .6, True), ("wooden_bucket_02", (2.72, 6.55, 0), 40, .8, 1, True)], l)
 
 # ---------- Hành lang trên ----------
 phong("do_hanh_lang_tren", [
-    ("vintage_grandfather_clock_01", (-2.9, 7.6, T), 0, 1, .7, True), ("hanging_picture_frame_01", (-5.9, 6.3, T + 1.15), 180, 1, 1, False),
-    ("hanging_picture_frame_02", (-4.2, 6.3, T + 1.3), 183, 1, 1, False), ("hanging_picture_frame_03", (-2.6, 6.3, T + 1.3), 178, 1, .3, False),
+    ("vintage_grandfather_clock_01", (-2.9, 7.58, T), (0, 5.5, 0), 1, .7, True), ("hanging_picture_frame_01", (-5.9, 6.3, T + 1.15), (0, 9, 180), 1, 1, False),
+    ("hanging_picture_frame_02", (-4.2, 6.3, T + 1.3), (0, -14, 181), 1, 1, False), ("hanging_picture_frame_03", (-2.6, 6.3, T + 1.22), (0, 31, 180), 1, .3, False),
     ("vintage_suitcase", (3.2, 7.7, T), 0, .8, .4, True)])
 
 # ---------- Phòng làm việc ----------
@@ -135,10 +135,11 @@ for i in range(26):  # giấy tờ rơi vãi
     o = random.uniform(.6, 1)
     l.van((x, y, T + .004 + .0006 * i), .29, .2, .001, (math.cos(g), math.sin(g), 0), (0, 0, 1), "vai_tron", [q * o for q in (.4, .37, .3)], venh=.002, bo=.0002, doan=.07)
 phong("do_lam_viec", [
-    ("metal_office_desk", (-6.92, 10.3, T), 90, 1, 1, True), ("WoodenChair_01", (-6.15, 10.45, T), 110, .62, .5, True),
+    ("metal_office_desk", (-6.92, 10.3, T), 90, 1, 1, True), ("WoodenChair_01", (-5.75, 9.75, T + .2), (88, 0, 62), .62, .5, True),
     ("vintage_oil_lamp", (-7.15, 11.0, T + .79), 0, .6, 1, False), ("vintage_radio_transceiver", (-7.1, 9.6, T + .79), 75, .8, .3, False),
     ("wooden_bookshelf_worn", (-3.77, 9.3, T), -90, 1, 1, True), ("book_encyclopedia_set_01", (-3.77, 9.2, T + 1.02), -90, 1, .1, False),
-    ("drawer_cabinet", (-5.6, 12.65, T), 180, .8, .4, True), ("mantel_clock_01", (-3.77, 9.6, T + 1.02), -80, 1, .3, False)], l)
+    ("drawer_cabinet", (-5.6, 12.55, T), (0, 0, 169), .8, .4, True), ("mantel_clock_01", (-3.77, 9.6, T + 1.02), -80, 1, .3, False),
+    ("book_encyclopedia_set_01", (-4.5, 9.0, T), (90, 0, 25), 1, .1, False), ("book_encyclopedia_set_01", (-4.35, 10.6, T), (0, 90, -50), 1, .1, False)], l)
 
 # ---------- Phòng ngủ ông Lâm ----------
 l = Luoi("giuong_lam")
@@ -166,8 +167,41 @@ def goi(g, t):
 mat_luoi(l, goi, [math.tau * i / 28 for i in range(29)], [i / 10 for i in range(11)], "vai_tron", (0, -1, 0))
 phong("do_ngu", [
     ("old_bed_frame", (BX, BY, T), 0, 1, .3, True), ("painted_wooden_nightstand", (-.85, 12.6, T), 0, 1, 1, True), ("alarm_clock_01", (-.95, 12.55, T + .62), 20, 1, .5, False),
-    ("standing_picture_frame_01", (-.75, 12.62, T + .62), -70, 1, 1, False), ("ornate_mirror_01", (-3.28, 9.6, T + 1.1), 90, 1.3, .6, False),
+    ("standing_picture_frame_01", (-.75, 12.55, T + .62), -40, 1, 1, False), ("ornate_mirror_01", (-3.28, 9.6, T + 1.1), 90, 1.3, .6, False),
     ("rubber_boots", (-2.9, 12.7, T), 150, 1, .4, False)], l)
+
+# ---------- Kệ giày ở sảnh: một đôi ủng người lớn, một chiếc ủng trẻ con ----------
+import bmesh  # noqa: E402
+
+
+def ung(cho, goc, co, mot):
+    """Một đôi trong mẫu (mẫu có hai đôi), hoặc chỉ một chiếc."""
+    o = dat("rubber_boots", (0, 0, 0), (0, 0, 0), co)
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    ban = next(i for i, m in enumerate(o.data.materials) if m.name.endswith("dirty"))
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.material_index != ban], context="FACES")
+    if mot:
+        x = [v.co.x for v in bm.verts]
+        giua = (min(x) + max(x)) / 2
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.x > giua], context="VERTS")
+    c = sum((v.co for v in bm.verts), V()) / len(bm.verts)
+    z = min(v.co.z for v in bm.verts)
+    g = math.radians(goc)
+    for v in bm.verts:
+        a, b = v.co.x - c.x, v.co.y - c.y
+        v.co = V((cho[0] + a * math.cos(g) - b * math.sin(g), cho[1] + a * math.sin(g) + b * math.cos(g), cho[2] + v.co.z - z))
+    bm.to_mesh(o.data)
+    bm.free()
+    m = o.data.color_attributes.new("Mau", "FLOAT_COLOR", "POINT")
+    m.data.foreach_set("color", [1.0] * (4 * len(o.data.vertices)))
+    ra.append(o)
+    return o
+
+
+ung((-1.97, .84, .634), 92, .8, False).name = "ung_doi"
+be = ung((-1.95, 1.2, .634), 104, .55, True)
+be.name = "ung_le"
 
 xuat("nha_do", ra)
 xuat("nha_do_va_cham", vc)
