@@ -7,6 +7,7 @@ extends SceneTree
 ##   san         từ cổng: bị bắt thật một lần, rồi lẻn tới phòng trẻ em, xem hết tranh, tới màn kết
 ##   chia        lão đứng ngoài: cửa phòng cuối khóa, đọc ba tờ giấy, thò tay vào lò, trốn tìm với Bo lấy chìa, mở cửa; gợi ý, lưu giữa chừng
 ##   la          từng chuyện lạ trong nhà (chuyen_la.gd)
+##   hu          đồ vật hù: chuột, nồi, châu rụng, ghế, bóng, hơi thở, tiếng vu vơ (hu_vat.gd)
 ##   luc_nha     như trên nhưng lão săn thật: đo xem né lão lục nhà mất bao lâu, bị bắt mấy lần
 ##   menu        chơi tiếp và chơi lại từ phòng trọ
 ## godot --headless --fixed-fps 60 --path game -s res://kiem_tra/bot_demo.gd -- <kịch bản> [thư mục ảnh]
@@ -108,9 +109,9 @@ func _chay() -> void:
 		"chia", "luc_nha":
 			await _vao([&"d_chong", &"d_bat"], NhaOngLam.CHO_BAT_DAU)
 			await call("_" + ten)
-		"la":
+		"la", "hu":
 			await _vao([&"d_chong", &"d_bat", &"d_khoa", &"d_giay_1", &"d_giay_2"], NhaOngLam.CHO_BAT_DAU)
-			await _la()
+			await call("_" + ten)
 		"menu":
 			await _menu()
 	TienTrinh.xoa_tep()
@@ -261,6 +262,8 @@ func _san() -> void:
 	_kt(k.doan == KichBanDemo.Doan.SAN and _nguoi.global_position.z > 6.5, "choi tiep o cong")
 	await _di(Vector3(-0.6, 0, -2.0), 14)
 	_kt(k.lao.hoat_dong and k.nao.is_physics_processing(), "vao nha thi lao ra san")
+	await _cho(0.4)
+	_kt(not k._cua_truoc_mo and is_zero_approx(k._cua_truoc.rotation.y), "sau khi bi bat, vao nha thi cua truoc van sap lai")
 	_kt(k.lao.global_position.distance_to(_nguoi.global_position) > 4.0, "lao khong hien ngay canh")
 	# Đứng ầm ĩ giữa sảnh cho lão bắt
 	var giay := 0
@@ -271,6 +274,7 @@ func _san() -> void:
 	_kt(k._dang_bat, "dung giua sanh lam on thi bi bat sau %d s" % giay)
 	_kt(await _doi(func() -> bool: return not k._dang_bat and not _nguoi.khoa, 14), "ve cong di duoc")
 	_kt(TienTrinh.so_lan_bi_bat == 1 and SoTay.pin < 0.2 and _nguoi.global_position.z > 6.5, "mat vien pin, tinh lan bat")
+	_kt(k._cua_truoc_mo and k._cua_truoc.rotation.y > 1.0, "tinh o cong thi cua lai mo")
 	# Lẻn tới phòng trẻ em: chờ lão ở xa hành lang rồi mới đi
 	var lan := 0
 	while k.doan == KichBanDemo.Doan.SAN and lan < 8:
@@ -425,6 +429,7 @@ func _la() -> void:
 	var k := _c.kich
 	var l: ChuyenLa = _c.get_node(^"NhaBayGio/ChuyenLa")
 	l.giay_cach = 3.0
+	_c.get_node(^"NhaBayGio/HuVat").set_physics_process(false)
 	var goc_cua := l._canh_cua.position
 	k._tu_ghe = _c.get_node(^"NhaBayGio/TuSanh")
 	l._in_dau_ung()
@@ -466,6 +471,94 @@ func _la() -> void:
 	_kt(l._chau.position.distance_to(ChuyenLa.LAN[-1]) < 0.05, "qua chau lan toi giua sanh")
 	_kt(l._canh_cua.position.distance_to(goc_cua) < 0.001, "cua tre ve dung cho")
 	_kt(l.da.size() == 6, "du sau chuyen")
+
+
+func _hu() -> void:
+	var k := _c.kich
+	var l: ChuyenLa = _c.get_node(^"NhaBayGio/ChuyenLa")
+	var h: HuVat = _c.get_node(^"NhaBayGio/HuVat")
+	l.set_physics_process(false)
+	l._nghi = 0.0
+	h.giay_cach = 0.0
+	h._cho_chuot = INF
+	h._cho_tieng = INF
+	k.set_physics_process(false)  # lão không ra
+	var toi := func(cho: Vector3, nhin: Vector3) -> void:
+		_nguoi.dat_cho(Transform3D(Basis.IDENTITY, cho))
+		_nhin(nhin)
+		_nguoi.dat_den(true)
+		l._nghi = 0.0
+	k.lao.hoat_dong = true
+	k.nao.trang_thai = NaoAI.TrangThai.DUOI
+	toi.call(Vector3(-4.2, 0.05, -2.8), Vector3(-3.0, 1.0, -4.5))
+	await _cho(1.5)
+	_kt(h.da.is_empty(), "lao dang duoi thi khong hu")
+	k.nao.trang_thai = NaoAI.TrangThai.TUAN_TRA
+	k.lao.hoat_dong = false
+	for ten: StringName in [&"ghe", &"rung", &"noi", &"bong", &"gay"]:
+		h.da[ten] = 1  # từng chuyện một, tới lượt mới mở
+	for x: Array in [[&"ghe", Vector3(-4.6, 0.05, -2.8), Vector3(-3.0, 1.0, -4.5)], [&"rung", Vector3(-4.3, 0.05, -2.9), Vector3(-3.05, 0.5, -4.55)], [&"noi", Vector3(-3.3, 0.05, -8.4), Vector3(-6.6, 0.3, -7.8)],
+			[&"bong", Vector3(-1.0, 0.05, -8.6), Vector3(-1.0, 0.7, -12.9)], [&"gay", Vector3(-0.6, 0.05, -4.0), Vector3(-1.0, 1.4, -8.0)]]:
+		toi.call(x[1], x[2])
+		h.da.erase(x[0])
+		_kt(await _doi(func() -> bool: return h.da.has(x[0]), 4), "xay ra: %s" % x[0])
+		match x[0]:
+			&"ghe":
+				_nhin(HuVat.CHO_GHE + Vector3.UP * 0.5)
+				await _cho(3.2)
+				_kt(absf(h._ghe.rotation.x) > 0.01 or h._bien_ghe > 0.05, "ghe dang dua")
+				await _anh("hu_ghe")
+				await _di(Vector3(-5.9, 0, -1.9), 5)
+				await _cho(0.4)
+				_kt(not h._ghe_dua, "lai gan thi ghe dung")
+			&"rung":
+				await _cho(0.9)
+				await _anh("hu_rung")
+				await _cho(4.0)
+				await _anh("hu_rung_xong")
+				_kt(h._chau.all(func(b: RigidBody3D) -> bool: return b.global_position.y < 0.5 and b.global_position.y > 0.0), "chau nam tren san, khong lot san")
+			&"noi":
+				await _cho(0.3)
+				await _anh("hu_noi")
+				await _cho(2.5)
+				_kt(h._noi.global_position.y < 0.3 and h._noi.global_position.y > 0.0, "noi nam tren san %s" % h._noi.global_position.snappedf(0.01))
+				await _anh("hu_noi_xong")
+			&"bong":
+				await _cho(0.45)
+				await _anh("hu_bong")
+				await _cho(1.0)
+				_kt(not h._bong.visible, "bong chay qua roi mat")
+			&"gay":
+				await _cho(1.2)
+				_kt(not _nguoi.den_sang, "den tat")
+				await _cho(2.2)
+				_kt(_nguoi.den_sang and _nguoi.co_den, "den sang lai, dung duoc")
+		await _cho(1.5)
+	# Chuột ở ba chỗ khác nhau
+	var lan := 0
+	for x: Array in [[Vector3(-1.0, 0.05, -6.8), Vector3(-1.0, 0.2, -11.0)], [Vector3(-4.2, 0.05, -6.9), Vector3(-6.6, 0.2, -6.9)], [Vector3(-1.0, 0.05, -7.4), Vector3(-1.0, 0.5, -12.9)]]:
+		toi.call(x[0], x[1])
+		h._cho_chuot = 0.0
+		lan += 1
+		_kt(await _doi(func() -> bool: return h.da.get(&"chuot", 0) == lan, 3), "chuot chay lan %d" % lan)
+		var gan := func() -> bool: return h._chuot.visible and h._chuot.global_position.distance_to(h._duong_cu) < (0.15 if lan < 3 else 1.5)
+		await _doi(gan, 4)
+		await _anh("hu_chuot_%d" % lan)
+		if lan == 2:
+			await _cho(0.7)
+			await _anh("hu_chuot_nhin")
+		await _cho(2.6)
+		_kt(not h._chuot.visible, "chuot chui vao vach")
+	h._cho_chuot = 0.0
+	toi.call(Vector3(-4.6, 0.05, -3.0), Vector3(-7.0, 0.2, -3.0))
+	await _cho(1.0)
+	_kt(h.da[&"chuot"] == 3, "chuot chi ra ba lan")
+	h._cho_chuot = INF
+	for i in 6:
+		h._cho_tieng = 0.0
+		l._nghi = 0.0
+		await _cho(1.6)
+	_kt(h.da.get(&"tieng", 0) >= 5, "tieng vu vo: %d" % h.da.get(&"tieng", 0))
 
 
 ## Né lão mà lục: lão ở xa và không thấy thì đi tiếp, gần thì chui tủ.

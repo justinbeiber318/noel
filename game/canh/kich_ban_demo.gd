@@ -187,15 +187,20 @@ func _qua_cua() -> bool:
 	return nha.trong_nha and nguoi.global_position.z < -0.6 and toi.length() > 1.75
 
 
-func _sap_cua_truoc() -> void:
+## Cửa sập và kẹt cứng. Lần nào vào nhà cũng vậy, không thì người chơi chạy ngược ra sân được.
+func _dong_sap() -> void:
 	_cua_truoc_mo = false
-	gd.viec("")
 	var t := create_tween()
 	t.tween_property(_cua_truoc, "rotation:y", 0.0, giay_sap_cua).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 	await t.finished
 	AmThanh.phat_tai(nha, "cua_sap", _vat_cua_truoc.global_position, 6.0, 8.0)
 	nguoi.rung(0.35, 0.4)
 	_vat_cua_truoc.cho_dung(true)
+
+
+func _sap_cua_truoc() -> void:
+	gd.viec("")
+	await _dong_sap()
 	_sang(Doan.CHONG_ANH)
 	await _cho(0.9)
 	if nha.co_mo_dau:
@@ -232,6 +237,8 @@ func _physics_process(delta: float) -> void:
 		Doan.BAT:
 			_cho_ra_tu()
 		Doan.SAN:
+			if _cua_truoc_mo and not nguoi.khoa and _qua_cua():
+				_dong_sap()
 			if not _dang_bat and not lao.hoat_dong and not chia.bo.dang_choi and nha.trong_nha and nguoi.global_position.z < -0.6:
 				_tha_lao()
 			if nha.trong_nha and TienTrinh.roi(&"d_khoa") and not TienTrinh.roi(&"d_chia") and not chia.bo.dang_choi:

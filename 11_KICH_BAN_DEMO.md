@@ -162,6 +162,13 @@ Thử mở lại cửa: *"Kẹt cứng."*
 
 - 🟡 Quả châu đỏ rụng khỏi cây thông, tự lăn ra giữa sảnh.
 - 🟡 Trên trần có năm bước ủng nặng, đi tới ngay trên đầu người chơi rồi dừng.
+- 🟡 Ghế bập bênh ở góc phòng khách tự đưa. Chỉ bắt đầu khi người chơi quay lưng, lại gần thì dừng phắt.
+  > **An:** Nó dừng rồi. Như có người vừa đứng dậy.
+- 🟡 Ở hành lang, soi đèn về phía cuối: bóng một đứa trẻ chạy vụt qua trên vách. Không thấy ai.
+- 🔴 Chuột cống chạy ra ba lần, ở ba chỗ khác nhau: chạy ngang trước mặt; khựng lại quay mặt nhìn rồi mới chạy; lao thẳng vào chân.
+  > **An:** *(lần đầu)* Chuột… Chỉ là chuột thôi.
+
+Các chuyện này xảy ra được cả ở đây lẫn lúc quay lại nhà (phần 5), mỗi chuyện một lần, tùy người chơi đi đâu trước.
 
 ### 3.2 Máy ảnh thấy quá khứ
 ✋ Giơ máy ảnh lên. Trong ống kính, căn nhà lành lặn biến thành trại trẻ cháy đen.
@@ -263,6 +270,10 @@ Lúc đang đọc giấy thì lão đứng yên. Tìm lâu quá thì game gợi 
 | 🔴 Đã đọc tờ 1, ở gần cửa sổ phòng khách | Hai bàn tay vỗ vào kính từ ngoài sân, để lại dấu đỏ | Ai… Ai ngoài đó? |
 | 🟡 Đã đọc tờ 1, lại gần phòng cuối | Cửa bị đập từ bên trong, rồi có tiếng nín cười | Phòng này khóa ngoài mà. Ai ở trong đó? |
 | 🟡 Đã đọc tờ 2, lại gần cây thông | Cây thông tự sáng đèn rồi tắt | Nhà này làm gì còn điện… |
+| 🔴 Bước vào phòng ăn | Cái nồi trên tủ bếp tự rơi xuống sàn | |
+| 🟡 Đã đọc tờ 1, lại gần cây thông | Cây rùng mình, bảy quả châu rụng xuống lăn khắp sàn | Không có gió mà… |
+| 🔴 Biết cửa phòng cuối khóa, đang bật đèn pin | Đèn pin chớp rồi tắt, có hơi thở sát sau gáy, đèn sáng lại thì không có ai | Ai… Ai vừa thở sau lưng mình? |
+| 🟡 Cứ 22 đến 40 giây lúc yên | Một tiếng động ở phòng khác: bát vỡ, gỗ kẹt, cửa tủ, tiếng gõ tường, trẻ con chạy trên trần, tiếng cười | |
 
 ### 5.4 Trốn tìm với Bo
 ✋ Úp mặt vào lò sưởi. Nếu lão đang đuổi: *"Không, không phải lúc này!"*

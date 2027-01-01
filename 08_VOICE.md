@@ -107,6 +107,10 @@ Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`
 | `c1_44_ha` | Hạ An | Ai… Ai ngoài đó? | Hoảng, cố nén | Hai bàn tay vỗ vào kính |
 | `c1_45_ha` | Hạ An | Phòng này khóa ngoài mà. Ai ở trong đó? | Thì thầm | Cửa phòng trẻ em bị đập từ bên trong |
 | `c1_46_ha` | Hạ An | Nhà này làm gì còn điện… | Ngơ ngác, sợ | Cây thông tự sáng đèn |
+| `c1_47_ha` | Hạ An | Chuột… Chỉ là chuột thôi. | Giật mình rồi thở ra | Chuột chạy lần đầu |
+| `c1_48_ha` | Hạ An | Không có gió mà… | Khẽ, nghi ngờ | Châu thông rụng cả loạt |
+| `c1_49_ha` | Hạ An | Ai… Ai vừa thở sau lưng mình? | Hoảng, run | Đèn pin sáng lại |
+| `c1_50_ha` | Hạ An | Nó dừng rồi. Như có người vừa đứng dậy. | Lạnh gáy | Ghế bập bênh dừng phắt |
 
 ### Chương 2
 | Mã | Ai | Lời | Cảm xúc | Cách đọc |

@@ -169,6 +169,17 @@ def dung():
     ghi("vo_kinh", mep(vang(tron(1.3, (thap(dinh1(sat(giong(lay("nga"), 1.25))), 2400), 0, 1.0), (dinh1(sat(giong(lay("leng_keng"), .55))), .004, .35), (dinh1(sat(giong(lay("leng_keng"), .8))), .03, .2)), .35, .14), .001, .4), -15)
     ghi("dap_cua", mep(vang(tron(.9, (thap(dinh1(sat(giong(lay("nga"), .9))), 1500), 0, 1.0), (dinh1(sat(giong(lay("van_e"), .7))), 0, .6), (dinh1(lay("leng_keng")), .02, .1)), .4, .16), .001, .3), -16)
 
+    # ---- Đồ hù: chuột chạy, nồi rơi, ghế bập bênh, bát vỡ ----
+    hat = np.random.default_rng(8)
+    vuot = [(mep(giong(dinh1(sat(lay("van_" + "abcde"[i % 5]))), 2.7)[:int(.05 * SR)], .001, .02), .05 + i * .043 + hat.uniform(-.008, .008), .35 * (1 - abs(i - 12) / 16)) for i in range(25)]
+    chit = [(mep(cao(giong(rit_c, c), 1500)[:int(.11 * SR)], .008, .05), l, m) for rit_c, c, l, m in ((dinh1(lay("rit")), 2.7, 0.0, .9), (dinh1(lay("rit")), 3.1, .15, .7), (dinh1(lay("rit")), 2.5, .62, .5))]
+    ghi("chuot", mep(vang(tron(1.3, *vuot, *chit), .3, .1), .002, .2), -19)
+    keng = [(dinh1(sat(giong(lay("leng_keng"), c))), l, m) for c, l, m in ((.42, 0, 1.0), (.5, .31, .6), (.46, .52, .4), (.55, .66, .28), (.52, .76, .2), (.57, .84, .14), (.55, .90, .1))]
+    ghi("noi_roi", mep(vang(tron(1.7, *keng, (thap(dinh1(sat(giong(lay("nga"), 1.1))), 900), 0, .8)), .7, .22), .001, .5), -14)
+    ghi("ghe_bap", mep(tron(1.5, (mep(dinh1(giong(khu_xi(lay("ket_a"), bot=10), .8)), .03, .2), 0, .8), (thap(dinh1(sat(giong(lay("van_d"), .6))), 700), .05, .35)), .01, .3), -25)
+    vo_b = [(mep(cao(dinh1(sat(giong(lay("leng_keng"), hat.uniform(1.5, 2.6)))), 1200)[:int(.22 * SR)], .001, .12), l, m) for l, m in [(0, 1.0), (.012, .9), (.03, .8)] + [(float(.08 + hat.exponential(.14)), float(hat.uniform(.15, .45))) for _ in range(9)]]
+    ghi("bat_vo", mep(vang(tron(1.6, *vo_b, (thap(dinh1(sat(lay("nga"))), 1200), 0, .5)), .8, .25), .001, .5), -17)
+
     # ---- Người ----
     tim = thap(dan(mep(lay("tim"), 0.01, 0.15), 0.95), 700)
     ghi("tim", nang(tim, 75, 6, 0.8), -30)

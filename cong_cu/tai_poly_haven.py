@@ -17,7 +17,7 @@ plastic_crate_02 plastic_crate_03 plastic_container cardboard_box_01 binder_note
 all_purpose_cleaner bleach_bottle wooden_cutting_board fish_knife wooden_spoon lemon yellow_onion rubber_boots vintage_electric_kettle
 vintage_suitcase trashbag lightbulb_01 mounted_fluorescent_lights modular_electric_cables wall_clock painted_wooden_stool ceramic_vase_01
 exterior_aircon_unit metal_trash_can rollershutter_door potted_plant_02 potted_plant_04 plastic_bottle_gallon power_box_01
-digital_wrist_watch""".split()} | {k: "2k" for k in "old_bed_frame plastic_monobloc_chair_01 wooden_table_02 drawer_cabinet Camera_01".split()}
+digital_wrist_watch""".split()} | {k: "2k" for k in "street_rat Rockingchair_01 old_bed_frame plastic_monobloc_chair_01 wooden_table_02 drawer_cabinet Camera_01".split()}
 TEXTURE = {k: "2k" for k in """painted_plaster_wall blue_plaster_weathered worn_corrugated_iron long_white_tiles concrete_floor_worn_001
 worn_mossy_plasterwall""".split()} | {k: "1k" for k in """green_metal_rust wood_table_worn lacquered_cherry_wood plywood cotton_jersey terry_cloth
 denim_fabric rough_linen fabric_pattern_05 fabric_pattern_07 knitted_fleece""".split()}

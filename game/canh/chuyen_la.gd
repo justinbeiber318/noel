@@ -196,6 +196,15 @@ func _yen() -> bool:
 	return not lao.hoat_dong or (nao.trang_thai in [NaoAI.TrangThai.TUAN_TRA, NaoAI.TrangThai.NGHI] and lao.global_position.distance_to(nguoi.global_position) > xa_lao)
 
 
+## HuVat (chuột, nồi rơi...) hỏi chung ở đây để hai bên không hù chồng lên nhau.
+func den_luot() -> bool:
+	return _nghi <= 0.0 and _yen()
+
+
+func nghi_it_nhat(giay: float) -> void:
+	_nghi = maxf(_nghi, giay)
+
+
 func _lam(ten: StringName, viec: Callable) -> void:
 	da[ten] = true
 	_nghi = giay_cach

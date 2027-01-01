@@ -175,6 +175,8 @@ Ghi cả mẫu CC0, để sau này chứng minh được.
 | `tai_ve/poly_haven/wooden_spoon` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/wooden_spoon | CC0 | 31/12/2026 | Lưới ở `blender/nguon/wooden_spoon`, có giảm bớt tam giác khi xuất |
 | `tai_ve/poly_haven/wooden_table_02` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/wooden_table_02 | CC0 | 31/12/2026 | Lưới ở `blender/nguon/wooden_table_02`, có giảm bớt tam giác khi xuất |
 | `tai_ve/poly_haven/yellow_onion` | Đồ trong phòng trọ, hẻm | Poly Haven | https://polyhaven.com/a/yellow_onion | CC0 | 31/12/2026 | Lưới ở `blender/nguon/yellow_onion`, có giảm bớt tam giác khi xuất |
+| `tai_ve/poly_haven/street_rat` | Đồ hù trong nhà ông Lâm | Poly Haven | https://polyhaven.com/a/street_rat | CC0 | 01/01/2027 | Lưới ở `blender/nguon/street_rat`, giảm tam giác và xuất bằng `blender/dung_do_hu.py` |
+| `tai_ve/poly_haven/Rockingchair_01` | Đồ hù trong nhà ông Lâm | Poly Haven | https://polyhaven.com/a/Rockingchair_01 | CC0 | 01/01/2027 | Lưới ở `blender/nguon/Rockingchair_01`, giảm tam giác và xuất bằng `blender/dung_do_hu.py` |
 | `tai_ve/poly_haven/textures/blue_plaster_weathered` | Bề mặt trong phòng trọ | Poly Haven | https://polyhaven.com/a/blue_plaster_weathered | CC0 | 31/12/2026 | Không sửa file gốc |
 | `tai_ve/poly_haven/textures/concrete_floor_worn_001` | Bề mặt trong phòng trọ | Poly Haven | https://polyhaven.com/a/concrete_floor_worn_001 | CC0 | 31/12/2026 | Không sửa file gốc |
 | `tai_ve/poly_haven/textures/cotton_jersey` | Bề mặt trong phòng trọ | Poly Haven | https://polyhaven.com/a/cotton_jersey | CC0 | 31/12/2026 | Không sửa file gốc |
