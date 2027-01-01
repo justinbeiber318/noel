@@ -213,7 +213,7 @@ dem-24/
 - Demo lưu ở `user://demo.json`: sau bằng chứng 1, và mỗi lần tỉnh dậy ở cổng. Giọng thu xong bỏ vào `game/am_thanh/voice/<mã>.wav` là tự phát
 - **Việc tiếp theo:** người làm game chơi duyệt D6c (đã làm đủ), sau đó D7: người ngoài chơi thử, đo GTX 1660, đóng gói Windows
 - Lão lên lầu: hai vòng `TUYEN` (trệt) và `TUYEN_TREN` trong `kich_ban_demo.gd`, đổi bằng `_dat_tang()`: mỗi lần An tìm thêm được gì, hoặc đi hết `so_vong` vòng. Đồ phòng mới: `blender/dung_do_nha.py`. Tin sếp mỗi lần bị bắt: `TIN_SEP`
-- **Số mạng bản chính thức (mặc định): 6**, chi tiết ở `07_KICH_BAN.md` mục 6. Demo không giới hạn
+- **Số mạng bản chính thức (chốt 01/01/2027): 6**, hiện bằng giờ trong truyện, không có trái tim hay con số trên màn hình. Chi tiết ở `07_KICH_BAN.md` mục 6, chưa làm vào game. Demo không giới hạn
 - Máy ảnh hai chế độ: `may_anh.gd`; ảnh phụ: `game/canh/anh_phu.gd`, danh sách `MA_PHU` trong `so_tay.gd`. Làm cũ đồ đạc: cuối `05_TAO_3D.md`. Gương phòng tắm: `game/canh/guong_tam.gd`, dùng chung `kinh_soi.gd` với khung ảnh bố
 - Tiếng khóc và tiếng cào gỗ là tiếng máy tạo tạm: `cong_cu/tao_tieng_khoc.py`
 - Lục nhà tìm chìa: `game/canh/tim_chia.gd` (thứ tự, chỗ để, lời), giấy vẽ bằng `cong_cu/tao_anh_lam.py`. Lão đứng canh cuối hành lang 6 giây và nấn ná 7 giây lúc người chơi mới vào (`DUNG_MOC`, `giay_nan_na`): giảm là khó hơn hẳn

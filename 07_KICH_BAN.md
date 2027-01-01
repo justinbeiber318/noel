@@ -193,21 +193,26 @@ Trời tối dần, sương xuống, đường đèo. Radio nhắc vụ cháy n�
 |---|---|---|---|---|
 | **Mở đầu** | 11:07–22:00 | 6–8 | – | – |
 | **1. Căn nhà không cháy** | 22:00 | 8–11 | Chồng ảnh | Nhà có quỷ |
-| **2. Hai người mất tích** | 23:00 | 10–15 | Xếp tranh, ghép báo | Ông Noel bắt trẻ con, giết người |
-| **3. Lệch dần** | 00:30 | 15–22 | Nghe khóa, rửa phim, trốn tìm, cọ than | Có gì đó không đúng |
-| **4. Chiếc chìa khóa** | 02:30 | 12–18 | Dựng lại vụ án, ô ăn quan, dắt Sóc | Ông vô tội |
-| **5. Chạy theo tiếng chuông** | 04:00 | 6–9 | Mở hòm thư | Ông đang cứu mình |
-| **6. Ba tiếng chuông và lựa chọn** | 05:00–08:00 | 5–7 | – | – |
+| **2. Hai người mất tích** | Từ 0:00, theo số lần bị bắt | 10–15 | Xếp tranh, ghép báo | Ông Noel bắt trẻ con, giết người |
+| **3. Lệch dần** | Như trên | 15–22 | Nghe khóa, rửa phim, trốn tìm, cọ than | Có gì đó không đúng |
+| **4. Chiếc chìa khóa** | Như trên, mở hầm thì dừng | 12–18 | Dựng lại vụ án, ô ăn quan, dắt Sóc | Ông vô tội |
+| **5. Chạy theo tiếng chuông** | Gần sáng | 6–9 | Mở hòm thư | Ông đang cứu mình |
+| **6. Ba tiếng chuông và lựa chọn** | Gần sáng – 8:00 | 5–7 | – | – |
 | **Tổng** | | **62–90** | **11** | |
 
-- **Giờ trong truyện chạy theo tiến độ**, không theo đồng hồ thật. Đọc chậm, chơi chậm không bị phạt.
-- **Bị bắt:** có máu, tỉnh dậy sát cổng, mất viên pin đang dùng và **20 phút trong truyện**. Bằng chứng đã có thì giữ nguyên. Lần bị bắt sắp đặt ở chương 1 không tính.
-- **Sáu mạng cho cả đêm (mặc định).** Trời sáng lúc 6:00. Bị bắt tới lần thứ 6 là không kịp, vào kết "Vòng lặp". Sổ tay luôn hiện giờ.
+- **Giờ trong truyện không theo đồng hồ thật.** Từ chặng 7, giờ chỉ nhảy khi bị bắt. Đọc chậm, chơi chậm không bị phạt.
+- **Bị bắt:** có máu, tỉnh dậy sát cổng, mất viên pin đang dùng và **giờ trong truyện** (trong demo 20 phút, từ chặng 7 là 1 tiếng). Bằng chứng đã có thì giữ nguyên. Lần bị bắt sắp đặt ở chương 1 không tính.
+- **Sáu mạng cho cả đêm (chốt 01/01/2027). Giờ chính là mạng.** Không có thanh máu, trái tim hay con số nào trên màn hình. Chặng 7 bắt đầu lúc 0:00, mỗi lần bị bắt giờ nhảy thêm 1 tiếng. Lần thứ 6 là 6:00, trời sáng, vào kết "Vòng lặp".
+  - **Người chơi biết bằng cách nào:** điện thoại An rút ra mỗi lần tỉnh dậy, và giờ ghi ở góc trang sổ tay.
+  - **Dạy hạn chót:** đầu chặng 7, tiếng trẻ con thì thầm: *"Trời sáng là tụi em đi mất."* Không nói vì sao.
+  - **Dạy cái giá:** lần bị bắt đầu tiên từ chặng 7, An nhìn điện thoại: *"Mình ngất cả tiếng rồi sao?"*
   - Lần bị bắt sắp đặt ở chương 1 và các lần trong bản demo không tính.
-  - Chơi xong ký ức của **Na** và của **Bo** thì mỗi đứa trả lại 1 mạng, tối đa vẫn là 6. Người chơi kém có đường gỡ, mà vẫn đúng truyện: bọn trẻ đang giúp.
-  - Từ lần thứ 4 Hạ An tự nhắc: *"Sắp sáng rồi."*
+  - **Trả mạng: giờ lùi lại.** Chơi xong ký ức của **Na** và của **Bo**, mỗi đứa trả lại 1 tiếng, không lùi quá 0:00. Cả nhà im bặt, đồng hồ cây trên hành lang lầu gõ một tiếng rồi kim chạy ngược trước mặt An. Đứa trẻ nói nhỏ: *"Chị ở lại chơi thêm tí nữa nhé."* An mở điện thoại, giờ đã lùi: *"Ơ… lúc nãy muộn hơn rồi mà?"*
+  - **Chưa bị bắt lần nào** thì không có gì để trả: kim chỉ đứng im một lúc, đứa trẻ nói: *"Chưa sáng đâu, chị đừng lo."*
+  - **Giữ bí mật:** An hiểu sai là bọn trẻ giữ chân mình: *"Tụi nó không muốn cho mình về."* Không câu nào ở đây nhắc tới lão. Tới chương 5 người chơi mới hiểu là chúng giúp.
+  - Từ lần thứ 4 Hạ An tự nhắc: *"Sắp sáng rồi."* Trời ngoài cửa sổ nhạt dần theo giờ.
   - Mở được hầm rồi thì đồng hồ dừng, không mất mạng nữa.
-  - Sau kết "Vòng lặp" chơi tiếp từ chặng 9 (két của ông Lâm) với 3 mạng, không phải chơi lại cả game.
+  - Sau kết "Vòng lặp" chơi tiếp từ chặng 9 (két của ông Lâm) với 3 mạng, tức là đồng hồ chỉ 3:00, không phải chơi lại cả game.
 - **Mỗi lần bị bắt, An rút điện thoại ra** ở cổng: sếp đang giục bài, mỗi lần gắt hơn. Tin sếp tới được, tin An gửi thì không đi.
 - **Muốn sang chương sau phải lấy đủ bằng chứng của chương này.** Sổ tay luôn cho biết còn thiếu gì.
 - Bản đồ nhỏ, đi từ đầu này tới đầu kia dưới 1 phút, để thời gian dành cho sợ và chơi, không phải đi bộ.
