@@ -281,17 +281,6 @@ func _cho(giay: float) -> void:
 	await get_tree().create_timer(giay, false).timeout
 
 
-## Đèn quả nhót chập chờn, dưới ba lần sáng tối mỗi giây.
-func chap_cho(cac_den: Array[Light3D]) -> void:
-	for nac: float in ([0.35, 1.0] if CaiDat.giam_nhap_nhay else [0.12, 1.0, 0.3, 0.9, 0.05, 1.0]):
-		for den in cac_den:
-			den.light_energy = _nho(den) * nac
-		if _bong_den:
-			_bong_den.emission_energy_multiplier = _bong_goc * nac
-		doi_anh(1 if nac < 0.5 else 0, 0.0)  # mỗi lần đèn tụt, mắt trong ảnh đen lại
-		await _cho(randf_range(0.19, 0.3))
-
-
 func _nho(den: Light3D) -> float:
 	if not _den.has(den):
 		_den[den] = den.light_energy

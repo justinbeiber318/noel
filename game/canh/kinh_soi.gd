@@ -233,7 +233,6 @@ func _process(delta: float) -> void:
 		return
 	_may.environment.ambient_light_energy = get_world_3d().environment.ambient_light_energy * nen_them  # phòng tối thì trong kính cũng tối
 	vat_lieu.set_shader_parameter(&"loa", loa * clampf(_may.environment.ambient_light_energy / _nen_goc, 0.12, 1.0))
-	_hinh.size = Vector2i(get_viewport().get_visible_rect().size * 0.6)
 	_tho += delta
 	_an.global_position = _mat.global_position + Vector3(0.0, -0.1 + sin(_tho * 1.6) * 0.0012, 0)
 	_song_mat(delta)
@@ -242,6 +241,12 @@ func _process(delta: float) -> void:
 	# Đầu trong kính theo hướng nhìn của An, trễ một chút; đứng yên cũng không bất động
 	var goc := rad_to_deg(wrapf((_mat.global_rotation.y if toan_cuc else _mat.rotation.y) - goc_nhin, -PI, PI))
 	_dat_goc(lerpf(goc_dau, goc + _them + sin(_tho * 0.7) * 1.6, 1.0 - exp(-delta * 7.0)))
+	_dat_may_soi()
+
+
+## Máy quay đối xứng với mắt qua mặt kính, vẽ cả khung nhìn.
+func _dat_may_soi() -> void:
+	_hinh.size = Vector2i(get_viewport().get_visible_rect().size * 0.6)
 	var n := (_khung.global_basis * huong).normalized()
 	var p := _khung.global_transform * giua
 	var g := _mat.global_transform

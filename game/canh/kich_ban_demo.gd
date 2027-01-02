@@ -78,6 +78,7 @@ var _cho_ra := Vector3.ZERO
 var _vet_lan := Decal.new()
 var _gio_yen: float = 0.0
 var _loa_khoc := AudioStreamPlayer3D.new()
+var ket := DoanKet.new()
 var _canh_bat := CanhBat.new()
 var _nen := AudioStreamPlayer.new()
 var _gio_loa := AudioStreamPlayer.new()
@@ -102,6 +103,7 @@ var _tim := AudioStreamPlayer.new()
 
 func _ready() -> void:
 	add_child(_canh_bat)
+	nha.add_child.call_deferred(ket)
 	($"../ChongLau" as ChongAnh).doi.connect(func(lam: bool) -> void:
 		if lam:
 			_lao_len())
@@ -272,6 +274,7 @@ func _dong_sap() -> void:
 	AmThanh.phat_tai(nha, "cua_sap", _vat_cua_truoc.global_position, 6.0, 8.0)
 	nguoi.rung(0.35, 0.4)
 	_vat_cua_truoc.cho_dung(true)
+	_giat_minh(_vat_cua_truoc.global_position + Vector3.UP * 0.2, 0.38, 0.9)
 
 
 func _sap_cua_truoc() -> void:
@@ -882,6 +885,7 @@ func _phong_tre() -> void:
 		AmThanh.phat_tai(nha, "buoc_lao_go_%d" % (1 + i % 4), Vector3(-1.0, 0.1, -7.4 - i * 0.75), 2.0, 4.0, 0.05, AmThanh.KENH_TUONG)
 		await _cho(0.45 if co_duoi else 0.75)
 	await _cho(0.9)
+	_giat_minh(_vat_cua.global_position + Vector3.UP * 0.3, 0.3, 1.5, 0.3)
 	for giay: float in [0.55, 0.4, 0.28, 0.28, 0.9]:  # đập cửa, rồi im
 		AmThanh.phat_tai(nha, "dap_cua", _vat_cua.global_position, 7.0, 6.0, 0.05)
 		nguoi.rung(0.3, 0.25)
@@ -910,25 +914,49 @@ func _phong_tre() -> void:
 	mo.tween_property(_cua, "rotation:y", -1.2, 3.4).set_trans(Tween.TRANS_SINE)
 	await mo.finished
 	await _cho(0.9)
-	# Hai tiếng chuông, ngay sau lưng
-	for ten: String in ["chuong_1", "chuong_2"]:
-		AmThanh.phat_tai(nha, ten, nguoi.mat.to_global(Vector3(0.1, 0, 1.1)), 9.0, 3.0)
-		await _cho(1.3)
-	_sang(Doan.HET)
+	# Hai tiếng chuông, ngay sau lưng. An từ từ quay lại, màn hình tắt trước khi kịp thấy gì
 	nguoi.khoa = true
+	var sau := nguoi.mat.to_global(Vector3(0.1, 0, 1.1))
+	AmThanh.phat_tai(nha, "chuong_1", sau, 9.0, 3.0)
+	await _cho(1.3)
+	AmThanh.phat_tai(nha, "chuong_2", sau, 9.0, 3.0)
+	CanhBat.quay_mat_ve(nguoi, nguoi.mat.global_position + nguoi.global_basis.x * 0.9 + nguoi.global_basis.z * 0.5, 1.3)
+	await _cho(1.15)
+	_sang(Doan.HET)
 	nguoi.dat_den(false)
 	gd.an_chu(true)
 	await gd.man_den(1.0, 0.04)
 	AmThanh.phat(self, "cua_sap", linear_to_db(maxf(0.001, CaiDat.am_luong_hu)))
-	await _cho(2.2)
-	gd.an_chu(false)
-	gd.noi("", 0.0)
-	await gd.dong_chu("ui_ten_game", 3.0, 92)
 	TienTrinh.xoa_tep()
 	CaiDat.da_xong_demo = true
 	CaiDat.ghi()
+	$"../TrangPhongTre/Hat".light_energy = 0.12
+	($"../TrangPhongTre" as Light3D).light_energy *= 0.25
+	ket.dung(gio(TienTrinh.so_lan_bi_bat))
+	await ket.chay(gd)
+	gd.an_chu(false)
+	gd.noi("", 0.0)
+	await gd.dong_chu("ui_ten_game", 1.8, 92)
+	await gd.dong_chu("d_moi_steam", 2.4)
 	gd.tiep_tuc.connect(func() -> void: gd.bat_dau_moi.emit())
 	gd.mo_bang(tr("d_het"), tr("d_het_chu"), tr("ui_choi_moi"), false)
+
+
+## An giật mình quay phắt về phía tiếng động, giữ một lúc rồi trả chuột. Đang nhìn sẵn, đang bị đuổi, đang trốn thì thôi. lui: lùi lại mấy mét.
+func _giat_minh(diem: Vector3, giay: float, giu: float, lui := 0.0) -> void:
+	if nguoi.khoa or nguoi.dang_tron() or nguoi.may.dang_giu or lao.hoat_dong and nao.trang_thai == NaoAI.TrangThai.DUOI:
+		return
+	var toi := diem - nguoi.mat.global_position
+	if lui <= 0.0 and toi.normalized().dot(-nguoi.mat.global_basis.z) > 0.9:
+		return
+	nguoi.khoa = true
+	CanhBat.quay_mat_ve(nguoi, diem, giay)
+	if lui > 0.0:
+		var ra := -(toi * Vector3(1, 0, 1)).normalized() * lui
+		if not nguoi.test_move(nguoi.global_transform, ra):
+			create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT).tween_property(nguoi, "global_position", nguoi.global_position + ra, giay + 0.15)
+	await _cho(giay + giu)
+	nguoi.khoa = false
 
 
 ## Đợi người chơi quay ra nhìn. Lâu quá thì thôi, đi tiếp.

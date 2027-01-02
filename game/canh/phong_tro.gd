@@ -8,6 +8,7 @@ const ANH_TRAI := "res://models/tu_dung/anh/trai_cu.jpg"
 const CHO_DUNG := Vector3(1.8, 0.02, -2.75)
 const TRUOC_BAN_THO := Vector3(1.0, 1.7, -1.62)
 ## Chỗ kẻ mũ đỏ đứng trong kính: cuối phòng, rồi sát sau vai.
+const GOC_BEP := Vector3(0.35, 0.5, -3.8)  # tiếng động làm An ngó sang lúc thắp hương
 const CHO_XA := Vector3(2.75, 0.02, -1.28)
 const CHO_GAN := Vector3(1.62, 0.02, -1.38)
 const MAN_RONG := Vector2(0.348, 0.2175)
@@ -408,7 +409,6 @@ func _ngo(lech: float, ngang: float, giay_nhin: float) -> void:
 
 
 func _thap_huong() -> void:
-	var den_tho: Array[Light3D] = [$BanTho/DenTrai, $BanTho/DenPhai]
 	var ca_phong: Array[Light3D] = [$MatTroi, $TroiCuaSo, $HatLai, $BanTho/HatVao, $BanTho/DenTrai, $BanTho/DenPhai]
 	var hem: float = $TiengHem.volume_db
 	gd.viec("")
@@ -424,58 +424,46 @@ func _thap_huong() -> void:
 	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_mat, "rotation:x", -0.24, 1.2)
 	await _tay_huong.cam()
 	await _dua_mat(TRUOC_BAN_THO, -0.12, 0.0, PI * 0.5, 0.8)
-	await _cho(0.6)
+	await _cho(0.3)
 	await huong.tat()
 	huong.kinh.net(&"lo", 0.5, 0.7)
-	await _cho(0.7)
+	await _cho(0.3)
 	await gd.thoai("c0_25_ha")
-	await _ngo(1.85, -0.02, 0.9)  # cửa sổ vẫn đóng, không có gió
-	# Lần hai: lại tắt, đèn thờ chập chờn
-	await _cham_huong()
-	await _cho(1.5)
-	create_tween().tween_property($TiengHem, "volume_db", hem - 14.0, 2.5)
-	AmThanh.phat_tai(self, "den_chap", $BanTho.global_position, -10.0)
-	huong.tat(0.16)
-	await huong.chap_cho(den_tho)
 	gd.thoai("c0_09_ha")
-	await _ngo(-1.25, -0.05, 1.1)  # góc bếp tối, không có ai
-	# Lần ba: im hẳn. Bàn thờ bắt đầu rung, mắt bố trong ảnh đen lại
+	await _ngo(1.85, -0.02, 0.5)  # cửa sổ vẫn đóng, không có gió
+	# Lần hai: hương cháy đều, tưởng đã xong. Có tiếng động ở góc bếp, An ngó sang: không có gì
 	await _cham_huong()
-	huong.khoi_mong()
-	create_tween().tween_property($TiengHem, "volume_db", -60.0, 1.0)
-	await _cho(1.4)
-	AmThanh.phat_tai(self, "rung_ban", $BanTho.global_position + Vector3(0.2, 0.1, 0), 2.0)
-	_rung_mat(0.01, 0.0)
-	create_tween().tween_property(self, "_rung", 0.42 * CaiDat.muc_rung, 3.0).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
-	create_tween().tween_property(_mat, "fov", 27.0, 3.1).set_trans(Tween.TRANS_SINE)  # dí dần vào mặt bố
-	create_tween().tween_property(self, "_goc_rung", Vector3(0.05, PI * 0.5, 0), 3.1).set_trans(Tween.TRANS_SINE)
+	huong.kinh.net(&"", 0.8)
 	await _cho(1.0)
-	huong.doi_anh(1, 1.3)
-	await _cho(2.1)
-	# Chân hương bùng cháy, phòng sầm tối, ảnh chảy máu rồi há miệng
-	_rung_mat(1.1, 1.0)
+	AmThanh.phat_tai(self, "go_ket", GOC_BEP, 2.0, 4.0)
+	create_tween().tween_property($TiengHem, "volume_db", -60.0, 1.2)
+	get_tree().create_timer(1.1, false).timeout.connect(func() -> void:  # lúc đang quay đi thì mắt bố trong ảnh đã đen
+		huong.khoi_mong()
+		huong.doi_anh(1, 0.0))
+	await _ngo(-1.25, -0.05, 0.5)
+	# Vừa kịp nhận ra thì bàn thờ rung, màn hình dí vào ảnh, chân hương bùng cháy
+	await _cho(0.3)
+	AmThanh.phat_tai(self, "rung_ban", $BanTho.global_position + Vector3(0.2, 0.1, 0), 4.0)
+	_rung_mat(0.06, 0.0)
+	create_tween().tween_property(self, "_rung", 0.42 * CaiDat.muc_rung, 0.8).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	create_tween().tween_property(_mat, "fov", 27.0, 1.0).set_trans(Tween.TRANS_SINE)
+	create_tween().tween_property(self, "_goc_rung", Vector3(0.05, PI * 0.5, 0), 1.0).set_trans(Tween.TRANS_SINE)
+	await _cho(0.85)
+	_rung_mat(1.1, 0.8)
 	huong.sam(ca_phong, 0.06, 0.12)
-	huong.doi_anh(2, 0.35, 0.12)
+	huong.doi_anh(2, 0.3, 0.12)
 	AmThanh.phat_tai(self, "bung_lua", $BanTho.global_position + Vector3(0.2, 0.2, 0), 2.0)
-	get_tree().create_timer(0.85, false).timeout.connect(func() -> void:
-		huong.doi_anh(3, 0.45, 0.16)
-		_rung_mat(0.7, 1.2))
-	await huong.bung_chay(1.75)
-	# Giả vờ đã xong: lửa tắt, đèn sáng lại, bố trong ảnh vẫn như mọi ngày, ngoài hẻm lại có tiếng
+	get_tree().create_timer(0.5, false).timeout.connect(func() -> void:
+		huong.doi_anh(3, 0.35, 0.16)
+		_rung_mat(0.7, 1.0))
+	await huong.bung_chay(1.0)
+	# Lửa tắt phụt, mọi thứ lại như cũ. An đưa tay lên dụi mắt; tay chưa bỏ hẳn xuống thì bị chộp
 	huong.doi_anh(0, 0.0)
-	huong.sam(ca_phong, 1.0, 0.5)
+	huong.sam(ca_phong, 1.0, 0.35)
 	_rung = 0.0
-	create_tween().tween_property($TiengHem, "volume_db", hem - 6.0, 0.8)
-	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_mat, "fov", 46.0, 1.2)
-	AmThanh.phat(self, "tim", -8.0)
-	await _dua_mat(TRUOC_BAN_THO + Vector3(0, -0.03, 0), -0.24, 0.0, PI * 0.5, 1.5)  # cúi nhìn bát hương
-	gd.thoai("c0_28_ha")
-	await _cho(0.7)
-	_dua_mat(TRUOC_BAN_THO, -0.1, 0.0, PI * 0.5, 0.7)
+	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_mat, "fov", 46.0, 0.6)
+	_dua_mat(TRUOC_BAN_THO, -0.1, 0.0, PI * 0.5, 0.5)
 	await _dui_mat()
-	# Đang nói dở, vừa bỏ tay khỏi mắt thì bị chộp
-	gd.cat_thoai()
-	$TiengHem.volume_db = -60.0
 	var am := linear_to_db(maxf(0.001, CaiDat.am_luong_hu))
 	AmThanh.phat(self, "gao_bo", am)
 	await huong.lao_ra(_mat, func(manh: float) -> void:
@@ -483,7 +471,7 @@ func _thap_huong() -> void:
 			AmThanh.phat(self, "keo_vao", am)
 		_rung_mat(manh, 0.9))
 	huong.sam(ca_phong, 0.1, 0.0)
-	await _cho(1.1)  # tối đen, không một tiếng động
+	await _cho(0.9)  # tối đen, không một tiếng động
 	huong.don_lao()
 	huong.doi_anh(0, 0.0)
 	_mat.fov = 46.0
@@ -494,15 +482,13 @@ func _thap_huong() -> void:
 	await _cho(0.27)
 	AmThanh.phat_tai(self, "khung_do", $BanTho.global_position + Vector3(0.2, 0.1, 0), 3.0)
 	_rung_mat(0.45, 0.4)
-	await _cho(0.8)
-	huong.sam(ca_phong, 0.42, 2.2)  # chưa sáng hẳn lại
-	await _cho(0.9)
-	await _dua_mat(TRUOC_BAN_THO + Vector3(-0.2, 0.2, 0), -0.5, 0.0, PI * 0.5, 1.6)  # rướn lại nhìn khung ảnh úp
-	await _cho(0.8)
-	# Rất xa, hai tiếng chuông: cả game chuông luôn một cặp
-	for _i in 2:
+	huong.sam(ca_phong, 0.42, 1.6)  # chưa sáng hẳn lại
+	await _cho(0.7)
+	# Rướn lại nhìn khung ảnh úp, rất xa có hai tiếng chuông: cả game chuông luôn một cặp
+	_dua_mat(TRUOC_BAN_THO + Vector3(-0.2, 0.2, 0), -0.5, 0.0, PI * 0.5, 1.5)
+	for giay: float in [2.2, 1.2]:
 		AmThanh.phat_tai(self, "chuong_1", Vector3(6, 3, 30), 0.0, 9.0, 0.0, AmThanh.KENH_TUONG)
-		await _cho(2.2)
+		await _cho(giay)
 	gd.nhac(tr("pt_dung_anh"))
 	await _doi_bam()
 	gd.nhac("")
@@ -530,7 +516,7 @@ func _thap_huong() -> void:
 	gd.viec(tr("pt_viec_cua"))
 
 
-## Không tin vào mắt mình: dụi mắt, hé ra nhìn thì ảnh bố vẫn thế, dụi thêm cái nữa rồi mở mắt.
+## Không tin vào mắt mình: dụi mắt, hé ra nhìn thì ảnh bố vẫn thế, dụi thêm cái nữa. Trả về lúc mắt vừa hé, tay còn che nửa mặt.
 func _dui_mat() -> void:
 	var mi: ShaderMaterial = _mi.material
 	mi.set_shader_parameter(&"mo", 1.0)
@@ -546,10 +532,10 @@ func _dui_mat() -> void:
 	await _nhay_mi(0.3, 3.0, 0.2)
 	await _nhay_mi(0.0, 3.5, 0.2)
 	AmThanh.phat(self, "vai", -14.0)
-	await _tay_huong.dui(1.0, 0.5)
-	_tay_huong.bo_tay(0.3)
-	await _nhay_mi(0.85, 1.2, 0.3)
-	_nhay_mi(1.0, 0.0, 0.12).connect(func() -> void: _mi.visible = false)
+	await _tay_huong.dui(0.7, 0.35)
+	_tay_huong.bo_tay(0.4)
+	await _nhay_mi(0.6, 1.2, 0.16)
+	_nhay_mi(1.0, 0.0, 0.1).connect(func() -> void: _mi.visible = false)
 
 
 func _nhay_mi(mo: float, nhoe: float, giay: float) -> Signal:

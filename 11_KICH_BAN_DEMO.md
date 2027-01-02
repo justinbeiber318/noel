@@ -120,15 +120,12 @@ Cảnh chính của phần mở đầu. Trong kính khung ảnh, người chơi 
    > **An:** Ơ… tắt rồi.
 
    An ngó ra cửa sổ. Cửa vẫn đóng.
-2. 🟡 **Lần hai.** ✋ Châm lại. Hương lại tắt, đèn thờ chập chờn.
    > **An:** Gió ở đâu ra nhỉ…
-
-   An nhìn sang góc bếp. Không có ai.
-3. 🟡 **Lần ba.** ✋ Châm lại. Ngoài hẻm im bặt. Bàn thờ rung, màn hình dí dần vào ảnh bố. Mắt bố đen lại, chân hương bùng cháy, ảnh chảy máu rồi há miệng.
-4. **Yên lại.** Đèn sáng, ảnh bố như cũ, ngoài hẻm lại có tiếng. An thở ra, dụi mắt.
-   > **An:** Phù… Chắc tại con thức khuya quá thôi, bố nh…
-5. 🔴 **Câu nói bị cắt ngang.** Khuôn mặt cháy lao ra khỏi ảnh, hai bàn tay lôi An vào miệng. Tối đen, im lặng.
-6. Khung ảnh đổ úp. Rất xa, có hai tiếng chuông.
+2. **Lần hai.** ✋ Châm lại. Hương cháy đều, tưởng đã xong. Góc bếp có tiếng động, An ngó sang: không có gì. Ngoài hẻm im bặt.
+3. 🟡 Quay lại thì **mắt bố trong ảnh đã đen**. Gần như ngay lập tức, bàn thờ rung, chân hương bùng cháy, ảnh chảy máu rồi há miệng.
+4. Lửa tắt phụt, ảnh bố như cũ. An đưa tay dụi mắt.
+5. 🔴 **Tay chưa bỏ hẳn xuống.** Khuôn mặt cháy lao ra khỏi ảnh, hai bàn tay lôi An vào miệng. Tối đen, im lặng.
+6. Khung ảnh đổ úp. An rướn nhìn, rất xa có hai tiếng chuông.
 7. 🟡 ✋ Bấm E để dựng khung ảnh lên. Trong kính, cuối phòng có kẻ đội mũ đỏ. Đèn chớp, hắn đã sát vai An. An quay phắt lại: không có ai. Nhìn lại kính: chỉ còn An.
    > **An:** Bố… bố đừng dọa con.
    > **An:** Con không đi thì lấy tiền đâu đóng viện phí cho mẹ…
@@ -394,7 +391,7 @@ Phải lên xuống cầu thang **ba lượt**. Mỗi lần An tìm thêm đư�
 | 🔴 Đang bật đèn pin | Đèn chớp rồi tắt, có hơi thở sát sau gáy. Đèn sáng lại: khuôn mặt cháy ở ngay trước mắt, rồi biến mất | Ai… ai vừa thở sau lưng mình? |
 | 🔴 Đã đọc nhật ký, đang đi lên cầu thang | Một người cháy đen bò theo sau lưng, bám lên từng bậc. Đèn tắt, sáng lại thì không còn | Cái gì… cái gì vừa bò theo mình? |
 | 🔴 Đã lục túi áo, soi đèn về cuối hành lang tầng trệt | Lão đứng ở đó. Mỗi lần đèn chớp, lão lại gần thêm, rồi sát mặt. Đèn sáng lại thì không có ai | Không có ai. …Không có ai cả. |
-| 🔴 Đứng nhìn gương nứt trong phòng tắm | Bóng An trong gương nhắm mắt, rồi tự quay đầu ra sau. Đèn chớp, lão đứng ngay sau lưng trong gương. Quay lại thì không có ai | Nó… vừa quay đầu. Mình có quay đâu. |
+| 🔴 Đứng nhìn gương nứt trong phòng tắm | Thấy mình trong gương, cử động y như mình, cầm đèn. Soi mấy giây thì đèn chập: có bóng người mờ đứng sau lưng, im lặng. Chập nữa: lão đã sát vai. An quay phắt lại: không có ai | Vừa có người… đứng ngay sau mình. |
 | 🟡 Chiếc ghế trùm vải ở góc phòng khách | Cứ quay lưng là nó xoay theo người. Đã đọc nhật ký, từng lại gần rồi đi khuất một lúc, quay lại thì tấm vải nằm dưới đất, ghế trống | |
 | 🟡 Cứ 22 đến 40 giây lúc yên | Một tiếng động ở phòng khác: bát vỡ, gỗ kẹt, cửa tủ, tiếng gõ tường, trẻ con chạy trên trần, tiếng cười | |
 
@@ -436,7 +433,7 @@ Tìm nhầm chỗ: *"Không có gì."*
 
 ## 6. Phòng trẻ em
 
-🔴 Cửa sập lại sau lưng. Bên trong không có đứa trẻ nào. Tiếng ủng tới tận cửa. Lão **đập cửa** năm cái, rồi im.
+🔴 Cửa sập lại sau lưng. Bên trong không có đứa trẻ nào. Tiếng ủng tới tận cửa. Lão **đập cửa** năm cái, An giật mình quay phắt ra cửa, lùi một bước. Rồi im.
 
 > **An:** Lão… không vào được à?
 
@@ -448,9 +445,19 @@ Bức cuối: người áo đỏ, cái bao, mấy cái đầu trẻ con thò ra.
 
 > **An:** Ông già Noel… đang nhét bọn trẻ vào bao.
 
-🟡 Sau lưng, **cánh cửa từ từ mở**. Hai tiếng chuông, ngay sát gáy. 🔴 Màn hình tắt phụt, một tiếng sập lớn.
+🟡 Sau lưng, **cánh cửa từ từ mở**. Hai tiếng chuông, ngay sát gáy. An từ từ quay lại. 🔴 Màn hình tắt phụt trước khi kịp thấy gì, một tiếng sập lớn.
+
+### Đoạn kết (khoảng 20 giây)
+1. Màn đen, im hẳn.
+2. Điện thoại của An rung trên sàn, sáng lên. Không ai cầm.
+   > **Sếp Quân:** Viết xong chưa em?
+
+   Màn hình mờ đi rồi tắt.
+3. Ba hình lướt nhanh, không chữ, không có ai: **gác mái** với chiếc ghế bập bênh tự đung đưa; **cửa hầm** ngoài sân sau bị thứ gì đó hẩy từ dưới lên, xích giật; **đèn một chiếc xe khác** bật sáng ngoài cổng, ngay sau xe của An.
 
 **ĐÊM 24**
+
+> *Thêm Đêm 24 vào danh sách mong muốn trên Steam để biết chuyện gì xảy ra tiếp.*
 
 > *Hết bản demo. Cảm ơn bạn đã chơi thử. Đêm 24 mới chỉ bắt đầu.*
 

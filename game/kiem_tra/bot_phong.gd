@@ -264,14 +264,15 @@ func _giu(phim: Key, nhan: bool) -> void:
 	await process_frame
 
 
-## Ba lần châm bằng phím thật: tắt, lại tắt, bùng cháy; khung ảnh đổ rồi dựng lại.
+## Hai lần châm bằng phím thật: tắt, rồi bùng cháy; khung ảnh đổ rồi dựng lại.
 func _thap_huong(c: PhongTro) -> void:
 	var nguoi := c.nguoi
 	var h := c.huong
 	var luc := Engine.get_process_frames()
+	var luc_hu := luc
 	await _di(nguoi, [Vector3(1.4, 0, -1.8), Vector3(1.0, 0, -1.7)])
 	_kt(await _dung(nguoi, c.get_node("XemDuoc/" + PhongTro.BAN_THO)), "toi ban tho thap huong")
-	for lan in 3:
+	for lan in 2:
 		_kt(await _doi(func() -> bool: return c.gd._nhac.text == tr("pt_cham"), 20), "lan %d: nhac giu phim cham huong" % (lan + 1))
 		if lan == 0:  # buông giữa chừng
 			await _giu(KEY_E, true)
@@ -293,24 +294,25 @@ func _thap_huong(c: PhongTro) -> void:
 			_kt(await _doi(func() -> bool: return h._nen[0].get_parent() == h, 9), "vai xong thi cam vao bat")
 			await _anh("t1_cam")
 			_kt(await _doi(func() -> bool: return not c._tay_huong.visible, 3), "rut tay ve")
-		if lan < 2:
-			await _cho(1.6 if lan == 0 else 1.2)
+		if lan == 0:
+			await _cho(1.6)
 			await _anh("t2_khoi_%d" % lan)
-			_kt(await _doi(func() -> bool: return h._dom.all(func(v: StandardMaterial3D) -> bool: return v.emission_energy_multiplier < 0.01), 20), "lan %d: huong tat" % (lan + 1))
-	_kt(await _doi(func() -> bool: return h.anh_dang == 1, 6), "lan 3: mat bo den lai")
-	await _cho(1.4)
+			_kt(await _doi(func() -> bool: return h._dom.all(func(v: StandardMaterial3D) -> bool: return v.emission_energy_multiplier < 0.01), 20), "lan 1: huong tat")
+	_kt(await _doi(func() -> bool: return h.anh_dang == 1, 6), "lan 2: mat bo den lai")
+	_kt(absf(angle_difference(c._mat.rotation.y, PI * 0.5)) > 0.9, "doi luc An dang ngo di cho khac")
+	_kt(await _doi(func() -> bool: return c._rung > 0.05, 5), "ban tho rung")
 	await _anh("t3_a_mat_den")
-	_kt(c._rung > 0.05, "ban tho rung")
-	_kt(await _doi(func() -> bool: return h.do_lua > 0.8, 8), "lan 3: bung chay")
-	await _cho(0.5)
+	luc_hu = Engine.get_process_frames()
+	_kt(await _doi(func() -> bool: return h.do_lua > 0.8, 4), "lan 2: bung chay")
+	await _cho(0.3)
 	await _anh("t3_b_mau")
 	_kt(await _doi(func() -> bool: return h.anh_dang == 3, 3), "ha mieng")
-	await _cho(0.5)
+	await _cho(0.3)
 	await _anh("t3_c_mieng")
-	_kt(await _doi(func() -> bool: return c.gd._phu_de.text == tr("c0_28_ha"), 6) and h.anh_dang == 0, "gia vo da yen, anh bo nhu cu")
-	_kt(await _doi(func() -> bool: return c._tay_huong._dui[0].visible, 3), "dua tay len dui mat")
+	_kt(await _doi(func() -> bool: return c._tay_huong._dui[0].visible, 3) and h.anh_dang == 0, "anh bo lai nhu cu, dua tay len dui mat")
 	_kt(await _doi(func() -> bool: return (c._mi.material as ShaderMaterial).get_shader_parameter(&"mo") < 0.02, 2), "dui thi mat nham lai")
-	_kt(await _doi(func() -> bool: return c._mat.get_child_count() == 5, 6) and c.gd._phu_de.text == "", "dang noi do thi bi chop, mat va hai tay")
+	_kt(await _doi(func() -> bool: return c._mat.get_child_count() == 5, 6) and c._tay_huong._dui[0].visible, "tay chua bo xuong thi bi chop, mat va hai tay")
+	print("  tu luc rung toi luc bi chop %.1f giay" % ((Engine.get_process_frames() - luc_hu) / 60.0))
 	await process_frame
 	await _anh("t3_d_lao_0")
 	await _cho(0.07)

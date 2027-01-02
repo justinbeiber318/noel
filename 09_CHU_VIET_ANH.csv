@@ -25,7 +25,6 @@ c0_24_ha,Lát con thắp hương cho bố rồi con đi.,"I'll light incense for
 c0_25_ha,Ơ… tắt rồi.,Oh… it went out.
 c0_26_ha,"Con đi đây, bố ở nhà nhé.","I'm going now, Dad. Watch the house."
 c0_27_ha,"Khoan, chưa thắp hương cho bố.","Wait, I haven't lit incense for Dad yet."
-c0_28_ha,"Phù… Chắc tại con thức khuya quá thôi, bố nh…","Phew… I must just be tired. Right, D…"
 c1_01_ha,Bài ma thì bài ma. Có người đọc là được.,A ghost story it is. As long as somebody reads it.
 c1_03_ha,Có mùi khói… Hai mươi năm rồi cơ mà?,I smell smoke… After twenty years?
 c1_04_ha,Tiếng chuông…?,Is that a bell…?
@@ -86,7 +85,7 @@ c1_61_ha,Bếp nguội từ đời nào rồi.,This stove went cold a long time 
 c1_62_ha,Có đứa bé… đứng ngay cạnh lò sưởi.,There was a child… standing right by the fireplace.
 c1_63_ha,Cái mũ… cái bao kia… Là lão.,That hat… that sack… It's him.
 c1_64_ha,"Lão đang lên. Nhanh, một tấm nữa thôi…","It's coming up. Quick, just one more shot…"
-c1_65_ha,Nó… vừa quay đầu. Mình có quay đâu.,It… turned its head. I didn't.
+c1_65_ha,Vừa có người… đứng ngay sau mình.,Someone was… standing right behind me.
 c1_66_ha,Vẫn 23:59? Lúc nãy cũng thế mà…,Still 11:59? It said that last time too…
 c1_67_ha,"Ổ khóa ấy mới thay, chắc là ông chủ nhà. Dưới này không thấy phòng ngủ nào, chắc ở trên lầu.","That lock is new. Must have been the owner. I haven't seen a bedroom down here, so it's probably upstairs."
 c1_68_ha,Mở ra! …Kẹt cứng. Cửa sổ thì toàn song sắt. Mình bị nhốt rồi.,Open up! …Jammed solid. And every window is barred. I'm locked in.
@@ -255,6 +254,7 @@ sep_q4a,Nhân sự vừa hỏi anh có giữ em lại không,HR just asked if I'
 sep_q4b,Anh đang nói đỡ cho em đấy,I'm sticking my neck out for you here
 sep_q5a,Còn sống không em,You still alive?
 sep_q5b,8 giờ sáng nhé. Không có bài thì thôi,"8 AM. No story, no job"
+sep_ket,Viết xong chưa em?,Is the story done yet?
 moi_01,Dậy chưa em,You up yet?
 moi_02,Trước giờ có ai lên đó tìm hiểu chưa chị?,Has anyone ever gone up there to look into it?
 la_01,Tôi là em gái anh Lâm. Tôi tin chị.,I'm Lâm's sister. I believe you.
@@ -403,6 +403,7 @@ d_bo_giuong,Gợi ý: tiếng gõ dưới gầm giường phòng ngủ trên l�
 d_viec_lau,"Lên lầu, tìm phòng của chủ nhà xem chìa khóa cất ở đâu",Go upstairs and find the owner's room. He must have kept the key somewhere
 d_nhat_pin,Nhặt pin,Take the battery
 d_mo_mat_du,Đủ mười rồi. Mở mắt,That's ten. Open your eyes
+d_moi_steam,Thêm Đêm 24 vào danh sách mong muốn trên Steam để biết chuyện gì xảy ra tiếp.,Wishlist Night of the 24th on Steam to find out what happens next.
 ma_thuong,Chụp thường,Flash
 ma_phoi,Phơi đêm,Night exposure
 a_lich,Trong ảnh có cái mặt treo ngược cạnh tờ lịch.,"In the photo, a face hangs upside down by the calendar."

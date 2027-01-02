@@ -40,7 +40,7 @@ Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`
 | `c0_06_ha` | Hạ An | Được có bốn mốt lượt. | Mỉa mai | Đọc khẽ, cười mũi |
 | `c0_07_ha` | Hạ An | Chưa ai lên đấy thật à? Lạ nhỉ. | Ngờ ngợ | Nói với chính mình |
 | `c0_08_ha` | Hạ An | Con đi làm đây, bố nhé. | Dịu | Lúc châm hương lần đầu |
-| `c0_09_ha` | Hạ An | Gió ở đâu ra nhỉ… | Khó hiểu | Hương tắt lần hai |
+| `c0_09_ha` | Hạ An | Gió ở đâu ra nhỉ… | Khó hiểu | Hương vừa tắt, ngó ra cửa sổ |
 | `c0_10_ha` | Hạ An | Bố… bố đừng dọa con. | Sợ, cố nén | Sau khi khung ảnh đổ |
 | `c0_11_ha` | Hạ An | Con không đi thì lấy tiền đâu đóng viện phí cho mẹ… | Nghẹn | Không khóc, nuốt lại ở "cho mẹ" |
 | `c0_12_radio` | Radio | Tròn hai mươi năm kể từ vụ cháy trại trẻ Ban Mai, thi thể bốn cháu nhỏ đến nay vẫn… | Bản tin | Mất sóng giữa câu |
@@ -58,7 +58,6 @@ Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`
 | `c0_25_ha` | Hạ An | Ơ… tắt rồi. | Hơi ngạc nhiên | Hương tắt lần một |
 | `c0_26_ha` | Hạ An | Con đi đây, bố ở nhà nhé. | Khẽ | Xem lại bàn thờ sau khi đã thắp hương |
 | `c0_27_ha` | Hạ An | Khoan, chưa thắp hương cho bố. | Nhắc mình | Định ra cửa khi chưa thắp hương |
-| `c0_28_ha` | Hạ An | Phù… Chắc tại con thức khuya quá thôi, bố nh… | Thở phào, gần như cười; câu bị cắt ngang ở chữ "nhỉ" | Ngay trước lúc bị chộp, lần châm thứ ba |
 
 ### Chương 1
 | Mã | Ai | Lời | Cảm xúc | Cách đọc |
@@ -123,7 +122,7 @@ Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`
 | `c1_62_ha` | Hạ An | Có đứa bé… đứng ngay cạnh lò sưởi. | Thì thầm, sững lại | Chồng khớp ảnh ở lò sưởi |
 | `c1_63_ha` | Hạ An | Cái mũ… cái bao kia… Là lão. | Sợ, nói nhỏ | Chồng khớp ảnh trên lầu |
 | `c1_64_ha` | Hạ An | Lão đang lên. Nhanh, một tấm nữa thôi… | Thì thầm gấp | Lão lên lầu lúc An đang ngắm |
-| `c1_65_ha` | Hạ An | Nó… vừa quay đầu. Mình có quay đâu. | Run, hụt hơi | Sau cú hù ở gương phòng tắm |
+| `c1_65_ha` | Hạ An | Vừa có người… đứng ngay sau mình. | Run, hụt hơi | Sau cú hù ở gương phòng tắm |
 | `c1_66_ha` | Hạ An | Vẫn 23:59? Lúc nãy cũng thế mà… | Ngờ ngợ, rợn | Lần bị bắt thứ năm trong demo, giờ vẫn kẹt |
 | `c1_67_ha` | Hạ An | Ổ khóa ấy mới thay, chắc là ông chủ nhà. Dưới này không thấy phòng ngủ nào, chắc ở trên lầu. | Tự trấn an, tính toán | Ngay sau c1_16, lý do lên lầu |
 | `c1_68_ha` | Hạ An | Mở ra! …Kẹt cứng. Cửa sổ thì toàn song sắt. Mình bị nhốt rồi. | Hét, rồi hụt hẫng | Đập cửa trước lần đầu |

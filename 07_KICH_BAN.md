@@ -187,11 +187,10 @@ Hạ An lấy máy ảnh trên kệ. Người chơi học ngắm, chụp, xem l�
 Đầu giờ chiều, trước khi vào viện. Bàn thờ nhỏ, ảnh bố, đĩa quýt. Người chơi tự tay châm ba nén hương.
 
 1. Châm lần một: hương tắt. Cửa sổ đóng, không có gió.
-2. Châm lần hai: lại tắt. Đèn điện trên bàn thờ chập chờn.
-3. Châm lần ba: im phăng phắc, bàn thờ rung bần bật, mắt bố trong ảnh hóa đen. Chân hương **bùng cháy**, ảnh bố chảy máu rồi há miệng. Lửa tắt, đèn sáng lại, ảnh bố vẫn như mọi ngày. Cô thở phào, đang nói dở câu thì **hai bàn tay cháy đen thò khỏi khung ảnh chộp lấy**, khuôn mặt ấy đập vào mắt rồi lôi cô vào trong miệng. Tối đen. Khung ảnh bố đổ úp xuống. Dựng khung lên, mặt kính soi thấy cô và căn phòng; đèn chớp, trong kính có kẻ đội mũ đỏ đứng cuối phòng; chớp nữa, hắn đã ở sát sau vai. Quay lại thì không có ai. *(Nghĩa thật, không nói ra: bố báo có người đang đợi.)*
+2. Châm lần hai: hương cháy đều, tưởng đã xong. Góc bếp có tiếng động, cô ngó sang.
+3. Quay lại thì mắt bố trong ảnh đã hóa đen. Bàn thờ rung bần bật, chân hương **bùng cháy**, ảnh bố chảy máu rồi há miệng. Lửa tắt, đèn sáng lại, ảnh bố vẫn như mọi ngày. Cô dụi mắt, tay chưa bỏ xuống thì **hai bàn tay cháy đen thò khỏi khung ảnh chộp lấy**, khuôn mặt ấy đập vào mắt rồi lôi cô vào trong miệng. Tối đen. Khung ảnh bố đổ úp xuống. Dựng khung lên, mặt kính soi thấy cô và căn phòng; đèn chớp, trong kính có kẻ đội mũ đỏ đứng cuối phòng; chớp nữa, hắn đã ở sát sau vai. Quay lại thì không có ai. *(Nghĩa thật, không nói ra: bố báo có người đang đợi.)*
 4. Im lặng. Rất xa, hai tiếng chuông.
 
-> **Hạ An:** *(thở phào, trước khi bị chộp)* Phù… Chắc tại con thức khuya quá thôi, bố nh…
 > **Hạ An:** *(dựng lại khung ảnh)* Bố… bố đừng dọa con. Con không đi thì lấy tiền đâu đóng viện phí cho mẹ…
 
 Hạ An quàng chiếc khăn cũ mẹ đan, cầm máy ảnh và chiếc khăn mới mẹ đan dở, ra xe. Không nhạc, không hù. Nếu người chơi quay lại nhìn bàn thờ, **chỉ một nén hương còn đỏ**.

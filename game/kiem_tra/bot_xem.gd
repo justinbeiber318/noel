@@ -52,7 +52,7 @@ func _chay() -> void:
 	print("--- phong tre em, man ket")
 	_nhin(_c.kich.tranh.cho_buc_cuoi())
 	_kt(await _toi_doan(KichBanDemo.Doan.HET, 75), "toi man ket")
-	_kt(await _doi(func() -> bool: return _c.gd._bang.visible, 12), "hien bang het ban demo")
+	_kt(await _doi(func() -> bool: return _c.gd._bang.visible, 35), "hien bang het ban demo")
 	await _cho(12)
 	TienTrinh.xoa_tep()
 	print("XONG xem loi=%d, %d giay" % [_loi, Engine.get_physics_frames() / 60])
@@ -438,7 +438,7 @@ func _thap_huong(c: PhongTro) -> void:
 	await _di(Vector3(1.4, 0, -1.8))
 	await _di(Vector3(1.0, 0, -1.7))
 	await _dung_vat(c.get_node("XemDuoc/" + PhongTro.BAN_THO))
-	for lan in 3:
+	for lan in 2:
 		_kt(await _doi(func() -> bool: return c.gd._nhac.text == tr("pt_cham"), 25), "cham huong lan %d" % (lan + 1))
 		await _cho(0.7)
 		await _phim(KEY_E, 2.6)
