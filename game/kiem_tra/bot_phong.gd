@@ -298,17 +298,27 @@ func _thap_huong(c: PhongTro) -> void:
 			await _cho(1.6)
 			await _anh("t2_khoi_%d" % lan)
 			_kt(await _doi(func() -> bool: return h._dom.all(func(v: StandardMaterial3D) -> bool: return v.emission_energy_multiplier < 0.01), 20), "lan 1: huong tat")
-	_kt(await _doi(func() -> bool: return h.anh_dang == 1, 6), "lan 2: mat bo den lai")
-	_kt(absf(angle_difference(c._mat.rotation.y, PI * 0.5)) > 0.9, "doi luc An dang ngo di cho khac")
-	_kt(await _doi(func() -> bool: return c._rung > 0.05, 5), "ban tho rung")
-	await _anh("t3_a_mat_den")
+	_kt(await _doi(func() -> bool: return absf(angle_difference(c._mat.rotation.y, PI * 0.5)) > 0.9, 6), "lan 2: An ngo sang cho co tieng dong")
+	_kt(await _doi(func() -> bool: return absf(angle_difference(c._mat.rotation.y, PI * 0.5)) < 0.05, 4) and h.anh_dang == 0, "quay lai anh bo van nhu cu")
+	_kt(await _doi(func() -> bool: return h.anh_dang == 1, 3), "anh bo giat sang mat den")
 	luc_hu = Engine.get_process_frames()
-	_kt(await _doi(func() -> bool: return h.do_lua > 0.8, 4), "lan 2: bung chay")
-	await _cho(0.3)
-	await _anh("t3_b_mau")
-	_kt(await _doi(func() -> bool: return h.anh_dang == 3, 3), "ha mieng")
-	await _cho(0.3)
-	await _anh("t3_c_mieng")
+	var doi := 0
+	var cu := 1
+	var may_yen := c._mat.transform
+	var yen := true
+	var thay: Dictionary[int, bool] = {1: true}
+	while c.gd._phu_de.text != tr("c0_28_ha") and Engine.get_process_frames() - luc_hu < 240:
+		await process_frame
+		yen = yen and (h.anh_dang == 0 or c._mat.transform.is_equal_approx(may_yen))
+		if h.anh_dang != cu:
+			doi += 1
+			cu = h.anh_dang
+			thay[cu] = true
+			if doi in [1, 4, 10]:
+				await _anh("t3_b_giat_%d" % doi)
+	_kt(doi >= 10 and thay.size() == 4, "giat qua lai giua anh tho va mat den (%d lan doi)" % doi)
+	_kt(yen, "anh giat ma man hinh dung yen")
+	_kt(h._nen.all(func(n: Node3D) -> bool: return n.is_visible_in_tree()) and h._than.all(func(n: Node3D) -> bool: return n.visible) and h._dom.all(func(v: StandardMaterial3D) -> bool: return v.emission_energy_multiplier > 1.0), "lua tat ba nen huong van con nguyen")
 	_kt(await _doi(func() -> bool: return c.gd._phu_de.text == tr("c0_28_ha"), 3) and h.anh_dang == 0, "anh nhu cu, An tu tran an")
 	var luc_noi := Engine.get_process_frames()
 	await _cho(0.5)
@@ -330,6 +340,7 @@ func _thap_huong(c: PhongTro) -> void:
 	await _anh("t3_d_lao_3")
 	_kt(await _doi(h.khung_dang_nga, 4), "khung anh do")
 	_kt(c._mat.get_child_count() == 1 and h.anh_dang == 0, "het lao ra thi don sach")
+	_kt(h._nen.filter(func(n: Node3D) -> bool: return n.visible).size() == 1, "sau cu chop huong moi chay rui, con mot nen")
 	await _doi(func() -> bool: return c.gd._nhac.text == tr("pt_dung_anh"), 10)
 	await _anh("t4_do")
 	_kt(await _doi(func() -> bool: return c.gd._nhac.text == tr("pt_dung_anh"), 10), "nhac dung lai khung")

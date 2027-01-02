@@ -122,11 +122,11 @@ Cảnh chính của phần mở đầu. Trong kính khung ảnh, người chơi 
    An ngó ra cửa sổ. Cửa vẫn đóng.
    > **An:** Gió ở đâu ra nhỉ…
 2. **Lần hai.** ✋ Châm lại. Hương cháy đều, tưởng đã xong. Góc bếp có tiếng động, An ngó sang: không có gì. Ngoài hẻm im bặt.
-3. 🟡 Quay lại thì **mắt bố trong ảnh đã đen**. Gần như ngay lập tức, bàn thờ rung, chân hương bùng cháy, ảnh chảy máu rồi há miệng.
-4. Lửa tắt phụt, ảnh bố như cũ. An tự trấn an, khoảng 1,8 giây cho người chơi đọc kịp, rồi đưa tay dụi mắt.
+3. 🔴 Quay lại, ảnh bố vẫn như cũ. Bỗng chân hương bùng cháy, tấm ảnh **giật qua giật lại** giữa ảnh thờ và khuôn mặt mắt đen, mỗi lần một ghê hơn: mắt đen, chảy máu, há miệng. Cả đoạn khoảng 1 giây, màn hình đứng yên, không rung.
+4. Lửa tắt phụt, mọi thứ y như cũ, **ba nén hương vẫn cháy đều**. An tự trấn an, khoảng 1,8 giây cho người chơi đọc kịp, rồi đưa tay dụi mắt một lượt.
    > **An:** Phù… Chắc tại con thức khuya quá thôi, bố nh…
 5. 🔴 **Tay chưa bỏ hẳn xuống.** Khuôn mặt cháy lao ra khỏi ảnh, hai bàn tay lôi An vào miệng. Tối đen, im lặng.
-6. Khung ảnh đổ úp. An rướn nhìn, rất xa có hai tiếng chuông.
+6. Khung ảnh đổ úp. Hương đã cháy rụi, chỉ còn một nén. An rướn nhìn, rất xa có hai tiếng chuông.
 7. 🟡 ✋ Bấm E để dựng khung ảnh lên. Trong kính chỉ có An, yên ắng khoảng 2 giây. Đèn nháy **đúng một phát**: kẻ đội mũ đỏ đứng im sát vai An, hiện chừng 0,3 giây. Đèn tắt phụt, An quay phắt lại ngay: không có ai. Nhìn lại kính: chỉ còn An.
    > **An:** Bố… bố đừng dọa con.
    > **An:** Con không đi thì lấy tiền đâu đóng viện phí cho mẹ…

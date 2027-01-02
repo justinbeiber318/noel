@@ -318,6 +318,21 @@ func doi_anh(so: int, giay: float, tu_sang := 0.0) -> void:
 		_vl_anh.set_shader_parameter(&"gon", sin(k * PI)), 0.0, 1.0, giay)
 
 
+## Ảnh thờ giật qua giật lại với mặt khác, cắt thẳng không chuyển dần. nhip: số ảnh và số giây giữ.
+func giat_anh(nhip: Array[Vector2]) -> void:
+	_dat_kinh(_trong_suot)
+	kinh.nghi(true)
+	(_khung as MeshInstance3D).set_surface_override_material(_mat_anh, _vl_anh)
+	_vl_anh.set_shader_parameter(&"gon", 0.0)
+	_vl_anh.set_shader_parameter(&"k", 1.0)
+	for n in nhip:
+		anh_dang = int(n.x)
+		_vl_anh.set_shader_parameter(&"sang", ANH[anh_dang])
+		_vl_anh.set_shader_parameter(&"dam", 0.62 if anh_dang > 1 else 1.0)
+		_vl_anh.set_shader_parameter(&"tu_sang", 0.2 if anh_dang == 3 else 0.0)  # mặt cháy đen, phải tự sáng mới thấy
+		await _cho(n.y)
+
+
 ## Không báo trước: hai bàn tay cháy thò khỏi khung ảnh chộp lấy, mặt bố đập vào mắt, rồi lôi người chơi vào trong miệng.
 ## Gắn vào camera nên luôn ở giữa màn hình. giat: gọi ở mỗi cú giật, để cảnh rung máy quay. Xong thì màn vẫn đen, gọi don_lao().
 func lao_ra(mat: Camera3D, giat: Callable) -> void:
@@ -411,7 +426,7 @@ func sam(cac_den: Array[Light3D], muc: float, giay: float) -> void:
 		t.tween_property(_troi, "ambient_light_energy", _troi_goc * muc, giay)
 
 
-## Chân hương bùng cháy một lúc rồi tắt ngấm, chỉ còn chân đỏ cháy dở.
+## Chân hương bùng cháy một lúc rồi tắt phụt, ba nén vẫn cháy đều như chưa có gì.
 func bung_chay(giay: float) -> void:
 	for i in 3:
 		_khoi[i].emitting = false
@@ -423,6 +438,15 @@ func bung_chay(giay: float) -> void:
 	await t.finished
 	for i in 3:
 		_khoi[i].visible = true
+		_khoi[i].emitting = true
+
+
+## Hương cháy rụi thật, gọi lúc màn đang đen: còn sót một nén, chân đỏ cháy dở.
+func chay_rui() -> void:
+	for i in 3:
+		_khoi[i].emitting = false
+		_khoi[i].restart()
+		_khoi[i].emitting = false
 		_than[i].visible = false
 		_do(i, 0.0)
 		_nen[i].visible = i == 1
