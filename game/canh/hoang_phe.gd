@@ -2,7 +2,7 @@ class_name HoangPhe
 extends Node3D
 ## Lớp hoang phế và rùng rợn của nhà ông Lâm: tơ nhện, vữa rơi, nước bẩn và gỉ chảy trên vách, vết cào, máu cũ, vạch đếm ngày,
 ## và cái ghế trùm vải nhìn như có người ngồi bên dưới. Ảnh: cong_cu/tao_hoang_phe.py và cong_cu/tao_be_mat.py (máu, tơ nhện, gỉ).
-## Máu không có lời nào nhắc tới: người chơi tự hiểu là tại lão.
+## Máu: thật ra là máu lợn người của trại tạt vào (07_KICH_BAN, mục 4b). Demo chỉ nói "còn ướt", người chơi tự hiểu là tại lão.
 
 const ANH := "res://models/tu_dung/anh/hoang/%s.png"
 ## Giữa phòng, bắn tia ra bốn góc để tìm chỗ giăng mạng: [điểm, rộng của mạng]

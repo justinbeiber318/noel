@@ -1250,6 +1250,15 @@ func _bi_mat() -> void:
 		_tay.y.giu_may = false
 		await _cho(2.0)
 	_kt(SoTay.anh_phu.is_empty() and SoTay.bang_chung.size() == 1, "khong tinh vao so tay")
+	for x: Array in [["MauBep", Vector3(-4.5, 0, -10.5)], ["MauSanh", Vector3(-0.6, 0, -4.5)]]:
+		var mau: VatTuongTac = _c.get_node("NhaBayGio/XemDuoc/" + x[0])
+		await _doi(func() -> bool: return not _c.gd.dang_noi(), 8)
+		await _dat_nguoi(x[1], mau.global_position)
+		await _cho(0.4)
+		_tay.y.dung = true
+		_kt(await _doi(func() -> bool: return _c.gd._phu_de.text == tr("c1_83_ha"), 2), "cham vao mau: %s" % x[0])
+		_tay.y.dung = false
+	await _doi(func() -> bool: return not _c.gd.dang_noi(), 8)
 	bm.giay_trong_tu = 3.0
 	_nguoi.chui_vao(_c.get_node(^"NhaBayGio/TuSanh") as ChoTron)
 	_kt(await _doi(func() -> bool: return bm._tho.playing, 4), "trong tu co hoi tho ben canh")

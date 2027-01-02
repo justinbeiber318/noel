@@ -126,6 +126,9 @@ size = Vector3(0.3, 1.9, 0.86)
 [sub_resource type="BoxShape3D" id="h_hom_thu"]
 size = Vector3(0.44, 0.44, 0.36)
 
+[sub_resource type="BoxShape3D" id="h_mau"]
+size = Vector3(0.7, 0.06, 0.6)
+
 [sub_resource type="BoxShape3D" id="h_cong"]
 size = Vector3(2.8, 1.9, 0.3)
 
@@ -460,6 +463,24 @@ loi_nhac = "Xem"
 
 [node name="Vung" type="CollisionShape3D" parent="NhaBayGio/XemDuoc/CongSat"]
 shape = SubResource("h_cong")
+
+[node name="MauBep" type="Area3D" parent="NhaBayGio/XemDuoc"]
+position = Vector3(-4.75, 0.78, -11.35)
+script = ExtResource("vtt")
+ma = &"c1_83_ha"
+loi_nhac = "Xem"
+
+[node name="Vung" type="CollisionShape3D" parent="NhaBayGio/XemDuoc/MauBep"]
+shape = SubResource("h_mau")
+
+[node name="MauSanh" type="Area3D" parent="NhaBayGio/XemDuoc"]
+position = Vector3(-0.6, 0.03, -5.4)
+script = ExtResource("vtt")
+ma = &"c1_83_ha"
+loi_nhac = "Xem"
+
+[node name="Vung" type="CollisionShape3D" parent="NhaBayGio/XemDuoc/MauSanh"]
+shape = SubResource("h_mau")
 
 [node name="Ngoai" parent="." instance=ExtResource("ngoai")]
 script = ExtResource("gan")

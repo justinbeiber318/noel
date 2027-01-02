@@ -56,7 +56,7 @@ Không ai trong game khen cô mạnh mẽ hay than hộ cô. Người chơi tự
 | | Từ tháng 11, đêm nào ông cũng nghe trẻ con cười. Đêm 22/12 gặp ông Khang trong nhà |
 | **5 năm trước, đêm 24** | Trước đó ông Lâm đã tìm thấy hồ sơ của trại trong ống khói, cất vào két. Sáng 24 ông xuống xã hỏi, chuyện tới tai người của trại. Đêm đó ông biến mất |
 | **Năm ngoái, 22–24/12** | Hải lên ở hẳn trong nhà từ 22/12: mở két, đổi mã, rửa phim. Ngày 24 gom đủ bằng chứng, nhờ sếp Quân đăng báo. Quân báo cho giám đốc. Hải biến mất |
-| **Năm nay** | Gia đình ông Lâm đòi điều tra lại. Sếp Quân cần một bài ma thật nổi: vừa bán được quảng cáo, vừa khiến dư luận tin là ma. Ông ta cử Hạ An |
+| **Năm nay** | Gia đình ông Lâm đòi điều tra lại. Sếp Quân cần một bài ma thật nổi: vừa bán được quảng cáo, vừa khiến dư luận tin là ma. Ông ta cử Hạ An. Sáng 24, người của trại tạt máu lợn trong nhà để bài ma có cảnh mà chụp (mục 4b) |
 
 ### Vì sao mọi thứ khớp nhau
 | Câu hỏi | Trả lời |
@@ -114,8 +114,19 @@ Mỗi đứa giữ một mảnh ký ức của đêm đó. Muốn có thì phả
 | Cửa trước kẹt cứng, bị nhốt trong nhà | Tí khóa cửa, vì ngoài cổng có người đang đợi |
 | Pin mất mỗi lần bị bắt | Bo lấy trộm để chơi |
 | Người cháy đen bò trong nhà, tưởng là nạn nhân của lão (chốt 02/01/2027) | Chính là ông Khang đêm 2006, đang cố bò lên lấy chìa hầm. Cái chuông bên hông là chuông của lão |
+| Máu còn ướt khắp nhà (chốt 02/01/2027) | Máu lợn. Người của trại tạt vào để An viết bài kết tội ông |
 | Hai người từng ở đây đều biến mất | Không ai mất trong nhà. Họ mất **ngoài cổng** |
 | Hương trên bàn thờ bố tắt rồi bùng cháy | Bố báo rằng có người đang đợi |
+
+### Máu trong nhà (chốt 02/01/2027)
+Sáng 24/12 năm nay, trước khi An tới, người của trại vào nhà tạt máu lợn, kéo vệt, đeo găng quệt lên tường. Cùng một thủ đoạn với năm 2006: hồi đó là nhét đồ quý vào bao tải. Ban ngày ông Khang chưa đủ mạnh để cản. Họ không vào được phòng trẻ em vì Tí khóa cửa, nên phòng đó sạch. Không có máu của ông Lâm hay Hải: cả hai rời nhà khi còn sống.
+
+| Chặng | Người chơi thấy | Hiểu ra |
+|---|---|---|
+| 1–6 (demo) | *"Còn ướt… Máu này mới đây thôi."* | Lão vừa giết ai đó |
+| 9 | Phim của Hải chụp đúng bếp và phòng tắm này năm ngoái: không một giọt máu | Máu có sau khi Hải mất tích |
+| 12 | Vệt tay quệt trên tường không có vân tay | Có người đeo găng dựng cảnh |
+| 15 | Can nhựa dính máu cạnh xe của trại | Biết là ai làm |
 
 ## 5. Mở đầu (khoảng 7 phút)
 

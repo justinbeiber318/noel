@@ -29,6 +29,8 @@
 
 **Người cháy đen** (ảnh cầu thang, vệt kéo, vách bếp, cửa kính, bò theo lên thang) là **ông Khang trong đêm 2006**. Demo không nói ra, người chơi sẽ tưởng là nạn nhân của lão. Bên hông có cái chuông giống chuông lão đeo, không ai nhắc tới.
 
+**Máu trong nhà (chốt 02/01/2027)** là máu lợn người của trại tạt vào sáng hôm đó để An viết bài kết tội lão. Demo không nói ra, người chơi sẽ tưởng lão vừa giết ai. Cách lộ dần ở `07_KICH_BAN.md` mục 4b.
+
 **Hết demo, người chơi phải tin rằng:** lão là quỷ, lão bắt trẻ con nhét vào bao. Chưa ai được nghi ngờ điều đó.
 
 ---
@@ -168,7 +170,7 @@ Thử mở lại cửa: *"Kẹt cứng rồi."*
 ## 3. Căn nhà không cháy
 
 ### 3.1 Nhìn quanh
-Nhà bỏ hoang năm năm: tường ố và mốc đen, mạng nhện ở góc trần, đồ gỗ bạc màu, đồ sắt gỉ, rèm rách, ghế đổ, sách rơi, ảnh gia đình treo xiên bị cào mất mặt. Trên vách có vết cào và những hàng vạch đếm ngày. Sàn bếp, sàn phòng tắm và chăn có vết loang sẫm, không ai giải thích.
+Nhà bỏ hoang năm năm: tường ố và mốc đen, mạng nhện ở góc trần, đồ gỗ bạc màu, đồ sắt gỉ, rèm rách, ghế đổ, sách rơi, ảnh gia đình treo xiên bị cào mất mặt. Trên vách có vết cào và những hàng vạch đếm ngày. Bếp, phòng tắm, phòng ngủ, phòng làm việc và hành lang có vũng máu, vệt kéo, máu bắn lên vách. **Phòng trẻ em không có giọt nào**, demo không nhắc tới điều đó.
 
 | Nếu người chơi | An nói |
 |---|---|
@@ -179,6 +181,7 @@ Nhà bỏ hoang năm năm: tường ố và mốc đen, mạng nhện ở góc t
 | Xem cây thông | Cây thông khô quắt rồi. Năm năm chẳng ai dọn. |
 | Xem ghế đổ | Ghế đổ cả ra. Chắc lúc ấy chạy vội lắm. |
 | Xem bếp lò | Bếp nguội từ đời nào rồi. |
+| Xem vũng máu trên bàn bếp hoặc ở sảnh | Còn ướt… Máu này mới đây thôi. |
 | Xem giường ông Lâm trên lầu | Chăn hất tung ra. Như kiểu vừa bật dậy là chạy. |
 | 🟡 Xem cửa phòng kho trên lầu, đóng ba tấm ván | Đóng đinh kín mít. …Bên trong có tiếng cào. |
 
@@ -478,5 +481,5 @@ Người làm game duyệt 02/01/2027. Không có chỉ dẫn, không tính vào
 ## Còn chờ duyệt
 - Bị bắt thì tỉnh trong sảnh thay vì ở cổng, và ảnh hưởng của nó tới bản chính thức (`07_KICH_BAN.md`, mục 3 và 6).
 - Lời ghi của 12 ảnh phụ.
-- Lời mặc định: `c0_24`–`c0_28`, các câu `c1_25`–`c1_82` chưa có trong kịch bản gốc, tin của sếp `sep_q*`, và các tờ giấy trong nhà ông Lâm.
+- Lời mặc định: `c0_24`–`c0_28`, các câu `c1_25`–`c1_83` chưa có trong kịch bản gốc, tin của sếp `sep_q*`, và các tờ giấy trong nhà ông Lâm.
 - Tiếng trẻ con khóc và tiếng cào gỗ là **tiếng máy tạo, dùng tạm**, cần giọng thu thật.

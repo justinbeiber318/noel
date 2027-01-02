@@ -141,6 +141,7 @@ Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`
 | `c1_80_ha` | Hạ An | Có đứa nào… đang nắm vạt áo mình. | Nín thở, không dám cúi xuống | Easter egg: bàn tay trong gương |
 | `c1_81_tre` | Sóc | Chị nhích ra tí. | Thì thào, ngái ngủ, không đáng sợ | Easter egg: ngồi lâu trong tủ |
 | `c1_82_tre` | Bo | Chị đếm lố rồi. Lão cũng đang đếm đấy. | Thì thào sát tai, hơi cười | Easter egg: đếm tới 24 |
+| `c1_83_ha` | Hạ An | Còn ướt… Máu này mới đây thôi. | Hạ giọng, rụt tay lại | Xem vũng máu ở bếp hoặc sảnh |
 
 ### Chương 2
 | Mã | Ai | Lời | Cảm xúc | Cách đọc |
