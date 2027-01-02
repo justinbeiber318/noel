@@ -64,6 +64,8 @@ func _ready() -> void:
 	if chi_hinh:
 		return
 	CaiDat.doc()
+	_bang_chon.draw.connect(func() -> void:  # nền tối để đọc được chữ trước dây đèn
+		_bang_chon.draw_rect(Rect2(Vector2(-22, -14), _bang_chon.size + Vector2(44, 28)), Color(0.01, 0.018, 0.03, 0.72)))
 	if CaiDat.da_xong_demo:
 		_them_bong_an()
 	TienTrinh.dung_ban_demo()
@@ -349,6 +351,7 @@ func _tieng() -> void:
 	var gio := AudioStreamPlayer.new()
 	gio.stream = AmThanh.lay_lap("gio")
 	gio.volume_db = -12.0
+	gio.bus = AmThanh.KENH_NEN
 	add_child(gio)
 	gio.play()
 	while is_inside_tree() and not _dang_di:
@@ -405,13 +408,16 @@ func _viet_menu() -> void:
 	_nut(_bang_chon, "%s:  %s" % [tr("ui_ngon_ngu"), "Tiếng Việt" if CaiDat.ngon_ngu == "vi" else "English"], func() -> void:
 		_doi_ngon_ngu()
 		(_bang_chon.get_child(0) as Button).grab_focus(), 24)
+	_keo(tr("ui_am_luong"), 0.0, 1.0, CaiDat.am_luong, func(v: float) -> void:
+		CaiDat.dat_am_luong(v)
+		AmThanh.thu(self))
+	_keo(tr("ui_am_nen"), 0.0, 1.0, CaiDat.am_nen, CaiDat.dat_am_nen)
 	_keo(tr("ui_do_nhay"), 0.0006, 0.006, CaiDat.do_nhay_chuot, func(v: float) -> void: CaiDat.do_nhay_chuot = v)
-	_keo(tr("ui_am_hu"), 0.0, 1.0, CaiDat.am_luong_hu, func(v: float) -> void: CaiDat.am_luong_hu = v)
 	_keo(tr("ui_rung"), 0.0, 1.0, CaiDat.muc_rung, func(v: float) -> void: CaiDat.muc_rung = v)
 	_nut(_bang_chon, "%s:  %s" % [tr("ui_giam_nhay"), tr("ui_bat" if CaiDat.giam_nhap_nhay else "ui_tat")], func() -> void:
 		CaiDat.giam_nhap_nhay = not CaiDat.giam_nhap_nhay
 		_viet_menu()
-		(_bang_chon.get_child(4) as Button).grab_focus(), 24)
+		(_bang_chon.get_child(5) as Button).grab_focus(), 24)
 	_nut(_bang_chon, tr("ui_quay_lai"), _mo_tuy_chon.bind(false), 28)
 	if not _bang_chon.visible:
 		(_cot.get_child(0) as Button).grab_focus()
@@ -466,6 +472,14 @@ func _keo(ten: String, nho: float, lon: float, dang: float, dat: Callable) -> vo
 	k.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	k.value_changed.connect(dat)
 	hang.add_child(k)
+	if lon == 1.0:
+		hang.add_theme_constant_override(&"separation", 14)
+		var so := chu.duplicate() as Label
+		so.custom_minimum_size.x = 64
+		so.text = "%d%%" % roundi(dang * 100.0)
+		so.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		k.value_changed.connect(func(v: float) -> void: so.text = "%d%%" % roundi(v * 100.0))
+		hang.add_child(so)
 	_bang_chon.add_child(hang)
 
 

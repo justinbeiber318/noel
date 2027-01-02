@@ -108,6 +108,8 @@ func _dung_loa() -> void:
 		var loa: AudioStreamPlayer = cap[0]
 		loa.stream = AmThanh.lay_lap(cap[1])
 		loa.volume_db = -60.0
+		if loa != _tim:  # nhịp tim báo lão ở gần, không tính là tiếng nền
+			loa.bus = AmThanh.KENH_NEN
 		add_child(loa)
 		loa.play()
 	_lua.stream = AmThanh.lay_lap("lua")

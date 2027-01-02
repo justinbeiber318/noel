@@ -76,6 +76,7 @@ func _ready() -> void:
 	AmThanh.dung_kenh()
 	AmThanh.trong_nha(true)
 	$TiengHem.stream = AmThanh.lay_lap("hem_ngay")
+	$TiengHem.bus = AmThanh.KENH_NEN
 	$TiengHem.play()
 	_dung_man()
 	_dung_mi_mat()

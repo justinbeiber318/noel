@@ -96,14 +96,29 @@ func _chay() -> void:
 	_kt(m._bang_chon.visible and not m._cot.visible, "mo tuy chon")
 	(m._bang_chon.get_child(0) as Button).pressed.emit()
 	_kt(CaiDat.ngon_ngu == "en" and not "Thoát" in _chu(m._cot), "doi sang tieng Anh: %s" % [_chu(m._cot)])
-	(m._bang_chon.get_child(4) as Button).pressed.emit()
+	(m._bang_chon.get_child(5) as Button).pressed.emit()
 	_kt(CaiDat.giam_nhap_nhay, "bat giam nhap nhay")
+	var am := m._bang_chon.get_child(1).get_child(1) as HSlider
+	am.value = 0.5
+	_kt(is_equal_approx(CaiDat.am_luong, 0.5) and absf(AudioServer.get_bus_volume_db(0) + 12.04) < 0.1 and (m._bang_chon.get_child(1).get_child(2) as Label).text == "50%", "keo am luong xuong mot nua")
+	am.value = 0.0
+	_kt(AudioServer.is_bus_mute(0), "keo ve 0 thi tat tieng")
+	am.value = 0.6
+	_kt(not AudioServer.is_bus_mute(0), "keo len lai co tieng")
+	var nen := AudioServer.get_bus_index(AmThanh.KENH_NEN)
+	(m._bang_chon.get_child(2).get_child(1) as HSlider).value = 0.3
+	_kt(nen > 0 and AudioServer.get_bus_volume_db(nen) < -20.0 and is_equal_approx(CaiDat.am_luong, 0.6), "keo tieng nen khong dung toi am luong tong")
+	if OS.get_cmdline_user_args():
+		await create_timer(0.5).timeout
+		await _chup("tuy_chon")
 	m._mo_tuy_chon(false)
+	CaiDat.dat_am_luong(1.0)
+	CaiDat.dat_am_nen(1.0)
 	CaiDat.ngon_ngu = "vi"
 	CaiDat.giam_nhap_nhay = false
 	CaiDat.da_xong_demo = false
 	CaiDat.doc()
-	_kt(CaiDat.ngon_ngu == "en" and CaiDat.giam_nhap_nhay, "tuy chon con nguyen sau khi doc lai")
+	_kt(CaiDat.ngon_ngu == "en" and CaiDat.giam_nhap_nhay and is_equal_approx(CaiDat.am_luong, 0.6) and is_equal_approx(CaiDat.am_nen, 0.3) and AudioServer.get_bus_volume_db(0) < -8.0, "tuy chon con nguyen sau khi doc lai")
 	CaiDat.da_xong_demo = true  # lượt mở màn hình đầu sau có bóng thứ năm
 	CaiDat.ngon_ngu = "vi"
 	CaiDat.ghi()

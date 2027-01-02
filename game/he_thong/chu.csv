@@ -166,7 +166,7 @@ ui_ngon_ngu,Ngôn ngữ chữ,Text language
 ui_phu_de,Phụ đề,Subtitles
 ui_co_chu,Cỡ chữ phụ đề,Subtitle size
 ui_giam_nhay,Giảm nhấp nháy,Reduce flashing
-ui_am_luong,Âm lượng,Volume
+ui_am_luong,Âm lượng tổng,Master volume
 ui_tam_dung,Tạm dừng,Paused
 ui_canh_bao,"Game có cảnh kinh dị, máu, ánh sáng nhấp nháy, và nhắc tới trẻ em bị hại, bệnh ung thư. Không có hình ảnh trẻ em bị hại.","This game contains horror, blood, flashing lights, and references to harm to children and to cancer. No harm to children is shown."
 ui_giong_viet,Lồng tiếng Việt,Vietnamese voices
@@ -272,7 +272,6 @@ dt_chieu,"Chiều vào viện với mẹ, 20:00 mới lên đường.",Afternoon
 ui_vao_nha,Bắt đầu,Start
 ui_cat_giay,[E] Đặt xuống   ·   Lăn chuột: phóng to   ·   Di chuột: dời giấy,[E] Put down   ·   Scroll: zoom   ·   Move mouse: pan
 ui_do_nhay,Độ nhạy chuột,Mouse sensitivity
-ui_am_hu,Âm lượng tiếng hù,Jump scare volume
 ui_rung,Rung màn hình,Screen shake
 ui_bat,Bật,On
 ui_tat,Tắt,Off
@@ -282,6 +281,7 @@ ui_hu_cau_2,"Mọi sự giống nhau với người thật, việc thật chỉ 
 ui_hu_cau_3,"Trò chơi có máu, tiếng động lớn và ánh sáng nhấp nháy.","This game contains blood, loud noises and flashing lights."
 ui_choi_lai,Chơi lại từ đầu,Start over
 ui_phim,"WASD đi   ·   Chuột nhìn   ·   Shift chạy   ·   Alt đi rón rén   ·   Ctrl/C cúi\nĐi thường và chạy thì có tiếng chân. Rón rén hoặc cúi thì không.\nE dùng, nhặt, đọc   ·   F bật tắt đèn   ·   Tab sổ tay   ·   Esc tạm dừng\nChuột phải giơ máy ảnh   ·   Cuộn chuột (hoặc Z, X) lấy nét   ·   Chuột trái chụp","WASD move   ·   Mouse look   ·   Shift run   ·   Alt sneak   ·   Ctrl/C crouch\nWalking and running make noise. Sneaking and crouching don't.\nE use, pick up, read   ·   F flashlight   ·   Tab notebook   ·   Esc pause\nRight mouse raise camera   ·   Mouse wheel (or Z, X) focus   ·   Left mouse take photo"
+ui_am_nen,Âm thanh nền,Ambience volume
 hd_ong_kinh,Giơ máy ảnh lên xem thử.,Try looking through the camera.
 hd_xem,Xem,Look
 hd_giu_e,[Giữ E],[Hold E]

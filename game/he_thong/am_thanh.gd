@@ -5,6 +5,8 @@ extends RefCounted
 const THU_MUC := "res://am_thanh/%s.wav"
 const KENH := &"TheGioi"
 const KENH_TUONG := &"SauTuong"
+## Tiếng nền lặp: gió, tiếng ù, tiếng hẻm. Có thanh chỉnh riêng.
+const KENH_NEN := &"Nen"
 
 static var _vang: AudioEffectReverb
 
@@ -13,7 +15,7 @@ static var _vang: AudioEffectReverb
 static func dung_kenh() -> void:
 	if AudioServer.get_bus_index(KENH) >= 0:
 		return
-	for ten: StringName in [KENH, KENH_TUONG]:
+	for ten: StringName in [KENH, KENH_TUONG, KENH_NEN]:
 		AudioServer.add_bus()
 		AudioServer.set_bus_name(AudioServer.bus_count - 1, ten)
 	AudioServer.set_bus_send(AudioServer.get_bus_index(KENH_TUONG), KENH)
@@ -25,6 +27,7 @@ static func dung_kenh() -> void:
 	var chan := AudioEffectHardLimiter.new()  # lúc bị vồ nhiều tiếng chồng nhau, chặn đỉnh cho khỏi vỡ
 	chan.ceiling_db = -0.8
 	AudioServer.add_bus_effect(0, chan)
+	CaiDat.dat_am_nen(CaiDat.am_nen)
 	trong_nha(false)
 
 
@@ -35,6 +38,16 @@ static func trong_nha(co: bool) -> void:
 	_vang.wet = 0.16 if co else 0.06
 	_vang.predelay_msec = 12.0 if co else 140.0
 	_vang.dry = 1.0
+
+
+static var _thu_luc: int = 0
+
+
+## Một tiếng tách để nghe thử khi kéo thanh âm lượng, không dồn dập.
+static func thu(cha: Node) -> void:
+	if Time.get_ticks_msec() - _thu_luc > 140:
+		_thu_luc = Time.get_ticks_msec()
+		phat(cha, "cong_tac", -12.0)
 
 
 static func lay(ten: String) -> AudioStreamWAV:

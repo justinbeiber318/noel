@@ -67,6 +67,7 @@ func gan(nguoi: NguoiChoi, khung: KhungNgam) -> void:
 			_khung.chi_dan(""))
 	_u.stream = AmThanh.lay_lap("nen_cang")
 	_u.volume_db = -60.0
+	_u.bus = AmThanh.KENH_NEN
 	add_child(_u)
 
 

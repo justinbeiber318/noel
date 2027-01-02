@@ -967,6 +967,10 @@ func _menu() -> void:
 	await _cho_canh("NhaOngLam")
 	_c = current_scene
 	_kt(await _toi_doan(KichBanDemo.Doan.SAN, 4) and SoTay.co(&"bc01"), "choi tiep vao dung doan san, con bang chung")
+	_c.gd.mo_bang(tr("ui_tam_dung"), "", tr("ui_choi_tiep"), true)
+	await create_timer(0.5).timeout
+	await _anh("tam_dung")
+	_c.gd.dong_bang()
 	_c.gd.bat_dau_moi.emit()
 	await _cho_canh("PhongTro")
 	_kt(not current_scene.gd._bang.visible and current_scene._bat_dau and not SoTay.co(&"bc01"), "choi lai tu dau thi vao thang, so trong")

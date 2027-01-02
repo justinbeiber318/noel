@@ -41,6 +41,8 @@ var _chu_bang := _nhan(22)
 var _nut := Button.new()
 var _nut_lai := Button.new()
 var _nut_thoat := Button.new()
+var _gio_thu := AudioStreamPlayer.new()
+var _cho_thu := Timer.new()
 var _gio_phu_de: float = 0.0
 var _gio_viec: float = 0.0
 var _o_tu := false
@@ -304,6 +306,7 @@ func mo_bang(ten: String, chu: String, nut: String, co_choi_lai: bool) -> void:
 
 func dong_bang() -> void:
 	CaiDat.ghi()
+	_gio_thu.stop()
 	_bang.visible = false
 	get_tree().paused = dang_doc
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -467,8 +470,13 @@ func _dung_bang() -> void:
 		get_tree().quit())
 	_nut.pressed.connect(func() -> void: tiep_tuc.emit())
 	_nut_lai.pressed.connect(func() -> void: bat_dau_moi.emit())
+	_thanh_keo(cot, tr("ui_am_luong"), 0.0, 1.0, CaiDat.am_luong, func(v: float) -> void:
+		CaiDat.dat_am_luong(v)
+		AmThanh.thu(self))
+	_thanh_keo(cot, tr("ui_am_nen"), 0.0, 1.0, CaiDat.am_nen, func(v: float) -> void:
+		CaiDat.dat_am_nen(v)
+		_nghe_thu_nen())
 	_thanh_keo(cot, tr("ui_do_nhay"), 0.0006, 0.006, CaiDat.do_nhay_chuot, func(v: float) -> void: CaiDat.do_nhay_chuot = v)
-	_thanh_keo(cot, tr("ui_am_hu"), 0.0, 1.0, CaiDat.am_luong_hu, func(v: float) -> void: CaiDat.am_luong_hu = v)
 	_thanh_keo(cot, tr("ui_rung"), 0.0, 1.0, CaiDat.muc_rung, func(v: float) -> void: CaiDat.muc_rung = v)
 	var nhay := CheckBox.new()
 	nhay.text = tr("ui_giam_nhay")
@@ -481,6 +489,21 @@ func _dung_bang() -> void:
 	phim.modulate.a = 0.7
 	cot.add_child(phim)
 	_bang.visible = false
+
+
+## Đang tạm dừng thì tiếng nền im: cho gió thổi một lúc để nghe thử mức vừa kéo.
+func _nghe_thu_nen() -> void:
+	if _gio_thu.stream == null:
+		_gio_thu.stream = AmThanh.lay_lap("gio")
+		_gio_thu.volume_db = -8.0
+		_gio_thu.bus = AmThanh.KENH_NEN
+		add_child(_gio_thu)
+		_cho_thu.one_shot = true
+		_cho_thu.timeout.connect(_gio_thu.stop)
+		add_child(_cho_thu)
+	if not _gio_thu.playing:
+		_gio_thu.play()
+	_cho_thu.start(1.5)
 
 
 func _thanh_keo(cot: VBoxContainer, ten: String, nho: float, lon: float, dang: float, dat: Callable) -> void:
@@ -499,4 +522,12 @@ func _thanh_keo(cot: VBoxContainer, ten: String, nho: float, lon: float, dang: f
 	keo.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	keo.value_changed.connect(dat)
 	hang.add_child(keo)
+	if lon == 1.0:
+		hang.add_theme_constant_override(&"separation", 14)
+		var so := _nhan(22)
+		so.custom_minimum_size.x = 64
+		so.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		so.text = "%d%%" % roundi(dang * 100.0)
+		keo.value_changed.connect(func(v: float) -> void: so.text = "%d%%" % roundi(v * 100.0))
+		hang.add_child(so)
 	cot.add_child(hang)
