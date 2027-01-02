@@ -1029,6 +1029,13 @@ func _kinh_di() -> void:
 	_kt(g.dang_soi, "vao phong tam thi guong soi duoc")
 	_kt(g._soi > 0.7 and g._toi > 0.9, "hinh soi ro, khong nhin xuyen ra tuong")
 	await _anh("k3_guong")
+	_nguoi.rotation.y -= 0.35  # nhìn lệch, để thử lúc quay ra sau rồi quay về
+	var da_quay: Array[float] = [0.0, _nguoi.rotation.y, 0.0]
+	var do_quay := func() -> void:
+		da_quay[0] += angle_difference(da_quay[1], _nguoi.rotation.y)
+		da_quay[1] = _nguoi.rotation.y
+		da_quay[2] = maxf(da_quay[2], absf(da_quay[0]))
+	physics_frame.connect(do_quay)
 	la._nghi = 0.0
 	_kt(await _doi(func() -> bool: return g.da_hu, 6), "nhin lau thi guong dong")
 	_kt(await _doi(func() -> bool: return g.co_lao(), 3) and g.net_mat == &"so" and _nguoi.khoa, "den nhay, lao da cui sat co")
@@ -1041,6 +1048,8 @@ func _kinh_di() -> void:
 	await _anh("k5b_sau_lung")
 	await _cho(2.1)
 	_kt(not g.co_lao() and _nguoi.den_sang and not _nguoi.khoa, "roi het, den sang, di tiep duoc")
+	physics_frame.disconnect(do_quay)
+	_kt(da_quay[2] > 2.5 and absf(da_quay[0]) < 0.6, "quay ve duong cu, khong xoay tron vong (%.0f do, ve con %.0f)" % [rad_to_deg(da_quay[2]), rad_to_deg(da_quay[0])])
 	_kt(await _doi(func() -> bool: return hp.da_tuot, 14), "di khuat lau thi vai tuot")
 	_kt(not g.da_hu or g._nhin_duoc >= 0.0, "guong chi dong mot lan")
 	await _dat_nguoi(Vector3(-5.5, 0, -2.6), HoangPhe.GHE + Vector3.UP * 0.6)

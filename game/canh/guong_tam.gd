@@ -179,7 +179,12 @@ func _hu() -> void:
 	await _cho(giay_hien)
 	# Chưa kịp nhìn kỹ thì đèn tắt, An đã quay phắt lại: không có ai
 	nguoi.dat_den(false)
-	CanhBat.quay_mat_ve(nguoi, mat + Vector3(-0.15, -0.05, 1.0), 0.25)
+	# Luôn quay qua vai trái, chưa tới nửa vòng, để lúc quay về đi ngược lại đường cũ, không xoay trọn 360 độ
+	var toi := CHO - mat
+	var truoc := nguoi.rotation.y + angle_difference(nguoi.rotation.y, atan2(-toi.x, -toi.z))
+	var t := nguoi.create_tween().set_parallel()
+	t.tween_property(nguoi, "rotation:y", truoc + PI - 0.15, 0.25)
+	t.tween_property(nguoi.dau, "rotation:x", -0.05, 0.25)
 	await _cho(0.25)
 	dat_lao(Vector3.INF)
 	nguoi.dat_den(true)

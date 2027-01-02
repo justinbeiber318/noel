@@ -351,6 +351,12 @@ func _thap_huong(c: PhongTro) -> void:
 	_kt(h.kinh.net_mat == &"lo", "An trong kinh mat lo")
 	_kt(await _doi(h.kinh.co_lao, 5), "den nhay, trong kinh co ke dung sat vai")
 	var luc_hien := Engine.get_process_frames()
+	var da_quay: Array[float] = [0.0, c._mat.rotation.y, 0.0]  # tổng góc đã quay, góc khung trước, xa nhất
+	var do_quay := func() -> void:
+		da_quay[0] += angle_difference(da_quay[1], c._mat.rotation.y)
+		da_quay[1] = c._mat.rotation.y
+		da_quay[2] = maxf(da_quay[2], absf(da_quay[0]))
+	process_frame.connect(do_quay)
 	_kt(h.kinh._lao.global_position.is_equal_approx(PhongTro.CHO_GAN), "hien ra la sat vai luon, khong dung xa")
 	await _cho(0.15)
 	_kt(h.kinh.net_mat == &"so", "mat An hoang so")
@@ -363,6 +369,8 @@ func _thap_huong(c: PhongTro) -> void:
 	await _anh("t5_d_sau_lung")
 	await _cho(2.9)
 	_kt(not h.kinh.co_lao(), "nhin lai kinh: khong hien lan hai")
+	process_frame.disconnect(do_quay)
+	_kt(da_quay[2] > 2.5 and absf(da_quay[0]) < 0.1, "quay ra sau roi quay ve duong cu, khong xoay tron vong (%.0f do, ve con %.0f)" % [rad_to_deg(da_quay[2]), rad_to_deg(da_quay[0])])
 	await _anh("t5_e_lai")
 	_kt(await _doi(func() -> bool: return not nguoi.khoa, 20) and not h.khung_dang_nga() and c.da_thap, "dung khung xong, di tiep duoc")
 	_kt(h._dom.filter(func(v: StandardMaterial3D) -> bool: return v.emission_energy_multiplier > 1.0).size() == 1, "chi con mot nen do")

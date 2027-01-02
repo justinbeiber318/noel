@@ -557,7 +557,7 @@ func _co_nguoi_sau(ca_phong: Array[Light3D]) -> void:
 	# Chưa kịp nhìn kỹ thì tối, người đã quay phắt ra sau
 	huong.sam(ca_phong, 0.03, 0.02)
 	create_tween().tween_property(_mat, "fov", 62.0, 0.25)
-	await _dua_mat(TRUOC_BAN_THO, -0.05, 0.0, PI * 1.5, 0.25)
+	await _dua_mat(TRUOC_BAN_THO, -0.05, 0.0, PI * 1.5 - 0.15, 0.25)  # chưa tới nửa vòng, để lúc quay về đi ngược lại đường cũ, không xoay trọn 360 độ
 	kinh.dat_lao(Vector3.INF)
 	huong.sam(ca_phong, 0.16, 0.08)
 	_rung_mat(0.25, 0.5)
