@@ -53,7 +53,7 @@
 
 ## 6. Nội dung
 1. Truyện có bốn đứa trẻ đã mất, nhưng **chỉ gợi, không bao giờ cho thấy**: không thi thể, không cảnh trẻ em bị hại hay đau đớn. Lão Khang không làm hại trẻ em.
-2. Bạo lực gợi là chính: cắt cảnh, bóng, âm thanh. Máu bắn lên màn hình khi bị bắt thì được. Không tả chi tiết vết thương.
+2. Bạo lực gợi là chính: cắt cảnh, bóng, âm thanh. Máu bắn lên màn hình khi bị bắt và vết máu cũ trong nhà thì được, trừ phòng trẻ em. Không tả chi tiết vết thương.
 3. Có cảnh báo nội dung và ánh sáng nhấp nháy khi mở game; có tùy chọn giảm nhấp nháy.
 
 ## 7. Git

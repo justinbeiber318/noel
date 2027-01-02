@@ -39,6 +39,11 @@ const GOC: Array[Array] = [
 	["m_ngu", Vector3(-1.5, 3.2, -8.4), Vector3(-2.0, 3.9, -12.5), false], ["m_ngu_2", Vector3(-2.9, 3.2, -12.2), Vector3(-0.8, 4.1, -9.0), false],
 	["m_kho", Vector3(0.2, 3.2, -6.6), Vector3(1.1, 4.3, -7.9), false], ["m_tu_ngoai", Vector3(-6.5, 0, 4.5), Vector3(-3.5, 4.0, -6.0), false],
 	["n_trum", Vector3(-5.2, 0, -2.9), Vector3(-3.15, 0.85, -0.85), false], ["n_trum_gan", Vector3(-3.6, 0, -2.6), Vector3(-3.15, 0.95, -0.85), false], ["n_giay", Vector3(-0.9, 0, -1.3), Vector3(-1.97, 0.7, -1.0), false], ["n_guong", Vector3(1.75, 0, -7.0), Vector3(1.75, 1.55, -8.1), false],
+	# Cận cảnh bề mặt
+	["x_gi_ban", Vector3(-5.2, 3.2, -9.6), Vector3(-6.1, 3.7, -10.9), false], ["x_gi_giuong", Vector3(-2.6, 3.2, -10.2), Vector3(-1.9, 3.9, -11.2), false],
+	["x_mau_bep", Vector3(-4.5, 0, -10.5), Vector3(-4.7, 0.85, -12.6), false], ["x_mau_tam", Vector3(2.0, 0, -7.0), Vector3(3.5, 0.6, -7.5), false],
+	["x_mau_keo", Vector3(-1.0, 0, -5.0), Vector3(-0.85, 0, -7.0), false], ["x_nhen_goc", Vector3(-5.9, 0, -1.6), Vector3(-7.3, 2.75, -0.3), false],
+	["x_tuong", Vector3(-1.3, 0, -9.0), Vector3(-0.15, 1.3, -8.4), false], ["x_song_sat", Vector3(-5.5, 0, -1.3), Vector3(-5.8, 1.4, 0), false],
 	["8_lich", Vector3(-4.75, 0, -1.6), Vector3(-4.75, 1.6, 0), false],
 ]
 

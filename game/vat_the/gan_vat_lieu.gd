@@ -4,12 +4,16 @@ extends Node3D
 
 const THU_MUC := "res://vat_lieu/%s.tres"
 ## Đồ sắt và đồ tráng men: gỉ loang. Còn lại chỉ mốc và bụi.
-const GI: Array[String] = ["sat", "dong", "gom", "metal", "stove", "pot", "jug", "bed_frame", "lamp", "clock", "radio", "cabinet"]
+const GI: Array[String] = ["sat", "dong", "metal", "stove", "pot", "jug", "bed_frame", "lamp", "clock", "radio", "cabinet"]
 ## Ảnh trong khung tải về là phong cảnh nước ngoài: thay bằng ảnh gia đình bị cào mất mặt (cong_cu/tao_hoang_phe.py).
 const ANH_CU: Dictionary[String, String] = {
 	"ph_hanging_picture_frame_01_artwork": "anh_1", "ph_hanging_picture_frame_02_artwork": "anh_2",
 	"ph_hanging_picture_frame_03_artwork": "anh_3", "ph_standing_picture_frame_01_artwork": "anh_4",
 }
+
+const GI_MAU := preload("res://models/tai_ve/poly_haven/textures/rust_coarse_01/rust_coarse_01_diff_2k.jpg")
+const GI_NOI := preload("res://models/tai_ve/poly_haven/textures/rust_coarse_01/rust_coarse_01_nor_gl_2k.jpg")
+const MAT_NA := preload("res://models/tu_dung/anh/hoang/mat_na.png")
 
 static var _da_cu: Dictionary[String, ShaderMaterial] = {}
 
@@ -58,6 +62,7 @@ static func lam_cu(vl: Material, ten: String) -> Material:
 	if go != null and go.shader == preload("res://vat_lieu/phu_tuyet.gdshader"):  # gỗ ván: cùng ảnh, đổi tuyết lấy bụi
 		var g := ShaderMaterial.new()
 		g.shader = preload("res://vat_lieu/hoang.gdshader")
+		_anh_gi(g)
 		for ts: StringName in [&"anh_mau", &"anh_phap_tuyen", &"anh_arm", &"nhieu", &"do_noi"]:
 			g.set_shader_parameter(ts, go.get_shader_parameter(ts))
 		g.set_shader_parameter(&"mau_dinh", 1.0)
@@ -69,6 +74,7 @@ static func lam_cu(vl: Material, ten: String) -> Material:
 		return vl
 	var s := ShaderMaterial.new()
 	s.shader = preload("res://vat_lieu/hoang.gdshader")
+	_anh_gi(s)
 	s.set_shader_parameter(&"nhieu", preload("res://vat_lieu/nhieu.tres"))
 	s.set_shader_parameter(&"mau_goc", c.albedo_color)
 	s.set_shader_parameter(&"mau_dinh", 1.0 if c.vertex_color_use_as_albedo else 0.0)
@@ -78,9 +84,15 @@ static func lam_cu(vl: Material, ten: String) -> Material:
 	for cap: Array in [[&"anh_mau", c.albedo_texture], [&"anh_phap_tuyen", c.normal_texture], [&"anh_arm", c.roughness_texture]]:
 		if cap[1] != null:
 			s.set_shader_parameter(cap[0], cap[1])
-	s.set_shader_parameter(&"gi", 1.0 if GI.any(func(x: String) -> bool: return x in ten) else 0.0)
+	s.set_shader_parameter(&"gi", 1.0 if GI.any(func(x: String) -> bool: return x in ten) else (0.3 if "gom" in ten else 0.0))  # men sứ chỉ ố vài mảng
 	s.set_shader_parameter(&"rach", 1.0 if "rem" in ten else 0.0)
 	if ANH_CU.has(ten):
 		s.set_shader_parameter(&"anh_mau", load("res://models/tu_dung/anh/hoang/%s.jpg" % ANH_CU[ten]))
 	_da_cu[ten] = s
 	return s
+
+
+static func _anh_gi(s: ShaderMaterial) -> void:
+	s.set_shader_parameter(&"gi_mau", GI_MAU)
+	s.set_shader_parameter(&"gi_phap_tuyen", GI_NOI)
+	s.set_shader_parameter(&"mat_na", MAT_NA)

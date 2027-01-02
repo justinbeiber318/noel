@@ -107,10 +107,11 @@ static func cho_tinh() -> Transform3D:
 
 ## Song sắt gỉ ở mọi cửa sổ tầng trệt: không trèo ra được.
 func _dung_song_sat() -> void:
-	var vl := StandardMaterial3D.new()
-	vl.albedo_color = Color(0.085, 0.06, 0.048)
-	vl.metallic = 0.5
-	vl.roughness = 0.85
+	var sat := StandardMaterial3D.new()
+	sat.albedo_color = Color(0.11, 0.115, 0.11)  # sơn đen xám cũ, bong lộ gỉ
+	sat.metallic = 0.6
+	sat.roughness = 0.6
+	var vl := GanVatLieu.lam_cu(sat, "sat_song")
 	for c: Array in CUA_SO:
 		var goc := Node3D.new()
 		goc.position = c[0]
@@ -125,9 +126,18 @@ func _dung_song_sat() -> void:
 
 func _thanh(goc: Node3D, vl: Material, cho: Vector3, co: Vector3) -> void:
 	var m := MeshInstance3D.new()
-	var hop := BoxMesh.new()
-	hop.size = co
-	m.mesh = hop
+	if co.y > co.x:  # song đứng là sắt tròn, thanh giằng là sắt dẹt
+		var tru := CylinderMesh.new()
+		tru.top_radius = co.x * 0.62
+		tru.bottom_radius = co.x * 0.62
+		tru.height = co.y
+		tru.radial_segments = 10
+		tru.rings = 1
+		m.mesh = tru
+	else:
+		var hop := BoxMesh.new()
+		hop.size = co
+		m.mesh = hop
 	m.material_override = vl
 	m.position = cho
 	goc.add_child(m)

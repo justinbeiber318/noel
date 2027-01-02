@@ -77,7 +77,7 @@ agent_max_slope = 40.0
 
 [sub_resource type="StandardMaterial3D" id="vl_lich"]
 albedo_texture = ExtResource("lich")
-albedo_color = Color(0.5, 0.42, 0.29, 1)
+albedo_color = Color(0.4, 0.36, 0.28, 1)
 roughness = 0.95
 
 [sub_resource type="QuadMesh" id="to_lich"]

@@ -5,6 +5,11 @@
 [ext_resource type="Texture2D" path="res://models/tai_ve/poly_haven/textures/clay_plaster/clay_plaster_nor_gl_2k.jpg" id="n"]
 [ext_resource type="Texture2D" path="res://models/tai_ve/poly_haven/textures/clay_plaster/clay_plaster_arm_2k.jpg" id="a"]
 [ext_resource type="Texture2D" path="res://vat_lieu/nhieu.tres" id="z"]
+[ext_resource type="Texture2D" path="res://models/tu_dung/anh/hoang/tuong_son.jpg" id="sd"]
+[ext_resource type="Texture2D" path="res://models/tai_ve/poly_haven/textures/peeling_painted_wall/peeling_painted_wall_nor_gl_2k.jpg" id="sn"]
+[ext_resource type="Texture2D" path="res://models/tai_ve/poly_haven/textures/damaged_plaster/damaged_plaster_diff_2k.jpg" id="ld"]
+[ext_resource type="Texture2D" path="res://models/tai_ve/poly_haven/textures/damaged_plaster/damaged_plaster_nor_gl_2k.jpg" id="ln"]
+[ext_resource type="Texture2D" path="res://models/tu_dung/anh/hoang/mat_na.png" id="mn"]
 
 [resource]
 shader = ExtResource("s")
@@ -12,7 +17,12 @@ shader_parameter/anh_mau = ExtResource("d")
 shader_parameter/anh_phap_tuyen = ExtResource("n")
 shader_parameter/anh_arm = ExtResource("a")
 shader_parameter/nhieu = ExtResource("z")
-shader_parameter/do_noi = 0.8
+shader_parameter/do_noi = 1.3
 shader_parameter/sang = 2.0
 shader_parameter/tro = 0.08
 shader_parameter/am_moc = 1.0
+shader_parameter/anh_son = ExtResource("sd")
+shader_parameter/son_phap_tuyen = ExtResource("sn")
+shader_parameter/anh_lo = ExtResource("ld")
+shader_parameter/lo_phap_tuyen = ExtResource("ln")
+shader_parameter/mat_na = ExtResource("mn")

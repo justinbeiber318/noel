@@ -194,6 +194,11 @@ Ghi cả mẫu CC0, để sau này chứng minh được.
 | `tai_ve/poly_haven/textures/wood_table_worn` | Bề mặt trong phòng trọ | Poly Haven | https://polyhaven.com/a/wood_table_worn | CC0 | 31/12/2026 | Không sửa file gốc |
 | `tai_ve/poly_haven/textures/worn_corrugated_iron` | Bề mặt trong phòng trọ | Poly Haven | https://polyhaven.com/a/worn_corrugated_iron | CC0 | 31/12/2026 | Không sửa file gốc |
 | `tai_ve/poly_haven/textures/worn_mossy_plasterwall` | Bề mặt trong phòng trọ | Poly Haven | https://polyhaven.com/a/worn_mossy_plasterwall | CC0 | 31/12/2026 | Không sửa file gốc |
+| `tai_ve/poly_haven/textures/peeling_painted_wall` | Tường nhà ông Lâm | Poly Haven | https://polyhaven.com/a/peeling_painted_wall | CC0 | 02/01/2027 | Đổi sơn về xám để nhân màu, ra `hoang/tuong_son.jpg` |
+| `tai_ve/poly_haven/textures/damaged_plaster` | Chỗ vữa lở lòi gạch | Poly Haven | https://polyhaven.com/a/damaged_plaster | CC0 | 02/01/2027 | Không sửa file gốc |
+| `tai_ve/poly_haven/textures/rust_coarse_01` | Gỉ trên đồ sắt | Poly Haven | https://polyhaven.com/a/rust_coarse_01 | CC0 | 02/01/2027 | Không sửa file gốc |
+| `tai_ve/poly_haven/textures/rusty_metal_04` | Mặt nạ sơn tróc trên sắt | Poly Haven | https://polyhaven.com/a/rusty_metal_04 | CC0 | 02/01/2027 | Chỉ làm nguồn cho `hoang/mat_na.png`, game không dùng thẳng |
+| `tai_ve/poly_haven/textures/wet_mossy_concrete_wall` | Chi tiết bẩn | Poly Haven | https://polyhaven.com/a/wet_mossy_concrete_wall | CC0 | 02/01/2027 | Chỉ làm nguồn cho `hoang/mat_na.png`, game không dùng thẳng |
 | `tai_ve/poly_haven/WoodenChair_01` | Đồ đạc nhà ông Lâm | Poly Haven | https://polyhaven.com/a/WoodenChair_01 | CC0 | 01/01/2027 | Lưới ở `blender/nguon`, giảm tam giác khi dựng |
 | `tai_ve/poly_haven/barrel_stove` | Đồ đạc nhà ông Lâm | Poly Haven | https://polyhaven.com/a/barrel_stove | CC0 | 01/01/2027 | Lưới ở `blender/nguon`, giảm tam giác khi dựng |
 | `tai_ve/poly_haven/book_encyclopedia_set_01` | Đồ đạc nhà ông Lâm | Poly Haven | https://polyhaven.com/a/book_encyclopedia_set_01 | CC0 | 01/01/2027 | Lưới ở `blender/nguon`, giảm tam giác khi dựng |
@@ -262,7 +267,11 @@ Bản lưu giấy phép Poly Haven: `blender/giay_phep/poly_haven_license.txt`. 
 
 - Đồ mới thêm vào nhà **không cần tự làm cũ texture**: nút có `gan_vat_lieu.gd` bật `hoang` thì vật liệu tự đổi sang `game/vat_lieu/hoang.gdshader` (bạc màu, bụi, mốc, gỉ, vệt nước). Chỉ muốn cũ vài vật liệu thì ghi tên vào `hoang_ten`. Tên vật liệu có trong `GI` thì có gỉ sét.
 - Tường mốc: `am_moc` trong `chay.gdshader`. Gỗ ngoài trời: `cu` trong `phu_tuyet.gdshader`.
-- Mạng nhện, vết cào, vết loang, gương nứt, ảnh gia đình mất mặt: vẽ bằng `cong_cu/tao_hoang_phe.py`, đặt ở `game/canh/hoang_phe.gd`.
+- **Bề mặt tả thực:** `cong_cu/tao_be_mat.py` tạo lớp sơn bong, mặt nạ gỉ, máu, tơ nhện. Máu mỗi vết ba ảnh (màu, `_nor`, `_orm`); chỗ đặt ở `NEN` và `VACH` trong `hoang_phe.gd`. Giữ ảnh decal nhỏ: chúng nằm chung một tấm không nén trong bộ nhớ hình.
+- Độ lan của gỉ là `gi` trong `hoang.gdshader` (1 với sắt, 0,3 với men sứ), đặt trong `gan_vat_lieu.gd`. Chỗ vữa lở là `lo_vua()` trong `chay.gdshader`; phòng trẻ em không lở để tranh còn đọc được.
+- Chụp cận cảnh bề mặt: `bot_nha.gd` với các góc tên `x_*`.
+- Đóng gói (D7): loại `rusty_metal_04`, `wet_mossy_concrete_wall`, `mang_nhen.png`, `vet_loang.png` khỏi bản xuất.
+- Vết cào, vệt nước, gương nứt, ảnh gia đình mất mặt: vẽ bằng `cong_cu/tao_hoang_phe.py`, đặt ở `game/canh/hoang_phe.gd`.
 - Ghế trùm vải: `blender/dung_trum_vai.py` (mô phỏng vải rơi).
 - Người cháy (nửa thân và dáng bò): `blender/dung_ma_chay.py`, nặn từ mẫu đầu CC0 đã có ở `blender/nguon/dau_nguoi/`; da cháy là `game/vat_lieu/da_chay_den.gdshader`.
 - Dựng lại nhà hay đổi vật liệu thì chụp lại ảnh Chồng ảnh, lệnh ở `06_CHECK_BUG.md`.

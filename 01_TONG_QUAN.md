@@ -14,7 +14,7 @@
 | Chế độ | **Làm trước: chế độ cốt truyện, 1 người.** Co-op là chế độ khác, **để sau** (giai đoạn 2, 3). **Đã chốt 31/12/2026** |
 | Góc nhìn | Thứ nhất. **Đã chốt 31/12/2026** |
 | Đồ họa | Tả thực, vật liệu PBR, **không low-poly**. **Đã chốt 31/12/2026** |
-| Tông | Kinh dị nghiêm túc. Máu chỉ bắn lên màn hình khi bị bắt, **đã chốt 31/12/2026**; ngoài ra ít máu me **(mặc định)** |
+| Tông | Kinh dị nghiêm túc. Máu chỉ bắn lên màn hình khi bị bắt, **đã chốt 31/12/2026**; trong nhà có vết máu cũ trông ghê, **đổi 02/01/2027 theo yêu cầu**. Không tả vết thương, không có máu trong phòng trẻ em. Máu của ai: **chưa chốt** |
 | Nền tảng | Windows **(mặc định)** |
 
 ## Cốt truyện
@@ -272,3 +272,4 @@ dem-24/
 | 02/01/2027 | Sửa theo 7 góp ý sau khi xem bot chơi: bị bắt thì tỉnh trong sảnh, cửa kẹt và cửa sổ có song nên không ra được; nói rõ vì sao lên lầu; ăn gian khi đếm bị hù ba mức; pin chỉ nhặt được (chữ H); 11 ảnh có ma chỉ hiện trong ảnh; chuột ba mức; thêm người cháy bò theo lên thang, lão tới gần theo đèn chớp, mặt cháy dập vào kính | Mới thử bằng bot, **chưa ai chơi duyệt**, chưa biết có quá nhiều cú hù không. Chưa đo lại trên GTX 1660. Lời `c1_67`–`c1_76` và lý do Tí khóa cửa là mặc định |
 | 02/01/2027 | Chốt người cháy đen là ông Khang đêm 2006 (demo không nói ra): thêm chuông bên hông, vách bếp còn một mặt, cửa sổ đổi thành bóng trong kính sau lưng An. Easter egg ở cầu thang: người cháy hướng lên trên | Mới thử bằng bot và ảnh chụp. Các easter egg khác ở dòng dưới |
 | 02/01/2027 | Thêm sáu easter egg (bảng ở `11_KICH_BAN_DEMO.md` mục 7): gương, vạch đo, ảnh của sếp, đếm tới 24, tiếng nói trong tủ, bóng thứ năm. Trốn tìm: đủ mười thì người chơi tự bấm mở mắt | Mới thử bằng bot. Lời `c1_79`–`c1_82` là mặc định, chưa có giọng thu |
+| 02/01/2027 | Nâng đồ họa trong nhà: tường nứt bong lòi gạch, gỉ sắt từ ảnh chụp thật, máu có độ dày và bóng ướt, tơ nhện rối bám góc nhà, song sắt tròn gỉ, vữa vụn dưới chân tường | Mới đo trên RTX 3060 Laptop: nặng nhất 9,7 ms GPU ở 1080p. Chưa đo GTX 1660. Vết máu trong nhà cần có lời giải ở bản chính thức |
