@@ -20,6 +20,8 @@ var kieu := Kieu.SONG
 ## Điểm lão đang nhìn, INF là nhìn thẳng.
 var nhin := Vector3.INF
 var toc: float = 0.0
+## Cúi gập người khi đang đứng, radian.
+var cui: float = 0.0
 var pha: float = 0.0
 
 var _x: Skeleton3D
@@ -93,7 +95,7 @@ func cap_nhat(delta: float) -> void:
 	var k := clampf(toc / 0.8, 0.0, 1.0)
 	var s := sin(pha)
 	var tho := sin(_gio * 1.25)
-	var chui: float = _dang[5]
+	var chui: float = _dang[5] + cui
 	# Hông: hạ thấp, nhún hai lần mỗi vòng, đổ sang chân trụ
 	var ha := Vector3(cos(pha) * -0.022 * k, -_dang[3] - absf(s) * 0.028 * k, 0.0)
 	var d_hong := _r(chui * 0.25, s * 0.09 * k, cos(pha) * 0.035 * k)

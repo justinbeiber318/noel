@@ -7,9 +7,8 @@ const NHA := "res://canh/nha_ong_lam.tscn"
 const ANH_TRAI := "res://models/tu_dung/anh/trai_cu.jpg"
 const CHO_DUNG := Vector3(1.8, 0.02, -2.75)
 const TRUOC_BAN_THO := Vector3(1.0, 1.7, -1.62)
-## Chỗ kẻ mũ đỏ đứng trong kính: cuối phòng, rồi sát sau vai.
 const GOC_BEP := Vector3(0.35, 0.5, -3.8)  # tiếng động làm An ngó sang lúc thắp hương
-const CHO_XA := Vector3(2.75, 0.02, -1.28)
+## Chỗ kẻ mũ đỏ đứng trong kính: sát sau vai.
 const CHO_GAN := Vector3(1.62, 0.02, -1.38)
 const MAN_RONG := Vector2(0.348, 0.2175)
 const BAN_THO := "c0_08_ha"
@@ -545,38 +544,31 @@ func _nhay_mi(mo: float, nhoe: float, giay: float) -> Signal:
 	return t.finished
 
 
-## Khung dựng lên, mặt kính soi thấy An và căn phòng. Đèn chớp: cuối phòng có kẻ đội mũ đỏ. Chớp nữa: hắn đã ở sát vai.
-## Quay phắt lại: không có ai. Nhìn lại kính: chỉ còn An.
+## Khung dựng lên, mặt kính soi thấy An và căn phòng, yên ắng. Đèn nháy đúng một phát: kẻ mũ đỏ đứng im sát vai. Tối phụt, An quay phắt lại: không có ai.
+## Nhìn lại kính: chỉ còn An.
 func _co_nguoi_sau(ca_phong: Array[Light3D]) -> void:
 	var kinh := huong.kinh
 	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_mat, "fov", 24.0, 1.6)
 	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_mat, "rotation:x", -0.1, 1.6)
 	huong.sam(ca_phong, 0.2, 1.8)  # phòng tối dần thì kính càng soi rõ
 	await _cho(2.1)
-	for cho: Array in [[CHO_XA, 0.9, 1.5], [CHO_GAN, 0.45, 0.8]]:
-		AmThanh.phat_tai(self, "den_chap", $BanTho.global_position, -12.0)
-		huong.sam(ca_phong, 0.03, 0.04)
-		await _cho(0.2)
-		kinh.dat_lao(cho[0], cho[1])
-		kinh.quay_dau(9.0 if cho[0] == CHO_GAN else 0.0)  # mới chỉ liếc mắt
-		if cho[0] == CHO_GAN:
-			kinh.net(&"so", 0.35, 0.5)  # nhận ra, mắt mở to dần
-		huong.sam(ca_phong, 0.13, 0.06)
-		if cho[0] == CHO_GAN:
-			AmThanh.phat_tai(self, "luc_lac_1", _mat.global_position + Vector3(0.6, -0.2, -0.3), 0.0, 2.0)
-			_rung_mat(0.35, 0.4)
-		await _cho(cho[2])
-	# Đầu từ từ xoay về phía hắn, trong kính cũng thấy; rồi quay phắt hẳn ra sau
-	kinh.quay_dau(32.0)
-	kinh.net(&"so", 0.45)
-	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_mat, "rotation:y", PI * 0.5 + 0.09, 0.75)
-	await _cho(0.75)
-	create_tween().tween_property(_mat, "fov", 62.0, 0.3)
-	await _dua_mat(TRUOC_BAN_THO, -0.05, 0.0, PI * 1.5, 0.38)
-	_rung_mat(0.25, 0.5)
+	AmThanh.phat_tai(self, "den_chap", $BanTho.global_position, -12.0)
+	huong.sam(ca_phong, 0.03, 0.02)
+	await _cho(0.1)
+	kinh.dat_lao(CHO_GAN, 0.6)
+	kinh.net(&"so", 0.12)
+	huong.sam(ca_phong, 0.16, 0.02)
+	AmThanh.phat(self, "hu", linear_to_db(maxf(0.001, CaiDat.am_luong_hu)) - 5.0)
+	_rung_mat(0.3, 0.3)
+	await _cho(0.3)
+	# Chưa kịp nhìn kỹ thì tối, người đã quay phắt ra sau
+	huong.sam(ca_phong, 0.03, 0.02)
+	create_tween().tween_property(_mat, "fov", 62.0, 0.25)
+	await _dua_mat(TRUOC_BAN_THO, -0.05, 0.0, PI * 1.5, 0.25)
 	kinh.dat_lao(Vector3.INF)
-	kinh.quay_dau(0.0)
-	await _cho(1.7)
+	huong.sam(ca_phong, 0.16, 0.08)
+	_rung_mat(0.25, 0.5)
+	await _cho(1.1)
 	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_mat, "fov", 30.0, 1.2)
 	await _dua_mat(TRUOC_BAN_THO, -0.1, 0.0, PI * 0.5, 1.2)
 	# Chỉ còn mình trong kính: mặt vẫn hoảng, chớp mắt mấy cái rồi mới dịu

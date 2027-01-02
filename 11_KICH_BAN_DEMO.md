@@ -126,7 +126,7 @@ Cảnh chính của phần mở đầu. Trong kính khung ảnh, người chơi 
 4. Lửa tắt phụt, ảnh bố như cũ. An đưa tay dụi mắt.
 5. 🔴 **Tay chưa bỏ hẳn xuống.** Khuôn mặt cháy lao ra khỏi ảnh, hai bàn tay lôi An vào miệng. Tối đen, im lặng.
 6. Khung ảnh đổ úp. An rướn nhìn, rất xa có hai tiếng chuông.
-7. 🟡 ✋ Bấm E để dựng khung ảnh lên. Trong kính, cuối phòng có kẻ đội mũ đỏ. Đèn chớp, hắn đã sát vai An. An quay phắt lại: không có ai. Nhìn lại kính: chỉ còn An.
+7. 🟡 ✋ Bấm E để dựng khung ảnh lên. Trong kính chỉ có An, yên ắng khoảng 2 giây. Đèn nháy **đúng một phát**: kẻ đội mũ đỏ đứng im sát vai An, hiện chừng 0,3 giây. Đèn tắt phụt, An quay phắt lại ngay: không có ai. Nhìn lại kính: chỉ còn An.
    > **An:** Bố… bố đừng dọa con.
    > **An:** Con không đi thì lấy tiền đâu đóng viện phí cho mẹ…
 
@@ -391,7 +391,7 @@ Phải lên xuống cầu thang **ba lượt**. Mỗi lần An tìm thêm đư�
 | 🔴 Đang bật đèn pin | Đèn chớp rồi tắt, có hơi thở sát sau gáy. Đèn sáng lại: khuôn mặt cháy ở ngay trước mắt, rồi biến mất | Ai… ai vừa thở sau lưng mình? |
 | 🔴 Đã đọc nhật ký, đang đi lên cầu thang | Một người cháy đen bò theo sau lưng, bám lên từng bậc. Đèn tắt, sáng lại thì không còn | Cái gì… cái gì vừa bò theo mình? |
 | 🔴 Đã lục túi áo, soi đèn về cuối hành lang tầng trệt | Lão đứng ở đó. Mỗi lần đèn chớp, lão lại gần thêm, rồi sát mặt. Đèn sáng lại thì không có ai | Không có ai. …Không có ai cả. |
-| 🔴 Đứng nhìn gương nứt trong phòng tắm | Thấy mình trong gương, cử động y như mình, cầm đèn. Soi mấy giây thì đèn chập: có bóng người mờ đứng sau lưng, im lặng. Chập nữa: lão đã sát vai. An quay phắt lại: không có ai | Vừa có người… đứng ngay sau mình. |
+| 🔴 Đứng nhìn gương nứt trong phòng tắm | Thấy mình trong gương, cử động y như mình, cầm đèn. Soi 3 giây thì đèn nháy **đúng một phát**: lão đang cúi sát xuống cổ An, có tiếng thở, hiện chừng 0,3 giây. An quay phắt lại ngay: không có ai | Vừa có người… đứng ngay sau mình. |
 | 🟡 Chiếc ghế trùm vải ở góc phòng khách | Cứ quay lưng là nó xoay theo người. Đã đọc nhật ký, từng lại gần rồi đi khuất một lúc, quay lại thì tấm vải nằm dưới đất, ghế trống | |
 | 🟡 Cứ 22 đến 40 giây lúc yên | Một tiếng động ở phòng khác: bát vỡ, gỗ kẹt, cửa tủ, tiếng gõ tường, trẻ con chạy trên trần, tiếng cười | |
 

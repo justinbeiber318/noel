@@ -1,21 +1,23 @@
 class_name GuongTam
 extends KinhSoi
-## Gương nứt trong phòng tắm: soi được thật, thấy chính An cầm đèn (an_guong.gd). Soi bình thường mấy giây, rồi đèn chập: có bóng người mờ cuối phòng.
-## Chập nữa: lão đã sát vai. An quay phắt lại thì không có ai. Chỉ một lần.
+## Gương nứt trong phòng tắm: soi được thật, thấy chính An cầm đèn (an_guong.gd). Soi bình thường mấy giây, rồi đèn nháy một phát:
+## lão đang cúi sát xuống cổ An. An quay phắt lại thì không có ai. Chỉ một lần.
 
 const CHO := Vector3(1.75, 1.55, -8.09)
+## Chỗ lão đứng: lệch giữa gương, cách mắt An về phía sau.
+const LECH: float = -0.215
+const SAU_LUNG: float = 0.6
 const TUONG_SAU: float = -6.5  # lão không đứng lẫn vào tường đối diện gương
 
 ## Nhìn mình trong gương ngần này giây rồi mới có chuyện.
 @export var giay_nhin: float = 3.0
 @export var gan: float = 1.2
-@export var giay_bong_xa: float = 1.3
-@export var giay_sat_vai: float = 0.55
+@export var giay_hien: float = 0.3
+@export var cui: float = 0.5
 
 var da_hu := false
 var an := AnGuong.new()
 var _nhin_duoc: float = 0.0
-var _bong_xa := false
 var _hat := OmniLight3D.new()  # đèn pin dội từ gương lên An
 var _vien := OmniLight3D.new()  # viền tóc và vai, tách An khỏi nền tối
 var _doi := SpotLight3D.new()  # và lên căn phòng sau lưng
@@ -92,7 +94,6 @@ func _song_mat(delta: float) -> void:
 	_hat.visible = sang
 	_vien.visible = sang and not co_lao()
 	_doi.visible = sang
-	_doi.light_energy = 0.12 if _bong_xa else 0.5  # bóng người ở cuối phòng chỉ lờ mờ
 	var truoc := nguoi.mat.global_position
 	_hat.global_position = Vector3(lerpf(truoc.x, CHO.x, 0.5) + 0.22, truoc.y - 0.06, lerpf(CHO.z, truoc.z, 0.2))
 	_doi.look_at_from_position(CHO + Vector3(0, 0, 0.05), CHO + (truoc - CHO) * Vector3(1, 0.6, 1) * 2.0)
@@ -156,52 +157,33 @@ func _cho_sau(lech: float, z: float) -> Vector3:
 	return Vector3(clampf(m.x + (CHO.x + lech - m.x) * (d + z - CHO.z) / d, 0.2, 3.5), 0, z)
 
 
-func _hien(cho: Vector3, sang: float) -> void:
-	_bong_xa = sang < 0.1
-	dat_lao(cho, sang)
-	_den.global_position = cho + Vector3(0.12, 1.42, -0.42)
-
-
-func _chap(giay: float, xong: Callable) -> void:
-	AmThanh.phat(self, "den_chap", -10.0)
-	nguoi.dat_den(false)
-	await _cho(giay)
-	xong.call()
-	nguoi.dat_den(true)
-
-
 func _hu() -> void:
 	da_hu = true
 	la.nghi_it_nhat(25.0)
-	# Cuối phòng có người, không một tiếng động
-	await _chap(0.22, func() -> void: _hien(_cho_sau(0.13, TUONG_SAU), 0.02))
-	await _cho(0.35)
-	net(&"lo", 0.5)
-	await _cho(giay_bong_xa - 0.35)
-	var het := Time.get_ticks_msec() + 4000
-	while not _dang_nhin() and Time.get_ticks_msec() < het:
-		await get_tree().physics_frame
-	if nguoi.khoa or not dang_soi:
-		dat_lao(Vector3.INF)
-		_bong_xa = false
-		net(&"", 0.5)
-		return
-	# Sát vai
-	await _chap(0.25, func() -> void:
-		_hien(_cho_sau(-0.165, minf(TUONG_SAU, nguoi.global_position.z + 0.42)), 1.3)
-		net(&"so", 0.05))
-	AmThanh.phat(self, "hu", -3.0)
-	AmThanh.phat_tai(self, "tho_lao", nguoi.mat.global_position + Vector3(-0.15, 0, 0.35), 3.0, 2.0)
-	nguoi.rung(0.6, 0.5)
 	nguoi.khoa = true
-	await _cho(giay_sat_vai)
-	_bong_xa = false
-	# Quay phắt lại: không có ai
-	var m := nguoi.mat.global_position
-	CanhBat.quay_mat_ve(nguoi, m + Vector3(-0.15, -0.05, 1.0), 0.28)
-	await _cho(0.16)
+	AmThanh.phat(self, "den_chap", -10.0)
+	nguoi.dat_den(false)
+	await _cho(0.12)
+	# Nháy một phát: lão cúi sát cổ
+	var mat := nguoi.mat.global_position
+	var cho := _cho_sau(LECH, minf(TUONG_SAU, mat.z + SAU_LUNG))
+	_lao.dang.cui = cui
+	dat_lao(cho, 1.3)
+	_lao.dang.nhin = mat + Vector3(0, -0.15, 0)
+	_den.global_position = cho + Vector3(0.12, 1.42, -0.42)
+	net(&"so", 0.05)
+	nguoi.dat_den(true)
+	AmThanh.phat(self, "hu", -3.0)
+	AmThanh.phat_tai(self, "tho_lao", mat + Vector3(-0.15, 0, 0.35), 3.0, 2.0)
+	nguoi.rung(0.6, 0.5)
+	await _cho(giay_hien)
+	# Chưa kịp nhìn kỹ thì đèn tắt, An đã quay phắt lại: không có ai
+	nguoi.dat_den(false)
+	CanhBat.quay_mat_ve(nguoi, mat + Vector3(-0.15, -0.05, 1.0), 0.25)
+	await _cho(0.25)
 	dat_lao(Vector3.INF)
-	await _cho(1.2)
+	nguoi.dat_den(true)
+	await _cho(1.1)
 	CanhBat.quay_mat_ve(nguoi, CHO, 0.5)
 	await _cho(0.5)
 	nguoi.khoa = false

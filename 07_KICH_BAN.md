@@ -188,7 +188,7 @@ Hạ An lấy máy ảnh trên kệ. Người chơi học ngắm, chụp, xem l�
 
 1. Châm lần một: hương tắt. Cửa sổ đóng, không có gió.
 2. Châm lần hai: hương cháy đều, tưởng đã xong. Góc bếp có tiếng động, cô ngó sang.
-3. Quay lại thì mắt bố trong ảnh đã hóa đen. Bàn thờ rung bần bật, chân hương **bùng cháy**, ảnh bố chảy máu rồi há miệng. Lửa tắt, đèn sáng lại, ảnh bố vẫn như mọi ngày. Cô dụi mắt, tay chưa bỏ xuống thì **hai bàn tay cháy đen thò khỏi khung ảnh chộp lấy**, khuôn mặt ấy đập vào mắt rồi lôi cô vào trong miệng. Tối đen. Khung ảnh bố đổ úp xuống. Dựng khung lên, mặt kính soi thấy cô và căn phòng; đèn chớp, trong kính có kẻ đội mũ đỏ đứng cuối phòng; chớp nữa, hắn đã ở sát sau vai. Quay lại thì không có ai. *(Nghĩa thật, không nói ra: bố báo có người đang đợi.)*
+3. Quay lại thì mắt bố trong ảnh đã hóa đen. Bàn thờ rung bần bật, chân hương **bùng cháy**, ảnh bố chảy máu rồi há miệng. Lửa tắt, đèn sáng lại, ảnh bố vẫn như mọi ngày. Cô dụi mắt, tay chưa bỏ xuống thì **hai bàn tay cháy đen thò khỏi khung ảnh chộp lấy**, khuôn mặt ấy đập vào mắt rồi lôi cô vào trong miệng. Tối đen. Khung ảnh bố đổ úp xuống. Dựng khung lên, mặt kính soi thấy cô và căn phòng; đèn nháy một phát, trong kính có kẻ đội mũ đỏ đứng sát sau vai. Cô quay phắt lại thì không có ai. *(Nghĩa thật, không nói ra: bố báo có người đang đợi.)*
 4. Im lặng. Rất xa, hai tiếng chuông.
 
 > **Hạ An:** *(dựng lại khung ảnh)* Bố… bố đừng dọa con. Con không đi thì lấy tiền đâu đóng viện phí cho mẹ…
