@@ -309,7 +309,13 @@ func _thap_huong(c: PhongTro) -> void:
 	_kt(await _doi(func() -> bool: return h.anh_dang == 3, 3), "ha mieng")
 	await _cho(0.3)
 	await _anh("t3_c_mieng")
+	_kt(await _doi(func() -> bool: return c.gd._phu_de.text == tr("c0_28_ha"), 3) and h.anh_dang == 0, "anh nhu cu, An tu tran an")
+	var luc_noi := Engine.get_process_frames()
+	await _cho(0.5)
+	await _anh("t3_c2_tran_an")
 	_kt(await _doi(func() -> bool: return c._tay_huong._dui[0].visible, 3) and h.anh_dang == 0, "anh bo lai nhu cu, dua tay len dui mat")
+	var giay_doc := (Engine.get_process_frames() - luc_noi) / 60.0
+	_kt(giay_doc > 1.5 and giay_doc < 2.1, "doc kip cau tran an truoc khi dui mat (%.1f giay)" % giay_doc)
 	_kt(await _doi(func() -> bool: return (c._mi.material as ShaderMaterial).get_shader_parameter(&"mo") < 0.02, 2), "dui thi mat nham lai")
 	_kt(await _doi(func() -> bool: return c._mat.get_child_count() == 5, 6) and c._tay_huong._dui[0].visible, "tay chua bo xuong thi bi chop, mat va hai tay")
 	print("  tu luc rung toi luc bi chop %.1f giay" % ((Engine.get_process_frames() - luc_hu) / 60.0))

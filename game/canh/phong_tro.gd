@@ -10,6 +10,7 @@ const TRUOC_BAN_THO := Vector3(1.0, 1.7, -1.62)
 const GOC_BEP := Vector3(0.35, 0.5, -3.8)  # tiếng động làm An ngó sang lúc thắp hương
 ## Chỗ kẻ mũ đỏ đứng trong kính: sát sau vai.
 const CHO_GAN := Vector3(1.62, 0.02, -1.38)
+const GIAY_TRAN_AN: float = 1.8  # đọc câu "Chắc tại con thức khuya…" trước khi dụi mắt
 const MAN_RONG := Vector2(0.348, 0.2175)
 const BAN_THO := "c0_08_ha"
 const GIAY := "res://models/tu_dung/anh/giay/%s.jpg"
@@ -456,13 +457,17 @@ func _thap_huong() -> void:
 		huong.doi_anh(3, 0.35, 0.16)
 		_rung_mat(0.7, 1.0))
 	await huong.bung_chay(1.0)
-	# Lửa tắt phụt, mọi thứ lại như cũ. An đưa tay lên dụi mắt; tay chưa bỏ hẳn xuống thì bị chộp
+	# Lửa tắt phụt, mọi thứ lại như cũ. An tự trấn an, đủ lâu để đọc kịp câu thoại, rồi mới đưa tay lên dụi mắt; tay chưa bỏ hẳn xuống thì bị chộp
 	huong.doi_anh(0, 0.0)
 	huong.sam(ca_phong, 1.0, 0.35)
 	_rung = 0.0
 	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_mat, "fov", 46.0, 0.6)
 	_dua_mat(TRUOC_BAN_THO, -0.1, 0.0, PI * 0.5, 0.5)
+	await _cho(0.3)
+	gd.thoai("c0_28_ha")
+	await _cho(GIAY_TRAN_AN)
 	await _dui_mat()
+	gd.cat_thoai()
 	var am := linear_to_db(maxf(0.001, CaiDat.am_luong_hu))
 	AmThanh.phat(self, "gao_bo", am)
 	await huong.lao_ra(_mat, func(manh: float) -> void:

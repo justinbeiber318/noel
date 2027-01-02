@@ -123,7 +123,8 @@ Cảnh chính của phần mở đầu. Trong kính khung ảnh, người chơi 
    > **An:** Gió ở đâu ra nhỉ…
 2. **Lần hai.** ✋ Châm lại. Hương cháy đều, tưởng đã xong. Góc bếp có tiếng động, An ngó sang: không có gì. Ngoài hẻm im bặt.
 3. 🟡 Quay lại thì **mắt bố trong ảnh đã đen**. Gần như ngay lập tức, bàn thờ rung, chân hương bùng cháy, ảnh chảy máu rồi há miệng.
-4. Lửa tắt phụt, ảnh bố như cũ. An đưa tay dụi mắt.
+4. Lửa tắt phụt, ảnh bố như cũ. An tự trấn an, khoảng 1,8 giây cho người chơi đọc kịp, rồi đưa tay dụi mắt.
+   > **An:** Phù… Chắc tại con thức khuya quá thôi, bố nh…
 5. 🔴 **Tay chưa bỏ hẳn xuống.** Khuôn mặt cháy lao ra khỏi ảnh, hai bàn tay lôi An vào miệng. Tối đen, im lặng.
 6. Khung ảnh đổ úp. An rướn nhìn, rất xa có hai tiếng chuông.
 7. 🟡 ✋ Bấm E để dựng khung ảnh lên. Trong kính chỉ có An, yên ắng khoảng 2 giây. Đèn nháy **đúng một phát**: kẻ đội mũ đỏ đứng im sát vai An, hiện chừng 0,3 giây. Đèn tắt phụt, An quay phắt lại ngay: không có ai. Nhìn lại kính: chỉ còn An.

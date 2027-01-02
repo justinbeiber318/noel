@@ -58,6 +58,7 @@ Mã cũng là tên file: `c1_01_ha.wav`. Nhiều bản thu thì thêm `_a`, `_b`
 | `c0_25_ha` | Hạ An | Ơ… tắt rồi. | Hơi ngạc nhiên | Hương tắt lần một |
 | `c0_26_ha` | Hạ An | Con đi đây, bố ở nhà nhé. | Khẽ | Xem lại bàn thờ sau khi đã thắp hương |
 | `c0_27_ha` | Hạ An | Khoan, chưa thắp hương cho bố. | Nhắc mình | Định ra cửa khi chưa thắp hương |
+| `c0_28_ha` | Hạ An | Phù… Chắc tại con thức khuya quá thôi, bố nh… | Thở phào, gần như cười; câu bị cắt ngang ở chữ "nhỉ" | Ngay trước lúc bị chộp, lần châm thứ hai |
 
 ### Chương 1
 | Mã | Ai | Lời | Cảm xúc | Cách đọc |
